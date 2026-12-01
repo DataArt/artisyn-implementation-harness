@@ -1,0 +1,21 @@
+"sandbox_mode" = "workspace-write"
+"approval_policy" = "on-request"
+
+["tools"]
+
+["tools"."update_plan"]
+"enabled" = true
+
+
+
+["mcp_servers"]
+
+["mcp_servers"."atlassian"]
+"command" = "uvx"
+"args" = ["mcp-atlassian"]
+"env_vars" = ["CONFLUENCE_URL", "CONFLUENCE_PERSONAL_TOKEN"]
+
+
+
+[mcp_servers.atlassian.env]
+CONFLUENCE_AUTH_TYPE = "bearer"

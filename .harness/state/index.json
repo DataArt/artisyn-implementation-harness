@@ -2487,6 +2487,1246 @@
       "rendered_base": null,
       "note": "apply 6ceda622 (4.2.0)",
       "deploy_rename": "canonical/docs/.og/gitignore"
+    },
+    ".agents/skills/dev/interfaces/intent.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/interfaces/intent.md",
+      "canonical_sha256": "dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "rendered_base": "dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "deployed_sha256": "dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/announce-progress.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/announce-progress.md",
+      "canonical_sha256": "c55c992a99c1f5ec28ac33ae0181254b1960715820784b638a1a2d3789b6adcf",
+      "rendered_base": "c55c992a99c1f5ec28ac33ae0181254b1960715820784b638a1a2d3789b6adcf",
+      "deployed_sha256": "c55c992a99c1f5ec28ac33ae0181254b1960715820784b638a1a2d3789b6adcf",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/approval-intelligent.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/approval-intelligent.md",
+      "canonical_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "rendered_base": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "deployed_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/approval-sign-off.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/approval-sign-off.md",
+      "canonical_sha256": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "rendered_base": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "deployed_sha256": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/do-report-commit.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/do-report-commit.md",
+      "canonical_sha256": "79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "rendered_base": "79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "deployed_sha256": "79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/metrics.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/metrics.md",
+      "canonical_sha256": "02984f212928c25b48f3c95bb5837d9bb6913c884443c1fdb8ee97af5836456e",
+      "rendered_base": "9d963e2b76a7a901f658200b286a12b9631675e5eccf58cef903ad7121cabcd2",
+      "deployed_sha256": "9d963e2b76a7a901f658200b286a12b9631675e5eccf58cef903ad7121cabcd2",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/phase-sign-off.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/phase-sign-off.md",
+      "canonical_sha256": "41d3e3c7aa09478cc4a59d32e49598d52d4107824349abdea2e2b2f0aa8f1087",
+      "rendered_base": "9964fd12d84c96ecec352dd43dbca403a722ee3f532014c9ed7491ab2d8e2065",
+      "deployed_sha256": "9964fd12d84c96ecec352dd43dbca403a722ee3f532014c9ed7491ab2d8e2065",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/review-gate.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/review-gate.md",
+      "canonical_sha256": "233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "rendered_base": "233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "deployed_sha256": "233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/satellite-review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/satellite-review.md",
+      "canonical_sha256": "76e6712baeec0630bfcf887047fe81814cb9bfcbdd48eb8d8871457877b18be8",
+      "rendered_base": "a896910ba8e029b620b5d2acf4043097d9c657999da9cf9237ef00a2f6b2b96a",
+      "deployed_sha256": "a896910ba8e029b620b5d2acf4043097d9c657999da9cf9237ef00a2f6b2b96a",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/session-continuity.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/session-continuity.md",
+      "canonical_sha256": "7e2a7c6e597127da093fc229e613b8d02283bd56ceb18f9c87dfd84015571f49",
+      "rendered_base": "4497662cc5e0f3a7748dfe55124c3d3b0bb89688097ae1f9e888cace98ed357c",
+      "deployed_sha256": "4497662cc5e0f3a7748dfe55124c3d3b0bb89688097ae1f9e888cace98ed357c",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/task-tracking.md",
+      "canonical_sha256": "b758a523c0d6b5498481b748c2179c673455ae1416ef2b4f641906624c960670",
+      "rendered_base": "949b7e110b6cfe32bf1c4a4a90111f09ed57313b9b3e139b9219bfd16fd59c4f",
+      "deployed_sha256": "949b7e110b6cfe32bf1c4a4a90111f09ed57313b9b3e139b9219bfd16fd59c4f",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/patterns/write-confirm.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/patterns/write-confirm.md",
+      "canonical_sha256": "e5ea574909f7af3148acf5d676619a675019f6fb6652c9fa2347761e9258fdca",
+      "rendered_base": "e5ea574909f7af3148acf5d676619a675019f6fb6652c9fa2347761e9258fdca",
+      "deployed_sha256": "e5ea574909f7af3148acf5d676619a675019f6fb6652c9fa2347761e9258fdca",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/references/00-router.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/references/00-router.md",
+      "canonical_sha256": "c359100eca838f9c18dd0d306f295415e74960c9f297bf0cda5821deb971fb37",
+      "rendered_base": "c359100eca838f9c18dd0d306f295415e74960c9f297bf0cda5821deb971fb37",
+      "deployed_sha256": "c359100eca838f9c18dd0d306f295415e74960c9f297bf0cda5821deb971fb37",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/references/01-context-gathering.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/references/01-context-gathering.md",
+      "canonical_sha256": "62565c40c1616bb25cec11abf497eb8bbadb12c1f4f42ad6d63872c2d1acc55d",
+      "rendered_base": "af536264a701365588c433df5bfae0f7a407a29f505dada43fe7250ca0d7c8d1",
+      "deployed_sha256": "af536264a701365588c433df5bfae0f7a407a29f505dada43fe7250ca0d7c8d1",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/references/02-ceremony.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/references/02-ceremony.md",
+      "canonical_sha256": "d50a933e6ff095aacd5148e72b45ca70158846cc2cfab6e0cd8a4a01c77dffe9",
+      "rendered_base": "fa58afd78e6a5a760babfced116e0c9c3cfd000787141649535e35d2c0eda2d1",
+      "deployed_sha256": "fa58afd78e6a5a760babfced116e0c9c3cfd000787141649535e35d2c0eda2d1",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/references/03-plan.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/references/03-plan.md",
+      "canonical_sha256": "b7d734c35274293a5cba4570ce45ea83817aaf1f712cbf4cb04cb8f8001d50cd",
+      "rendered_base": "484ffee482f419a2575eb0c4590a4ae9d180f3c0f4ceb68de1f8e125f36d69cb",
+      "deployed_sha256": "484ffee482f419a2575eb0c4590a4ae9d180f3c0f4ceb68de1f8e125f36d69cb",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/references/04-implement.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/references/04-implement.md",
+      "canonical_sha256": "fa66c08fec28a01e1d0f62614a2e191134f772200952755ecaa57e87aa890790",
+      "rendered_base": "09f1fc1947daef6743c052146c45b05ad0d5088d6367c47a4518afda89e22068",
+      "deployed_sha256": "09f1fc1947daef6743c052146c45b05ad0d5088d6367c47a4518afda89e22068",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/references/05-test.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/references/05-test.md",
+      "canonical_sha256": "dfc251095e51b76dbc83544f25687a13ae715d3944d1de3c50bbf1857b1eb7ea",
+      "rendered_base": "b4d44878951df587c028b82b35601b1b330e9c7b236bc62f89337efcaabf13a3",
+      "deployed_sha256": "b4d44878951df587c028b82b35601b1b330e9c7b236bc62f89337efcaabf13a3",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/references/06-document.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/references/06-document.md",
+      "canonical_sha256": "d1685676367e2f372cb9224a86e3388fd783d0e77c69aa0cb90136d8f6afd907",
+      "rendered_base": "5e1f13415cf1bdd83e7bb5c13bcf08861c8bd1f0a1d236ea81596c0ea718281d",
+      "deployed_sha256": "5e1f13415cf1bdd83e7bb5c13bcf08861c8bd1f0a1d236ea81596c0ea718281d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/references/07-completion.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/references/07-completion.md",
+      "canonical_sha256": "236173c7501fd432358e42c07c12c9bd1e9fa6592b796229b68621b418bb5dd5",
+      "rendered_base": "03d2dfa407c541aa47d2851d153e03dcabd0a733a11aae644055e80013541753",
+      "deployed_sha256": "03d2dfa407c541aa47d2851d153e03dcabd0a733a11aae644055e80013541753",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/scripts/constants.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/scripts/constants.mjs",
+      "canonical_sha256": "f146f7191dc328a1277d36c6394298b233e87a0aafe27855c14b0500b1d02af3",
+      "rendered_base": "f146f7191dc328a1277d36c6394298b233e87a0aafe27855c14b0500b1d02af3",
+      "deployed_sha256": "f146f7191dc328a1277d36c6394298b233e87a0aafe27855c14b0500b1d02af3",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/scripts/quality.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/scripts/quality.mjs",
+      "canonical_sha256": "22056ce878baf70a6effda07fd3e39712308461df45193ebcb32b6228cf07de4",
+      "rendered_base": "22056ce878baf70a6effda07fd3e39712308461df45193ebcb32b6228cf07de4",
+      "deployed_sha256": "22056ce878baf70a6effda07fd3e39712308461df45193ebcb32b6228cf07de4",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/scripts/quality.test.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/scripts/quality.test.mjs",
+      "canonical_sha256": "a15dca2ca2ac0d2bcbe115a6e7038dd30f81f523d79e851a6c53448068bd3b6b",
+      "rendered_base": "a15dca2ca2ac0d2bcbe115a6e7038dd30f81f523d79e851a6c53448068bd3b6b",
+      "deployed_sha256": "a15dca2ca2ac0d2bcbe115a6e7038dd30f81f523d79e851a6c53448068bd3b6b",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/scripts/timing.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/scripts/timing.mjs",
+      "canonical_sha256": "89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "rendered_base": "89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "deployed_sha256": "89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/scripts/timing.test.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/scripts/timing.test.mjs",
+      "canonical_sha256": "7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "rendered_base": "7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "deployed_sha256": "7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/scripts/utils.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/scripts/utils.mjs",
+      "canonical_sha256": "3d5ed3bb6cdfaee0ec34f29956cbe6512d95383319680514bf982948e1a520da",
+      "rendered_base": "3d5ed3bb6cdfaee0ec34f29956cbe6512d95383319680514bf982948e1a520da",
+      "deployed_sha256": "3d5ed3bb6cdfaee0ec34f29956cbe6512d95383319680514bf982948e1a520da",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/SKILL.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/TEMPLATE.md",
+      "canonical_sha256": "28c413127e4702732c3e4e02907b8e05f853b9851fdeacced037690345cf564f",
+      "rendered_base": "9126a02ec9e854743853456d27d85b85fae84835e03b377890f2b2a90f5ef764",
+      "deployed_sha256": "9126a02ec9e854743853456d27d85b85fae84835e03b377890f2b2a90f5ef764",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/templates/plan.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/templates/plan.md",
+      "canonical_sha256": "674701ddfe9721f5851e497c81a00e583ddf2594d98598c1ffc9f0a914a70379",
+      "rendered_base": "d19bf67d3eb401be60f9a79433fa2441cda9b4ed0b21dbcc100682a1e12326cf",
+      "deployed_sha256": "d19bf67d3eb401be60f9a79433fa2441cda9b4ed0b21dbcc100682a1e12326cf",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/templates/report.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/templates/report.md",
+      "canonical_sha256": "76f2871bf75b18d765a1b22bcb382785e070925f34f1bdb7e85024e6f95a4d98",
+      "rendered_base": "41721df41506451938871250ffcf889f2b2e837d2547be38a25800421f1e39c3",
+      "deployed_sha256": "41721df41506451938871250ffcf889f2b2e837d2547be38a25800421f1e39c3",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/templates/stat.json": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/templates/stat.json",
+      "canonical_sha256": "f6f0679edb987e0d8ce630a064987ed79e9657b964cc8d2e6982c6fa279a9f56",
+      "rendered_base": "f6f0679edb987e0d8ce630a064987ed79e9657b964cc8d2e6982c6fa279a9f56",
+      "deployed_sha256": "f6f0679edb987e0d8ce630a064987ed79e9657b964cc8d2e6982c6fa279a9f56",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/templates/stat.schema.json": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/templates/stat.schema.json",
+      "canonical_sha256": "7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "rendered_base": "7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "deployed_sha256": "7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/runtime/planning.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/planning.md",
+      "canonical_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "rendered_base": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "deployed_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/runtime/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/task-tracking.md",
+      "canonical_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "rendered_base": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "deployed_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/runtime/delegation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/delegation.md",
+      "canonical_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/runtime/interaction.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/interaction.md",
+      "canonical_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "rendered_base": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "deployed_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/runtime/context.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/context.md",
+      "canonical_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "rendered_base": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "deployed_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/runtime/browser.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/browser.md",
+      "canonical_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "rendered_base": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "deployed_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/runtime/credentials.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/credentials.md",
+      "canonical_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "rendered_base": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "deployed_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/dev/runtime/review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/review.md",
+      "canonical_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "rendered_base": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "deployed_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/interfaces/architecture.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/interfaces/architecture.md",
+      "canonical_sha256": "9cf39916c24401ca61d5f64193e79c5dc9b26c3a2065845139a8221bb7ffbb1e",
+      "rendered_base": "9cf39916c24401ca61d5f64193e79c5dc9b26c3a2065845139a8221bb7ffbb1e",
+      "deployed_sha256": "9cf39916c24401ca61d5f64193e79c5dc9b26c3a2065845139a8221bb7ffbb1e",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/interfaces/contract.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/interfaces/contract.md",
+      "canonical_sha256": "76e88abe059f0731932cae197d4b40098eec125615e9945c52e29528139e3f1f",
+      "rendered_base": "76e88abe059f0731932cae197d4b40098eec125615e9945c52e29528139e3f1f",
+      "deployed_sha256": "76e88abe059f0731932cae197d4b40098eec125615e9945c52e29528139e3f1f",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/interfaces/design.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/interfaces/design.md",
+      "canonical_sha256": "e4a5c7ed3556ed6d12232672f88d9584e7db9b1f7ca531a60409b004f558da96",
+      "rendered_base": "e4a5c7ed3556ed6d12232672f88d9584e7db9b1f7ca531a60409b004f558da96",
+      "deployed_sha256": "e4a5c7ed3556ed6d12232672f88d9584e7db9b1f7ca531a60409b004f558da96",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/interfaces/efforts.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/interfaces/efforts.md",
+      "canonical_sha256": "a35de1183c92b1958b4ae8a92aac949da386d707b04baef0bdef2f4b12a4e3cb",
+      "rendered_base": "a35de1183c92b1958b4ae8a92aac949da386d707b04baef0bdef2f4b12a4e3cb",
+      "deployed_sha256": "a35de1183c92b1958b4ae8a92aac949da386d707b04baef0bdef2f4b12a4e3cb",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/interfaces/stack.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/interfaces/stack.md",
+      "canonical_sha256": "5ad6c5bafe68120879b9971d73a9c6e12145d414f8aad313e85b88ed76e2f208",
+      "rendered_base": "5ad6c5bafe68120879b9971d73a9c6e12145d414f8aad313e85b88ed76e2f208",
+      "deployed_sha256": "5ad6c5bafe68120879b9971d73a9c6e12145d414f8aad313e85b88ed76e2f208",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/announce-progress.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/announce-progress.md",
+      "canonical_sha256": "819c43f4db20b0c78441f62c5bfba3bba74ee7da1b5880714cbb3bbb9a16041f",
+      "rendered_base": "819c43f4db20b0c78441f62c5bfba3bba74ee7da1b5880714cbb3bbb9a16041f",
+      "deployed_sha256": "819c43f4db20b0c78441f62c5bfba3bba74ee7da1b5880714cbb3bbb9a16041f",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/approval-intelligent.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/approval-intelligent.md",
+      "canonical_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "rendered_base": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "deployed_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/approval-sign-off.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/approval-sign-off.md",
+      "canonical_sha256": "de76f10d1317bff44b46d44b2e3e025ef35208b0a49e335a760925f9570f75e8",
+      "rendered_base": "de76f10d1317bff44b46d44b2e3e025ef35208b0a49e335a760925f9570f75e8",
+      "deployed_sha256": "de76f10d1317bff44b46d44b2e3e025ef35208b0a49e335a760925f9570f75e8",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/context-resolution.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/context-resolution.md",
+      "canonical_sha256": "cdd4cc4c38d71feffde7860b6cee79607bbdc566d883d2ead647c709a22813d1",
+      "rendered_base": "401bc6f5939d52396e55653fab24f46a72f580b09df54af42dabe9b490121efd",
+      "deployed_sha256": "401bc6f5939d52396e55653fab24f46a72f580b09df54af42dabe9b490121efd",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/design-architect-review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/design-architect-review.md",
+      "canonical_sha256": "5e7ffaee983df3c5a0159095f0f1d5831ee158d7f3e99340fd97d943a347da85",
+      "rendered_base": "49f1f489af5a2912cc5a7d65139830b2e54be267089b980302b44403389feb6a",
+      "deployed_sha256": "49f1f489af5a2912cc5a7d65139830b2e54be267089b980302b44403389feb6a",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/design-oq-triage.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/design-oq-triage.md",
+      "canonical_sha256": "64334c6ad7b6efc1c551bd6ba7971239dde822c3d6ac1730fd60195ec7b3fbf4",
+      "rendered_base": "64334c6ad7b6efc1c551bd6ba7971239dde822c3d6ac1730fd60195ec7b3fbf4",
+      "deployed_sha256": "64334c6ad7b6efc1c551bd6ba7971239dde822c3d6ac1730fd60195ec7b3fbf4",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/design-quality-gate.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/design-quality-gate.md",
+      "canonical_sha256": "6adf8720c8deae6306f8a88d61f728ebf01b25e5dd0346745ca957ed99c4bcb6",
+      "rendered_base": "6adf8720c8deae6306f8a88d61f728ebf01b25e5dd0346745ca957ed99c4bcb6",
+      "deployed_sha256": "6adf8720c8deae6306f8a88d61f728ebf01b25e5dd0346745ca957ed99c4bcb6",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/do-report-commit.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/do-report-commit.md",
+      "canonical_sha256": "d23350185d655d0669a3ce9ff2e89471d946d3bd498403094f6a2c1816cda51e",
+      "rendered_base": "d23350185d655d0669a3ce9ff2e89471d946d3bd498403094f6a2c1816cda51e",
+      "deployed_sha256": "d23350185d655d0669a3ce9ff2e89471d946d3bd498403094f6a2c1816cda51e",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/docs-writer-authoring.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/docs-writer-authoring.md",
+      "canonical_sha256": "0a95ffb63c91ef7e585e301c04468ae0a6e283e9fc9388cda026aa0b93eb991d",
+      "rendered_base": "228fb0c498152bd334cea285808d8795dd17379633e4dda2e42561d2080ce06b",
+      "deployed_sha256": "228fb0c498152bd334cea285808d8795dd17379633e4dda2e42561d2080ce06b",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/metrics.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/metrics.md",
+      "canonical_sha256": "ae9b4917d39de22c602a5fb524229fb8ee7765b621beff9404d4ac8b9ba7d223",
+      "rendered_base": "ba2a788faaaf31e1297e7d03a2719b16eb8ab97bc0eb1638682574d8a4b45b6d",
+      "deployed_sha256": "ba2a788faaaf31e1297e7d03a2719b16eb8ab97bc0eb1638682574d8a4b45b6d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/multi-decision-split.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/multi-decision-split.md",
+      "canonical_sha256": "8803026c8128f9c4e39d3ef61b12201fecc45f8db2404b1d5d45e23bd3101bf7",
+      "rendered_base": "8803026c8128f9c4e39d3ef61b12201fecc45f8db2404b1d5d45e23bd3101bf7",
+      "deployed_sha256": "8803026c8128f9c4e39d3ef61b12201fecc45f8db2404b1d5d45e23bd3101bf7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/phase-sign-off.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/phase-sign-off.md",
+      "canonical_sha256": "ed166e1c68164889d748f1e4af2ea9fd08d3099338b7315800353ab81bfb654f",
+      "rendered_base": "5f2ed44f99684e5dfcb100251d5e7bcd15734f8043e5763a7bf921ed8fca9b29",
+      "deployed_sha256": "5f2ed44f99684e5dfcb100251d5e7bcd15734f8043e5763a7bf921ed8fca9b29",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/satellite-review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/satellite-review.md",
+      "canonical_sha256": "192d649bbb95d86a75a52b1233b2abcb84feaac27231d7b29cb1eecfc1b28bc8",
+      "rendered_base": "a2f6e727792ecbd32bdee573c879dc8877ce35bc5c9fd7b18bd4025bc1f33ef0",
+      "deployed_sha256": "a2f6e727792ecbd32bdee573c879dc8877ce35bc5c9fd7b18bd4025bc1f33ef0",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/session-continuity.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/session-continuity.md",
+      "canonical_sha256": "3a34bf72b14deb042f8c21aa618ac7a8817bd545b8caa22e2845eede9356a4b2",
+      "rendered_base": "b7955ee2aed71c58869c118b9f0462ae2ebf8ced3b85ba6166f1c3216323e6ee",
+      "deployed_sha256": "b7955ee2aed71c58869c118b9f0462ae2ebf8ced3b85ba6166f1c3216323e6ee",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/task-tracking.md",
+      "canonical_sha256": "db66a16369ebbcb890bd0e3c96403e96cdd5e8f9eede5a2346e307c7cc932f98",
+      "rendered_base": "324b2fe2ad3266820c2d64a9ef9d0910367a1e9d8ba81b805bab65d3a440564f",
+      "deployed_sha256": "324b2fe2ad3266820c2d64a9ef9d0910367a1e9d8ba81b805bab65d3a440564f",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/waf-review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/waf-review.md",
+      "canonical_sha256": "74e6385968887ea973fd97f1802ce7ea1535f88478665ee62e24bd184b7feb95",
+      "rendered_base": "67a4557b3bff17287e182cd3a207eb902db3eb87b138fe4ceb91d3319692a8c6",
+      "deployed_sha256": "67a4557b3bff17287e182cd3a207eb902db3eb87b138fe4ceb91d3319692a8c6",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/patterns/write-confirm.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/patterns/write-confirm.md",
+      "canonical_sha256": "07fb32e905308834eef6c1eff84bb07543831ed28c935b4576b1745f263ee09b",
+      "rendered_base": "07fb32e905308834eef6c1eff84bb07543831ed28c935b4576b1745f263ee09b",
+      "deployed_sha256": "07fb32e905308834eef6c1eff84bb07543831ed28c935b4576b1745f263ee09b",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/00-decision-router.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/00-decision-router.md",
+      "canonical_sha256": "9d71026318e69eb5821dfb5d3115e89973a42faed969459b4dba05bdf3afa61e",
+      "rendered_base": "2a4606c8c330ae95facb4705b5e1f3e587dd8cddc6d2683574a3fe6b921acc60",
+      "deployed_sha256": "2a4606c8c330ae95facb4705b5e1f3e587dd8cddc6d2683574a3fe6b921acc60",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/00-router.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/00-router.md",
+      "canonical_sha256": "e5417dcd8ed02f1ecfde783e2e6fd82d268fbb93d94f9f3f44cc359af01ec963",
+      "rendered_base": "d95c1aebd30e84d7eb3dbe37e83726a736c1af2c9b7c22152919d2bc86b7d825",
+      "deployed_sha256": "d95c1aebd30e84d7eb3dbe37e83726a736c1af2c9b7c22152919d2bc86b7d825",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/01-context-gathering.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/01-context-gathering.md",
+      "canonical_sha256": "b0c00a3dec75252680325d6e6368046d423bbe678572a5593c85865aa3c44e8b",
+      "rendered_base": "64679106bd30a9a9eb65f66c89f85447aa209b8d332589b60c9899d28edcc140",
+      "deployed_sha256": "64679106bd30a9a9eb65f66c89f85447aa209b8d332589b60c9899d28edcc140",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/02-ceremony.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/02-ceremony.md",
+      "canonical_sha256": "30cde67705b1c5b60d5594a04fb2a4afc83a437a590d5e7cb2f32a6f3065e4d7",
+      "rendered_base": "d8f4bf4090989e625f9c2be5c15db6a450057b882492b616f73c4cec7f1ef6e7",
+      "deployed_sha256": "d8f4bf4090989e625f9c2be5c15db6a450057b882492b616f73c4cec7f1ef6e7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/03-frame.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/03-frame.md",
+      "canonical_sha256": "2b1e182d9fbc0b22d2c15dde971cc38edd185ff37e4df87e375121708d14c684",
+      "rendered_base": "c741022302cff43d51319e56c623d018aefe162e8cea87402a303666c90126f0",
+      "deployed_sha256": "c741022302cff43d51319e56c623d018aefe162e8cea87402a303666c90126f0",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/04-research.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/04-research.md",
+      "canonical_sha256": "d25b633154267f3d6acd55eb02186d241552d9757ad79f9423596c3dc1a355b1",
+      "rendered_base": "ed04948e8a5476b535bca39f25db2cc82f612ffc94e3ab9d0ee278f0b3b76693",
+      "deployed_sha256": "ed04948e8a5476b535bca39f25db2cc82f612ffc94e3ab9d0ee278f0b3b76693",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/05-evaluate.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/05-evaluate.md",
+      "canonical_sha256": "a569a09a7a3e1bab85740a7bb2cb286d529b2747a6c2372d5842cbc4550ecd74",
+      "rendered_base": "48a490a1a968dd914969c87467a3b137558c986c46067a455e19700a924e7ead",
+      "deployed_sha256": "48a490a1a968dd914969c87467a3b137558c986c46067a455e19700a924e7ead",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/06-solution.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/06-solution.md",
+      "canonical_sha256": "9718d155e8a17a86692a8462cfc1a275902c5060be0345dfcefa5fab4335c857",
+      "rendered_base": "d6d5793f82e332e3e37126d342315200bc38435899660f53771e09bb749060f1",
+      "deployed_sha256": "d6d5793f82e332e3e37126d342315200bc38435899660f53771e09bb749060f1",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/07-review-gate.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/07-review-gate.md",
+      "canonical_sha256": "8a9abd37b9efc5003f3157f80cf65490080f06a69b0f3dca4e5a9df838525f5c",
+      "rendered_base": "1a169a5f82651f9484f1c63af916c48e2efc686ee7130d59d31173b3774e47c1",
+      "deployed_sha256": "1a169a5f82651f9484f1c63af916c48e2efc686ee7130d59d31173b3774e47c1",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/08-address-feedback.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/08-address-feedback.md",
+      "canonical_sha256": "1b2438ad80a2e456b2f3e471d202f9df857875bca3e23431e5bc54c87ba6f75a",
+      "rendered_base": "5bee8d2c635324822afe0be631e112c94dc3f037907f4bf454b07329091911a3",
+      "deployed_sha256": "5bee8d2c635324822afe0be631e112c94dc3f037907f4bf454b07329091911a3",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/09-publish.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/09-publish.md",
+      "canonical_sha256": "dae78bcd08c9c57756e455cfb04529342919d17cdd279c5fb1f6b55dd741a590",
+      "rendered_base": "c75fc9827ecf6bf0525ce6f1c4d84657512d92096bbe4782ed03fbf4faa65740",
+      "deployed_sha256": "c75fc9827ecf6bf0525ce6f1c4d84657512d92096bbe4782ed03fbf4faa65740",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/references/10-completion.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/references/10-completion.md",
+      "canonical_sha256": "1e70e9b3586a95c75541e2e6c5bd4ba27f4fe4643c5569963fac88562b4404a8",
+      "rendered_base": "013f1c35088faa1a040ac5ba200c3364c60cbfa7564a5dadacfd72ab4cf4858e",
+      "deployed_sha256": "013f1c35088faa1a040ac5ba200c3364c60cbfa7564a5dadacfd72ab4cf4858e",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/scripts/constants.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/scripts/constants.mjs",
+      "canonical_sha256": "72590a7f39e6220c2b73193b27d2cb80243231a39de1fce1ea726ca3491218c1",
+      "rendered_base": "72590a7f39e6220c2b73193b27d2cb80243231a39de1fce1ea726ca3491218c1",
+      "deployed_sha256": "72590a7f39e6220c2b73193b27d2cb80243231a39de1fce1ea726ca3491218c1",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/scripts/design-metrics.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/scripts/design-metrics.mjs",
+      "canonical_sha256": "bf96d175cd80b78fa8d3ee1a2c5258728f9eceba4093e8f091e7ef4cf6eb21e8",
+      "rendered_base": "bf96d175cd80b78fa8d3ee1a2c5258728f9eceba4093e8f091e7ef4cf6eb21e8",
+      "deployed_sha256": "bf96d175cd80b78fa8d3ee1a2c5258728f9eceba4093e8f091e7ef4cf6eb21e8",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/scripts/design-metrics.test.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/scripts/design-metrics.test.mjs",
+      "canonical_sha256": "b79723e615f37780a8cacd2c76bb34fa160500557e0a5397a5b7b628ab1722ca",
+      "rendered_base": "b79723e615f37780a8cacd2c76bb34fa160500557e0a5397a5b7b628ab1722ca",
+      "deployed_sha256": "b79723e615f37780a8cacd2c76bb34fa160500557e0a5397a5b7b628ab1722ca",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/scripts/utils.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/scripts/utils.mjs",
+      "canonical_sha256": "a28b2b3af72be3cc1e7f99c2a3a20eac01e4286ff8c1ea7358354f78dda9edc6",
+      "rendered_base": "a28b2b3af72be3cc1e7f99c2a3a20eac01e4286ff8c1ea7358354f78dda9edc6",
+      "deployed_sha256": "a28b2b3af72be3cc1e7f99c2a3a20eac01e4286ff8c1ea7358354f78dda9edc6",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/SKILL.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/TEMPLATE.md",
+      "canonical_sha256": "e82dfc6bc679459b9924fa0e328dbf5d45b6efb0c13e5ecfa6262b6ace908191",
+      "rendered_base": "7ad2b75a4ef3d85bff0b2e87afc696a564a3cbc76f1d0b50331569dd801be7b7",
+      "deployed_sha256": "7ad2b75a4ef3d85bff0b2e87afc696a564a3cbc76f1d0b50331569dd801be7b7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/templates/evaluate.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/templates/evaluate.md",
+      "canonical_sha256": "1c3b57d81d2a1872ea5e5636d3eda1337ae88c509cdd0c419f39a2150a635f47",
+      "rendered_base": "1c344fbe830247e9fb83644bdb7026eccc85b5bb5a091770511731516927f142",
+      "deployed_sha256": "1c344fbe830247e9fb83644bdb7026eccc85b5bb5a091770511731516927f142",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/templates/frame.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/templates/frame.md",
+      "canonical_sha256": "c01f90dbc5e7df7a81473af3a52a8164d5a6c4b262f6486e68229e5fbf224ea0",
+      "rendered_base": "b26ce1797cc5df1291c579d083b87f5093fc95af6c07e5f8ccc6bc69d464a395",
+      "deployed_sha256": "b26ce1797cc5df1291c579d083b87f5093fc95af6c07e5f8ccc6bc69d464a395",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/templates/report.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/templates/report.md",
+      "canonical_sha256": "3592bb58775790ccd70626ee97f4fe52ff0d54030b5e3519b029593363b03ff9",
+      "rendered_base": "2b8d28d887e40f5cb11fe8cee8131e3765628bf2d9d6d88e16d608ea8076dfdc",
+      "deployed_sha256": "2b8d28d887e40f5cb11fe8cee8131e3765628bf2d9d6d88e16d608ea8076dfdc",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/templates/research.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/templates/research.md",
+      "canonical_sha256": "4436777d875f67583166ea7f06744784abd01439652b7d45326a719ee1cf2fb7",
+      "rendered_base": "f3de610c39e55f2bbfe57733c1acc7382322717933deaf23940d4d79c0f26abd",
+      "deployed_sha256": "f3de610c39e55f2bbfe57733c1acc7382322717933deaf23940d4d79c0f26abd",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/templates/stat.json": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/templates/stat.json",
+      "canonical_sha256": "6cd313b973821ab16034c9c5f8d9b27069a2cbb802ceaff20b470865742826d1",
+      "rendered_base": "6cd313b973821ab16034c9c5f8d9b27069a2cbb802ceaff20b470865742826d1",
+      "deployed_sha256": "6cd313b973821ab16034c9c5f8d9b27069a2cbb802ceaff20b470865742826d1",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/templates/stat.schema.json": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/design/templates/stat.schema.json",
+      "canonical_sha256": "9a1b35ef6ae295b32ba7f309475439f1710ef32d9a9eca2e829b62234444b4e6",
+      "rendered_base": "9a1b35ef6ae295b32ba7f309475439f1710ef32d9a9eca2e829b62234444b4e6",
+      "deployed_sha256": "9a1b35ef6ae295b32ba7f309475439f1710ef32d9a9eca2e829b62234444b4e6",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/runtime/planning.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/planning.md",
+      "canonical_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "rendered_base": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "deployed_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/runtime/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/task-tracking.md",
+      "canonical_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "rendered_base": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "deployed_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/runtime/delegation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/delegation.md",
+      "canonical_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/runtime/interaction.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/interaction.md",
+      "canonical_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "rendered_base": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "deployed_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/runtime/context.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/context.md",
+      "canonical_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "rendered_base": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "deployed_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/runtime/browser.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/browser.md",
+      "canonical_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "rendered_base": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "deployed_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/runtime/credentials.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/credentials.md",
+      "canonical_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "rendered_base": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "deployed_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/design/runtime/review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/review.md",
+      "canonical_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "rendered_base": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "deployed_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/interfaces/improvement.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/interfaces/improvement.md",
+      "canonical_sha256": "58a545bb9753e6f75cae9f4df47564a36ec91c0806255f359e32de524a977769",
+      "rendered_base": "58a545bb9753e6f75cae9f4df47564a36ec91c0806255f359e32de524a977769",
+      "deployed_sha256": "58a545bb9753e6f75cae9f4df47564a36ec91c0806255f359e32de524a977769",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/interfaces/reflection.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/interfaces/reflection.md",
+      "canonical_sha256": "b7f7eedd75c6751d49e9ce13fefd5e027e04845d3fdce680f7d3cdaeb69c6122",
+      "rendered_base": "b7f7eedd75c6751d49e9ce13fefd5e027e04845d3fdce680f7d3cdaeb69c6122",
+      "deployed_sha256": "b7f7eedd75c6751d49e9ce13fefd5e027e04845d3fdce680f7d3cdaeb69c6122",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/interfaces/validation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/interfaces/validation.md",
+      "canonical_sha256": "85e19416fd333bfa8063dabe3b4959762e1a28cc232367211ddc1c6ba7b90a20",
+      "rendered_base": "85e19416fd333bfa8063dabe3b4959762e1a28cc232367211ddc1c6ba7b90a20",
+      "deployed_sha256": "85e19416fd333bfa8063dabe3b4959762e1a28cc232367211ddc1c6ba7b90a20",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/patterns/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/patterns/task-tracking.md",
+      "canonical_sha256": "3285056cd45e171d3c3b6714eaab44ccf38655aa0d706d323d4deb11dba34730",
+      "rendered_base": "54cf5e5b4d61d7fe5e1b0deccaccd6863dff2dc4eb232ef54b9b1395658c9af6",
+      "deployed_sha256": "54cf5e5b4d61d7fe5e1b0deccaccd6863dff2dc4eb232ef54b9b1395658c9af6",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/references/00-router.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/references/00-router.md",
+      "canonical_sha256": "21a86b229bda6796554354f7d8629584dd03ea6893ed12d6a6a79799ac8cc0a4",
+      "rendered_base": "9f9e823e23e5b37fdf6271ed8a2927ffb3affe0e153e57d4b4c601dc4f4646ce",
+      "deployed_sha256": "9f9e823e23e5b37fdf6271ed8a2927ffb3affe0e153e57d4b4c601dc4f4646ce",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/references/01-reflect.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/references/01-reflect.md",
+      "canonical_sha256": "f31314d83c1def6c8ed7f24a7f3f097c14cfc8e3326e5b72ff4fa8e1ee0484f5",
+      "rendered_base": "f31314d83c1def6c8ed7f24a7f3f097c14cfc8e3326e5b72ff4fa8e1ee0484f5",
+      "deployed_sha256": "f31314d83c1def6c8ed7f24a7f3f097c14cfc8e3326e5b72ff4fa8e1ee0484f5",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/references/02-triage.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/references/02-triage.md",
+      "canonical_sha256": "ba58bc90e29380ae83c10070bbefebe7229c8ac5b3d4f78db375a3100b59e6c1",
+      "rendered_base": "ba58bc90e29380ae83c10070bbefebe7229c8ac5b3d4f78db375a3100b59e6c1",
+      "deployed_sha256": "ba58bc90e29380ae83c10070bbefebe7229c8ac5b3d4f78db375a3100b59e6c1",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/references/03-draft.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/references/03-draft.md",
+      "canonical_sha256": "5df5fbe4a9fec555557e05ef8498c629e2457c88962b7ba1ef1c1c5b311ae93b",
+      "rendered_base": "0c15cf90df5a16cb7dc4d8d8ef74b222e8652d4c434115490a61f8c74a02d1df",
+      "deployed_sha256": "0c15cf90df5a16cb7dc4d8d8ef74b222e8652d4c434115490a61f8c74a02d1df",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/references/04-validate.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/references/04-validate.md",
+      "canonical_sha256": "345793a32dc61a2b2926fca75b804ee4fb133d3bfa66a55ff2621499f9da4539",
+      "rendered_base": "345793a32dc61a2b2926fca75b804ee4fb133d3bfa66a55ff2621499f9da4539",
+      "deployed_sha256": "345793a32dc61a2b2926fca75b804ee4fb133d3bfa66a55ff2621499f9da4539",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/references/05-adopt.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/references/05-adopt.md",
+      "canonical_sha256": "7e9791e5e11d149f2ae2ce77215a9d8160ed4c2eaff3bc7e1b92ae5f30bbdd42",
+      "rendered_base": "7e9791e5e11d149f2ae2ce77215a9d8160ed4c2eaff3bc7e1b92ae5f30bbdd42",
+      "deployed_sha256": "7e9791e5e11d149f2ae2ce77215a9d8160ed4c2eaff3bc7e1b92ae5f30bbdd42",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/SKILL.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/evolve/TEMPLATE.md",
+      "canonical_sha256": "daab68d22a9ffb4bedc6258176dd02c1606f666d902e57271a0ef131d5040c91",
+      "rendered_base": "ea5918e0e2c02a4012f8a376953790232a3d8b6d61aaeb41d782948f991dc572",
+      "deployed_sha256": "ea5918e0e2c02a4012f8a376953790232a3d8b6d61aaeb41d782948f991dc572",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/runtime/planning.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/planning.md",
+      "canonical_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "rendered_base": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "deployed_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/runtime/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/task-tracking.md",
+      "canonical_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "rendered_base": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "deployed_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/runtime/delegation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/delegation.md",
+      "canonical_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/runtime/interaction.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/interaction.md",
+      "canonical_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "rendered_base": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "deployed_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/runtime/context.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/context.md",
+      "canonical_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "rendered_base": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "deployed_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/runtime/browser.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/browser.md",
+      "canonical_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "rendered_base": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "deployed_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/runtime/credentials.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/credentials.md",
+      "canonical_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "rendered_base": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "deployed_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/evolve/runtime/review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/review.md",
+      "canonical_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "rendered_base": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "deployed_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/patterns/present-and-save.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/war/patterns/present-and-save.md",
+      "canonical_sha256": "3dea0176d3a884556b232fd4d92026a6addc18435b870c016df3e516f4090235",
+      "rendered_base": "3dea0176d3a884556b232fd4d92026a6addc18435b870c016df3e516f4090235",
+      "deployed_sha256": "3dea0176d3a884556b232fd4d92026a6addc18435b870c016df3e516f4090235",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/patterns/scope-resolution.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/war/patterns/scope-resolution.md",
+      "canonical_sha256": "fd56e5740887a09fe4f6a7f6bfdbb528a15e0e6f004fefd9d2e2d6dde1b94cca",
+      "rendered_base": "4b334cac5cf50351049f34dc16b637bc0a41d6876e33e166acdf5079fbcab684",
+      "deployed_sha256": "4b334cac5cf50351049f34dc16b637bc0a41d6876e33e166acdf5079fbcab684",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/references/01-design.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/war/references/01-design.md",
+      "canonical_sha256": "277d24cade3dd8230a4e5e1142fd4e1ed78ccf2bdb96969bf1028b4176a68232",
+      "rendered_base": "4f625e9b4d0c563b2a46ca2fe94851d2a40276b414771b3f42b664aa544ccb9a",
+      "deployed_sha256": "4f625e9b4d0c563b2a46ca2fe94851d2a40276b414771b3f42b664aa544ccb9a",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/references/02-implementation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/war/references/02-implementation.md",
+      "canonical_sha256": "2917387a77cf02b52d92b85304dc22a93aa3ebe8a173e110ad812f65685e8dfe",
+      "rendered_base": "2a932d962ff6659b1d73715e91932cbcd86fe7a321661e0964eeb60ffb08b67a",
+      "deployed_sha256": "2a932d962ff6659b1d73715e91932cbcd86fe7a321661e0964eeb60ffb08b67a",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/SKILL.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/war/TEMPLATE.md",
+      "canonical_sha256": "7efc2ac9fb5303b0ccc47a326141fa667a635b815ba9ec3455562cfc6a863fd4",
+      "rendered_base": "9fe358726c697fb50abd827c494745a2175065ac805d4f599ffe431059d9bddc",
+      "deployed_sha256": "9fe358726c697fb50abd827c494745a2175065ac805d4f599ffe431059d9bddc",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/templates/design-report.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/war/templates/design-report.md",
+      "canonical_sha256": "e8fd0686265abde2da1ce8038c9fcd4d246923d3f5926297e82b03f3376b524f",
+      "rendered_base": "e8fd0686265abde2da1ce8038c9fcd4d246923d3f5926297e82b03f3376b524f",
+      "deployed_sha256": "e8fd0686265abde2da1ce8038c9fcd4d246923d3f5926297e82b03f3376b524f",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/templates/implementation-report.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/war/templates/implementation-report.md",
+      "canonical_sha256": "8508cb3038cefebd3e774ca0201cc92bc6fac6953160d97f14621b79ad41c0a5",
+      "rendered_base": "8508cb3038cefebd3e774ca0201cc92bc6fac6953160d97f14621b79ad41c0a5",
+      "deployed_sha256": "8508cb3038cefebd3e774ca0201cc92bc6fac6953160d97f14621b79ad41c0a5",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/runtime/planning.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/planning.md",
+      "canonical_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "rendered_base": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "deployed_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/runtime/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/task-tracking.md",
+      "canonical_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "rendered_base": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "deployed_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/runtime/delegation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/delegation.md",
+      "canonical_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/runtime/interaction.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/interaction.md",
+      "canonical_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "rendered_base": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "deployed_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/runtime/context.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/context.md",
+      "canonical_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "rendered_base": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "deployed_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/runtime/browser.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/browser.md",
+      "canonical_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "rendered_base": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "deployed_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/runtime/credentials.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/credentials.md",
+      "canonical_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "rendered_base": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "deployed_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/war/runtime/review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/review.md",
+      "canonical_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "rendered_base": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "deployed_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/report-template.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/where-we-are/report-template.md",
+      "canonical_sha256": "2b793d9d52164822fa062a035f9ffe60b27cd50e996e12dfedc75d9767edd10e",
+      "rendered_base": "1d5907c2eeff307eddfd642c0332c3b1ea5aac49b1dd6fd15e58a71cee330bcd",
+      "deployed_sha256": "1d5907c2eeff307eddfd642c0332c3b1ea5aac49b1dd6fd15e58a71cee330bcd",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/SKILL.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/where-we-are/TEMPLATE.md",
+      "canonical_sha256": "7afa959f583636cf0f9886f8d8298da4b212e5b193f4c1a13310031f4e1acbe4",
+      "rendered_base": "a70cb1ce992595beb0debdbcd7f16cd342c9f8633e1ef6867a22b593781c4ffd",
+      "deployed_sha256": "a70cb1ce992595beb0debdbcd7f16cd342c9f8633e1ef6867a22b593781c4ffd",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/runtime/planning.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/planning.md",
+      "canonical_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "rendered_base": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "deployed_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/runtime/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/task-tracking.md",
+      "canonical_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "rendered_base": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "deployed_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/runtime/delegation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/delegation.md",
+      "canonical_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/runtime/interaction.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/interaction.md",
+      "canonical_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "rendered_base": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "deployed_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/runtime/context.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/context.md",
+      "canonical_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "rendered_base": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "deployed_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/runtime/browser.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/browser.md",
+      "canonical_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "rendered_base": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "deployed_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/runtime/credentials.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/credentials.md",
+      "canonical_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "rendered_base": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "deployed_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/where-we-are/runtime/review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/review.md",
+      "canonical_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "rendered_base": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "deployed_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/SKILL.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/x-ray/TEMPLATE.md",
+      "canonical_sha256": "4f64f7fb6f0bf539ee5185122f3f1545234d75453a9763025f0322661f8dfd38",
+      "rendered_base": "77c54bdf15f7bb39bb664efda9c1ac34f0123d49f33becf79fb1508789598d77",
+      "deployed_sha256": "77c54bdf15f7bb39bb664efda9c1ac34f0123d49f33becf79fb1508789598d77",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/runtime/planning.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/planning.md",
+      "canonical_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "rendered_base": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "deployed_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/runtime/task-tracking.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/task-tracking.md",
+      "canonical_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "rendered_base": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "deployed_sha256": "1969af7d8ba7ddf91bac82c3af440ff57754065a8588e25c296ab4d1c8556811",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/runtime/delegation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/delegation.md",
+      "canonical_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/runtime/interaction.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/interaction.md",
+      "canonical_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "rendered_base": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "deployed_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/runtime/context.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/context.md",
+      "canonical_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "rendered_base": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "deployed_sha256": "066253e5e0dedf232ad842f82b86d6741e52f40c063bd0503ce7249e4667ef69",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/runtime/browser.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/browser.md",
+      "canonical_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "rendered_base": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "deployed_sha256": "d21bb18d08213e9542563c2905b2943d6a54fabef91fd4fc8b0cc07a4e87cfe5",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/runtime/credentials.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/credentials.md",
+      "canonical_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "rendered_base": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "deployed_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".agents/skills/x-ray/runtime/review.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/review.md",
+      "canonical_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "rendered_base": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "deployed_sha256": "b46a2ad5b6797d4a86c4e01226518824771551f0548395545bc53d664f17fbc7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/agents/architect.toml": {
+      "provider": "codex",
+      "canonical_source": "canonical/agents/architect/TEMPLATE.md",
+      "canonical_sha256": "dd5f42fd3656c971481dd730498de757ee7459dc829dc613002abbaf292bc99b",
+      "rendered_base": "8dc0469b067a35d45fde51ec644d14b354399f78405ba75d770e13341e32d58b",
+      "deployed_sha256": "8dc0469b067a35d45fde51ec644d14b354399f78405ba75d770e13341e32d58b",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/agents/docs-writer.toml": {
+      "provider": "codex",
+      "canonical_source": "canonical/agents/docs-writer/TEMPLATE.md",
+      "canonical_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "rendered_base": "5e237464a49ab312c78a84d98538d0b0d5d62c919de8646fe9e4cd3e4239b821",
+      "deployed_sha256": "5e237464a49ab312c78a84d98538d0b0d5d62c919de8646fe9e4cd3e4239b821",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/agents/onboarding.toml": {
+      "provider": "codex",
+      "canonical_source": "canonical/agents/onboarding/TEMPLATE.md",
+      "canonical_sha256": "6f7ae96c24797dca51107fde8bda55c1b4cc1de1eb4f341b620aee06b20057d0",
+      "rendered_base": "8629446e2b4b635f0a926941a89348171353de4403291e3f72641eb0553127a3",
+      "deployed_sha256": "8629446e2b4b635f0a926941a89348171353de4403291e3f72641eb0553127a3",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/agents/product-architect.toml": {
+      "provider": "codex",
+      "canonical_source": "canonical/agents/product-architect/TEMPLATE.md",
+      "canonical_sha256": "3111d9c6f48067a97d3c9fa1310764f9d412ab567ea7a971f5b3fa4fa4ada621",
+      "rendered_base": "f20bfbb93e1d5747f923001cb2e5308e4ad3a4009634efc7bef9b3215d525fdd",
+      "deployed_sha256": "f20bfbb93e1d5747f923001cb2e5308e4ad3a4009634efc7bef9b3215d525fdd",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/agents/scrum-master.toml": {
+      "provider": "codex",
+      "canonical_source": "canonical/agents/scrum-master/TEMPLATE.md",
+      "canonical_sha256": "02a960451e7e3a167c020bfa9a4309d576061601de42aeeed81ed6020a9ec437",
+      "rendered_base": "14624fdf7d2a9edd80fe6a8e984ea3de752363cfc5d147d5ce3965fc0906eebb",
+      "deployed_sha256": "14624fdf7d2a9edd80fe6a8e984ea3de752363cfc5d147d5ce3965fc0906eebb",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/agents/web.toml": {
+      "provider": "codex",
+      "canonical_source": "canonical/agents/layer/TEMPLATE.md",
+      "canonical_sha256": "b53dc6c4503a9e1cfbf8c7a9621f4aff400e20ca70ba9985734ce7a1ed480144",
+      "rendered_base": "22d00bbb89d8b544268ad50a1f214b436bc81c76d8bd636bd561ee8391add77d",
+      "deployed_sha256": "22d00bbb89d8b544268ad50a1f214b436bc81c76d8bd636bd561ee8391add77d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/harness-runtime/delegation.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/delegation.md",
+      "canonical_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "rendered_base": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "deployed_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/harness-runtime/credentials.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/adaptors/codex/credentials.md",
+      "canonical_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "rendered_base": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "deployed_sha256": "d89a348add3d897bdfa92fa2624aaaecb959c0c60c0fcb7311801f8ac2ed949d",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".codex/config.toml": {
+      "provider": "codex",
+      "canonical_source": "canonical/settings.json",
+      "canonical_sha256": "f1ae06a32d9d73132b1798b979e54ce07a11b8863c0e085fc7c7b591f70e0d22",
+      "rendered_base": "fe0f7dda8c279cc4b143fa62010a58f9b886d6b2c343ce77e620275f21b83e33",
+      "deployed_sha256": "fe0f7dda8c279cc4b143fa62010a58f9b886d6b2c343ce77e620275f21b83e33",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    "AGENTS.md": {
+      "provider": "codex",
+      "canonical_source": "canonical/root-instructions/INTERFACE.md",
+      "canonical_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "rendered_base": "46fd9cee404f39525370019b1a4ae1b469aff6d61f1519f7e051ae66a572c6a7",
+      "deployed_sha256": "46fd9cee404f39525370019b1a4ae1b469aff6d61f1519f7e051ae66a572c6a7",
+      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
     }
   }
 }
