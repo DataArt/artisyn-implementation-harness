@@ -4,7 +4,7 @@ title: GH-43 Plain English in Generated Docs Implementation Report
 description: Implementation and verification record for GH-43.
 tags: [harness, documentation]
 generated: { by: process:dev-context, at: 2026-12-01T19:41:18Z }
-updated: { by: process:dev-implement, at: 2026-12-01T20:49:55Z }
+updated: { by: process:dev-implement, at: 2026-12-01T21:17:46Z }
 ---
 
 # GH-43: Plain English in Generated Docs — Report
@@ -22,14 +22,14 @@ Stage tracking uses the Codex plan tool, with stage status recorded in this repo
 
 ## Progress
 
-| #   | Step                                                   | Status  | Notes                                                                                                                                                                         | Test | Docs |
-| --- | ------------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---- |
-| 1   | Tests: lint behavior and explicit paths                | ✅ Done | Five focused Vitest cases failed because the checker did not exist, as expected.                                                                                              |      |      |
-| 2   | Writing guidance: update both principles copies        | ✅ Done | Both principles copies contain matching guidance, rewrite phrases, examples, and acceptance evidence. The docs gate passed.                                                   |      |      |
-| 3   | Checker: implement the Markdown lint                   | ✅ Done | Refactor verified across 334 Markdown files.                                                                                                                                  |      |      |
-| 4   | Writer acceptance: wire the installed agent            | ✅ Done | Verified the rendered Claude, Codex, and Copilot acceptance commands report warnings and preserve document contents.                                                          |      |      |
-| 5   | Local pre-commit: check staged Markdown                | ✅ Done | Verified the real pre-commit hook with a partially staged Markdown path containing spaces.                                                                                    |      |      |
-| 6   | Distribution: prove patch delivery and prepare release | ✅ Done | Prepared patch 517923a5-fc85-4972-9315-fbf81bbce164 and verified installation for Claude and Codex. Version stamping and publication are deferred at the developer’s request. |      |      |
+| #   | Step                                                   | Status  | Notes                                                                                                                       | Test | Docs |
+| --- | ------------------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------- | ---- | ---- |
+| 1   | Tests: lint behavior and explicit paths                | ✅ Done | Five focused Vitest cases failed because the checker did not exist, as expected.                                            |      |      |
+| 2   | Writing guidance: update both principles copies        | ✅ Done | Both principles copies contain matching guidance, rewrite phrases, examples, and acceptance evidence. The docs gate passed. |      |      |
+| 3   | Checker: implement the Markdown lint                   | ✅ Done | Refactor verified across 334 Markdown files.                                                                                |      |      |
+| 4   | Writer acceptance: wire the installed agent            | ✅ Done | Verified the rendered Claude, Codex, and Copilot acceptance commands report warnings and preserve document contents.        |      |      |
+| 5   | Local pre-commit: check staged Markdown                | ✅ Done | Verified the real pre-commit hook with a partially staged Markdown path containing spaces.                                  |      |      |
+| 6   | Distribution: prove patch delivery and prepare release | ✅ Done | Consolidated the reviewed changes into one patch and verified Claude and Codex installations.                               |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -46,19 +46,19 @@ GH-43 adds Plain English guidance and a warning-only Markdown checker. The check
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 19m 16s · Wait: 45m 17s · Unclassified: 4m 6s
+Observed work: 20m 25s · Wait: 1h 13m 6s · Unclassified: 7m 42s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
 | ---------- | ------------------------ | ------------------------ | ----------- | ------- | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
 | context    | 2026-12-01T19:41:18.443Z | 2026-12-01T19:50:32.900Z | 9m 14s      | 1m 6s   | 8m 8s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 | ceremony   | 2026-12-01T19:50:36.707Z | 2026-12-01T20:02:07.909Z | 11m 31s     | 1m 10s  | 10m 21s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 | plan       | 2026-12-01T20:02:08.038Z | 2026-12-01T20:23:45.488Z | 21m 37s     | 4m 38s  | 17m 0s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| implement  | 2026-12-01T20:26:36.463Z | unavailable              | unavailable | 12m 22s | 9m 48s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| implement  | 2026-12-01T20:26:36.463Z | 2026-12-01T21:17:46.555Z | 51m 10s     | 13m 31s | 37m 38s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 | test       | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | document   | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | completion | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 3 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 0 · debt 3 · tests written 13 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -67,7 +67,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 19m 16s · Wait: 45m 17s · Unclassified: 4m 6s
+Observed work: 20m 25s · Wait: 1h 13m 6s · Unclassified: 7m 42s
 
 | Step                                         | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags     |
 | -------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | --------- |
@@ -82,15 +82,13 @@ Observed work: 19m 16s · Wait: 45m 17s · Unclassified: 4m 6s
 
 ## Review Findings
 
-| ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
-| --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
-
-| RF-001 | plan | plan-audit | design | — | medium | introduced | Test criteria included external tracker publication and post-merge release evidence. | Test reference Step 3 and HLD Harness Release Pipeline release approval. | fixed | — | Auto-applied with no scope change. Separated local Test evidence from tracker posting and post-merge release verification. Architect re-audit passed. |
-| RF-002 | plan | plan-audit | design | — | low | introduced | Benchmark Test runs relied on a patched fixture built in a later implementation step. | Plan Steps 7 and 8. | fixed | — | Auto-applied with no scope change. Guarded Test runs follow verification of the Step 8 patch fixture. Architect re-audit passed. |
-| RF-003 | plan | plan-audit | design | — | low | introduced | Benchmark did not define where the headless Document run stops. | Document sign-off and the headless provider runners. | fixed | — | Auto-applied with no scope change. Score target docs before Document approval and require actual outputs. Architect re-audit passed. |
-
-| RF-004 | implement | implementation-review | bug | — | low | introduced | Unclosed HTML comment in a fenced example hid later prose. | Independent review reproduced a false clean result. | fixed | — | Made comment handling fence-aware. Focused regression passed and architect re-audit verified line 5 warning. |
-| RF-005 | implement | implementation-review | bug | — | low | introduced | GFM table in a block quote was scanned as prose. | Independent review reproduced a warning on the table heading. | fixed | — | Normalized the quoted delimiter. Focused regression passed and architect re-audit confirmed silence. |
+| ID     | Stage     | Origin                | Kind   | Deviation type | Severity | Classification | Finding                                                                               | Evidence                                                                 | Resolution | TD  | Decision                                                                                                                                              |
+| ------ | --------- | --------------------- | ------ | -------------- | -------- | -------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------- | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-001 | plan      | plan-audit            | design | —              | medium   | introduced     | Test criteria included external tracker publication and post-merge release evidence.  | Test reference Step 3 and HLD Harness Release Pipeline release approval. | fixed      | —   | Auto-applied with no scope change. Separated local Test evidence from tracker posting and post-merge release verification. Architect re-audit passed. |
+| RF-002 | plan      | plan-audit            | design | —              | low      | introduced     | Benchmark Test runs relied on a patched fixture built in a later implementation step. | Plan Steps 7 and 8.                                                      | fixed      | —   | Auto-applied with no scope change. Guarded Test runs follow verification of the Step 8 patch fixture. Architect re-audit passed.                      |
+| RF-003 | plan      | plan-audit            | design | —              | low      | introduced     | Benchmark did not define where the headless Document run stops.                       | Document sign-off and the headless provider runners.                     | fixed      | —   | Auto-applied with no scope change. Score target docs before Document approval and require actual outputs. Architect re-audit passed.                  |
+| RF-004 | implement | implementation-review | bug    | —              | low      | introduced     | Unclosed HTML comment in a fenced example hid later prose.                            | Independent review reproduced a false clean result.                      | fixed      | —   | Made comment handling fence-aware. Focused regression passed and architect re-audit verified line 5 warning.                                          |
+| RF-005 | implement | implementation-review | bug    | —              | low      | introduced     | GFM table in a block quote was scanned as prose.                                      | Independent review reproduced a warning on the table heading.            | fixed      | —   | Normalized the quoted delimiter. Focused regression passed and architect re-audit confirmed silence.                                                  |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -133,15 +131,21 @@ Verified the real pre-commit hook with a partially staged Markdown path containi
 
 ### Step 6
 
-Prepared patch 517923a5-fc85-4972-9315-fbf81bbce164 and verified installation for Claude and Codex. Version stamping and publication are deferred at the developer’s request.
+Consolidated the reviewed changes into one patch and verified Claude and Codex installations.
 
 ### Implement sign-off rework
 
-The developer requested a complexity reduction. Separated block parsing, sentence iteration, and warning rules. All seven focused tests passed. The old and new implementations reported identical diagnostics across 334 Markdown files, and the architect review passed. Applied follow-up patch `43a97f54-c3a7-41b2-9737-9b4a8cbd5617` to Claude and Codex. Both installed checkers match canonical and the package check passed.
+The developer requested a complexity reduction. Separated block parsing, sentence iteration, and warning rules. All seven focused tests passed. The old and new implementations reported identical diagnostics across 334 Markdown files, and the architect review passed. Applied the refactored checker to Claude and Codex before consolidating the draft bundles. Both installed checkers match canonical and the package check passed.
 
 ### Version decision
 
-The developer approved `4.3.0` for this change. Nx's dry run resolved a minor bump from `v4.2.0` because the range includes an earlier feature commit that changed the lockfile. The earlier request to defer the version stamp is superseded. Run version stamping after the implementation commit enters Git history. Guide table formatting patch `1d5cc8ca-6dfe-46fb-abfc-56a9ae0cb080` aligns the stored baselines with the pre-commit formatter.
+The developer approved `4.3.0` for this change. Nx's dry run resolved a minor bump from `v4.2.0` because the range includes an earlier feature commit that changed the lockfile. The earlier request to defer the version stamp is superseded. Run version stamping after the implementation commit enters Git history.
+
+### Claude review follow-up
+
+The checker reads the harness JSON and an optional project override. It can summarize hits by rule and file. It ignores quoted phrase examples and exits successfully with one warning when inputs cannot load. The tests now live under `unit/documentation`. The guide links to the installed rule files in a checkout. The Web Docs build serves the same rules as a static JSON asset.
+
+The portable patch is now `6e3afd49-822a-4e04-9392-ad0a7bbdfb53`. It replaces the three unreleased drafts. Updates use exact `v4.2.0` before and after hashes. The checker, harness JSON and row helper are adds because the tag has no prior files at those paths. The canonical guide update also maps to the installed guide. The local apply verified that all nine outputs match and left the project override untouched. Fresh and customized Claude and Codex fixtures passed. The root catalog helper preserves Codex's Workspace write description and changes only the docs-writer row for Claude and Copilot.
 
 ## Tech Debt
 
@@ -159,8 +163,9 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 ## Test Results
 
-| Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
-| ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| Project                                            | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                                                             |
+| -------------------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| GH-43 documentation lint and root catalog fixtures | —     | ✅    | —         | —    | 13      | 13     | 0      | 0       | Vitest `unit/documentation`; live v4.2.0 bundle reconstruction and four disposable fixture applications also passed. |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped

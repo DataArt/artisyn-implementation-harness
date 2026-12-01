@@ -92,14 +92,14 @@
       "snapshot": "bundle:63cc5487-12a1-4dc8-9841-6752e0372404"
     },
     "canonical/agents/docs-writer/INTENT.md": {
-      "recorded_sha256": "2c98eeac9310f6510b0e36239dce0821d05692e05c066a4824497a7f3ec6163f",
-      "snapshot": "state/objects/2c98eeac9310f6510b0e36239dce0821d05692e05c066a4824497a7f3ec6163f",
-      "bundle_id": "517923a5-fc85-4972-9315-fbf81bbce164"
+      "recorded_sha256": "12670c057d0af500a8ad8fb729d9ca357d3e97f49cd5d55a3f753edbd04c6414",
+      "snapshot": "state/objects/12670c057d0af500a8ad8fb729d9ca357d3e97f49cd5d55a3f753edbd04c6414",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/agents/docs-writer/TEMPLATE.md": {
       "recorded_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
       "snapshot": "state/objects/ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
-      "bundle_id": "517923a5-fc85-4972-9315-fbf81bbce164"
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/agents/infra/INTENT.md": {
       "recorded_sha256": "0c9e73d8329326419ee03aa4592e2185a26e03649196ae2eefa3432953933bc4",
@@ -163,9 +163,9 @@
       "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
     },
     "canonical/docs/Engineering Guide/Documentation/01 Principles.md": {
-      "recorded_sha256": "a88aa6dc0072746a08a7e0482f2937662d6ce83dbd6e0ed4d352419d577acf1a",
-      "snapshot": "state/objects/a88aa6dc0072746a08a7e0482f2937662d6ce83dbd6e0ed4d352419d577acf1a",
-      "bundle_id": "1d5cc8ca-6dfe-46fb-abfc-56a9ae0cb080"
+      "recorded_sha256": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
+      "snapshot": "state/objects/a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/docs/Engineering Guide/Documentation/02 Structure.md": {
       "recorded_sha256": "9c2bf93c76f234c8175e3c4f10d714442f420661301b1439207af602617a1d64",
@@ -688,10 +688,9 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "references/patch/05-patch-apply.md": {
-      "recorded_sha256": "cb34ae19e945a4673e5218f475971d7e86684ae80b3de5cfcc991dde5a7747c3",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "c043ea3819a645e12fcfff2f109ac49cb08c00e7abf73fe007d394943bfb0627",
+      "snapshot": "state/objects/c043ea3819a645e12fcfff2f109ac49cb08c00e7abf73fe007d394943bfb0627",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "references/patch/06-patch-state.md": {
       "recorded_sha256": "88fa0991438450259b0faf7a5b830d160bdef89383a3e532321079d94094dde4",
@@ -953,9 +952,9 @@
       "note": "release ZIP v3.2.0 (first observed support-file baseline)"
     },
     "canonical/root-instructions/INTERFACE.md": {
-      "recorded_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
-      "snapshot": "bundle:9bb977cd-e11e-4586-b3fc-778e7b5d3473",
-      "note": "prepare 20261114T230821Z: root-instructions interface"
+      "recorded_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
+      "snapshot": "state/objects/12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/docs/.og/gitignore": {
       "recorded_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
@@ -964,9 +963,19 @@
       "note": "prepare 4.2.0: OKF knowledge base (added)"
     },
     "canonical/skills/dev/scripts/check-plain-english.mjs": {
-      "recorded_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
-      "snapshot": "state/objects/a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
-      "bundle_id": "43a97f54-c3a7-41b2-9737-9b4a8cbd5617"
+      "recorded_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "snapshot": "state/objects/0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
+    },
+    "canonical/skills/dev/scripts/plain-english.json": {
+      "recorded_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "snapshot": "state/objects/646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
+    },
+    "scripts/refresh-docs-writer-row.mjs": {
+      "recorded_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
+      "snapshot": "state/objects/e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     }
   },
   "mappings": {
@@ -992,7 +1001,7 @@
       "canonical_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
       "rendered_base": "af66fd2d75b8813131ad6105cfc60229a5d0bd2ba9b68b9f1fe4448f4cfa6e6f",
       "deployed_sha256": "110667e027e592a9429f1382d1d02a825bc4866ecf4fafd4534f581bf437e455",
-      "note": "Applied GH-43 patch 517923a5-fc85-4972-9315-fbf81bbce164.",
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53.",
       "retained_customization": "Preserve the installed writer's project-specific wording and native formatting."
     },
     ".claude/agents/infra.md": {
@@ -2215,10 +2224,10 @@
     "docs/Engineering Guide/Documentation/01 Principles.md": {
       "provider": "shared",
       "canonical_source": "canonical/docs/Engineering Guide/Documentation/01 Principles.md",
-      "canonical_sha256": "a88aa6dc0072746a08a7e0482f2937662d6ce83dbd6e0ed4d352419d577acf1a",
-      "rendered_base": "a88aa6dc0072746a08a7e0482f2937662d6ce83dbd6e0ed4d352419d577acf1a",
-      "deployed_sha256": "df566475608915ce28ba4a73b337f0a6ee38114a5b980ba7893100892c445103",
-      "note": "Verified GH-43 guide layout patch 1d5cc8ca-6dfe-46fb-abfc-56a9ae0cb080.",
+      "canonical_sha256": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
+      "rendered_base": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
+      "deployed_sha256": "0be751eb2be66d8f551fcfc308a661abe244c369563b851ceef74e09131be56a",
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53.",
       "providers": ["claude", "codex"],
       "retained_customization": "Keep the existing project guide layout, frontmatter and project-specific content. The new section and checklist row match canonical."
     },
@@ -3667,7 +3676,7 @@
       "canonical_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
       "rendered_base": "1fb261acdc47806e09f5b94188ec2e338f87e5e5aa0eb9c7ed04a75d6808de7c",
       "deployed_sha256": "c43975991a9fbcff58689d2bff42635d2349cbe0e4bbe699d54f7391c5751587",
-      "note": "Applied GH-43 patch 517923a5-fc85-4972-9315-fbf81bbce164.",
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53.",
       "retained_customization": "Preserve the installed writer's project-specific wording and native formatting."
     },
     ".codex/agents/onboarding.toml": {
@@ -3729,26 +3738,50 @@
     "AGENTS.md": {
       "provider": "codex",
       "canonical_source": "canonical/root-instructions/INTERFACE.md",
-      "canonical_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "canonical_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
       "rendered_base": "46fd9cee404f39525370019b1a4ae1b469aff6d61f1519f7e051ae66a572c6a7",
       "deployed_sha256": "46fd9cee404f39525370019b1a4ae1b469aff6d61f1519f7e051ae66a572c6a7",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53."
     },
     ".claude/skills/dev/scripts/check-plain-english.mjs": {
       "provider": "claude",
       "canonical_source": "canonical/skills/dev/scripts/check-plain-english.mjs",
-      "canonical_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
-      "rendered_base": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
-      "deployed_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
-      "note": "Applied GH-43 refactor patch 43a97f54-c3a7-41b2-9737-9b4a8cbd5617."
+      "canonical_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "rendered_base": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "deployed_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53."
     },
     ".agents/skills/dev/scripts/check-plain-english.mjs": {
       "provider": "codex",
       "canonical_source": "canonical/skills/dev/scripts/check-plain-english.mjs",
-      "canonical_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
-      "rendered_base": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
-      "deployed_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
-      "note": "Applied GH-43 refactor patch 43a97f54-c3a7-41b2-9737-9b4a8cbd5617."
+      "canonical_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "rendered_base": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "deployed_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53."
+    },
+    "CLAUDE.md": {
+      "provider": "claude",
+      "canonical_source": "canonical/root-instructions/INTERFACE.md",
+      "canonical_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
+      "rendered_base": "c8ab2ce4e4b1a15e1b90864e5b33cd736f93195d4886a9bf03814f887a3da383",
+      "deployed_sha256": "c8ab2ce4e4b1a15e1b90864e5b33cd736f93195d4886a9bf03814f887a3da383",
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53."
+    },
+    ".claude/skills/dev/scripts/plain-english.json": {
+      "provider": "claude",
+      "canonical_source": "canonical/skills/dev/scripts/plain-english.json",
+      "canonical_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "rendered_base": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "deployed_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53."
+    },
+    ".agents/skills/dev/scripts/plain-english.json": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/scripts/plain-english.json",
+      "canonical_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "rendered_base": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "deployed_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53."
     }
   }
 }

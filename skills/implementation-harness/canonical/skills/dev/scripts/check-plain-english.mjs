@@ -3,7 +3,9 @@ import { extname } from 'node:path';
 
 const guide = 'docs/Engineering Guide/Documentation';
 const usage =
-  'Usage: node check-plain-english.mjs [--principles path] [--terminology path] [--] <markdown...>';
+  'Usage: node check-plain-english.mjs [--principles path] [--terminology path] [--summary] [--] <markdown...>';
+const baseConfig = new URL('./plain-english.json', import.meta.url);
+const projectConfig = `${guide}/plain-english.json`;
 const sentences = new Intl.Segmenter('en', { granularity: 'sentence' });
 const words = new Intl.Segmenter('en', { granularity: 'word' });
 
@@ -12,12 +14,17 @@ function readOptions(args) {
     principles: `${guide}/01 Principles.md`,
     terminology: `${guide}/07 Terminology.md`,
   };
+  let summary = false;
   const files = [];
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
     if (arg === '--') {
       files.push(...args.slice(index + 1));
       break;
+    }
+    if (arg === '--summary') {
+      summary = true;
+      continue;
     }
     const key = arg.slice(2);
     if (
@@ -36,7 +43,7 @@ function readOptions(args) {
   if (!files.length || files.some((file) => extname(file).toLowerCase() !== '.md')) {
     throw new Error('Provide at least one Markdown file.');
   }
-  return { ...options, files: [...new Set(files)] };
+  return { ...options, summary, files: [...new Set(files)] };
 }
 
 function cells(line) {
@@ -47,16 +54,75 @@ function cells(line) {
     .map((cell) => cell.trim());
 }
 
-function readRules(principles) {
-  const plainEnglish = principles.split(/^## Plain English\s*$/m)[1]?.split(/^## /m)[0];
-  const patterns = plainEnglish?.split(/^### Rewrite patterns\s*$/m)[1]?.split(/^### /m)[0];
-  const phrases = (patterns ?? '')
-    .split(/\r?\n/)
-    .filter((line) => line.trim().startsWith('|'))
-    .flatMap((line) => [...cells(line)[0].matchAll(/`([^`]+)`/g)].map((match) => match[1]));
-  if (!phrases.length)
-    throw new Error('The Plain English rewrite patterns table has no lint phrases.');
-  return [...new Set(phrases)];
+function object(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function nonempty(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function readRules(rules, label) {
+  if (!Array.isArray(rules)) throw new Error(`${label} must contain a rules array.`);
+  for (const rule of rules) {
+    if (
+      !object(rule) ||
+      ![rule.id, rule.category, rule.suggest].every(nonempty) ||
+      !Array.isArray(rule.phrases) ||
+      !rule.phrases.length ||
+      !rule.phrases.every(nonempty) ||
+      !['warn', 'info'].includes(rule.severity)
+    )
+      throw new Error(`Invalid rule in ${label}.`);
+  }
+  return rules;
+}
+
+function readProjectConfig() {
+  let text;
+  try {
+    text = readFileSync(projectConfig, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return { add: [], disable: [] };
+    throw error;
+  }
+  const override = JSON.parse(text);
+  if (!object(override)) throw new Error('Invalid project Plain English config.');
+  const { add = [], disable = [] } = override;
+  if (!Array.isArray(disable) || !disable.every(nonempty)) {
+    throw new Error('Project Plain English config disable must be an array of rule ids.');
+  }
+  return { add: readRules(add, projectConfig), disable };
+}
+
+function loadConfig() {
+  const base = JSON.parse(readFileSync(baseConfig, 'utf8'));
+  const keys = ['sentenceWords', 'emDashes', 'semicolons'];
+  if (
+    !object(base) ||
+    base.version !== 1 ||
+    !object(base.thresholds) ||
+    !keys.every((key) => Number.isSafeInteger(base.thresholds[key]) && base.thresholds[key] > 0)
+  )
+    throw new Error('Invalid harness Plain English config or thresholds.');
+  const { add, disable } = readProjectConfig();
+  const enabled = readRules(base.rules, baseConfig.pathname).filter(
+    ({ id }) => !disable.includes(id)
+  );
+  const rules = [...enabled, ...add];
+  const ids = new Set(['sentence-length', 'em-dash', 'semicolon']);
+  for (const rule of rules) {
+    if (ids.has(rule.id)) throw new Error(`Duplicate Plain English rule id: ${rule.id}`);
+    ids.add(rule.id);
+  }
+  return {
+    thresholds: base.thresholds,
+    disabled: new Set(disable),
+    rules: rules.map((rule) => ({
+      ...rule,
+      patterns: rule.phrases.map((phrase) => phrasePattern(phrase.trim())),
+    })),
+  };
 }
 
 function readTerms(registry) {
@@ -191,40 +257,86 @@ function* proseSentences(markdown) {
       offset += entry.text.length + 1;
     }
     const paragraph = block.map((entry) => entry.text).join(' ');
+    const quotes = matchRanges(
+      paragraph,
+      /"[^"]*"|“[^”]*”|(?<![\p{L}\p{N}])'(?:[^']|(?<=[\p{L}\p{N}])'(?=[\p{L}\p{N}]))*'(?![\p{L}\p{N}])|‘(?:[^’]|(?<=[\p{L}\p{N}])’(?=[\p{L}\p{N}]))*’/gu
+    );
     for (const { segment, index } of sentences.segment(paragraph)) {
       const firstText = index + segment.length - segment.trimStart().length;
       const { line } = block[starts.findLastIndex((start) => start <= firstText)];
-      yield { text: segment, line };
+      const quoted = quotes
+        .filter(([start, end]) => start < index + segment.length && end > index)
+        .map(([start, end]) => [start - index, end - index]);
+      yield { text: segment, line, quoted };
     }
   }
 }
 
-function allowedRanges(text, patterns) {
-  return patterns.flatMap((pattern) =>
-    [...text.matchAll(pattern)].map((match) => [match.index, match.index + match[0].length])
-  );
+function matchRanges(text, pattern) {
+  return [...text.matchAll(pattern)].map(({ index, 0: match }) => [index, index + match.length]);
 }
 
-function hasUnapprovedMatch(text, pattern, ranges) {
-  for (const match of text.matchAll(pattern)) {
-    const end = match.index + match[0].length;
-    if (!ranges.some(([from, to]) => from <= match.index && to >= end)) return true;
-  }
-  return false;
+function includedIn(match, ranges) {
+  const [start, end] = match;
+  return ranges.some(([from, to]) => from <= start && to >= end);
 }
 
-function* sentenceWarnings(text, phrases, allowed) {
-  const ranges = allowedRanges(text, allowed);
-  for (const { phrase, pattern } of phrases) {
-    if (hasUnapprovedMatch(text, pattern, ranges)) yield ['phrase', `Review "${phrase}".`];
+function* sentenceWarnings({ text, quoted }, { rules, thresholds, allowed, disabled }) {
+  const excluded = [...quoted, ...allowed.flatMap((pattern) => matchRanges(text, pattern))];
+  for (const { id, severity, phrases, patterns, suggest } of rules) {
+    for (const [index, pattern] of patterns.entries()) {
+      for (const match of matchRanges(text, pattern)) {
+        if (!includedIn(match, excluded)) {
+          yield { id, severity, message: `Review "${phrases[index]}". Suggestion: ${suggest}.` };
+        }
+      }
+    }
   }
 
   const count = [...words.segment(text)].filter((word) => word.isWordLike).length;
-  if (count > 25) yield ['sentence-length', `Sentence has ${count} words.`];
-  if (text.indexOf('—') !== text.lastIndexOf('—'))
-    yield ['em-dash', 'Sentence uses more than one em dash.'];
-  if (text.indexOf(';') !== text.lastIndexOf(';'))
-    yield ['semicolon', 'Sentence uses a semicolon chain.'];
+  if (!disabled.has('sentence-length') && count > thresholds.sentenceWords)
+    yield { id: 'sentence-length', severity: 'warn', message: `Sentence has ${count} words.` };
+  if (!disabled.has('em-dash') && text.split('—').length - 1 >= thresholds.emDashes)
+    yield {
+      id: 'em-dash',
+      severity: 'warn',
+      message: `Sentence uses at least ${thresholds.emDashes} em dashes.`,
+    };
+  if (!disabled.has('semicolon') && text.split(';').length - 1 >= thresholds.semicolons)
+    yield { id: 'semicolon', severity: 'warn', message: 'Sentence uses a semicolon chain.' };
+}
+
+function* fileWarnings(file, config) {
+  for (const sentence of proseSentences(readFileSync(file, 'utf8'))) {
+    for (const hit of sentenceWarnings(sentence, config))
+      yield { ...hit, file, line: sentence.line };
+  }
+}
+
+function printSummary(hits) {
+  for (const [key, title] of [
+    ['id', 'Hits by rule'],
+    ['file', 'Hits by file'],
+  ]) {
+    const counts = new Map();
+    for (const hit of hits) counts.set(hit[key], (counts.get(hit[key]) ?? 0) + 1);
+    console.log(`${title}:`);
+    for (const [label, count] of [...counts].sort(
+      ([a, x], [b, y]) => y - x || a.localeCompare(b)
+    )) {
+      console.log(`${count} ${label}`);
+    }
+  }
+}
+
+function loadInputs(options) {
+  const principles = readFileSync(options.principles, 'utf8');
+  if (!/^## Plain English[ \t]*\r?$/m.test(principles)) {
+    throw new Error(`Missing Plain English section in ${options.principles}.`);
+  }
+  const allowed = readTerms(readFileSync(options.terminology, 'utf8')).map(phrasePattern);
+  const config = { ...loadConfig(), allowed };
+  return options.files.flatMap((file) => [...fileWarnings(file, config)]);
 }
 
 function run(args) {
@@ -232,24 +344,30 @@ function run(args) {
     console.log(usage);
     return;
   }
-  const options = readOptions(args);
-  const phrases = readRules(readFileSync(options.principles, 'utf8')).map((phrase) => ({
-    phrase,
-    pattern: phrasePattern(phrase),
-  }));
-  const allowed = readTerms(readFileSync(options.terminology, 'utf8')).map(phrasePattern);
-  for (const file of options.files) {
-    for (const { text, line } of proseSentences(readFileSync(file, 'utf8'))) {
-      for (const [rule, message] of sentenceWarnings(text, phrases, allowed)) {
-        console.log(`${file}:${line}: warning [${rule}] ${message}`);
-      }
-    }
+  let options;
+  try {
+    options = readOptions(args);
+  } catch (error) {
+    console.error(`${error.message}\n${usage}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  let hits;
+  try {
+    hits = loadInputs(options);
+  } catch (error) {
+    console.warn(`Plain English lint warning: ${error.message}`);
+    return;
+  }
+  if (options.summary) {
+    printSummary(hits);
+    return;
+  }
+  for (const { file, line, severity, id, message } of hits) {
+    const level = severity === 'warn' ? 'warning' : 'info';
+    console.log(`${file}:${line}: ${level} [${id}] ${message}`);
   }
 }
 
-try {
-  run(process.argv.slice(2));
-} catch (error) {
-  console.error(`${error.message}\n${usage}`);
-  process.exitCode = 1;
-}
+run(process.argv.slice(2));

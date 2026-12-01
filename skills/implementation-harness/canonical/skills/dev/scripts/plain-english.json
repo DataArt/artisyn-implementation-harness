@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "thresholds": {
+    "sentenceWords": 25,
+    "emDashes": 2,
+    "semicolons": 2
+  },
+  "rules": [
+    {
+      "id": "legal.shall",
+      "category": "legal",
+      "phrases": ["shall"],
+      "suggest": "must",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.herein",
+      "category": "legal",
+      "phrases": ["herein"],
+      "suggest": "here",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.hereby",
+      "category": "legal",
+      "phrases": ["hereby"],
+      "suggest": "state the action",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.prior-to",
+      "category": "legal",
+      "phrases": ["prior to"],
+      "suggest": "before",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.subsequent-to",
+      "category": "legal",
+      "phrases": ["subsequent to"],
+      "suggest": "after",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.in-the-event-that",
+      "category": "legal",
+      "phrases": ["in the event that"],
+      "suggest": "if",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.pursuant-to",
+      "category": "legal",
+      "phrases": ["pursuant to"],
+      "suggest": "under",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.with-respect-to",
+      "category": "legal",
+      "phrases": ["with respect to"],
+      "suggest": "about",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.the-aforementioned",
+      "category": "legal",
+      "phrases": ["the aforementioned"],
+      "suggest": "name the item",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.is-required-to",
+      "category": "legal",
+      "phrases": ["is required to"],
+      "suggest": "must",
+      "severity": "warn"
+    },
+    {
+      "id": "legal.in-order-to",
+      "category": "legal",
+      "phrases": ["in order to"],
+      "suggest": "to",
+      "severity": "warn"
+    },
+    {
+      "id": "nouns-for-verbs.perform-a-review",
+      "category": "nouns-for-verbs",
+      "phrases": ["perform a review"],
+      "suggest": "review",
+      "severity": "warn"
+    },
+    {
+      "id": "nouns-for-verbs.perform-validation",
+      "category": "nouns-for-verbs",
+      "phrases": ["perform validation"],
+      "suggest": "validate",
+      "severity": "warn"
+    },
+    {
+      "id": "nouns-for-verbs.make-a-determination",
+      "category": "nouns-for-verbs",
+      "phrases": ["make a determination"],
+      "suggest": "decide",
+      "severity": "warn"
+    },
+    {
+      "id": "nouns-for-verbs.provide-support-for",
+      "category": "nouns-for-verbs",
+      "phrases": ["provide support for"],
+      "suggest": "support",
+      "severity": "warn"
+    },
+    {
+      "id": "nouns-for-verbs.conduct-an-analysis",
+      "category": "nouns-for-verbs",
+      "phrases": ["conduct an analysis"],
+      "suggest": "analyze",
+      "severity": "warn"
+    },
+    {
+      "id": "hedges.generally",
+      "category": "hedges",
+      "phrases": ["generally"],
+      "suggest": "state when the rule applies",
+      "severity": "info"
+    },
+    {
+      "id": "hedges.typically",
+      "category": "hedges",
+      "phrases": ["typically"],
+      "suggest": "state when the rule applies",
+      "severity": "info"
+    },
+    {
+      "id": "hedges.as-appropriate",
+      "category": "hedges",
+      "phrases": ["as appropriate"],
+      "suggest": "state the condition",
+      "severity": "warn"
+    },
+    {
+      "id": "hedges.where-applicable",
+      "category": "hedges",
+      "phrases": ["where applicable"],
+      "suggest": "state the condition",
+      "severity": "warn"
+    },
+    {
+      "id": "hedges.it-appears-that",
+      "category": "hedges",
+      "phrases": ["it appears that"],
+      "suggest": "state what the evidence supports",
+      "severity": "warn"
+    },
+    {
+      "id": "hedges.it-seems-that",
+      "category": "hedges",
+      "phrases": ["it seems that"],
+      "suggest": "state what the evidence supports",
+      "severity": "warn"
+    },
+    {
+      "id": "fillers.note-that",
+      "category": "fillers",
+      "phrases": ["note that"],
+      "suggest": "start with the fact",
+      "severity": "warn"
+    },
+    {
+      "id": "fillers.it-is-important-to",
+      "category": "fillers",
+      "phrases": ["it is important to"],
+      "suggest": "state the instruction",
+      "severity": "warn"
+    },
+    {
+      "id": "fillers.it-is-worth-noting",
+      "category": "fillers",
+      "phrases": ["it is worth noting"],
+      "suggest": "start with the fact",
+      "severity": "warn"
+    },
+    {
+      "id": "buzzwords.leverage",
+      "category": "buzzwords",
+      "phrases": ["leverage"],
+      "suggest": "use",
+      "severity": "warn"
+    },
+    {
+      "id": "buzzwords.utilize",
+      "category": "buzzwords",
+      "phrases": ["utilize"],
+      "suggest": "use",
+      "severity": "warn"
+    },
+    {
+      "id": "buzzwords.robust",
+      "category": "buzzwords",
+      "phrases": ["robust"],
+      "suggest": "name the capability",
+      "severity": "info"
+    },
+    {
+      "id": "buzzwords.seamless",
+      "category": "buzzwords",
+      "phrases": ["seamless"],
+      "suggest": "describe the experience",
+      "severity": "info"
+    },
+    {
+      "id": "buzzwords.comprehensive",
+      "category": "buzzwords",
+      "phrases": ["comprehensive"],
+      "suggest": "name the coverage",
+      "severity": "info"
+    },
+    {
+      "id": "buzzwords.facilitate",
+      "category": "buzzwords",
+      "phrases": ["facilitate"],
+      "suggest": "help",
+      "severity": "info"
+    },
+    {
+      "id": "buzzwords.streamline",
+      "category": "buzzwords",
+      "phrases": ["streamline"],
+      "suggest": "describe what is simpler",
+      "severity": "info"
+    },
+    {
+      "id": "buzzwords.holistic",
+      "category": "buzzwords",
+      "phrases": ["holistic"],
+      "suggest": "name what you consider",
+      "severity": "info"
+    },
+    {
+      "id": "buzzwords.ensure",
+      "category": "buzzwords",
+      "phrases": ["ensure"],
+      "suggest": "state the action",
+      "severity": "info"
+    },
+    {
+      "id": "narration.this-document-describes",
+      "category": "narration",
+      "phrases": ["this document describes"],
+      "suggest": "start with the fact",
+      "severity": "warn"
+    },
+    {
+      "id": "narration.this-section-describes",
+      "category": "narration",
+      "phrases": ["this section describes"],
+      "suggest": "start with the fact",
+      "severity": "warn"
+    },
+    {
+      "id": "narration.below-is",
+      "category": "narration",
+      "phrases": ["below is"],
+      "suggest": "start with the fact",
+      "severity": "info"
+    },
+    {
+      "id": "narration.in-summary",
+      "category": "narration",
+      "phrases": ["in summary"],
+      "suggest": "start with the conclusion",
+      "severity": "info"
+    }
+  ]
+}

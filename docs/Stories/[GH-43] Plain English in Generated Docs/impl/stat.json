@@ -54,14 +54,14 @@
     },
     {
       "id": "implement",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
           "started_at": "2026-12-01T20:26:36.463Z",
-          "ended_at": null,
+          "ended_at": "2026-12-01T21:17:46.555Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
@@ -561,8 +561,19 @@
       "reason": "user_input",
       "detail": "Awaiting implementation commits before stamping 4.3.0",
       "started_at": "2026-12-01T20:49:56.835Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-01T20:49:56.835Z"
+      "ended_at": "2026-12-01T21:17:46.513Z",
+      "last_observed_at": "2026-12-01T21:17:46.513Z"
+    },
+    {
+      "id": "951b5baa-38e6-4679-a73c-8d33bc090589",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T21:17:46.513Z",
+      "ended_at": "2026-12-01T21:17:46.555Z",
+      "last_observed_at": "2026-12-01T21:17:46.555Z"
     }
   ],
   "checks": [
@@ -755,14 +766,14 @@
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-01T20:49:56.835Z",
+    "as_of": "2026-12-01T21:22:32.242Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 1225.3039999999999,
-    "observed_wait_seconds": 2716.7629999999995,
+    "observed_work_seconds": 1225.3459999999998,
+    "observed_wait_seconds": 4386.441,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 176.3950000000009,
+    "unclassified_seconds": 462.08200000000033,
     "rework_seconds": 174.133,
     "blocked_seconds": 0,
     "approval_wait_seconds": 2006.468,
@@ -774,15 +785,15 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-01T20:49:56.681Z",
+    "as_of": "2026-12-01T21:22:32.239Z",
     "source": "2-report.md",
-    "source_sha256": "30c0ba6dcd06b9f1c28bc8ce2cedb1652a97bc8bb825610575f919a812445602",
+    "source_sha256": "c3f1267a8698dcbc43b3e58470316f5db999b49a6d832c1e91281413c2a71bf5",
     "findings": {
-      "total": 0,
+      "total": 5,
       "by_kind": {
         "deviation": 0,
-        "bug": 0,
-        "design": 0,
+        "bug": 2,
+        "design": 3,
         "improve": 0,
         "security": 0,
         "performance": 0,
@@ -791,19 +802,19 @@
       "by_severity": {
         "critical": 0,
         "high": 0,
-        "medium": 0,
-        "low": 0,
+        "medium": 1,
+        "low": 4,
         "info": 0
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 5,
         "pre-existing": 0,
         "ruled-out": 0,
         "advisory": 0
       },
       "by_resolution": {
         "open": 0,
-        "fixed": 0,
+        "fixed": 5,
         "accepted": 0,
         "tech-debt": 0,
         "doc-updated": 0
@@ -839,11 +850,11 @@
       "unticketed": 3
     },
     "tests": {
-      "written": null,
-      "passed": null,
-      "failed": null,
-      "skipped": null,
-      "scopes": 0
+      "written": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "scopes": 1
     },
     "test_runs": {
       "recorded": 2,

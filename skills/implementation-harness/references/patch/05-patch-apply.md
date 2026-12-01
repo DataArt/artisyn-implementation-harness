@@ -87,6 +87,14 @@ Provider instruction files (AGENTS.md, CLAUDE.md and `.github/copilot-instructio
 remain project-maintained: record scoped catalog edits for
 new/renamed/retired commands without regenerating the whole file.
 
+When the patch adds the Plain English lint to docs-writer, apply the
+[agent table rule](../../canonical/root-instructions/INTERFACE.md#required-categories).
+Refresh the installed Claude and Copilot docs-writer rows. Keep Codex's
+workspace-write entry. Edit only those rows, preserve existing tool names, and
+leave absent root files or rows alone. With the updated package already installed,
+use `node <package>/scripts/refresh-docs-writer-row.mjs --dir <project> --provider <provider>`.
+Repeat `--provider` for each selected provider.
+
 Freeze the bundle and pending local operation record before writes. For incoming
 patches, write/verify the reconciled canonical state first, then deploy its outputs.
 For current-source apply, use the verified result reconstructed from the frozen diff/add payload, not changing live templates.

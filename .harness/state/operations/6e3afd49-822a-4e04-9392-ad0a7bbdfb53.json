@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "codex",
+  "created_at": "2026-12-01T21:20:48.008Z",
+  "files": [
+    {
+      "path": "canonical/docs/Engineering Guide/Documentation/01 Principles.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
+      "canonical_post_sha256": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7"
+    },
+    {
+      "path": "canonical/agents/docs-writer/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "canonical_post_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e"
+    },
+    {
+      "path": "canonical/agents/docs-writer/INTENT.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "97405e23e62e78bbfbc210a1082d623c0fc1aa0e83bb6e26aab258e545a28dda",
+      "canonical_post_sha256": "12670c057d0af500a8ad8fb729d9ca357d3e97f49cd5d55a3f753edbd04c6414"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/plain-english.json",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c"
+    },
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "canonical_post_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2"
+    },
+    {
+      "path": "references/patch/05-patch-apply.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "cb34ae19e945a4673e5218f475971d7e86684ae80b3de5cfcc991dde5a7747c3",
+      "canonical_post_sha256": "c043ea3819a645e12fcfff2f109ac49cb08c00e7abf73fe007d394943bfb0627"
+    },
+    {
+      "path": "scripts/refresh-docs-writer-row.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba"
+    }
+  ],
+  "verification": "Reconstructed all entries from v4.2.0. Three genuinely new files have add payloads."
+}

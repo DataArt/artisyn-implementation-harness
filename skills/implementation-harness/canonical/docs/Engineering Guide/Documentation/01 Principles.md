@@ -123,27 +123,31 @@ Keep approved terms from [Terminology](<07 Terminology.md>) and use plain words 
 
 ### Rewrite patterns
 
-The checker warns on phrases marked as code, sentences over 25 words, and chains of dashes or semicolons.
-Review the other patterns as you read.
+Find the installed rule file for your provider in the Dev skill.
 
-| Pattern to rewrite                                                           | Plain alternative                                                                 |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Legal phrasing such as `in order to`, `prior to`, or `subsequent to`         | Use “to”, “before”, or “after”.                                                   |
-| Nouns in place of verbs, such as `perform a review` or `conduct an analysis` | Use “review” or “analyze”.                                                        |
-| Several conditions before the rule                                           | State the rule first. Give each exception its own sentence.                       |
-| Hedges such as `it appears that` or `it seems that`                          | Check the evidence. State what it supports.                                       |
-| Buzzwords such as `leverage` or `utilize`                                    | Name the action. Use “use” when it fits.                                          |
-| Jargon used for effect                                                       | Keep the technical term if readers need it. Replace the rest with everyday words. |
-| Chains of dashes or semicolons                                               | Split the sentence at the next instruction.                                       |
-| Repeated cues such as `note that` or `it is important to`                    | Start with the fact or action.                                                    |
-| Narration such as `this document describes`                                  | Give readers the information they came for.                                       |
-| Bullets that start with a bold label and then repeat it                      | Start each bullet with its instruction. Use a table for label and value pairs.    |
+- [Claude plain-english.json](../../../.claude/skills/dev/scripts/plain-english.json)
+- [Codex plain-english.json](../../../.agents/skills/dev/scripts/plain-english.json)
+- [Copilot plain-english.json](../../../.github/skills/dev/scripts/plain-english.json)
+
+Use the optional `plain-english.json` beside this guide to add rules or disable rule IDs for your project.
+Use `--summary` to see which rules and files produce the most hits.
+
+| Pattern            | Examples                                            | Plain alternative                                             |
+| ------------------ | --------------------------------------------------- | ------------------------------------------------------------- |
+| Legal register     | “shall”, “prior to”, “in order to”                  | Use “must”, “before”, or “to”.                                |
+| Nouns for verbs    | “perform a review”, “make a determination”          | Use “review” or “decide”.                                     |
+| Hedges             | “generally”, “as appropriate”, “it seems that”      | State the condition or what the evidence supports.            |
+| Fillers            | “note that”, “it is important to”                   | Start with the fact or action.                                |
+| Buzzwords          | “leverage”, “utilize”, “robust”                     | Use “use” or name the capability.                             |
+| Narration          | “this section describes”, “below is”, “in summary”  | Start with the finding or instruction.                        |
+| Dense instructions | Stacked conditions, dash chains, semicolon chains   | Put the rule first. Give each exception its own sentence.     |
+| Unneeded styling   | Repeated bold-label bullets, jargon used for effect | Start with the action. Keep the technical terms readers need. |
 
 ### Before and after
 
 **Before**
 
-> In order to proceed, unless the author owns the change, a review must be performed prior to publication.
+> “In order to proceed, unless the author owns the change, a review must be performed prior to publication.”
 
 **After**
 

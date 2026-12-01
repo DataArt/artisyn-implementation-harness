@@ -11,6 +11,10 @@ import { AGENT_INDEX_MAX_BYTES, buildAgentIndex } from './utils/agent-index';
 // Web Docs is served under the /docs/ subpath; web-portal composes it alongside
 // Web Explorer (served at the project-site root) into one deploy artifact.
 const base = '/artisyn-implementation-harness/docs/';
+const plainEnglishAsset = 'plain-english.json';
+const installedRules = ['.claude/skills/dev/scripts', '.agents/skills/dev/scripts'].map(
+  (directory) => `${directory}/${plainEnglishAsset}`
+);
 
 export default withMermaid(
   defineConfig({
@@ -64,6 +68,12 @@ export default withMermaid(
       if (fs.existsSync(graphDb))
         fs.copyFileSync(graphDb, path.join(siteConfig.outDir, 'docs-operational-graph.sqlite'));
 
+      // Publish the exact installed rules without exposing the provider directories.
+      fs.copyFileSync(
+        path.resolve(siteConfig.srcDir, '..', installedRules[0]),
+        path.join(siteConfig.outDir, plainEnglishAsset)
+      );
+
       const { index, textCap } = buildAgentIndex(
         siteConfig.outDir,
         base,
@@ -92,7 +102,20 @@ export default withMermaid(
     // to rely on raw HTML passthrough now go through the custom container above.
     markdown: {
       html: false,
-      config: registerContainers,
+      config(markdown) {
+        registerContainers(markdown);
+        const renderLink = markdown.renderer.rules.link_open;
+        markdown.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
+          const link = tokens[index];
+          const href = link.attrGet('href');
+          if (installedRules.some((file) => href === `../../../${file}`)) {
+            link.attrSet('href', `/${plainEnglishAsset}`);
+          }
+          return renderLink
+            ? renderLink(tokens, index, options, env, renderer)
+            : renderer.renderToken(tokens, index, options);
+        };
+      },
     },
 
     themeConfig: {

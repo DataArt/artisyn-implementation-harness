@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53",
+  "created_at": "2026-12-01T21:20:48.008Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "GH-43: Plain English guidance and configurable warning-only lint",
+  "package_version": "4.3.0",
+  "base_release": "4.2.0",
+  "requires": [],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Documentation/01 Principles.md",
+      "old_path": null,
+      "before_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
+      "after_sha256": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
+      "payload": "diffs/canonical/docs/Engineering Guide/Documentation/01 Principles.md.patch",
+      "payload_sha256": "ff2c8a9c3722b63c26627ef17f39dbd5062515f9c38211fbeeb761115564898e",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Documentation/01 Principles.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/agents/docs-writer/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "after_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
+      "payload": "diffs/canonical/agents/docs-writer/TEMPLATE.md.patch",
+      "payload_sha256": "4707f45b87671a3022c40796935df23ea54fffdd32e77cf157fae8a17ba2cfa6",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "agent",
+        "intent": "canonical/agents/docs-writer/INTENT.md",
+        "output_rule": "{{provider:agents_root}}/docs-writer.{{provider:agent_extension}}",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/agents/docs-writer/INTENT.md",
+      "old_path": null,
+      "before_sha256": "97405e23e62e78bbfbc210a1082d623c0fc1aa0e83bb6e26aab258e545a28dda",
+      "after_sha256": "12670c057d0af500a8ad8fb729d9ca357d3e97f49cd5d55a3f753edbd04c6414",
+      "payload": "diffs/canonical/agents/docs-writer/INTENT.md.patch",
+      "payload_sha256": "c8e04ae8556237207f6a4a7c157bdbca68ff7396fab54d163bef2a3268c0fb68",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "payload": "files/canonical/skills/dev/scripts/check-plain-english.mjs",
+      "payload_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/scripts/check-plain-english.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "add",
+      "path": "canonical/skills/dev/scripts/plain-english.json",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "payload": "files/canonical/skills/dev/scripts/plain-english.json",
+      "payload_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/scripts/plain-english.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "old_path": null,
+      "before_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "after_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
+      "payload": "diffs/canonical/root-instructions/INTERFACE.md.patch",
+      "payload_sha256": "0cb534002369525d422b8cbec5146414ee6c0fb4939212d01e69844c5bd352de",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/05-patch-apply.md",
+      "old_path": null,
+      "before_sha256": "cb34ae19e945a4673e5218f475971d7e86684ae80b3de5cfcc991dde5a7747c3",
+      "after_sha256": "c043ea3819a645e12fcfff2f109ac49cb08c00e7abf73fe007d394943bfb0627",
+      "payload": "diffs/references/patch/05-patch-apply.md.patch",
+      "payload_sha256": "c626da2dc17b0f9dd7831f3096da43fa7aec022cc72c47cc8e85468854fefdc7",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "scripts/refresh-docs-writer-row.mjs",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
+      "payload": "files/scripts/refresh-docs-writer-row.mjs",
+      "payload_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}

@@ -33,3 +33,4 @@ None.
 - [ ] Agent checks `{{TERMINOLOGY_REGISTRY}}` before naming a concept and appends new project-specific terms rather than silently coining a synonym
 - [ ] Output format (one-line summary per doc) is described
 - [ ] The provider can run the installed Plain English checker on changed Markdown. The command uses the project's principles and terminology registry. Acceptance reports remaining warnings or why the check could not run.
+- [ ] The provider Dev skill installs the checker and its harness-owned `plain-english.json` together. A project override beside the principles stays project-owned.
