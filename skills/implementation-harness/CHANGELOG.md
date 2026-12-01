@@ -1,3 +1,13 @@
+## [4.3.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.2.0...v4.3.0) (2026-12-01)
+
+### Features
+
+- **harness:** add plain english guidance and lint ([1675fb5](https://github.com/DataArt/artisyn-implementation-harness/commit/1675fb5776e80e77d56a66cab01ae7639ac6ed53))
+
+### Bug Fixes
+
+- **harness:** address GH-43 plain english review ([012a890](https://github.com/DataArt/artisyn-implementation-harness/commit/012a890a1410e12222228b0dd05a5dbec82f615f))
+
 ## [4.2.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.1.0...v4.2.0) (2026-11-18)
 
 ### Features
