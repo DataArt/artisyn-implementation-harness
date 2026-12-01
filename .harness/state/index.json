@@ -92,15 +92,14 @@
       "snapshot": "bundle:63cc5487-12a1-4dc8-9841-6752e0372404"
     },
     "canonical/agents/docs-writer/INTENT.md": {
-      "recorded_sha256": "97405e23e62e78bbfbc210a1082d623c0fc1aa0e83bb6e26aab258e545a28dda",
-      "snapshot": "state/objects/97405e23e62e78bbfbc210a1082d623c0fc1aa0e83bb6e26aab258e545a28dda",
-      "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
+      "recorded_sha256": "2c98eeac9310f6510b0e36239dce0821d05692e05c066a4824497a7f3ec6163f",
+      "snapshot": "state/objects/2c98eeac9310f6510b0e36239dce0821d05692e05c066a4824497a7f3ec6163f",
+      "bundle_id": "517923a5-fc85-4972-9315-fbf81bbce164"
     },
     "canonical/agents/docs-writer/TEMPLATE.md": {
-      "recorded_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
+      "snapshot": "state/objects/ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
+      "bundle_id": "517923a5-fc85-4972-9315-fbf81bbce164"
     },
     "canonical/agents/infra/INTENT.md": {
       "recorded_sha256": "0c9e73d8329326419ee03aa4592e2185a26e03649196ae2eefa3432953933bc4",
@@ -164,10 +163,9 @@
       "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
     },
     "canonical/docs/Engineering Guide/Documentation/01 Principles.md": {
-      "recorded_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "a88aa6dc0072746a08a7e0482f2937662d6ce83dbd6e0ed4d352419d577acf1a",
+      "snapshot": "state/objects/a88aa6dc0072746a08a7e0482f2937662d6ce83dbd6e0ed4d352419d577acf1a",
+      "bundle_id": "1d5cc8ca-6dfe-46fb-abfc-56a9ae0cb080"
     },
     "canonical/docs/Engineering Guide/Documentation/02 Structure.md": {
       "recorded_sha256": "9c2bf93c76f234c8175e3c4f10d714442f420661301b1439207af602617a1d64",
@@ -964,6 +962,11 @@
       "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
       "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
       "note": "prepare 4.2.0: OKF knowledge base (added)"
+    },
+    "canonical/skills/dev/scripts/check-plain-english.mjs": {
+      "recorded_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "snapshot": "state/objects/a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "bundle_id": "43a97f54-c3a7-41b2-9737-9b4a8cbd5617"
     }
   },
   "mappings": {
@@ -984,12 +987,13 @@
       "provider": "claude"
     },
     ".claude/agents/docs-writer.md": {
+      "provider": "claude",
       "canonical_source": "canonical/agents/docs-writer/TEMPLATE.md",
-      "canonical_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
-      "deployed_sha256": "4e6b4fca4ee84d5012df015cb0d4c3735b72942966cff211ff21be5116a4161b",
-      "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
-      "provider": "claude"
+      "canonical_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
+      "rendered_base": "af66fd2d75b8813131ad6105cfc60229a5d0bd2ba9b68b9f1fe4448f4cfa6e6f",
+      "deployed_sha256": "110667e027e592a9429f1382d1d02a825bc4866ecf4fafd4534f581bf437e455",
+      "note": "Applied GH-43 patch 517923a5-fc85-4972-9315-fbf81bbce164.",
+      "retained_customization": "Preserve the installed writer's project-specific wording and native formatting."
     },
     ".claude/agents/infra.md": {
       "canonical_source": "canonical/agents/infra/TEMPLATE.md",
@@ -2209,13 +2213,14 @@
       "provider": "shared"
     },
     "docs/Engineering Guide/Documentation/01 Principles.md": {
+      "provider": "shared",
       "canonical_source": "canonical/docs/Engineering Guide/Documentation/01 Principles.md",
-      "canonical_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
-      "deployed_sha256": "2c9123481d75194aac06d9bf0d1e96f078252f236906993b421dcb109d98032f",
-      "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0); retained: kept local omission of the root-context budget sentence and of the Diagrams first / Destination confirmation paragraphs; OKF frontmatter, index.md and Templates rules taken from canonical",
-      "provider": "claude",
-      "retained_customization": "kept local omission of the root-context budget sentence and of the Diagrams first / Destination confirmation paragraphs; OKF frontmatter, index.md and Templates rules taken from canonical"
+      "canonical_sha256": "a88aa6dc0072746a08a7e0482f2937662d6ce83dbd6e0ed4d352419d577acf1a",
+      "rendered_base": "a88aa6dc0072746a08a7e0482f2937662d6ce83dbd6e0ed4d352419d577acf1a",
+      "deployed_sha256": "df566475608915ce28ba4a73b337f0a6ee38114a5b980ba7893100892c445103",
+      "note": "Verified GH-43 guide layout patch 1d5cc8ca-6dfe-46fb-abfc-56a9ae0cb080.",
+      "providers": ["claude", "codex"],
+      "retained_customization": "Keep the existing project guide layout, frontmatter and project-specific content. The new section and checklist row match canonical."
     },
     "docs/Engineering Guide/Documentation/07 Terminology.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Documentation/07 Terminology.md",
@@ -3659,10 +3664,11 @@
     ".codex/agents/docs-writer.toml": {
       "provider": "codex",
       "canonical_source": "canonical/agents/docs-writer/TEMPLATE.md",
-      "canonical_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
-      "rendered_base": "5e237464a49ab312c78a84d98538d0b0d5d62c919de8646fe9e4cd3e4239b821",
-      "deployed_sha256": "5e237464a49ab312c78a84d98538d0b0d5d62c919de8646fe9e4cd3e4239b821",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "canonical_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
+      "rendered_base": "1fb261acdc47806e09f5b94188ec2e338f87e5e5aa0eb9c7ed04a75d6808de7c",
+      "deployed_sha256": "c43975991a9fbcff58689d2bff42635d2349cbe0e4bbe699d54f7391c5751587",
+      "note": "Applied GH-43 patch 517923a5-fc85-4972-9315-fbf81bbce164.",
+      "retained_customization": "Preserve the installed writer's project-specific wording and native formatting."
     },
     ".codex/agents/onboarding.toml": {
       "provider": "codex",
@@ -3727,6 +3733,22 @@
       "rendered_base": "46fd9cee404f39525370019b1a4ae1b469aff6d61f1519f7e051ae66a572c6a7",
       "deployed_sha256": "46fd9cee404f39525370019b1a4ae1b469aff6d61f1519f7e051ae66a572c6a7",
       "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+    },
+    ".claude/skills/dev/scripts/check-plain-english.mjs": {
+      "provider": "claude",
+      "canonical_source": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "canonical_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "rendered_base": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "deployed_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "note": "Applied GH-43 refactor patch 43a97f54-c3a7-41b2-9737-9b4a8cbd5617."
+    },
+    ".agents/skills/dev/scripts/check-plain-english.mjs": {
+      "provider": "codex",
+      "canonical_source": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "canonical_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "rendered_base": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "deployed_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "note": "Applied GH-43 refactor patch 43a97f54-c3a7-41b2-9737-9b4a8cbd5617."
     }
   }
 }

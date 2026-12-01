@@ -5,7 +5,7 @@ title: Documentation Principles
 description: Why these principles exist, what they are, and how every doc writer applies them
 tags: [documentation, principles, docs-writer, style guide]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-21T19:46:47Z }
+updated: { by: process:dev-implement, at: 2026-12-01T20:28:40Z }
 ---
 
 # Documentation Principles
@@ -113,6 +113,44 @@ aloud. If it is a fact a reader can act on, the manner is right.
 
 ---
 
+## Plain English
+
+Write so a colleague can act after one read.
+Put one instruction in each sentence. Keep each instruction under 20 words.
+State the rule first. Put exceptions in the next sentence.
+Use “must” for requirements and “may” for permission.
+Keep approved terms from [Terminology](<07 Terminology.md>) and use plain words around them.
+
+### Rewrite patterns
+
+The checker warns on phrases marked as code, sentences over 25 words, and chains of dashes or semicolons.
+Review the other patterns as you read.
+
+| Pattern to rewrite                                                           | Plain alternative                                                                 |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Legal phrasing such as `in order to`, `prior to`, or `subsequent to`         | Use “to”, “before”, or “after”.                                                   |
+| Nouns in place of verbs, such as `perform a review` or `conduct an analysis` | Use “review” or “analyze”.                                                        |
+| Several conditions before the rule                                           | State the rule first. Give each exception its own sentence.                       |
+| Hedges such as `it appears that` or `it seems that`                          | Check the evidence. State what it supports.                                       |
+| Buzzwords such as `leverage` or `utilize`                                    | Name the action. Use “use” when it fits.                                          |
+| Jargon used for effect                                                       | Keep the technical term if readers need it. Replace the rest with everyday words. |
+| Chains of dashes or semicolons                                               | Split the sentence at the next instruction.                                       |
+| Repeated cues such as `note that` or `it is important to`                    | Start with the fact or action.                                                    |
+| Narration such as `this document describes`                                  | Give readers the information they came for.                                       |
+| Bullets that start with a bold label and then repeat it                      | Start each bullet with its instruction. Use a table for label and value pairs.    |
+
+### Before and after
+
+**Before**
+
+> In order to proceed, unless the author owns the change, a review must be performed prior to publication.
+
+**After**
+
+> You must review each change before publication. You may skip the review if you own the change.
+
+---
+
 ## Documentation destination
 
 ![Documentation placement](/images/engineering-guide/docs-principles-placement.png)
@@ -201,6 +239,7 @@ After writing, reread the actual file against both before handing it to a review
 | Structure and flow | Architecture shows ownership, dependencies and important sequences, not just a file inventory          |
 | Readability        | Prefer diagrams for structure/flow and tables for contracts/inventories; prose connects them briefly   |
 | Manner             | First sentence of each section is an actionable fact; wording is technical, simple, certain, no filler |
+| Plain English      | Rules come first, each instruction has a short sentence, and lint warnings were reviewed.              |
 | Specificity        | Rules and behavior have project evidence; targets have decision evidence; no generic filler            |
 | Claim challenge    | Material claims were checked for contradictory evidence; exceptions and resolutions are recorded       |
 | Separation         | Repeated setup/deployment/context facts live once and are linked where needed                          |

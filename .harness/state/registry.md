@@ -255,3 +255,10 @@ package tooling and travel as canonical-only support changes. Exclude state/ fro
 | credentials       | config | content   | `canonical/adaptors/codex/credentials.md`                     | `.codex/harness-runtime/credentials.md`                     |
 | config            | config | content   | `canonical/settings.json`                                     | `.codex/config.toml`                                        |
 | root-instructions | doc    | structure | `canonical/root-instructions/INTERFACE.md`                    | `AGENTS.md`                                                 |
+
+### GH-43 Dev checker companions
+
+| Name         | Kind  | Compare | Canonical                                              | Output                                               |
+| ------------ | ----- | ------- | ------------------------------------------------------ | ---------------------------------------------------- |
+| dev (claude) | skill | content | `canonical/skills/dev/scripts/check-plain-english.mjs` | `.claude/skills/dev/scripts/check-plain-english.mjs` |
+| dev (codex)  | skill | content | `canonical/skills/dev/scripts/check-plain-english.mjs` | `.agents/skills/dev/scripts/check-plain-english.mjs` |

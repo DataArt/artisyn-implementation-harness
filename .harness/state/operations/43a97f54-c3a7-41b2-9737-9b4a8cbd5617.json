@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "bundle_id": "43a97f54-c3a7-41b2-9737-9b4a8cbd5617",
+  "mode": "prepare",
+  "providers": [],
+  "status": "prepared",
+  "created_at": "2026-12-01T20:43:26.620Z",
+  "execution_host": "codex",
+  "files": [
+    {
+      "path": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "canonical_pre_sha256": "d88bb1eff4201daa6521fcc88618b96f26b55624d2b389be1a94451c10618129",
+      "canonical_post_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "result": "prepared",
+      "provider": null
+    }
+  ],
+  "unresolved": [],
+  "verification": "Every payload hash validated. Every update reconstructs exact canonical bytes from the recorded baseline."
+}
