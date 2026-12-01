@@ -32,8 +32,8 @@ The developer confirmed there is no draft. Write the Plain English section from 
 ## Sources
 
 - [GitHub issue GH-43](https://github.com/DataArt/artisyn-implementation-harness/issues/43)
-- [Repository documentation principles](<../../../Engineering Guide/Documentation/01 Principles.md>)
-- [Canonical documentation principles](<../../../../skills/implementation-harness/canonical/docs/Engineering Guide/Documentation/01 Principles.md>)
-- [Repository terminology](<../../../Engineering Guide/Documentation/07 Terminology.md>)
-- [HLD container overview](<../../../Target Architecture (HLD)/v1/System Overview.md>)
-- [Harness update and patch flow](<../../../Harness/09 Distribution/02 Update.md>)
+- [Repository documentation principles](<../../../../Engineering Guide/Documentation/01 Principles.md>)
+- [Canonical documentation principles](<../../../../../skills/implementation-harness/canonical/docs/Engineering Guide/Documentation/01 Principles.md>)
+- [Repository terminology](<../../../../Engineering Guide/Documentation/07 Terminology.md>)
+- [HLD container overview](<../../../../Target Architecture (HLD)/v1/System Overview.md>)
+- [Harness update and patch flow](<../../../../Harness/09 Distribution/02 Update.md>)

@@ -7,7 +7,7 @@
   "ticket_created_at": "2026-12-01T19:17:26Z",
   "ticket_created_source": "GitHub issue createdAt",
   "started_at": "2026-12-01T19:41:18.443Z",
-  "completed_at": null,
+  "completed_at": "2026-12-01T22:06:18.411Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -82,22 +82,30 @@
     },
     {
       "id": "document",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "87574845-296e-4e20-8c52-e0bf302d1c1f",
           "started_at": "2026-12-01T21:52:12.760Z",
-          "ended_at": null,
+          "ended_at": "2026-12-01T22:02:16.781Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "3f41554b-a6db-4883-a530-3ca4d17c3f88",
+          "started_at": "2026-12-01T22:02:16.895Z",
+          "ended_at": "2026-12-01T22:06:18.353Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     }
   ],
@@ -911,8 +919,76 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-12-01T22:00:52.643Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-01T22:00:52.643Z"
+      "ended_at": "2026-12-01T22:02:16.733Z",
+      "last_observed_at": "2026-12-01T22:02:16.733Z"
+    },
+    {
+      "id": "bf900c6d-62db-43ed-b5dd-8be6cfb507a2",
+      "stage_id": "document",
+      "stage_attempt_id": "87574845-296e-4e20-8c52-e0bf302d1c1f",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T22:02:16.733Z",
+      "ended_at": "2026-12-01T22:02:16.781Z",
+      "last_observed_at": "2026-12-01T22:02:16.781Z"
+    },
+    {
+      "id": "a1e58cd0-a12e-4840-93b4-7a2f9d97198d",
+      "stage_id": "completion",
+      "stage_attempt_id": "3f41554b-a6db-4883-a530-3ca4d17c3f88",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T22:02:16.895Z",
+      "ended_at": "2026-12-01T22:03:18.328Z",
+      "last_observed_at": "2026-12-01T22:03:18.328Z"
+    },
+    {
+      "id": "e8fe7190-714b-428a-9555-41408b575b43",
+      "stage_id": "completion",
+      "stage_attempt_id": "3f41554b-a6db-4883-a530-3ca4d17c3f88",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-12-01T22:03:18.328Z",
+      "ended_at": "2026-12-01T22:04:10.833Z",
+      "last_observed_at": "2026-12-01T22:04:10.833Z"
+    },
+    {
+      "id": "8759fa06-b3c1-438e-9f5a-52fd6869890b",
+      "stage_id": "completion",
+      "stage_attempt_id": "3f41554b-a6db-4883-a530-3ca4d17c3f88",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T22:04:10.833Z",
+      "ended_at": "2026-12-01T22:04:11.196Z",
+      "last_observed_at": "2026-12-01T22:04:11.196Z"
+    },
+    {
+      "id": "51242235-97cd-4523-b37e-83c19f41d6ce",
+      "stage_id": "completion",
+      "stage_attempt_id": "3f41554b-a6db-4883-a530-3ca4d17c3f88",
+      "step": null,
+      "kind": "wait",
+      "reason": "external_dependency",
+      "detail": "Awaiting verified GH-43 follow-up issue IDs",
+      "started_at": "2026-12-01T22:04:11.196Z",
+      "ended_at": "2026-12-01T22:06:18.129Z",
+      "last_observed_at": "2026-12-01T22:06:18.129Z"
+    },
+    {
+      "id": "8f9e3ef1-9ad9-4297-936d-25137b3103ed",
+      "stage_id": "completion",
+      "stage_attempt_id": "3f41554b-a6db-4883-a530-3ca4d17c3f88",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T22:06:18.129Z",
+      "ended_at": "2026-12-01T22:06:18.353Z",
+      "last_observed_at": "2026-12-01T22:06:18.353Z"
     }
   ],
   "checks": [
@@ -1496,21 +1572,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "3f41554b-a6db-4883-a530-3ca4d17c3f88",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T22:04:10.918Z",
+      "ended_at": "2026-12-01T22:04:10.918Z",
+      "result": "passed",
+      "evidence_ref": "yes please, in response to opening all three follow-up issues with listed priorities",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-01T22:00:52.644Z",
-    "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 1993.6499999999994,
-    "observed_wait_seconds": 4907.552000000001,
+    "as_of": "2026-12-01T22:06:18.561Z",
+    "lead_time_seconds": 10132.411,
+    "cycle_time_seconds": 8699.968,
+    "observed_work_seconds": 2055.7179999999994,
+    "observed_wait_seconds": 5171.080000000001,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0.001,
-    "unclassified_seconds": 1473.0680000000004,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 1473.2400000000007,
     "rework_seconds": 174.133,
-    "blocked_seconds": 0,
-    "approval_wait_seconds": 2430.501,
+    "blocked_seconds": 126.933,
+    "approval_wait_seconds": 2483.0060000000003,
     "failed_checks": 1,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
@@ -1519,9 +1610,9 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-01T22:00:52.531Z",
+    "as_of": "2026-12-01T22:06:18.559Z",
     "source": "2-report.md",
-    "source_sha256": "4f684b21ae057c3514484733c1f50d7f8c6fbfa8daf80ec3f9ef917b5d7298a9",
+    "source_sha256": "290c37f15ec423e55f5ceaf0abd5f046355837559789dddceefd06ed7a1aa005",
     "findings": {
       "total": 9,
       "by_kind": {
@@ -1580,8 +1671,8 @@
     },
     "tech_debt": {
       "total": 3,
-      "ticketed": 0,
-      "unticketed": 3
+      "ticketed": 3,
+      "unticketed": 0
     },
     "tests": {
       "written": null,
