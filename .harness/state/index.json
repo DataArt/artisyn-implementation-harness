@@ -163,8 +163,8 @@
       "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
     },
     "canonical/docs/Engineering Guide/Documentation/01 Principles.md": {
-      "recorded_sha256": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
-      "snapshot": "state/objects/a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
+      "recorded_sha256": "651f3772a1679e5e7884efc3132dfe115532b9855eb80f4f609c1b6fca903e98",
+      "snapshot": "state/objects/651f3772a1679e5e7884efc3132dfe115532b9855eb80f4f609c1b6fca903e98",
       "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/docs/Engineering Guide/Documentation/02 Structure.md": {
@@ -652,10 +652,9 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "references/launch/01b-launch-install.md": {
-      "recorded_sha256": "150a0654fdc09c1c461651b82dde433b8be995c232a115709cb5938bf3690c4b",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "b33a87f6a7a08be0ffcf9969686ef8a0e20aaa91d5e8860d5c2f18def821a1e2",
+      "snapshot": "state/objects/b33a87f6a7a08be0ffcf9969686ef8a0e20aaa91d5e8860d5c2f18def821a1e2",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "references/launch/01c-launch-docs.md": {
       "recorded_sha256": "478d832d7dc3d11a3b074b02c46138e0a80a07e6b9063f96ebc52d68dce8f2b0",
@@ -688,8 +687,8 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "references/patch/05-patch-apply.md": {
-      "recorded_sha256": "c043ea3819a645e12fcfff2f109ac49cb08c00e7abf73fe007d394943bfb0627",
-      "snapshot": "state/objects/c043ea3819a645e12fcfff2f109ac49cb08c00e7abf73fe007d394943bfb0627",
+      "recorded_sha256": "2ea865f591b25b1856b8c0a6a1a95b2bc0d35a758ed266fd3ce20a3b8581bb86",
+      "snapshot": "state/objects/2ea865f591b25b1856b8c0a6a1a95b2bc0d35a758ed266fd3ce20a3b8581bb86",
       "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "references/patch/06-patch-state.md": {
@@ -2224,12 +2223,12 @@
     "docs/Engineering Guide/Documentation/01 Principles.md": {
       "provider": "shared",
       "canonical_source": "canonical/docs/Engineering Guide/Documentation/01 Principles.md",
-      "canonical_sha256": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
-      "rendered_base": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
-      "deployed_sha256": "0be751eb2be66d8f551fcfc308a661abe244c369563b851ceef74e09131be56a",
+      "canonical_sha256": "651f3772a1679e5e7884efc3132dfe115532b9855eb80f4f609c1b6fca903e98",
+      "rendered_base": "db2712aea4670b968c37b0fcfb9d35cd7fb1d7b58debd901d82cad90f87f2f06",
+      "deployed_sha256": "928ed15b6048d0d4ab29709963702263e0424f5f9d3aa7a0e6f2cb0395dfcb34",
       "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53.",
       "providers": ["claude", "codex"],
-      "retained_customization": "Keep the existing project guide layout, frontmatter and project-specific content. The new section and checklist row match canonical."
+      "retained_customization": "Preserves project-specific guide content and uses the installed Codex Dev skill for the shared rule-file link."
     },
     "docs/Engineering Guide/Documentation/07 Terminology.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Documentation/07 Terminology.md",

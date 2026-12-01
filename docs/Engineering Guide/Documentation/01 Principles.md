@@ -123,10 +123,7 @@ Keep approved terms from [Terminology](<07 Terminology.md>) and use plain words 
 
 ### Rewrite patterns
 
-Find the installed rule file for your provider in the Dev skill.
-
-- [Claude plain-english.json](../../../.claude/skills/dev/scripts/plain-english.json)
-- [Codex plain-english.json](../../../.agents/skills/dev/scripts/plain-english.json)
+Read the [installed rules](../../../.agents/skills/dev/scripts/plain-english.json) in the Dev skill.
 
 Use the optional `plain-english.json` beside this guide to add rules or disable rule IDs for your project.
 Use `--summary` to see which rules and files produce the most hits.

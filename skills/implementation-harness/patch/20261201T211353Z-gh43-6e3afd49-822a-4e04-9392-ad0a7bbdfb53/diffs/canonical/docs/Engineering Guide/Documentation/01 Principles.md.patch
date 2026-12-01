@@ -1,6 +1,6 @@
 --- a/canonical/docs/Engineering Guide/Documentation/01 Principles.md
 +++ b/canonical/docs/Engineering Guide/Documentation/01 Principles.md
-@@ -113,6 +113,48 @@
+@@ -113,6 +113,44 @@
  
  ---
  
@@ -14,11 +14,7 @@
 +
 +### Rewrite patterns
 +
-+Find the installed rule file for your provider in the Dev skill.
-+
-+- [Claude plain-english.json](../../../.claude/skills/dev/scripts/plain-english.json)
-+- [Codex plain-english.json](../../../.agents/skills/dev/scripts/plain-english.json)
-+- [Copilot plain-english.json](../../../.github/skills/dev/scripts/plain-english.json)
++Read the [installed rules](../../../{{provider:skills_root}}/dev/scripts/plain-english.json) in the Dev skill.
 +
 +Use the optional `plain-english.json` beside this guide to add rules or disable rule IDs for your project.
 +Use `--summary` to see which rules and files produce the most hits.
@@ -49,7 +45,7 @@
  ## Docs index
  
  `docs/README.md` is the navigation index for this repository's documentation.
-@@ -193,6 +235,7 @@
+@@ -193,6 +231,7 @@
  | Structure and flow | Architecture shows ownership, dependencies and important sequences, not just a file inventory          |
  | Readability        | Prefer diagrams for structure/flow and tables for contracts/inventories; prose connects them briefly   |
  | Manner             | First sentence of each section is an actionable fact; wording is technical, simple, certain, no filler |

@@ -1,9 +1,23 @@
 --- a/references/patch/05-patch-apply.md
 +++ b/references/patch/05-patch-apply.md
-@@ -87,6 +87,14 @@
+@@ -75,6 +75,12 @@
+ or overwrite it in the next provider's pass. A failed consumer check keeps the shared
+ output pending/partial for all affected providers. Resolve paths through the manifest.
+ 
++For the shared Principles guide, resolve `{{provider:skills_root}}` in its rule-file
++link with the primary installed provider from the manifest. Render the guide once.
++Use the same provider for the rendered base and incoming guide. Merge the incoming
++guide against the current project guide to keep local edits. Verify the link points
++to the installed `plain-english.json` before advancing the shared baseline.
++
+ Resolve rename pairs before writes. Compare both the current old and new paths;
+ write and verify the destination before removing the old path. Copies retain their
+ source. Confirm unrequested deletions and preserve repurposed files. Shared templates
+@@ -86,6 +92,14 @@
+ Provider instruction files (AGENTS.md, CLAUDE.md and `.github/copilot-instructions.md`)
  remain project-maintained: record scoped catalog edits for
  new/renamed/retired commands without regenerating the whole file.
- 
++
 +When the patch adds the Plain English lint to docs-writer, apply the
 +[agent table rule](../../canonical/root-instructions/INTERFACE.md#required-categories).
 +Refresh the installed Claude and Copilot docs-writer rows. Keep Codex's
@@ -11,7 +25,6 @@
 +leave absent root files or rows alone. With the updated package already installed,
 +use `node <package>/scripts/refresh-docs-writer-row.mjs --dir <project> --provider <provider>`.
 +Repeat `--provider` for each selected provider.
-+
+ 
  Freeze the bundle and pending local operation record before writes. For incoming
  patches, write/verify the reconciled canonical state first, then deploy its outputs.
- For current-source apply, use the verified result reconstructed from the frozen diff/add payload, not changing live templates.

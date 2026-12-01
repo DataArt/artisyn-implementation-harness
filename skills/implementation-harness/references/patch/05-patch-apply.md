@@ -75,6 +75,12 @@ Record `provider: "shared"` and `providers` on that result; never deploy a secon
 or overwrite it in the next provider's pass. A failed consumer check keeps the shared
 output pending/partial for all affected providers. Resolve paths through the manifest.
 
+For the shared Principles guide, resolve `{{provider:skills_root}}` in its rule-file
+link with the primary installed provider from the manifest. Render the guide once.
+Use the same provider for the rendered base and incoming guide. Merge the incoming
+guide against the current project guide to keep local edits. Verify the link points
+to the installed `plain-english.json` before advancing the shared baseline.
+
 Resolve rename pairs before writes. Compare both the current old and new paths;
 write and verify the destination before removing the old path. Copies retain their
 source. Confirm unrequested deletions and preserve repurposed files. Shared templates

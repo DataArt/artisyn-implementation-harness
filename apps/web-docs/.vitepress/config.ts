@@ -69,10 +69,10 @@ export default withMermaid(
         fs.copyFileSync(graphDb, path.join(siteConfig.outDir, 'docs-operational-graph.sqlite'));
 
       // Publish the exact installed rules without exposing the provider directories.
-      fs.copyFileSync(
-        path.resolve(siteConfig.srcDir, '..', installedRules[0]),
-        path.join(siteConfig.outDir, plainEnglishAsset)
-      );
+      const rulesFile = installedRules
+        .map((file) => path.resolve(siteConfig.srcDir, '..', file))
+        .find((file) => fs.existsSync(file));
+      if (rulesFile) fs.copyFileSync(rulesFile, path.join(siteConfig.outDir, plainEnglishAsset));
 
       const { index, textCap } = buildAgentIndex(
         siteConfig.outDir,

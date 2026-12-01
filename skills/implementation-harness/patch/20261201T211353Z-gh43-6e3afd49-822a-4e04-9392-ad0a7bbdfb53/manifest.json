@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53",
-  "created_at": "2026-12-01T21:20:48.008Z",
+  "created_at": "2026-12-01T21:34:31.571Z",
   "origin": "artisyn-harness",
   "operation": "prepare",
   "summary": "GH-43: Plain English guidance and configurable warning-only lint",
@@ -15,9 +15,9 @@
       "path": "canonical/docs/Engineering Guide/Documentation/01 Principles.md",
       "old_path": null,
       "before_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
-      "after_sha256": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
+      "after_sha256": "651f3772a1679e5e7884efc3132dfe115532b9855eb80f4f609c1b6fca903e98",
       "payload": "diffs/canonical/docs/Engineering Guide/Documentation/01 Principles.md.patch",
-      "payload_sha256": "ff2c8a9c3722b63c26627ef17f39dbd5062515f9c38211fbeeb761115564898e",
+      "payload_sha256": "2d72258d4d1483ca6c3fb0369ba9d7c575588d19e14ce1d775bcda656e17c2f3",
       "deployment": "mapped",
       "mapping": {
         "kind": "doc",
@@ -101,9 +101,20 @@
       "path": "references/patch/05-patch-apply.md",
       "old_path": null,
       "before_sha256": "cb34ae19e945a4673e5218f475971d7e86684ae80b3de5cfcc991dde5a7747c3",
-      "after_sha256": "c043ea3819a645e12fcfff2f109ac49cb08c00e7abf73fe007d394943bfb0627",
+      "after_sha256": "2ea865f591b25b1856b8c0a6a1a95b2bc0d35a758ed266fd3ce20a3b8581bb86",
       "payload": "diffs/references/patch/05-patch-apply.md.patch",
-      "payload_sha256": "c626da2dc17b0f9dd7831f3096da43fa7aec022cc72c47cc8e85468854fefdc7",
+      "payload_sha256": "6c52df80575eae346857e896d232621295078c1bd82504230123767c492c3635",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/01b-launch-install.md",
+      "old_path": null,
+      "before_sha256": "150a0654fdc09c1c461651b82dde433b8be995c232a115709cb5938bf3690c4b",
+      "after_sha256": "b33a87f6a7a08be0ffcf9969686ef8a0e20aaa91d5e8860d5c2f18def821a1e2",
+      "payload": "diffs/references/launch/01b-launch-install.md.patch",
+      "payload_sha256": "ada53b8da1dbcd3b1c8886dc2c0c63074f581de9511b1f7ab7efb5a9ecbe1513",
       "deployment": "canonical-only",
       "mapping": null
     },

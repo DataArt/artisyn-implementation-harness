@@ -46,7 +46,7 @@ GH-43 adds Plain English guidance and a warning-only Markdown checker. The check
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 20m 25s · Wait: 1h 13m 6s · Unclassified: 7m 42s
+Observed work: 20m 25s · Wait: 1h 13m 6s · Unclassified: 20m 45s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
 | ---------- | ------------------------ | ------------------------ | ----------- | ------- | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
@@ -58,7 +58,7 @@ Observed work: 20m 25s · Wait: 1h 13m 6s · Unclassified: 7m 42s
 | document   | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | completion | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 
-Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 0 · debt 3 · tests written 13 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 0 · debt 3 · tests written 16 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -67,7 +67,7 @@ Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 20m 25s · Wait: 1h 13m 6s · Unclassified: 7m 42s
+Observed work: 20m 25s · Wait: 1h 13m 6s · Unclassified: 20m 45s
 
 | Step                                         | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags     |
 | -------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | --------- |
@@ -143,7 +143,7 @@ The developer approved `4.3.0` for this change. Nx's dry run resolved a minor bu
 
 ### Claude review follow-up
 
-The checker reads the harness JSON and an optional project override. It can summarize hits by rule and file. It ignores quoted phrase examples and exits successfully with one warning when inputs cannot load. The tests now live under `unit/documentation`. The guide links to the installed rule files in a checkout. The Web Docs build serves the same rules as a static JSON asset.
+The checker reads the harness JSON and an optional project override. It can summarize hits by rule and file. It ignores quoted phrase examples and exits successfully with one warning when inputs cannot load. The tests now live under `unit/documentation`. The guide links to one installed rules file. Launch and patch apply render the primary provider's skill root. The Web Docs build serves the same rules as a static JSON asset.
 
 The portable patch is now `6e3afd49-822a-4e04-9392-ad0a7bbdfb53`. It replaces the three unreleased drafts. Updates use exact `v4.2.0` before and after hashes. The checker, harness JSON and row helper are adds because the tag has no prior files at those paths. The canonical guide update also maps to the installed guide. The local apply verified that all nine outputs match and left the project override untouched. Fresh and customized Claude and Codex fixtures passed. The root catalog helper preserves Codex's Workspace write description and changes only the docs-writer row for Claude and Copilot.
 
@@ -163,9 +163,9 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 ## Test Results
 
-| Project                                            | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                                                             |
-| -------------------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------------------------------------------------------------------------------------------------------------------- |
-| GH-43 documentation lint and root catalog fixtures | —     | ✅    | —         | —    | 13      | 13     | 0      | 0       | Vitest `unit/documentation`; live v4.2.0 bundle reconstruction and four disposable fixture applications also passed. |
+| Project                                            | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                                                                  |
+| -------------------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| GH-43 documentation lint and root catalog fixtures | —     | ✅    | —         | —    | 16      | 16     | 0      | 0       | Vitest `unit/documentation`; the suite applies the v4.2.0 guide update to customized Claude, Codex, and Copilot fixtures. |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped

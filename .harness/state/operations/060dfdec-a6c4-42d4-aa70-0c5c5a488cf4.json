@@ -13,9 +13,9 @@
       "provider": "shared",
       "result": "verified-no-op",
       "canonical_pre_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
-      "canonical_post_sha256": "a4b77e8c8397dc8004b6f2c718fe9d720fb9469e0a087eafb17fbb4db1c8e6c7",
-      "permanent_pre_sha256": "0be751eb2be66d8f551fcfc308a661abe244c369563b851ceef74e09131be56a",
-      "permanent_post_sha256": "0be751eb2be66d8f551fcfc308a661abe244c369563b851ceef74e09131be56a",
+      "canonical_post_sha256": "651f3772a1679e5e7884efc3132dfe115532b9855eb80f4f609c1b6fca903e98",
+      "permanent_pre_sha256": "928ed15b6048d0d4ab29709963702263e0424f5f9d3aa7a0e6f2cb0395dfcb34",
+      "permanent_post_sha256": "928ed15b6048d0d4ab29709963702263e0424f5f9d3aa7a0e6f2cb0395dfcb34",
       "providers": ["claude", "codex"]
     },
     {
@@ -99,5 +99,5 @@
       "permanent_post_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c"
     }
   ],
-  "verification": "Local apply verified content no-op. Fresh and customized v4.2.0 fixtures passed for both installed providers. Project override preserved."
+  "verification": "Local apply verified content no-op. The shared guide resolves one installed Codex path. Automated v4.2.0 customized guide merge cases passed for Claude, Codex and Copilot. The project override was preserved."
 }
