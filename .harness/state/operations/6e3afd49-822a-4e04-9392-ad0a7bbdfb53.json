@@ -69,6 +69,13 @@
       "result": "prepared",
       "canonical_pre_sha256": null,
       "canonical_post_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "c431bb84562f46018df65af737167b94f1dfeb5d2d4ceff069e08d6894927aca",
+      "canonical_post_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e"
     }
   ],
   "verification": "Reconstructed all entries from v4.2.0. Three genuinely new files have add payloads."

@@ -5,7 +5,7 @@ title: Web Docs Container
 description: Design intent for the Web Docs container — the VitePress static documentation site, served under the /docs/ subpath, which also publishes an agent index
 tags: [web-docs, vitepress, agent-index, hld]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:37Z }
-updated: { by: process:dev-document, at: 2026-11-22T17:00:00Z }
+updated: { by: process:dev-document, at: 2026-12-01T21:57:51Z }
 ---
 
 # Web Docs Container
@@ -16,20 +16,22 @@ VitePress static documentation site at `apps/web-docs`, served under GitHub Page
 
 ```mermaid
 flowchart LR
-    subgraph SOURCE ["  Source (apps/web-docs/)  "]
+    subgraph SOURCE ["  Build inputs  "]
         CONFIG["⚙️ VitePress config\n.vitepress/config.ts"]:::config
         CONTENT["📝 Markdown content\ndocs/ (srcDir)"]:::content
+        RULES["Plain English rules JSON\nDev skill"]:::content
         THEME["🎨 Theme & components\n.vitepress/theme/"]:::theme
     end
 
     BUILD["🔨 Vite build\nyarn nx run web-docs:build"]:::build
 
-    DIST["📦 Static output\n.vitepress/dist/\nincl. agent-index.json"]:::dist
+    DIST["📦 Static output\n.vitepress/dist/\nagent-index.json · plain-english.json"]:::dist
 
     DIST_PORTAL["📥 input to Web Portal\n(apps/web-portal/dist/docs/)"]:::portal
 
     CONFIG --> BUILD
     CONTENT --> BUILD
+    RULES --> BUILD
     THEME --> BUILD
     BUILD --> DIST --> DIST_PORTAL
 
@@ -70,6 +72,7 @@ A section `index.md` is navigation; the section's prose lives in its `00 Overvie
 ## Boundary contracts
 
 - Input: Markdown content under `docs/` (`srcDir`), VitePress config (`.vitepress/config.ts`), theme components (`.vitepress/theme/`), and `docs/.og/cli.mjs build` — runs before `vitepress build` to keep the operational graph database current
+- The build takes the Dev skill's Plain English rules JSON as a static input. Web Portal includes it in the deploy artifact. GitHub Pages serves it at `/<repo>/docs/plain-english.json`. Documentation Principles links to that URL.
 - Output: static HTML/CSS/JS in `apps/web-docs/.vitepress/dist/` — copied into `apps/web-portal/dist/docs/` by Web Portal's composition step, which is what `actions/upload-pages-artifact` and `actions/deploy-pages` actually publish. `docs-operational-graph.sqlite` is copied into `dist/` by `config.ts`'s `buildEnd` hook as an additional static output
 - Output: the agent index `agent-index.json`, written into `dist/` by the same `buildEnd` hook, one entry per built page, at most 5 MB; `web-docs:build` fails when it is empty, has an entry without a title or text, or is too large. Web Explorer's WebMCP tools fetch it from `/<repo>/docs/agent-index.json`; the entry shape is the contract both containers share, asserted by Web Portal. Detail: [Web Docs LLD](<../../../System Architecture (LLD)/Web Docs/00. Overview.md>)
 - Runtime dependencies: `cytoscape` and `sql.js` render and live-query the operational graph on the Graph Explorer page; the WASM database fetch path is base-aware, resolved via `import.meta.env.BASE_URL`, so it resolves correctly under the `/<repo>/docs/` prefix

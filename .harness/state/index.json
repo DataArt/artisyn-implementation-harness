@@ -211,10 +211,9 @@
       "snapshot": "bundle:63cc5487-12a1-4dc8-9841-6752e0372404"
     },
     "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md": {
-      "recorded_sha256": "c431bb84562f46018df65af737167b94f1dfeb5d2d4ceff069e08d6894927aca",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
+      "snapshot": "state/objects/d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
+      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/manifest.json": {
       "recorded_sha256": "6ec1922a44da37c3b4a2394776641faff0e40986f0a5927bd151c4c675f3d659",
@@ -2313,12 +2312,13 @@
     },
     "docs/Engineering Guide/Lifecycles/05 Documents Flow.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
-      "canonical_sha256": "c431bb84562f46018df65af737167b94f1dfeb5d2d4ceff069e08d6894927aca",
-      "deployed_sha256": "e28610f00e9fe28d431dcd737216d07bf035fba934dc0e30d8c9c5aa2c148c0a",
-      "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0); retained: kept local table layout and the rendered Project-track row; App README row taken from canonical",
+      "canonical_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
+      "deployed_sha256": "a9616a9fed142824e7efffb71323503ff80f09c9c14ccfb0b754440370840cc1",
+      "rendered_base": "e9c154fbcec5ae69fc042905e2f758561c9d1e9dea19d33095b57c778c55ed67",
+      "note": "Applied Documents Flow update from GH-43 bundle 6e3afd49-822a-4e04-9392-ad0a7bbdfb53.",
       "provider": "shared",
-      "retained_customization": "kept local table layout and the rendered Project-track row; App README row taken from canonical"
+      "retained_customization": "kept local table layout and the rendered Project-track row; App README row taken from canonical",
+      "providers": ["claude", "codex"]
     },
     ".claude/skills/design/patterns/phase-sign-off.md": {
       "canonical_source": "canonical/skills/design/patterns/phase-sign-off.md",
