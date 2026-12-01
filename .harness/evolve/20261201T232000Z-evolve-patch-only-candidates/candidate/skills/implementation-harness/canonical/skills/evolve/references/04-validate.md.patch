@@ -1,0 +1,29 @@
+diff --git a/skills/implementation-harness/canonical/skills/evolve/references/04-validate.md b/skills/implementation-harness/canonical/skills/evolve/references/04-validate.md
+index 007d8d5..ee31d7c 100644
+--- a/skills/implementation-harness/canonical/skills/evolve/references/04-validate.md
++++ b/skills/implementation-harness/canonical/skills/evolve/references/04-validate.md
+@@ -9,11 +9,13 @@ the candidate eligible for Adopt; it does not publish or automatically invoke Ad
+ 
+ ## Procedure
+ 
+-Read the candidate report, proposed content, relevant callers and
+-[the validation interface](../interfaces/validation.md). Check that the candidate
+-still matches the active baseline. Review changed references and discovery metadata.
++Read the candidate report, its patches, relevant callers and
++[the validation interface](../interfaces/validation.md). Check that the baseline
++hashes still match and `git apply --check` passes. Review changed references and discovery metadata.
+ 
+-Exercise the candidate in an isolated location or an explicitly scoped session.
++Exercise the candidate in a scratch Git worktree: apply prerequisite patches in
++order, then this candidate's, each as one stream. Read, lint and test the result there, and remove the
++worktree afterwards.
+ Check a representative intended task, an unrelated task that should not trigger it,
+ and an existing caller or behavior at risk. For agents check role/tool boundaries;
+ for docs check guidance against evidence; for scripts run meaningful checks.
+@@ -23,5 +25,5 @@ successful delegation. Elapsed time and worker self-reports are not validation.
+ 
+ Use pass, fail or blocked. Failed cases return to Draft; unavailable required
+ capabilities stay blocked with the next action. Retest affected cases after edits;
+-evidence applies to the candidate content hashes, not merely its name. Complete
++evidence applies to the patch hashes, not merely the candidate name. Complete
+ Validate only when the scoped acceptance criteria pass.

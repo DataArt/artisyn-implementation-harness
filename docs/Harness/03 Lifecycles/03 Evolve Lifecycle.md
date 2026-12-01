@@ -110,7 +110,7 @@ recorded defer/archive decisions, without automatically validating or publishing
 Check candidate structure, discovery metadata, references and instruction conflicts.
 Exercise intended behavior, inappropriate triggers and affected existing callers,
 using checks appropriate to the artifact type. Record inputs, expected and actual
-outcomes, methods and limitations against the exact candidate content.
+outcomes, methods and limitations against the exact patch hashes.
 
 The verdict is pass, fail (needs revision), or blocked. Revisions return to the
 internal drafting activity and invalidate affected checks. A blocked result records
@@ -131,8 +131,11 @@ Failed integration is recorded as incomplete, with recovery details.
 
 Observations live in the configured provider's reflections directory. Candidates
 live under its evolve/{id}/ directory: Report.md, candidate/ and Validation.md.
-Report.md owns state, provenance, path mappings, content hashes, acceptance and next
-action. Validation is based on demonstrated behavior, never a week-long waiting rule.
+The candidate/ folder holds one patch per affected file, at its path plus `.patch`.
+These patches are the only stored copy of the change. Validate and Adopt apply them as one stream,
+and `git apply -R` rolls them back. Report.md owns state, provenance and path
+mappings. It also holds baseline and patch hashes, prerequisites, acceptance and the
+next action. Validation is based on demonstrated behavior, never a week-long waiting rule.
 
 Adopt activates skills in name/SKILL.md layout, updates relevant callers and the
 provider-selected root instruction file, and verifies installed content. Legacy
