@@ -40,22 +40,30 @@
     },
     {
       "id": "plan",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "0760dcd7-815e-40e4-8319-791801127fc9",
           "started_at": "2026-12-01T20:02:08.038Z",
-          "ended_at": null,
+          "ended_at": "2026-12-01T20:23:45.488Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "implement",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+          "started_at": "2026-12-01T20:26:36.463Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -77,7 +85,123 @@
       "flags": []
     }
   ],
-  "steps": [],
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Lint rules and explicit paths tests",
+      "order": 1,
+      "plan_ref": "1-plan.md#step-1",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "761e40cf-80e3-4272-8aeb-5f7b6dde11d5",
+          "started_at": "2026-12-01T20:26:36.623Z",
+          "ended_at": "2026-12-01T20:28:35.874Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-02",
+      "title": "Plain English principles",
+      "order": 2,
+      "plan_ref": "1-plan.md#step-2",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "7e37dd33-7570-48dd-95b3-b246982e80f5",
+          "started_at": "2026-12-01T20:28:35.994Z",
+          "ended_at": "2026-12-01T20:29:42.068Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-03",
+      "title": "Markdown lint checker",
+      "order": 3,
+      "plan_ref": "1-plan.md#step-3",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "95a28306-443b-4808-9059-37ed77c2ad56",
+          "started_at": "2026-12-01T20:29:42.241Z",
+          "ended_at": "2026-12-01T20:31:30.203Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        },
+        {
+          "id": "9ae8b4b0-9a24-454a-b4a8-cfa088c1682a",
+          "started_at": "2026-12-01T20:42:20.389Z",
+          "ended_at": "2026-12-01T20:45:14.522Z",
+          "trigger": "review_feedback",
+          "outcome": "completed"
+        }
+      ],
+      "flags": ["rework"]
+    },
+    {
+      "id": "step-04",
+      "title": "Docs-writer acceptance",
+      "order": 4,
+      "plan_ref": "1-plan.md#step-4",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "326cbb44-dde0-4b7c-8d39-b8a037459780",
+          "started_at": "2026-12-01T20:31:30.355Z",
+          "ended_at": "2026-12-01T20:32:03.253Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-05",
+      "title": "Repository pre-commit wiring",
+      "order": 5,
+      "plan_ref": "1-plan.md#step-5",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "3fb2bca5-426c-4cc8-bf08-88042334b9d3",
+          "started_at": "2026-12-01T20:32:03.471Z",
+          "ended_at": "2026-12-01T20:33:08.089Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-06",
+      "title": "Prepare and apply portable patch",
+      "order": 6,
+      "plan_ref": "1-plan.md#step-6",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "6a406302-114d-426c-b54b-78c341280323",
+          "started_at": "2026-12-01T20:33:08.268Z",
+          "ended_at": "2026-12-01T20:36:04.633Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
   "intervals": [
     {
       "id": "5849c87c-9435-44e7-bab9-4889c93a60de",
@@ -259,8 +383,186 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-12-01T20:20:45.994Z",
+      "ended_at": "2026-12-01T20:23:45.446Z",
+      "last_observed_at": "2026-12-01T20:23:45.446Z"
+    },
+    {
+      "id": "407ec7ef-9fbc-4d49-b223-d350648d38cf",
+      "stage_id": "plan",
+      "stage_attempt_id": "0760dcd7-815e-40e4-8319-791801127fc9",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-01T20:23:45.446Z",
+      "ended_at": "2026-12-01T20:23:45.488Z",
+      "last_observed_at": "2026-12-01T20:23:45.488Z"
+    },
+    {
+      "id": "a93e78e5-668d-48ea-be20-d1284844c93a",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:26:36.463Z",
+      "ended_at": "2026-12-01T20:26:36.623Z",
+      "last_observed_at": "2026-12-01T20:26:36.623Z"
+    },
+    {
+      "id": "a7b971a6-8f3c-48d0-8a72-b2e285fb7c4b",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "761e40cf-80e3-4272-8aeb-5f7b6dde11d5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:26:36.623Z",
+      "ended_at": "2026-12-01T20:28:35.874Z",
+      "last_observed_at": "2026-12-01T20:28:35.874Z"
+    },
+    {
+      "id": "4d3ca008-ac0a-4d01-b0c7-801f351a5608",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "7e37dd33-7570-48dd-95b3-b246982e80f5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:28:35.994Z",
+      "ended_at": "2026-12-01T20:29:42.068Z",
+      "last_observed_at": "2026-12-01T20:29:42.068Z"
+    },
+    {
+      "id": "94e094bf-17b8-4399-9bbb-5eca28c602d2",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "95a28306-443b-4808-9059-37ed77c2ad56"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:29:42.241Z",
+      "ended_at": "2026-12-01T20:31:30.203Z",
+      "last_observed_at": "2026-12-01T20:31:30.203Z"
+    },
+    {
+      "id": "de33867f-d356-49a8-abe5-6d45c227483a",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "326cbb44-dde0-4b7c-8d39-b8a037459780"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:31:30.355Z",
+      "ended_at": "2026-12-01T20:32:03.253Z",
+      "last_observed_at": "2026-12-01T20:32:03.253Z"
+    },
+    {
+      "id": "462c2e0c-6d0a-412c-9e08-8f0bb277d516",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "3fb2bca5-426c-4cc8-bf08-88042334b9d3"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:32:03.471Z",
+      "ended_at": "2026-12-01T20:33:08.089Z",
+      "last_observed_at": "2026-12-01T20:33:08.089Z"
+    },
+    {
+      "id": "fe7148b2-9cd4-43cb-a49b-234467cc3d0d",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "6a406302-114d-426c-b54b-78c341280323"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:33:08.268Z",
+      "ended_at": "2026-12-01T20:36:04.633Z",
+      "last_observed_at": "2026-12-01T20:36:04.633Z"
+    },
+    {
+      "id": "200a728a-8670-44bd-82a5-19c9514facea",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting implement sign-off",
+      "started_at": "2026-12-01T20:36:04.951Z",
+      "ended_at": "2026-12-01T20:42:20.340Z",
+      "last_observed_at": "2026-12-01T20:42:20.340Z"
+    },
+    {
+      "id": "dd6df056-9f34-487f-9570-dc46d8c90925",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:42:20.340Z",
+      "ended_at": "2026-12-01T20:42:20.389Z",
+      "last_observed_at": "2026-12-01T20:42:20.389Z"
+    },
+    {
+      "id": "27bc093c-317c-4b9c-9175-402693056f0b",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "9ae8b4b0-9a24-454a-b4a8-cfa088c1682a"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:42:20.389Z",
+      "ended_at": "2026-12-01T20:45:14.522Z",
+      "last_observed_at": "2026-12-01T20:45:14.522Z"
+    },
+    {
+      "id": "de5e891f-8e4e-40e3-a367-08c6898b7aff",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting implement sign-off",
+      "started_at": "2026-12-01T20:45:14.776Z",
+      "ended_at": "2026-12-01T20:48:47.322Z",
+      "last_observed_at": "2026-12-01T20:48:47.322Z"
+    },
+    {
+      "id": "490a1f7f-5983-43ff-911b-50b38aefe95d",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T20:48:47.322Z",
+      "ended_at": "2026-12-01T20:49:56.835Z",
+      "last_observed_at": "2026-12-01T20:49:56.835Z"
+    },
+    {
+      "id": "f0b7598d-b550-49fb-b4ee-f8ca18900fbe",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting implementation commits before stamping 4.3.0",
+      "started_at": "2026-12-01T20:49:56.835Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-01T20:20:45.994Z"
+      "last_observed_at": "2026-12-01T20:49:56.835Z"
     }
   ],
   "checks": [
@@ -308,30 +610,171 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "step-01-red",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "761e40cf-80e3-4272-8aeb-5f7b6dde11d5"
+      },
+      "name": "New lint tests fail before implementation",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T20:28:35.822Z",
+      "ended_at": "2026-12-01T20:28:35.822Z",
+      "result": "passed",
+      "evidence_ref": "Focused Vitest suite: 5 cases failed for the expected missing checker. Nx sandbox worker did not run the suite.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-02-guidance",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "7e37dd33-7570-48dd-95b3-b246982e80f5"
+      },
+      "name": "Matching Plain English guidance",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T20:29:42.003Z",
+      "ended_at": "2026-12-01T20:29:42.003Z",
+      "result": "passed",
+      "evidence_ref": "Both Plain English sections and checklist rows match byte for byte. Existing docs gate clean.",
+      "source": "worker",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-03-green",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "95a28306-443b-4808-9059-37ed77c2ad56"
+      },
+      "name": "Plain English lint behavior",
+      "kind": "test",
+      "started_at": "2026-12-01T20:31:30.142Z",
+      "ended_at": "2026-12-01T20:31:30.142Z",
+      "result": "passed",
+      "evidence_ref": "Seven focused Vitest cases passed, including fence-aware comments and quoted table regressions. Nx unit target passed.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-04-render",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "326cbb44-dde0-4b7c-8d39-b8a037459780"
+      },
+      "name": "Installed writer renders and runs checker",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T20:32:03.192Z",
+      "ended_at": "2026-12-01T20:32:03.192Z",
+      "result": "passed",
+      "evidence_ref": "Claude, Codex and Copilot commands rendered with installed paths and reported a warning without modifying the scratch document.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-05-hook",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "3fb2bca5-426c-4cc8-bf08-88042334b9d3"
+      },
+      "name": "Pre-commit warns on staged Markdown only",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T20:33:08.031Z",
+      "ended_at": "2026-12-01T20:33:08.031Z",
+      "result": "passed",
+      "evidence_ref": "Real hook in a disposable Git repository surfaced staged warning after Prettier, exited zero, and restored the unstaged edit.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-06-patch",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "6a406302-114d-426c-b54b-78c341280323"
+      },
+      "name": "Patch applied and verified",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T20:36:04.567Z",
+      "ended_at": "2026-12-01T20:36:04.567Z",
+      "result": "passed",
+      "evidence_ref": "Four canonical entries reconstructed from frozen payloads. Scratch install and actual Claude/Codex installs report expected warning. Receipt 325c589c-a5f8-4dd1-bf9f-a1f8deccbc3c records applied. Package allowlist and docs gate passed.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-03-refactor",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "9ae8b4b0-9a24-454a-b4a8-cfa088c1682a"
+      },
+      "name": "Refactor preserves checker diagnostics",
+      "kind": "test",
+      "started_at": "2026-12-01T20:45:14.476Z",
+      "ended_at": "2026-12-01T20:45:14.476Z",
+      "result": "passed",
+      "evidence_ref": "Seven focused tests passed. Before/after diagnostics are byte-identical across 334 Markdown files. Architect review passed. Follow-up patch verified on both installed copies.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "implement-signoff-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "27b78d0c-c469-4171-8de0-418d46cadfa9",
+      "step": null,
+      "name": "Implement sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T20:48:47.373Z",
+      "ended_at": "2026-12-01T20:48:47.373Z",
+      "result": "passed",
+      "evidence_ref": "yes! looks good! this change diserves its own version... lets bump the patch version",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-01T20:20:45.994Z",
+    "as_of": "2026-12-01T20:49:56.835Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 414.23900000000003,
-    "observed_wait_seconds": 1949.3759999999997,
+    "observed_work_seconds": 1225.3039999999999,
+    "observed_wait_seconds": 2716.7629999999995,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 4.006000000000313,
-    "rework_seconds": 0,
+    "unclassified_seconds": 176.3950000000009,
+    "rework_seconds": 174.133,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1418.533,
+    "approval_wait_seconds": 2006.468,
     "failed_checks": 0,
-    "first_pass_verification_rate": null,
+    "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
     "tokens": null,
     "token_coverage": "unavailable"
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-01T20:20:45.802Z",
+    "as_of": "2026-12-01T20:49:56.681Z",
     "source": "2-report.md",
     "source_sha256": "30c0ba6dcd06b9f1c28bc8ce2cedb1652a97bc8bb825610575f919a812445602",
     "findings": {
@@ -403,7 +846,7 @@
       "scopes": 0
     },
     "test_runs": {
-      "recorded": 0,
+      "recorded": 2,
       "failed": 0,
       "errors": 0,
       "interrupted": 0
