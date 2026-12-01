@@ -129,7 +129,19 @@ describe('provider planner/materializer/finalizer pipeline', () => {
       assert(!web.includes('packages/processor'));
       checks++;
       const toml = fs.readFileSync(path.join(root, '.codex/agents/architect.toml'), 'utf8');
-      assert(toml.includes('Project \\"quoted\\"\\nSecond line'));
+      assert(toml.includes('developer_instructions" = """\n'));
+      assert(toml.includes('Project "quoted"\nSecond line'));
+      const parsed = spawnSync(
+        'python3',
+        [
+          '-c',
+          'import json,sys,tomllib\nprint(json.dumps(tomllib.load(open(sys.argv[1], "rb"))["developer_instructions"]))',
+          path.join(root, '.codex/agents/architect.toml'),
+        ],
+        { encoding: 'utf8' }
+      );
+      assert.equal(parsed.status, 0, parsed.stderr);
+      assert(JSON.parse(parsed.stdout).includes('Project "quoted"\nSecond line'));
       assert(!toml.includes('sonnet'));
       for (const role of ['architect', 'product-architect']) {
         const content = fs.readFileSync(path.join(root, '.claude/agents', role + '.md'), 'utf8');

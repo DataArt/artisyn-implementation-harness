@@ -34,7 +34,28 @@ export function agentFields(text) {
 const LINE_SEPARATOR = String.fromCharCode(0x2028);
 const PARAGRAPH_SEPARATOR = String.fromCharCode(0x2029);
 
+// A string with line breaks renders as a TOML multi-line basic string, one source
+// line per prompt line, so a one-line prompt edit is a one-line diff. TOML drops the
+// newline right after the opening quotes. Escape backslashes, control characters
+// other than tab and line feed, the line separators above, and any quote that could
+// close the string early.
+function tomlMultiline(v) {
+  const body = [...v]
+    .map((c, i, chars) => {
+      if (c === '\\') return '\\\\';
+      if (c === '"' && (chars[i + 1] === '"' || i === chars.length - 1)) return '\\"';
+      if (c === '\n' || c === '\t') return c;
+      const code = c.charCodeAt(0);
+      if (code < 0x20 || code === 0x7f || c === LINE_SEPARATOR || c === PARAGRAPH_SEPARATOR)
+        return `\\u${code.toString(16).padStart(4, '0')}`;
+      return c;
+    })
+    .join('');
+  return `"""\n${body}"""`;
+}
+
 function tomlValue(v) {
+  if (typeof v === 'string' && v.includes('\n')) return tomlMultiline(v);
   if (typeof v === 'string') {
     return JSON.stringify(v)
       .split(LINE_SEPARATOR)
