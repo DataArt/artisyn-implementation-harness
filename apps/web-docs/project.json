@@ -6,7 +6,13 @@
   "sourceRoot": "apps/web-docs",
   "implicitDependencies": ["docs"],
   "namedInputs": {
-    "default": ["{projectRoot}/**", "sharedGlobals"]
+    "default": [
+      "{projectRoot}/**",
+      "sharedGlobals",
+      "{workspaceRoot}/.agents/skills/dev/scripts/plain-english.json",
+      "{workspaceRoot}/.claude/skills/dev/scripts/plain-english.json",
+      "{workspaceRoot}/skills/implementation-harness/canonical/skills/dev/scripts/plain-english.json"
+    ]
   },
   "targets": {
     "typecheck": {

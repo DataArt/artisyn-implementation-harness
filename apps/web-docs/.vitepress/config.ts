@@ -12,9 +12,10 @@ import { AGENT_INDEX_MAX_BYTES, buildAgentIndex } from './utils/agent-index';
 // Web Explorer (served at the project-site root) into one deploy artifact.
 const base = '/artisyn-implementation-harness/docs/';
 const plainEnglishAsset = 'plain-english.json';
-const installedRules = ['.claude/skills/dev/scripts', '.agents/skills/dev/scripts'].map(
+const installedRules = ['.agents/skills/dev/scripts', '.claude/skills/dev/scripts'].map(
   (directory) => `${directory}/${plainEnglishAsset}`
 );
+const canonicalRules = `skills/implementation-harness/canonical/skills/dev/scripts/${plainEnglishAsset}`;
 
 export default withMermaid(
   defineConfig({
@@ -69,10 +70,11 @@ export default withMermaid(
         fs.copyFileSync(graphDb, path.join(siteConfig.outDir, 'docs-operational-graph.sqlite'));
 
       // Publish the exact installed rules without exposing the provider directories.
-      const rulesFile = installedRules
+      const rulesFile = [...installedRules, canonicalRules]
         .map((file) => path.resolve(siteConfig.srcDir, '..', file))
         .find((file) => fs.existsSync(file));
-      if (rulesFile) fs.copyFileSync(rulesFile, path.join(siteConfig.outDir, plainEnglishAsset));
+      if (!rulesFile) throw new Error('Cannot publish the Plain English rule JSON.');
+      fs.copyFileSync(rulesFile, path.join(siteConfig.outDir, plainEnglishAsset));
 
       const { index, textCap } = buildAgentIndex(
         siteConfig.outDir,
