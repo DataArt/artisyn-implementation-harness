@@ -1,0 +1,235 @@
+--- a/canonical/skills/dev/scripts/check-plain-english.mjs
++++ b/canonical/skills/dev/scripts/check-plain-english.mjs
+@@ -85,9 +85,12 @@
+   return new RegExp(`(?<![\\p{L}\\p{N}])${source}(?![\\p{L}\\p{N}])`, 'giu');
+ }
+ 
+-function withoutInlineSyntax(line) {
+-  return line
+-    .replace(/(`+)(.*?)\1(?!`)/g, ' ')
++function stripInlineCode(line) {
++  return line.replace(/(`+)(.*?)\1(?!`)/g, ' ');
++}
++
++function inlineProse(line) {
++  return stripInlineCode(line)
+     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+     .replace(/!?\[([^\]]*)\]\[[^\]]*\]/g, '$1')
+     .replace(/<https?:\/\/[^>]+>|https?:\/\/[^\s<>]+/g, ' ')
+@@ -96,71 +99,81 @@
+     .trim();
+ }
+ 
++function firstContentLine(lines) {
++  if (lines[0]?.trim() !== '---') return 0;
++  return lines.findIndex((line, index) => index > 0 && /^(?:---|\.\.\.)\s*$/.test(line)) + 1;
++}
++
+ function unquote(line) {
+   return line.replace(/^(?: {0,3}> ?)+/, '');
+ }
+ 
++function startsTable(line, nextLine) {
++  return (
++    line.includes('|') &&
++    nextLine.includes('|') &&
++    cells(nextLine).every((cell) => /^:?-+:?$/.test(cell))
++  );
++}
++
++function closesFence(opening, marker) {
++  if (!marker) return false;
++  const [, delimiter, tail] = marker;
++  return delimiter[0] === opening[0] && delimiter.length >= opening.length && !tail.trim();
++}
++
++function stripComments(line, open) {
++  if (open) {
++    const end = line.indexOf('-->');
++    if (end < 0) return { text: '', open: true };
++    line = line.slice(end + 3);
++  }
++  open = false;
++  const text = stripInlineCode(line).replace(/<!--[\s\S]*?(?:-->|$)/g, (comment) => {
++    open = !comment.endsWith('-->');
++    return ' ';
++  });
++  return { text, open };
++}
++
++function isBlockSeparator(line) {
++  return !line.trim() || /^\s*(?:[-*_]\s*){3,}$/.test(line) || /^\s*\[[^\]]+\]:\s/.test(line);
++}
++
+ function* proseBlocks(markdown) {
+   const lines = markdown.replace(/^\uFEFF/, '').split(/\r?\n/);
+-  let start = 0;
+-  if (lines[0]?.trim() === '---') {
+-    const end = lines.findIndex((line, index) => index > 0 && /^(?:---|\.\.\.)\s*$/.test(line));
+-    if (end > 0) start = end + 1;
+-  }
++  const indentation = /^(?: {4}|\t)/;
++  const headingMarker = /^ {0,3}#{1,6}\s+/;
+   let block = [];
+   let fence;
++  let inComment = false;
+   let inTable = false;
+   let indentedCode = false;
+-  let inComment = false;
+-  for (let index = start; index < lines.length; index += 1) {
++
++  for (let index = firstContentLine(lines); index < lines.length; index += 1) {
+     const unquoted = unquote(lines[index]);
+     let line = unquoted.replace(/^ {0,3}(?:[-+*]|\d+[.)])\s+/, '');
+     const newItem = unquoted !== line;
+     const marker = !inComment && line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+     if (fence) {
+-      if (
+-        marker &&
+-        marker[1][0] === fence[0] &&
+-        marker[1].length >= fence.length &&
+-        !marker[2].trim()
+-      )
+-        fence = undefined;
++      if (closesFence(fence, marker)) fence = undefined;
+       continue;
+     }
+     if (marker) fence = marker[1];
+-
+-    if (!marker && (inComment || !/^(?: {4}|\t)/.test(line))) {
+-      if (inComment) {
+-        const end = line.indexOf('-->');
+-        line = end < 0 ? '' : line.slice(end + 3);
+-        inComment = end < 0;
+-      }
+-      line = line.replace(/(`+)(.*?)\1(?!`)/g, ' ').replace(/<!--[\s\S]*?(?:-->|$)/g, (comment) => {
+-        inComment = !comment.endsWith('-->');
+-        return ' ';
+-      });
+-    }
+-    const row = line.includes('|');
+-    const next = unquote(lines[index + 1] ?? '');
+-    const tableStart =
+-      row && next.includes('|') && cells(next).every((cell) => /^:?-+:?$/.test(cell));
+-    inTable = tableStart || (inTable && row);
+-    const indented = /^(?: {4}|\t)/.test(line) && !!line.trim();
+-    indentedCode = indented && (indentedCode || !block.length);
+-    const heading = /^ {0,3}#{1,6}\s/.test(line);
+-    const skip =
+-      marker ||
+-      inTable ||
+-      indentedCode ||
+-      !line.trim() ||
+-      /^\s*(?:[-*_]\s*){3,}$/.test(line) ||
+-      /^\s*\[[^\]]+\]:\s/.test(line);
++    else if (inComment || !indentation.test(line)) {
++      ({ text: line, open: inComment } = stripComments(line, inComment));
++    }
++
++    inTable = startsTable(line, unquote(lines[index + 1] ?? '')) || (inTable && line.includes('|'));
++    indentedCode = indentation.test(line) && !!line.trim() && (indentedCode || !block.length);
++    const heading = headingMarker.test(line);
++    const skip = marker || inTable || indentedCode || isBlockSeparator(line);
+     if ((skip || newItem || heading) && block.length) {
+       yield block;
+       block = [];
+     }
+     if (skip) continue;
+-    const text = withoutInlineSyntax(line.replace(/^ {0,3}#{1,6}\s+/, ''));
++    const text = inlineProse(line.replace(headingMarker, ''));
+     if (!text) continue;
+     const entry = { text, line: index + 1 };
+     if (heading) yield [entry];
+@@ -169,8 +182,7 @@
+   if (block.length) yield block;
+ }
+ 
+-function checkFile(markdown, phrases, allowed) {
+-  const findings = [];
++function* proseSentences(markdown) {
+   for (const block of proseBlocks(markdown)) {
+     const starts = [];
+     let offset = 0;
+@@ -178,35 +190,41 @@
+       starts.push(offset);
+       offset += entry.text.length + 1;
+     }
+-    for (const { segment, index } of sentences.segment(
+-      block.map((entry) => entry.text).join(' ')
+-    )) {
++    const paragraph = block.map((entry) => entry.text).join(' ');
++    for (const { segment, index } of sentences.segment(paragraph)) {
+       const firstText = index + segment.length - segment.trimStart().length;
+-      const line = block[starts.findLastIndex((start) => start <= firstText)].line;
+-      const say = (rule, message) => findings.push({ line, rule, message });
+-      const ranges = allowed.flatMap((pattern) =>
+-        [...segment.matchAll(pattern)].map((match) => [match.index, match.index + match[0].length])
+-      );
+-      for (const { phrase, pattern } of phrases) {
+-        if (
+-          [...segment.matchAll(pattern)].some(
+-            (match) =>
+-              !ranges.some(
+-                ([from, to]) => from <= match.index && to >= match.index + match[0].length
+-              )
+-          )
+-        )
+-          say('phrase', `Review "${phrase}".`);
+-      }
+-      const count = [...words.segment(segment)].filter((word) => word.isWordLike).length;
+-      if (count > 25) say('sentence-length', `Sentence has ${count} words.`);
+-      if (segment.indexOf('—') !== segment.lastIndexOf('—'))
+-        say('em-dash', 'Sentence uses more than one em dash.');
+-      if (segment.indexOf(';') !== segment.lastIndexOf(';'))
+-        say('semicolon', 'Sentence uses a semicolon chain.');
+-    }
+-  }
+-  return findings;
++      const { line } = block[starts.findLastIndex((start) => start <= firstText)];
++      yield { text: segment, line };
++    }
++  }
++}
++
++function allowedRanges(text, patterns) {
++  return patterns.flatMap((pattern) =>
++    [...text.matchAll(pattern)].map((match) => [match.index, match.index + match[0].length])
++  );
++}
++
++function hasUnapprovedMatch(text, pattern, ranges) {
++  for (const match of text.matchAll(pattern)) {
++    const end = match.index + match[0].length;
++    if (!ranges.some(([from, to]) => from <= match.index && to >= end)) return true;
++  }
++  return false;
++}
++
++function* sentenceWarnings(text, phrases, allowed) {
++  const ranges = allowedRanges(text, allowed);
++  for (const { phrase, pattern } of phrases) {
++    if (hasUnapprovedMatch(text, pattern, ranges)) yield ['phrase', `Review "${phrase}".`];
++  }
++
++  const count = [...words.segment(text)].filter((word) => word.isWordLike).length;
++  if (count > 25) yield ['sentence-length', `Sentence has ${count} words.`];
++  if (text.indexOf('—') !== text.lastIndexOf('—'))
++    yield ['em-dash', 'Sentence uses more than one em dash.'];
++  if (text.indexOf(';') !== text.lastIndexOf(';'))
++    yield ['semicolon', 'Sentence uses a semicolon chain.'];
+ }
+ 
+ function run(args) {
+@@ -221,8 +239,10 @@
+   }));
+   const allowed = readTerms(readFileSync(options.terminology, 'utf8')).map(phrasePattern);
+   for (const file of options.files) {
+-    for (const { line, rule, message } of checkFile(readFileSync(file, 'utf8'), phrases, allowed)) {
+-      console.log(`${file}:${line}: warning [${rule}] ${message}`);
++    for (const { text, line } of proseSentences(readFileSync(file, 'utf8'))) {
++      for (const [rule, message] of sentenceWarnings(text, phrases, allowed)) {
++        console.log(`${file}:${line}: warning [${rule}] ${message}`);
++      }
+     }
+   }
+ }

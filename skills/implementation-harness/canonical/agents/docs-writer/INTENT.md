@@ -32,3 +32,4 @@ None.
 - [ ] Agent points to Core doc principles in `{{DOC_PRINCIPLES_ARTICLE}}` rather than restating diagram/coloring/certainty/length rules
 - [ ] Agent checks `{{TERMINOLOGY_REGISTRY}}` before naming a concept and appends new project-specific terms rather than silently coining a synonym
 - [ ] Output format (one-line summary per doc) is described
+- [ ] The provider can run the installed Plain English checker on changed Markdown. The command uses the project's principles and terminology registry. Acceptance reports remaining warnings or why the check could not run.

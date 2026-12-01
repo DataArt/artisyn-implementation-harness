@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "43a97f54-c3a7-41b2-9737-9b4a8cbd5617",
+  "created_at": "2026-12-01T20:43:26.620Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "GH-43: Refactor the Plain English checker without changing diagnostics",
+  "package_version": "4.2.0",
+  "base_release": "4.2.0",
+  "requires": ["517923a5-fc85-4972-9315-fbf81bbce164"],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "old_path": null,
+      "before_sha256": "d88bb1eff4201daa6521fcc88618b96f26b55624d2b389be1a94451c10618129",
+      "after_sha256": "a15b844be8926739c551d715d912c1233bef0688754891eb1e1c0fa31d8c7918",
+      "payload": "diffs/canonical/skills/dev/scripts/check-plain-english.mjs.patch",
+      "payload_sha256": "f05df0508bddfb8f23ee11314b9c46c787f776051e68775f4f9fbb511cc628fb",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/scripts/check-plain-english.mjs",
+        "compare": "content"
+      }
+    }
+  ]
+}
