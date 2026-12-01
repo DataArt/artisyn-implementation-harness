@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "answers": {
+    "Q1": {
+      "question": "Project purpose and why it exists",
+      "value": "Canonical source of the Artisyn Implementation Harness and the repository for its public documentation and promotional sites.",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q2": {
+      "question": "Languages, frameworks, runtime, datastore, cloud; propose from config",
+      "value": "Node.js 24+, TypeScript, Yarn 4 and Nx. VitePress/Vite for Web Docs, React and Next.js for Web Explorer, and static GitHub Pages deployment. Build and test units are Nx projects under apps/.",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q3": {
+      "value": "Web Docs, Web Explorer, Web Portal, Discuss, Implementation Harness E2E, Log Hub, Harness Release Pipeline.",
+      "question": "Named containers/layers; drives CONTAINER_LIST and specialist scope",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q4": {
+      "question": "Primary data flow and integrations",
+      "value": "Browser → GitHub Pages static output composed by Web Portal. Web Explorer serves the root and Web Docs serves /docs/. Discuss uses giscus and GitHub Discussions.",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q5": {
+      "question": "Tracker (Jira/Linear/GitHub Issues/none); ticket prefix, tracker URL, optional Confluence/board details",
+      "value": "GitHub Issues in DataArt/artisyn-implementation-harness. Ticket prefix GH; delegate to scrum-master, which uses gh. The existing Atlassian connector supports optional Confluence lookup.",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q6": {
+      "question": "Claude Code/Codex CLI/Cursor/Kiro/Windsurf/multiple; select installation paths and exactly one project instruction destination",
+      "value": "Install Codex only in this run (AGENTS.md, .agents/skills and .codex). Keep the existing Claude installation alongside Codex.",
+      "source": "User launch request and CLAUDE.md",
+      "status": "confirmed"
+    },
+    "Q7": {
+      "question": "Commit format, branch naming, build/check commands, guarded commands",
+      "value": "Conventional Commits and <type>/short-description branches. Yarn only. Guard cdk deploy, git push and yarn nx run implementation-harness-e2e:agent-e2e.",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q8": {
+      "question": "Confirmed NFR targets: availability, latency, residency, accessibility, cost, etc.",
+      "value": "Reuse existing NFRs as requested. Root context records a public site with no access gate.",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q9": {
+      "question": "Team, pace, risks, other constraints",
+      "value": "Small internal team (~10 users), fixed-duration engagement, no defined cost ceiling. No further team/pace detail found in repo evidence.",
+      "source": "docs/Target Architecture (HLD)/v1/Non-Functional Concerns/Requirements.md",
+      "status": "historical"
+    },
+    "Q10": {
+      "question": "Enabled Dev/Design/Skill/Architecture lifecycles; default all, Dev required",
+      "value": "Dev, Design, Evolve and Architecture enabled, with X-ray review.",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q10b": {
+      "question": "If Design: Project-scoped (default), Product-context-scoped, or Two-track",
+      "value": "Two-track. Corrected by developer 2026-09-15 — this repo needs both its own Target Architecture (HLD) AND a shared cross-project product-context layer (docs/Harness/, since this repo also bootstraps the harness into other projects), chosen per design session.",
+      "source": "Developer correction",
+      "status": "confirmed"
+    },
+    "Q10c": {
+      "question": "If Product-context or Two-track: shared folder under project:docs/",
+      "value": "docs/Harness",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    },
+    "Q11": {
+      "question": "Azure/AWS/GCP/custom WAF with explicit pillars, or None",
+      "value": "Keep the existing AWS Well-Architected assessment framework for $war; GitHub Pages serves the current production site.",
+      "source": "CLAUDE.md and existing Claude harness",
+      "status": "verified"
+    }
+  }
+}

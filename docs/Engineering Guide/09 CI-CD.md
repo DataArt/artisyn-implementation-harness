@@ -26,7 +26,7 @@ tags:
     playwright,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-11-23T10:00:00Z }
+updated: { by: process:dev-document, at: 2026-12-01T21:54:27Z }
 ---
 
 # CI/CD
@@ -259,10 +259,12 @@ Checked on 2026-11-17: the live ruleset on `main` requires all five, each with s
 
 Husky runs two hooks on every commit; everything else runs only in CI unless you run it yourself. `yarn install` installs the hooks (`postinstall: husky`).
 
-| Hook         | What it runs                                                                                                                             |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `pre-commit` | `yarn lint-staged`: `eslint --fix` + `prettier --write` on staged `ts/tsx/js/mjs`; `prettier --write` on `json/md/yaml/yml`              |
-| `commit-msg` | `node scripts/check-commit-scope.mjs --message-file "$1"`: a commit touching harness paths must use scope `harness` or `harness-release` |
+| Hook         | What it runs                                                                                                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pre-commit` | `yarn lint-staged` runs ESLint and then Prettier on staged TypeScript and JavaScript. It runs Prettier and then the Plain English checker on staged Markdown. It formats staged JSON and YAML with Prettier. |
+| `commit-msg` | `node scripts/check-commit-scope.mjs --message-file "$1"`: a commit touching harness paths must use scope `harness` or `harness-release`                                                                     |
+
+The repository runs `lint-staged` with `--verbose` so successful checks show their output. The Plain English checker reports warnings and informational findings. Those findings allow the commit to proceed. CI runs its own gates below.
 
 Reproduce each CI gate locally from the repo root with Node 24. The package manager is `yarn`; never use `npm` or `npx` in this repo.
 

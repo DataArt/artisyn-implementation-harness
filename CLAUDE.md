@@ -80,7 +80,7 @@ Code often lands in plain chat with no lifecycle run active (no `/dev` story, no
 | `@onboarding`  | All (read-only guide)                      | Read, Glob, Grep                    |
 | `@web`         | Web Docs (`apps/web-docs/`, `docs/`)       | Read, Edit, Write, Glob, Grep       |
 | `@architect`   | All (reviewer + doc author)                | Read, Glob, Grep, Bash, Write, Edit |
-| `@docs-writer` | `docs/` (content authoring)                | Read, Edit, Write, Glob, Grep       |
+| `@docs-writer` | `docs/` (content authoring)                | Read, Edit, Write, Glob, Grep, Bash |
 | `@product-architect` | `docs/Harness/` (product-track governance, read-only) | Read, Glob, Grep |
 | `@scrum-master` | GitHub Issues only (issue reads/writes/status) | Read, Bash (`gh issue`, `gh label`, `gh search issues`) |
 

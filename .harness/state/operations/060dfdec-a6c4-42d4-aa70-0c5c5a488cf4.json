@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53",
+  "mode": "apply",
+  "status": "applied",
+  "providers": ["claude", "codex"],
+  "execution_host": "codex",
+  "created_at": "2026-12-01T21:17:04.258680+00:00",
+  "files": [
+    {
+      "path": "canonical/docs/Engineering Guide/Documentation/01 Principles.md",
+      "output": "docs/Engineering Guide/Documentation/01 Principles.md",
+      "provider": "shared",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
+      "canonical_post_sha256": "651f3772a1679e5e7884efc3132dfe115532b9855eb80f4f609c1b6fca903e98",
+      "permanent_pre_sha256": "928ed15b6048d0d4ab29709963702263e0424f5f9d3aa7a0e6f2cb0395dfcb34",
+      "permanent_post_sha256": "928ed15b6048d0d4ab29709963702263e0424f5f9d3aa7a0e6f2cb0395dfcb34",
+      "providers": ["claude", "codex"]
+    },
+    {
+      "path": "canonical/agents/docs-writer/TEMPLATE.md",
+      "output": ".claude/agents/docs-writer.md",
+      "provider": "claude",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "canonical_post_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
+      "permanent_pre_sha256": "110667e027e592a9429f1382d1d02a825bc4866ecf4fafd4534f581bf437e455",
+      "permanent_post_sha256": "110667e027e592a9429f1382d1d02a825bc4866ecf4fafd4534f581bf437e455"
+    },
+    {
+      "path": "canonical/agents/docs-writer/TEMPLATE.md",
+      "output": ".codex/agents/docs-writer.toml",
+      "provider": "codex",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "canonical_post_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
+      "permanent_pre_sha256": "c43975991a9fbcff58689d2bff42635d2349cbe0e4bbe699d54f7391c5751587",
+      "permanent_post_sha256": "c43975991a9fbcff58689d2bff42635d2349cbe0e4bbe699d54f7391c5751587"
+    },
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "output": "CLAUDE.md",
+      "provider": "claude",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "canonical_post_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
+      "permanent_pre_sha256": "c8ab2ce4e4b1a15e1b90864e5b33cd736f93195d4886a9bf03814f887a3da383",
+      "permanent_post_sha256": "c8ab2ce4e4b1a15e1b90864e5b33cd736f93195d4886a9bf03814f887a3da383"
+    },
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "output": "AGENTS.md",
+      "provider": "codex",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "canonical_post_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
+      "permanent_pre_sha256": "46fd9cee404f39525370019b1a4ae1b469aff6d61f1519f7e051ae66a572c6a7",
+      "permanent_post_sha256": "46fd9cee404f39525370019b1a4ae1b469aff6d61f1519f7e051ae66a572c6a7"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "output": ".claude/skills/dev/scripts/check-plain-english.mjs",
+      "provider": "claude",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "permanent_pre_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "permanent_post_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/plain-english.json",
+      "output": ".claude/skills/dev/scripts/plain-english.json",
+      "provider": "claude",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "permanent_pre_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "permanent_post_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "output": ".agents/skills/dev/scripts/check-plain-english.mjs",
+      "provider": "codex",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "permanent_pre_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
+      "permanent_post_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/plain-english.json",
+      "output": ".agents/skills/dev/scripts/plain-english.json",
+      "provider": "codex",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "permanent_pre_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
+      "permanent_post_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "output": "docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "provider": "shared",
+      "providers": ["claude", "codex"],
+      "result": "applied",
+      "canonical_pre_sha256": "c431bb84562f46018df65af737167b94f1dfeb5d2d4ceff069e08d6894927aca",
+      "canonical_post_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
+      "permanent_pre_sha256": "a8259cffaa318dd075e23445b3fae5a89a67f5a4eac03222a7e73f85175c14c5",
+      "permanent_post_sha256": "a9616a9fed142824e7efffb71323503ff80f09c9c14ccfb0b754440370840cc1"
+    }
+  ],
+  "verification": "Local apply verified content no-op. The shared guide resolves one installed Codex path. Automated v4.2.0 customized guide merge cases passed for Claude, Codex and Copilot. The project override was preserved. Applied the Documents Flow section once to the shared guide and preserved the local body."
+}

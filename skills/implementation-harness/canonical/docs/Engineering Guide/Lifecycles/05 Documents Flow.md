@@ -87,6 +87,18 @@ flowchart LR
 
 ---
 
+## Plain English acceptance
+
+Before returning its work, `docs-writer` checks the Markdown files it changed.
+The Plain English checker uses shared rules from the Dev skill and optional project overrides.
+
+The writer reviews warnings and informational findings.
+It reports remaining diagnostics with the file and line.
+If the checker cannot run, the writer reports why.
+For the rules and project overrides, see [Documentation Principles](<../Documentation/01 Principles.md#plain-english>).
+
+---
+
 ## What does NOT graduate
 
 | Content type                       | Stays in                                             |

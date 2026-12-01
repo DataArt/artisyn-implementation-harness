@@ -48,6 +48,7 @@ fixtures/
 ├── _registry.ts                Typed fixture facts and container definitions
 ├── nx-monorepo/                Deterministic launch and patch baseline
 ├── multi-container-project/    Four-container greenfield bootstrap fixture
+├── plain-english/              Read-only 4.2.0-principles.txt for patch merge tests
 └── installed-harness/          Reserved, unpopulated feature-flow fixture
 src/
 ├── cases/                      Agent E2E specs directly in this directory
@@ -88,6 +89,7 @@ src/
 │   └── harness-assertions.ts   Fluent launch assertions
 └── tests/
     ├── unit/                   Script, engine, utils and grader specs
+    │   ├── documentation/       Plain English checker and patch merge specs
     │   └── graders/
     └── integration/            BOOT-001–005, plus eval-case.ts
 runs/                           Retained agent-e2e workspaces and reports, per case
@@ -99,6 +101,8 @@ Each layer has its own Vitest configuration:
 case registry. Grader specs live under `src/tests/unit/graders/` beside the other
 unit tests. E2E execution uses Vitest directly through Nx; the former standalone
 `src/bin/run-evals.ts` runner has been removed.
+
+The Plain English unit specs check configuration, quoted text and diagnostic summaries. They use the read-only `4.2.0-principles.txt` fixture to test patch merges for Claude, Codex and Copilot. The specs use local files and Git.
 
 ## Fixtures and providers
 

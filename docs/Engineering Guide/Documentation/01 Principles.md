@@ -5,7 +5,7 @@ title: Documentation Principles
 description: Why these principles exist, what they are, and how every doc writer applies them
 tags: [documentation, principles, docs-writer, style guide]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-21T19:46:47Z }
+updated: { by: process:dev-implement, at: 2026-12-01T20:28:40Z }
 ---
 
 # Documentation Principles
@@ -113,6 +113,44 @@ aloud. If it is a fact a reader can act on, the manner is right.
 
 ---
 
+## Plain English
+
+Write so a colleague can act after one read.
+Put one instruction in each sentence. Keep each instruction under 20 words.
+State the rule first. Put exceptions in the next sentence.
+Use “must” for requirements and “may” for permission.
+Keep approved terms from [Terminology](<07 Terminology.md>) and use plain words around them.
+
+### Rewrite patterns
+
+Read the [installed rules](../../../.agents/skills/dev/scripts/plain-english.json) in the Dev skill.
+
+Use the optional `plain-english.json` beside this guide to add rules or disable rule IDs for your project.
+Use `--summary` to see which rules and files produce the most hits.
+
+| Pattern            | Examples                                            | Plain alternative                                             |
+| ------------------ | --------------------------------------------------- | ------------------------------------------------------------- |
+| Legal register     | “shall”, “prior to”, “in order to”                  | Use “must”, “before”, or “to”.                                |
+| Nouns for verbs    | “perform a review”, “make a determination”          | Use “review” or “decide”.                                     |
+| Hedges             | “generally”, “as appropriate”, “it seems that”      | State the condition or what the evidence supports.            |
+| Fillers            | “note that”, “it is important to”                   | Start with the fact or action.                                |
+| Buzzwords          | “leverage”, “utilize”, “robust”                     | Use “use” or name the capability.                             |
+| Narration          | “this section describes”, “below is”, “in summary”  | Start with the finding or instruction.                        |
+| Dense instructions | Stacked conditions, dash chains, semicolon chains   | Put the rule first. Give each exception its own sentence.     |
+| Unneeded styling   | Repeated bold-label bullets, jargon used for effect | Start with the action. Keep the technical terms readers need. |
+
+### Before and after
+
+**Before**
+
+> “In order to proceed, unless the author owns the change, a review must be performed prior to publication.”
+
+**After**
+
+> You must review each change before publication. You may skip the review if you own the change.
+
+---
+
 ## Documentation destination
 
 ![Documentation placement](/images/engineering-guide/docs-principles-placement.png)
@@ -201,6 +239,7 @@ After writing, reread the actual file against both before handing it to a review
 | Structure and flow | Architecture shows ownership, dependencies and important sequences, not just a file inventory          |
 | Readability        | Prefer diagrams for structure/flow and tables for contracts/inventories; prose connects them briefly   |
 | Manner             | First sentence of each section is an actionable fact; wording is technical, simple, certain, no filler |
+| Plain English      | Rules come first, each instruction has a short sentence, and lint warnings were reviewed.              |
 | Specificity        | Rules and behavior have project evidence; targets have decision evidence; no generic filler            |
 | Claim challenge    | Material claims were checked for contradictory evidence; exceptions and resolutions are recorded       |
 | Separation         | Repeated setup/deployment/context facts live once and are linked where needed                          |

@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "codex",
+  "created_at": "2026-12-01T21:34:31.571Z",
+  "files": [
+    {
+      "path": "canonical/docs/Engineering Guide/Documentation/01 Principles.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "38be1d0505ac123bc5b887bbe6b7357f5c8668bcff330287d1d7690096f34d44",
+      "canonical_post_sha256": "651f3772a1679e5e7884efc3132dfe115532b9855eb80f4f609c1b6fca903e98"
+    },
+    {
+      "path": "canonical/agents/docs-writer/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "441b9f818156a80e1f62c04ab82ec476b8d8ec5460ecc37e026078d258cee1e8",
+      "canonical_post_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e"
+    },
+    {
+      "path": "canonical/agents/docs-writer/INTENT.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "97405e23e62e78bbfbc210a1082d623c0fc1aa0e83bb6e26aab258e545a28dda",
+      "canonical_post_sha256": "12670c057d0af500a8ad8fb729d9ca357d3e97f49cd5d55a3f753edbd04c6414"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/check-plain-english.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/plain-english.json",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c"
+    },
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "71f15c0d9c29af3d8df7d9eed61ac5ae369dff9489dbdd5eb7f4bd9e5eff8bb7",
+      "canonical_post_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2"
+    },
+    {
+      "path": "references/patch/05-patch-apply.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "cb34ae19e945a4673e5218f475971d7e86684ae80b3de5cfcc991dde5a7747c3",
+      "canonical_post_sha256": "2ea865f591b25b1856b8c0a6a1a95b2bc0d35a758ed266fd3ce20a3b8581bb86"
+    },
+    {
+      "path": "references/launch/01b-launch-install.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "150a0654fdc09c1c461651b82dde433b8be995c232a115709cb5938bf3690c4b",
+      "canonical_post_sha256": "b33a87f6a7a08be0ffcf9969686ef8a0e20aaa91d5e8860d5c2f18def821a1e2"
+    },
+    {
+      "path": "scripts/refresh-docs-writer-row.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "c431bb84562f46018df65af737167b94f1dfeb5d2d4ceff069e08d6894927aca",
+      "canonical_post_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e"
+    }
+  ],
+  "verification": "Reconstructed all entries from v4.2.0. Three genuinely new files have add payloads."
+}

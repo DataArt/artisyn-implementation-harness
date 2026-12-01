@@ -34,6 +34,9 @@ commands for each selected lifecycle in order. Use the provider's invocation pre
 **How: agents.** The installed agents with their layer and tools, one table, so the
 assistant delegates to the right role instead of doing the work itself.
 
+List `Bash` in the Claude docs-writer row and `execute` in the Copilot row.
+These tools run the Plain English lint. The Codex row keeps `Workspace write` as its sandbox scope.
+
 **How: tracker and integrations.** The issue tracker, who talks to it (the scrum
 agent, never a skill directly), where story folders live, and how MCP servers are
 configured and enabled. No credentials, ever.

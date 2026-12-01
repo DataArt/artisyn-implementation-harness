@@ -204,13 +204,14 @@ preserving these relative paths and recording each installed doc in the registry
 Shared docs are generated once for all selected providers, so they carry no literal
 provider paths. Resolve these placeholders during D.1 and verify none survive:
 
-| Placeholder             | Resolve to                                                                                                       |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `{{SKILL_PREFIX}}`      | The invocation prefix from the manifest (`/` Claude/Copilot, `$` Codex). For a multi-provider install use the    |
-|                         | primary provider's prefix and keep the notation note that explains the other.                                    |
-| `{{ROOT_INSTRUCTIONS}}` | The generated root instruction filename(s) — `CLAUDE.md`, `AGENTS.md`, and/or `.github/copilot-instructions.md`. |
+| Placeholder                | Resolve to                                                                                                       |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `{{SKILL_PREFIX}}`         | The invocation prefix from the manifest (`/` Claude/Copilot, `$` Codex). For a multi-provider install use the    |
+|                            | primary provider's prefix and keep the notation note that explains the other.                                    |
+| `{{ROOT_INSTRUCTIONS}}`    | The generated root instruction filename(s) — `CLAUDE.md`, `AGENTS.md`, and/or `.github/copilot-instructions.md`. |
+| `{{provider:skills_root}}` | In the Principles rule-file link, use the primary installed provider's skill root from the manifest.             |
 
-Do not reintroduce a provider skill/agent root into a shared doc. Reference skill
+The Principles rule-file link uses one installed provider. For other shared docs, reference skill
 companions by their path inside the installed bundle (`patterns/…`, `runtime/…`), and
 leave the provider→path mapping to `04 AI Coding Tool Compatibility.md`, which is the
 one doc that legitimately names the selected providers' paths. `05 MCP Setup.md` documents

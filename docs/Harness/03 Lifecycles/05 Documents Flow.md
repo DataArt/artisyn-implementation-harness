@@ -5,7 +5,7 @@ title: Documents Flow
 description: Show how documentation moves from ticket-scoped working files to its permanent home
 tags: [documents flow, Stories, permanent docs, graduation pipeline, index.md navigation, archive]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:dev-document, at: 2026-11-21T21:40:00Z }
+updated: { by: process:dev-document, at: 2026-12-01T21:55:08Z }
 ---
 
 # Documents Flow
@@ -98,6 +98,14 @@ flowchart LR
 **Archival** — Stories are archived after doc consistency review, evidence-backed terminal resolutions in the single Review Findings ledger, and passing required acceptance/checks. Routine LLD lag is a doc-update task; deviation auditing compares implementation to HLD only. Approved and archived stories are read-only references. One exception: OG `migrate` may edit their frontmatter; their body never changes.
 
 **Navigation** — writers keep the folder `index.md` bullets current, where the folder has one, when they add, rename, move or remove a doc. Every `index.md` except `docs/index.md` holds no prose and no frontmatter; a bundle root `index.md` carries only `okf_version`. `@docs-writer` creates a missing bundle root `index.md` when it writes the first doc into that bundle. See [Knowledge Base Format](<../07 Operational Graph/05 Knowledge Base Format.md>).
+
+---
+
+## Plain English acceptance
+
+`docs-writer` checks changed Markdown before handing it back for review.
+The writer reports remaining diagnostics or explains why the checker could not run.
+The project procedure is in [Documents Flow in the Engineering Guide](<../../Engineering Guide/Lifecycles/05 Documents Flow.md#plain-english-acceptance>).
 
 ---
 

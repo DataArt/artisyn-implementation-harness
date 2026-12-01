@@ -5,7 +5,7 @@ title: Documents Flow
 description: How documentation is born in Stories, refined, and graduates to its permanent home
 tags: [documents flow, graduation rules, Stories, permanent docs]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:okf-migration, at: 2026-11-21T19:46:47Z }
+updated: { by: process:dev-document, at: 2026-12-01T21:56:28Z }
 ---
 
 # Documents Flow
@@ -94,6 +94,18 @@ flowchart LR
 **Archival** — `/dev complete` archives a story after doc consistency review, evidence-backed terminal resolutions in the single Review Findings ledger, and passing required acceptance/checks. The archived folder keeps its original ASCII name (`[TICKET] name`); done status lives in the report, not the folder name. Routine LLD lag is a doc-update task; deviation auditing compares implementation to HLD only. Archived stories are read-only references. One exception: an OG frontmatter migration (`docs/.og/cli.mjs migrate`, or a writer filling `description`/`tags` it reported) may edit the frontmatter of approved and archived Story files. It never changes their body.
 
 **Navigation** — `index.md` files are navigation, not docs. A bundle root's `index.md` carries only `okf_version: '0.2'`; every other `index.md` has no frontmatter. Writers keep their bullets current whenever they add, rename, move or remove a doc. Overview prose lives in `00 Overview.md`. The operational graph never indexes or writes an `index.md` or `log.md`, except the docs-site home `docs/index.md`.
+
+---
+
+## Plain English acceptance
+
+Before returning its work, `docs-writer` checks the Markdown files it changed.
+The Plain English checker uses shared rules from the Dev skill and optional project overrides.
+
+The writer reviews warnings and informational findings.
+It reports remaining diagnostics with the file and line.
+If the checker cannot run, the writer reports why.
+For the rules and project overrides, see [Documentation Principles](<../Documentation/01 Principles.md#plain-english>).
 
 ---
 

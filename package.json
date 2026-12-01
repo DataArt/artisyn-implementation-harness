@@ -13,6 +13,7 @@
   },
   "scripts": {
     "postinstall": "husky",
+    "lint-staged": "lint-staged --verbose",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
@@ -40,7 +41,11 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{json,md,yaml,yml}": [
+    "*.md": [
+      "prettier --write",
+      "node skills/implementation-harness/canonical/skills/dev/scripts/check-plain-english.mjs --"
+    ],
+    "*.{json,yaml,yml}": [
       "prettier --write"
     ]
   },
