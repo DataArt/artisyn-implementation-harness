@@ -61,8 +61,8 @@ resolves from existing evidence.
 Condition met → note in one line what was checked and continue to Step 2
 without asking.
 
-A material concern exists → this is a sign-off gate
-(`patterns/approval-sign-off.md`): ask directly about the specific concern(s)
+A material concern exists → this is a mid-phase stop
+(`patterns/phase-sign-off.md`): ask directly about the specific concern(s)
 found, not a generic "ready to begin?" preamble. **Stop and wait.** Record the
 scan and the answers in `design/Report.md`; do not add designer-note,
 open-question or concern placeholders to published solution files. Proceed only
@@ -254,14 +254,13 @@ Then metrics `report`.
 
 ## Step 10 — Commit
 
-Propose:
+The commit, listed in the sign-off:
 
 > `docs({TICKET}): solution, architecture, design, stack, efforts`
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`) — the
-developer runs the commit, never you. `wait start --reason user_input`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit exists
-and the worktree holds nothing from this phase. If not, say what is missing and
-wait again. Then `stage complete --stage solution`.
+No stop here: the phase sign-off already approved this commit
+(`.claude/skills/dev/patterns/do-report-commit.md`, Commit on sign-off).
+Make it, then verify it in Git. If something differs from what was approved, ask
+again. Then `stage complete --stage solution`.
 
 🔁 Re-read `.claude/skills/design/SKILL.md` and resume the router from the next stage.

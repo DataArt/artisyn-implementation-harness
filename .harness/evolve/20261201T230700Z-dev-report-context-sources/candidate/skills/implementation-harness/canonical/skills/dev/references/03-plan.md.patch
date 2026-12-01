@@ -1,0 +1,12 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/references/03-plan.md b/skills/implementation-harness/canonical/skills/dev/references/03-plan.md
+index 3be4b83..678d663 100644
+--- a/skills/implementation-harness/canonical/skills/dev/references/03-plan.md
++++ b/skills/implementation-harness/canonical/skills/dev/references/03-plan.md
+@@ -28,6 +28,7 @@ first, always:
+   developer said. Only then continue here.
+ - If it is thin (a one-line problem, no outcome, no boundaries), say so, fill the
+   gaps from the sources, and append what you found to the intent before planning.
++  Add any new source to the report's `## Context Sources`.
+   Ask the developer only for what no source can answer.
+ 
+ Keep the intent open while drafting. Every part of the plan should point back to

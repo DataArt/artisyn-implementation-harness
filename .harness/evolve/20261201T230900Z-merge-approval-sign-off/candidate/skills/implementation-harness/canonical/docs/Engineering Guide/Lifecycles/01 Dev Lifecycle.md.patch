@@ -1,0 +1,23 @@
+diff --git a/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md b/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md
+index a6323db..6c21ba2 100644
+--- a/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md	
++++ b/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md	
+@@ -154,7 +154,7 @@ Tech Debt is a separate linked ledger carrying ownership, next action and option
+ 
+ ## Human decisions
+ 
+-The dev skill's `patterns/phase-sign-off.md`, `patterns/approval-sign-off.md` and `patterns/approval-intelligent.md` own the approval model. Every phase ends the same way: **sign-off → report → commit**. The sign-off shows what was done, what was verified and by whom, what was auto-approved and why, and proposes the commits. It asks one question with two choices: yes, commit it, or no, with what to change. After a yes the agent makes the commits. The stage checks Git and only then closes, so the next phase starts on a clean worktree. `stage complete` is refused by the metrics CLI unless the sign-off is on record.
++The dev skill's `patterns/phase-sign-off.md` and `patterns/approval-intelligent.md` own the approval model. Every phase ends the same way: **sign-off → report → commit**. The sign-off shows what was done, what was verified and by whom, what was auto-approved and why, and proposes the commits. It asks one question with two choices: yes, commit it, or no, with what to change. After a yes the agent makes the commits. The stage checks Git and only then closes, so the next phase starts on a clean worktree. `stage complete` is refused by the metrics CLI unless the sign-off is on record.
+ 
+ Inside a phase the agent keeps going. Routine reads, reversible local edits, self-run checks, report updates and stage transitions are authorised for the whole ticket. Steps use intelligent checkpoints: the auto-approval conditions are stated before looking at the content, met means continue with a one-line record, anything else means ask. It pauses mid-phase only for something only a human can do or decide: a check needing their eyes or access, a guarded command, a material scope or architecture choice, accepting a real risk, or an external mutation. It prepares the content first and asks once. Where the host offers a native planning mode, its approval is the Plan sign-off, not an extra stop.
+ 
+@@ -166,8 +166,7 @@ Patterns are shared multi-step protocols co-located in the dev skill's `patterns
+ 
+ | Pattern                   | Purpose                                                                    | Applied in                                                                   |
+ | ------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+-| `phase-sign-off.md`       | How the one sign-off stop works: summary, metrics calls, the reply         | End of every stage; Completion's external-actions ask                        |
+-| `approval-sign-off.md`    | What a sign-off is; manual operations; what self-run checks can cover      | All stages; the commit stop                                                  |
++| `phase-sign-off.md`       | The one stop per phase, carrying the commit; unconditional mid-phase stops         | End of every stage; Completion's external-actions ask                        |
+ | `approval-intelligent.md` | State the conditions, auto-approve when met, escalate on doubt             | Ceremony tracker, Plan audit rework, Implement steps, Test 2–4, Document 2–5 |
+ | `review-gate.md`          | Stable finding identity, classification, evidence-backed closure           | Plan audit, Implement review, Test review, Document audits                   |
+ | `do-report-commit.md`     | Update the report before any commit is proposed                            | Implement steps, review fixes                                                |

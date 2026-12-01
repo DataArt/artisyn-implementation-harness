@@ -53,8 +53,8 @@ approved WBS from `solution/Efforts.md` — summaries, types, layer, and
 dependency links. Report the created ticket keys in one line.
 
 Condition fails (a WBS row is ambiguous, or the developer's repo topology
-means tickets are built downstream, not here) → this is a sign-off gate
-(`patterns/approval-sign-off.md`):
+means tickets are built downstream, not here) → this is a mid-phase stop
+(`patterns/phase-sign-off.md`):
 
 > "Publish the {N} implementation tickets from `solution/Efforts.md` to the tracker? (**yes** / **no**)"
 
@@ -126,15 +126,14 @@ Then metrics `report`, `stage complete --stage completion`, `complete`.
 
 ## Step 7 — Commit and PR
 
-Propose the commit:
+The commit, listed in the sign-off:
 
 > `docs({TICKET}): complete, archive design folder ({outcome}), sync tracker`
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`) — the
-developer runs the commit, never you. `wait start --reason user_input`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit
-exists and the worktree holds nothing from this phase. If not, say what is
-missing and wait again.
+No stop here: the phase sign-off already approved this commit
+(`.agents/skills/dev/patterns/do-report-commit.md`, Commit on sign-off).
+Make it, then verify it in Git. If something differs from what was approved, ask
+again.
 
 Before either closing message, mark Completion complete in the durable report and mirror it in the native plan when available. Check there are no pending stages for this design.
 

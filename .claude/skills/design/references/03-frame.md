@@ -71,7 +71,7 @@ Two or more decisions found → draft the candidate list (each with why it's
 independent) and apply the docs-writer authoring pattern
 (`.claude/skills/design/patterns/docs-writer-authoring.md`):
 delegate adding the `## Decisions` section to `design/00 Frame.md` to
-`@docs-writer`. Then this is a sign-off gate (`patterns/approval-sign-off.md`),
+`@docs-writer`. Then this is a mid-phase stop (`patterns/phase-sign-off.md`),
 on its own — this is a material structural choice, not a content detail,
 since it decides how many times Research through Solution loop:
 
@@ -117,14 +117,13 @@ Then metrics `report`.
 
 ## Step 5 — Commit
 
-Propose:
+The commit, listed in the sign-off:
 
 > `docs({TICKET}): frame <short title>`
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`) — the
-developer runs the commit, never you. `wait start --reason user_input`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit exists
-and the worktree holds nothing from this phase. If not, say what is missing and
-wait again. Then `stage complete --stage frame`.
+No stop here: the phase sign-off already approved this commit
+(`.claude/skills/dev/patterns/do-report-commit.md`, Commit on sign-off).
+Make it, then verify it in Git. If something differs from what was approved, ask
+again. Then `stage complete --stage frame`.
 
 🔁 Re-read `.claude/skills/design/SKILL.md` and resume the router from the next stage.

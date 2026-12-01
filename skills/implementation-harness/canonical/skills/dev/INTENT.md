@@ -6,7 +6,6 @@ companion_templates:
   - scripts/utils.mjs
   - scripts/quality.mjs
   - scripts/quality.test.mjs
-  - patterns/approval-sign-off.md
   - patterns/approval-intelligent.md
   - patterns/phase-sign-off.md
   - scripts/timing.mjs

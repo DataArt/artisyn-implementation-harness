@@ -1,0 +1,25 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/patterns/approval-sign-off.md b/skills/implementation-harness/canonical/skills/dev/patterns/approval-sign-off.md
+index 3d50135..51f62f8 100644
+--- a/skills/implementation-harness/canonical/skills/dev/patterns/approval-sign-off.md
++++ b/skills/implementation-harness/canonical/skills/dev/patterns/approval-sign-off.md
+@@ -8,15 +8,18 @@ The lifecycle uses sign-offs sparingly. The normal place is the end of a phase
+ (`patterns/phase-sign-off.md`). Steps inside a phase use intelligent checkpoints
+ (`patterns/approval-intelligent.md`) and keep going when the content qualifies.
+ 
+-Three shapes:
++Four shapes:
+ 
+ - **Content sign-off** — the developer reviews what was produced and confirms it.
+   Show the actual content, in full if short, or a faithful summary for a long
+   artifact. A summary that hides what changed is not a basis for approval.
+-- **Manual operation** — something only the developer runs: a commit, a push, a
++- **Manual operation** — something only the developer runs: a push or another
+   guarded command. Propose the exact command and wait for them to confirm; then
+   check the result yourself where you can (Git, a file). Never run it yourself, even
+   once they've said yes.
++- **Commit approval** — the phase sign-off's yes also approves its listed commits:
++  branch, messages and files (`patterns/do-report-commit.md`). You make them and
++  verify them in Git. Anything outside the list needs a new approval.
+ - **External confirmation** — a fact only the developer can attest to, such as "I
+   looked at the UI and it's right". Never infer it or self-certify it.
+ 

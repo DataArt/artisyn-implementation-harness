@@ -33,7 +33,7 @@ Ask:
 
 > "Has the MR been approved? (**yes** / **concerns** / **declined**)"
 
-This is a sign-off gate (`patterns/approval-sign-off.md`) — the actual MR approval
+This is a mid-phase stop (`patterns/phase-sign-off.md`) — the actual MR approval
 state is an external fact only the developer can attest to. **Stop and wait.**
 
 - If **yes** → `stage complete --stage review-gate`, record a passed `Design approval` acceptance check with attributed evidence, then `stage skip --stage address-feedback --reason no_concerns --evidence <confirmation>`. Update the `Approved:` field in `design/Report.md`'s `## Gate` section to today's date. Update phase tracker: `... · 🔎 Review ✅ · 💬 Address Feedback ⏭️ (skipped) · 📤 Publish ⏳ · 🏁 Completion ⏳`. Note the outcome as **approved**, no rework needed — continue to Step 4.
@@ -68,7 +68,7 @@ first time. Once the reiteration is applied and committed, ask:
 
 Before yielding, record an approval wait and run `report`.
 
-This is a sign-off gate (`patterns/approval-sign-off.md`) — the actual MR approval
+This is a mid-phase stop (`patterns/phase-sign-off.md`) — the actual MR approval
 state is an external fact only the developer can attest to. **Stop and wait.**
 
 - If **still concerns** → resume and record a failed `Design approval` check with a new round ID; return to Step 2 for the new or ongoing concern. Loop until resolved.
@@ -95,11 +95,10 @@ own bookkeeping. Propose:
 
 covering `design/Report.md` and `stat.json`.
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`) — the
-developer runs the commit, never you. `wait start --reason user_input`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit
-exists and the worktree holds nothing from this phase. If not, say what is
-missing and wait again. If this stage was started (the **concerns** path),
+No stop here: the phase sign-off already approved this commit
+(`.agents/skills/dev/patterns/do-report-commit.md`, Commit on sign-off).
+Make it, then verify it in Git. If something differs from what was approved, ask
+again. If this stage was started (the **concerns** path),
 `stage complete --stage address-feedback`; if it was skipped (approved or
 declined outright at Step 1), it is already closed — no further metrics call.
 

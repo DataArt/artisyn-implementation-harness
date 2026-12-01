@@ -1,9 +1,8 @@
 # Intelligent approval
 
-A narrower mechanism than `patterns/approval-sign-off.md`, for a step that names
-itself an **intelligent-approval checkpoint**: one where whether human review is
-warranted depends on what the generated content actually turned out to be, not on
-the step itself.
+Use this at a step that names itself an **intelligent-approval checkpoint**.
+There, whether human review is needed depends on what the generated content
+turned out to be, not on the step itself.
 
 At such a checkpoint, before presenting anything to the developer:
 
@@ -14,9 +13,8 @@ At such a checkpoint, before presenting anything to the developer:
 3. **All conditions met → auto-approve.** Do not ask. Record, in the artifact the
    checkpoint's own instructions name — never a side channel — what was checked
    and why it qualified, in one or two lines. Continue without stopping.
-4. **Any condition fails, or is uncertain → escalate.** Fall back to an ordinary
-   sign-off (`patterns/approval-sign-off.md`): present the content and stop and
-   wait. Default to escalating on any doubt — an unnecessary question costs a
+4. **Any condition fails, or is uncertain → escalate.** Fall back to a mid-phase stop (`patterns/phase-sign-off.md`):
+   present the content and stop and wait. Default to escalating on any doubt — an unnecessary question costs a
    reply; a wrongly-skipped one costs an unreviewed decision reaching the
    developer as a fait accompli.
 
@@ -24,3 +22,10 @@ A skip is never silent. If the developer cannot find, after the fact, exactly wh
 was auto-approved and why, this pattern is being used to hide work rather than to
 save the developer's attention — that is a misuse of the checkpoint it was applied
 to, not a valid use of this pattern.
+
+## Self-run checks
+
+Running an available, non-guarded check yourself (re-reading a file, re-deriving a
+table from data already confirmed) is routine work and needs no question first. It
+never replaces a stop. Report exactly what you checked, then still stop and wait
+for the confirmation the stop needs.

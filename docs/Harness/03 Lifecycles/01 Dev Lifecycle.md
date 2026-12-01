@@ -51,7 +51,7 @@ linter or pre-commit hook that the project has not configured.
 
 ## Human decisions
 
-The dev skill's `patterns/approval-sign-off.md` owns authorization boundaries. Routine context
+The dev skill's `patterns/phase-sign-off.md` owns authorization boundaries. Routine context
 reads, reversible local edits, checks, report updates and stage transitions continue
 within scope. Preserve existing authorization across steps and sessions.
 
@@ -98,7 +98,7 @@ Direct-stage entry reports only its own result; local IDs skip tracker worklogs/
 
 | Pattern                   | Purpose                                                             |
 | ------------------------- | ------------------------------------------------------------------- |
-| `approval-sign-off.md`    | Fixed, unconditional human sign-off gates across the flow           |
+| `phase-sign-off.md`       | One stop per phase with the commit; unconditional mid-phase stops   |
 | `approval-intelligent.md` | Optional auto-approve for designated non-material checkpoints       |
 | `review-gate.md`          | Stable finding identity, classification and evidence-backed closure |
 | `do-report-commit.md`     | Verify and update the report before any authorized commit           |

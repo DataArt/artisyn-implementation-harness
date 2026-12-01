@@ -1,0 +1,15 @@
+diff --git a/skills/implementation-harness/canonical/skills/design/references/10-completion.md b/skills/implementation-harness/canonical/skills/design/references/10-completion.md
+index a6956cc..de678c0 100644
+--- a/skills/implementation-harness/canonical/skills/design/references/10-completion.md
++++ b/skills/implementation-harness/canonical/skills/design/references/10-completion.md
+@@ -53,8 +53,8 @@ approved WBS from `solution/Efforts.md` — summaries, types, layer, and
+ dependency links. Report the created ticket keys in one line.
+ 
+ Condition fails (a WBS row is ambiguous, or the developer's repo topology
+-means tickets are built downstream, not here) → this is a sign-off gate
+-(`patterns/approval-sign-off.md`):
++means tickets are built downstream, not here) → this is a mid-phase stop
++(`patterns/phase-sign-off.md`):
+ 
+ > "Publish the {N} implementation tickets from `solution/Efforts.md` to the tracker? (**yes** / **no**)"
+ 

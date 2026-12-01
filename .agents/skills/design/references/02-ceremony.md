@@ -8,8 +8,8 @@ This stage is the official start of work: assign and transition the ticket via
 `@scrum-master`, and get onto the right branch. It reads and writes no framing
 content — that's Frame's job.
 
-Two stops in this stage: the branch checkout in Step 2, which is the phase
-sign-off, and the commit in Step 4. Step 1 is an intelligent checkpoint
+One stop in this stage: the branch checkout in Step 2. It is the phase
+sign-off and also approves the first commit, made in Step 4. Step 1 is an intelligent checkpoint
 (`patterns/approval-intelligent.md`).
 
 > 🔁 **Session continuity:** apply `.agents/skills/design/patterns/session-continuity.md`.
@@ -33,8 +33,8 @@ in `design/Report.md` that ceremony auto-assigned the ticket, and continue to
 Step 2 without asking first.
 
 Any condition fails or is uncertain (already assigned elsewhere, already past In
-Progress, or the next status isn't obvious) → this is a sign-off gate
-(`patterns/approval-sign-off.md`): present to the developer:
+Progress, or the next status isn't obvious) → this is a mid-phase stop
+(`patterns/phase-sign-off.md`): present to the developer:
 
 > "GH-XX is currently `{assignee}` / `{status}`. I'll assign it to you and
 > move it to **In Progress**. Confirm? (**yes** / **skip**)"
@@ -46,8 +46,8 @@ start instruction above.
 ## Step 2 — Sign-off: the feature branch
 
 Apply `patterns/phase-sign-off.md`. If you are already on the feature branch for
-this ticket, say so; that is a fact from Git, not a decision, and the sign-off
-is just "we're on `{branch}`, continuing". Otherwise the branch is where all the
+this ticket, say so; that is a fact from Git, not a decision, and the sign-off is
+just "we're on `{branch}`; commit the story folder now?" with the two choices. Otherwise the branch is where all the
 work lands, so the developer confirms it. Checkout is their operation; never run
 `git checkout`/`git switch` yourself. Propose the exact command:
 
@@ -58,16 +58,18 @@ work lands, so the developer confirms it. Checkout is their operation; never run
 > git checkout -b docs/{ticket-lowercase}-{slug}
 > ```
 >
-> or tell me a different name. Let me know once you're on it."
+> or tell me a different name. Once you're on it, I'll commit the story folder as
+> `docs({TICKET}): capture intent and record branch`.
+>
+> **Yes, I'm on it, commit** / **No, I'll explain**"
 
 If the worktree has unrelated changes, say so in the same message instead of
 proposing a switch that would conflict. Never discard or stash the developer's
 changes. On the reply, check the branch with Git before continuing; if it is
 not the one agreed, say so and wait again. Then record the acceptance check
 (`--name "Ceremony sign-off"`, `--source developer`, evidence: the branch name
-they confirmed); without it `stage complete` is refused. If you were already on
-the branch, record it with `--source self` and the branch name; that is the one
-sign-off the developer gave implicitly, by being there.
+they confirmed); without it `stage complete` is refused. If you were already on the branch, record it with `--source developer` and their
+answer: the reply approves the commit too.
 
 ## Step 3 — Report
 
@@ -77,17 +79,16 @@ Add a one-line note if the ticket was auto-assigned. Then metrics `report`.
 
 ## Step 4 — Commit
 
-The lifecycle's first commit, on the branch just checked out. Propose
+The lifecycle's first commit, on the branch just checked out. Step 2's sign-off lists
 `docs({TICKET}): gather context and record branch` covering
 `{stories root}[{TICKET}] {name}/design/` (Report.md, stat.json) and this stage's
-row. If the story folder was already committed earlier (a resumed design), propose
+row. If the story folder was already committed earlier (a resumed design), list
 only `docs({TICKET}): record branch and tracker state`.
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`) — the
-developer runs the commit, never you. `wait start --reason user_input`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit exists
-and the worktree holds nothing from this phase. If not, say what is missing and
-wait again. Then `stage complete --stage ceremony`. Tell the developer which
+No stop here: the phase sign-off already approved this commit
+(`.agents/skills/dev/patterns/do-report-commit.md`, Commit on sign-off).
+Make it, then verify it in Git. If something differs from what was approved, ask
+again. Then `stage complete --stage ceremony`. Tell the developer which
 branch you're on and continue to Frame for full-flow entry.
 
 🔁 Re-read `.agents/skills/design/SKILL.md` and resume the router from the next stage (Frame).

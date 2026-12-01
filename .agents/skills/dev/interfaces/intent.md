@@ -25,9 +25,9 @@ answers clearest for this ticket; a short ticket may be ten lines.
 - **What is still open?** Questions nobody could answer during Context Gathering.
   Empty is fine; never invent one.
 
-Also keep the provenance at the top: ticket, date, and where the intent came from
-(tracker, Confluence pages, approved design artifacts, the developer's message),
-with links. A reader should be able to check every claim against its source.
+Put the ticket and date at the top, and one line linking to `2-report.md`'s
+`## Context Sources`. That table is the only list of sources. Do not repeat it
+here. A reader should be able to check every claim against a source listed there.
 
 ## What it must not contain
 
@@ -35,6 +35,7 @@ with links. A reader should be able to check every claim against its source.
 - Acceptance criteria as a checklist. The plan derives them from this document.
 - The chosen solution or a diagram of it. That is the plan's `## Solution`.
 - Status, progress or findings. That is `2-report.md`.
+- A list of sources. That is `2-report.md`'s `## Context Sources`.
 
 ## Rules
 
