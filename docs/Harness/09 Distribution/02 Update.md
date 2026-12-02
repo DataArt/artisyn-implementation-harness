@@ -2,7 +2,7 @@
 id: a07f6c3d
 type: Product Concept
 title: Update
-description: Update commands per channel, the one-time manual update for ZIP installs on 4.0.2 or earlier after the switch to v<version> tags, the 4.2.0 OG schema v1 update, the install CLI update rules, doctor, and how patch apply reads baselines after an update
+description: Describe pinned updates, the 4.2.0 OG schema v1 update, and the 4.6.0 move of authored edges to TSV.
 tags:
   [
     update,
@@ -17,7 +17,7 @@ tags:
     patch bundles,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-11-21T22:00:00Z }
+updated: { by: process:design-publish, at: 2026-12-02T21:13:28Z }
 ---
 
 # Update
@@ -69,7 +69,7 @@ Releases from 4.1.0 are tagged `v<version>`; releases up to 4.0.2 keep the long 
 
 After every update, run `/implementation-harness patch apply`. Plugin installs use `/artisyn:implementation-harness patch apply`.
 
-When `patch apply` reports that OG files changed, run `/implementation-harness reindex-graph` (plugin installs: `/artisyn:implementation-harness reindex-graph`). From 4.2.0, which introduces OG schema v1, it also runs any pending docs migration after a dry-run and your confirmation. See [Ops Model → Bootstrap and upgrade wiring](<../07 Operational Graph/01 Ops Model.md#bootstrap-and-upgrade-wiring>).
+When `patch apply` reports that OG files changed, run `/implementation-harness reindex-graph` (plugin installs: `/artisyn:implementation-harness reindex-graph`). From 4.2.0, which introduces OG schema v1, it also runs any pending docs migration after a dry-run and your confirmation. See [Ops Model → Bootstrap and upgrade wiring](<../07 Operational Graph/01 Ops Model.md#bootstrap-and-upgrade-wiring>). For the 4.6.0 tooling patch, follow [Cutover](#cutover) instead.
 
 Host-native installs (marketplace, skills.sh, `gh skill`) record their channel when launch runs with `--channel`; the CLI's `update` on those installs only prints the host command above.
 
@@ -83,7 +83,55 @@ Host-native installs (marketplace, skills.sh, `gh skill`) record their channel w
 | 2. First open by 4.2.0 | OG copies the v0 database to `docs/.og/docs-operational-graph.v0.bak.sqlite` (git-ignored by `docs/.og/.gitignore`), then migrates it to v1 in one transaction                                                        |
 | 3. `reindex-graph`     | Run `/implementation-harness reindex-graph`. It shows a `migrate` dry run and asks before it rewrites any doc                                                                                                         |
 
-4.2.0 is a minor release by decision, although older OG cannot read the new database. The [read-compat window](<../07 Operational Graph/02 Storage and Build Model.md#build-mechanism>) (`build` and `reindex` still read `purpose` and `keywords`) is removed at the next major release.
+4.2.0 is a minor release by decision, although older OG cannot read the new database. The read-compat window (`build` and `reindex` still read `purpose` and `keywords`) is removed at the next major release.
+
+## Updating to 4.6.0: authored edges in TSV
+
+4.6.0 moves each project's authored edges from the tracked SQLite database to `docs/.og/edges.tsv`. Legacy SQLite is read only by `migrate-edges`. The cleanup patch removes both the tracked SQLite and `migrate-edges.mjs`.
+
+```mermaid
+flowchart LR
+    OLD[("Working legacy SQLite")]:::store --> SNAP["Preserve and verify the source"]:::primary
+    SNAP --> OKF["Verify completed 4.2 OKF migration"]:::primary
+    OKF --> TOOL["Apply the 4.6 tooling patch"]:::primary
+    TOOL --> EXPORT["Stage and verify TSV export"]:::primary
+    EXPORT --> AUTH["Record verified TSV authority"]:::primary
+    AUTH --> CLEAN["Apply the dependent cleanup patch"]:::primary
+    CLEAN --> CACHE[("Rebuild the JSON cache")]:::store
+    classDef primary fill:#4A90D9,stroke:#2C5F8A,color:#fff
+    classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
+```
+
+### Prerequisite
+
+Projects moving from before 4.2 apply prerequisite `e2e05348` and the three [4.2 patches](#updating-to-420-og-schema-v1) in order. Then run the actual OKF migration with matching 4.2 tooling. Use the [one-time manual ZIP update](#update-by-channel) when it applies.
+
+- Check schema v1, valid configuration, completed OKF, and preserved document IDs.
+- Audit authored edges separately from patch receipts or the pending flag.
+- Account for intentional retyping and deduplication at the OKF boundary.
+
+### Cutover
+
+Before any patch, reindex, or prune, preserve a verified copy of the working SQLite database. Include local and branch-specific edges.
+
+1. Apply the 4.6 tooling patch. It leaves legacy data in place. Do not run `reindex-graph` after this patch. Until step 4 records authority, graph commands refuse and point to `migrate-edges`.
+2. Run `node docs/.og/migrate-edges.mjs --dir .`. It stages the TSV export, rebuilds the graph from it, runs the checks in step 3 and records authority in step 4.
+3. `migrate-edges` compares exact authored edges, plus node and derived-edge parity. On any difference, or a divergent existing TSV, stop and keep both sources.
+4. `migrate-edges` records the verified TSV as authoritative.
+5. Apply the cleanup patch. It requires verified migration, then removes tracked SQLite, `graph.mmd`, and `migrate-edges.mjs`.
+6. Rebuild the JSON cache. The next graph read does this.
+
+Serialize authoring writes, or detect changes made since the snapshot, until step 4.
+
+The tooling and cleanup patches are separate. The cleanup bundle depends on the tooling bundle, which orders them. That dependency does not prove the migration ran, so cleanup checks it. The canonical payload no longer ships SQLite or `graph.mmd`. Keep the protected backup and any later TSV edits.
+
+### Recovery after cutover
+
+Before authority is recorded, resume from the verified snapshot and recorded state, or restore the verified legacy data. On downgrade after cutover, reconcile later TSV edits before you restore a legacy source. Keep the protected backup.
+
+Before merging branches across the switch, compare branch-local edges against their common base. Compare them by source ID, target ID and edge type. Then validate them against the merged documents.
+
+The 4.6.0 release notes explain the prerequisite, the cutover and this recovery. The release is verified on the supported upgrade and retry paths before publication. [Storage and Build Model](<../07 Operational Graph/02 Storage and Build Model.md#edge-file>)
 
 ## CLI update rules
 

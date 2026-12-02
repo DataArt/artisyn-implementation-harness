@@ -1,4 +1,5 @@
 ---
+id: 3c5258d2
 type: Design Report
 title: GH-42 Operational Graph Storage for Team Collaboration
 description: Record the design of mergeable authored graph edges and the upgrade path for harness consumers.
@@ -90,8 +91,8 @@ The independent review verified safe JSON rendering and the staged conversion th
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ticket | GH-42                                                                                                                                                                               |
 | Branch | `docs/gh-42-operational-graph-storage`                                                                                                                                              |
-| Status | Solution approved; estimates skipped. Publish in progress.                                                                                                                          |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review ✅ · 💬 Address Feedback ✅ · 📤 Publish 🔄 · 🏁 Completion ⏳ |
+| Status | Design reworked to retire SQLite; permanent docs published. Completion in progress.                                                                                                 |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review ✅ · 💬 Address Feedback ✅ · 📤 Publish ✅ · 🏁 Completion 🔄 |
 
 Ceremony verified that the backlog ticket was assigned to the authenticated user and met tracker readiness. The scrum-master moved it to In Progress (design) and verified that it remained open and assigned to antonioMerkulov.
 
@@ -101,7 +102,7 @@ Ceremony verified that the backlog ticket was assigned to the authenticated user
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 44m 11s · Wait to date: 7h 18m 15s (closed 7h 18m 15s + current 0s) · Unclassified: 11h 0m 57s
+Observed work: 1h 3m 18s · Wait to date: 7h 33m 22s (closed 7h 33m 22s + current 0s) · Unclassified: 11h 7m 53s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- |
@@ -113,7 +114,7 @@ Observed work: 44m 11s · Wait to date: 7h 18m 15s (closed 7h 18m 15s + current 
 | solution (completed)          | 2026-12-02T20:18:24.844Z | 2026-12-02T20:37:03.339Z | 18m 38s     | 3m 15s  | 3m 25s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
 | review-gate (completed)       | 2026-12-02T20:37:03.394Z | 2026-12-02T20:37:03.541Z | 0s          | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | address-feedback (skipped)    | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| publish (active)              | 2026-12-02T20:37:03.595Z | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| publish (active)              | 2026-12-02T20:37:03.595Z | unavailable              | unavailable | 19m 7s  | 15m 8s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
 | completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 
 <!-- design-metrics:end -->
@@ -125,7 +126,7 @@ _Classifications approved in Research (2026-12-02)._
 | ID  | Open question                                                                                                                        | V/E | Answer / status                                                                                                                                                                                                                  |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------ | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | M1  | Format and merge. Must hosted pull requests merge independent same-gap inserts without conflict?                                     | (V) | Developer prefers as much safe automatic merging as possible. Merge non-overlapping edits automatically. Raise a conflict for overlaps Git cannot reconcile safely and allow local resolution.                                   |
-| M2  | Format and merge. Which delimiter and control characters must the format preserve from legacy IDs?                                   | (E) | Open with the Operational Graph maintainer. Sample canonical data and add legacy ID fixtures. Choose field restrictions or reversible escaping from the evidence.                                                                |
+| M2  | Format and merge. Which delimiter and control characters must the format preserve from legacy IDs?                                   | (E) | Resolved in Solution: reversible escaping per Design - Authored Edge Format and Git Merge Behavior (Escapes). Legacy ID fixtures verify the round trip.                                                                          |
 | C1  | Migration. Must 4.6 support a direct upgrade from pre-4.2, or can those projects use a verified 4.2 OKF migration first?             | (V) | Developer accepts the ordered patch path through 4.2. Verify that the historical tooling is available and that the full upgrade preserves authored edges before releasing 4.6. Patch receipts alone do not prove data migration. |
 | C2  | Migration. How long do we keep the snapshot, and how do we recover after edits begin in text?                                        | (E) | Open with the Operational Graph maintainer. Use interruption and downgrade fixtures to define retention and recovery while preserving project edits.                                                                             |
 | B1  | Browser delivery. Can both dogfood sites read the selected input and construct their complete graphs without a CI format conversion? | (V) | Direct delivery is conditional. Both sites must serve the original bytes and render their complete views, including derived edges in Web Docs. Partial reuse can still reduce build conversion work.                             |
@@ -144,7 +145,7 @@ The assessment covers strict TSV with default Git text merging. Older projects v
 | Operational Excellence | 🟡 Verify hosted merge behavior and document local resolution.             | 🟡 Prove the ordered patch and migration path by channel.          | 🟡 Verify independent clean builds and composed asset paths.          |
 | Security               | 🟢 Validate authored edge fields and endpoints before use.                 | 🟢 Keep the verified snapshot within the project.                  | 🟢 Project approved fields and edges into public assets.              |
 | Reliability            | 🟡 Prove overlap resolution, legacy ID round trips, and serialized writes. | 🟡 Prove exact export, recovery, and retry after the switch.       | 🟡 Prove graph parity and the document list fallback.                 |
-| Performance Efficiency | 🟢 Keep compact tracked rows and the indexed local cache.                  | 🟢 Only projects that still need OKF migration run both steps.     | 🟡 Measure transfer, decoding, and rendering at representative sizes. |
+| Performance Efficiency | 🟢 Keep compact tracked rows and a fingerprint-checked JSON cache.         | 🟢 Only projects that still need OKF migration run both steps.     | 🟡 Measure transfer, decoding, and rendering at representative sizes. |
 | Cost Optimization      | 🟢 Use Git and the local toolchain.                                        | 🟢 Reuse historical tools and migrate verified installations once. | 🟢 Use existing static builds and hosting.                            |
 | Sustainability         | 🟢 Keep generated caches outside Git.                                      | 🟢 Retire generated files after verification.                      | 🟢 Publish scoped JSON without a browser SQL runtime.                 |
 
@@ -163,7 +164,7 @@ The solution uses the existing Nx site builds, a small shared JSON adapter, and 
 | Reliability            | 🟡     | Durable migration verification, a protected snapshot, safe retries, and a document list fallback. | P2 · Exercise crash and cleanup retries and verify full graph parity.               |
 | Performance Efficiency | 🟡     | Browser JSON replaces SQL and WASM.                                                               | P2 · Measure both graph views and run the existing size and bundle gates.           |
 | Cost Optimization      | 🟢     | Existing static hosting and CLI, with no new services.                                            | P3 · Measure graph generation time in each build.                                   |
-| Sustainability         | 🟢     | Git excludes generated binaries, and the browser graph no longer loads SQL.                       | P3 · Measure duplicate generation work across the site builds.                      |
+| Sustainability         | 🟢     | Git excludes generated caches, and no graph command or browser view loads SQLite.                 | P3 · Measure duplicate generation work across the site builds.                      |
 
 No unresolved architecture P1 items.
 
@@ -184,11 +185,15 @@ All relative links, Plain English lint, formatting, and diagram syntax checks pa
 
 ## Efforts
 
-| Date       | Phase    | Notes                                                                                                                                                                          |
-| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-12-02 | Frame    | Developer approved nine known requirements and four proposed requirements.                                                                                                     |
-| 2026-12-02 | Research | Product architect researched 12 options across edge storage, migration, and dogfood web delivery. Developer approved the revised Frame, options, and question classifications. |
-| 2026-12-02 | Evaluate | Developer approved the recommendations and specified a small TSV-to-JSON build adapter to replace browser SQLite bundling. WAF found no unresolved architecture P1 items.      |
+| Date       | Phase    | Notes                                                                                                                                                                                                                                          |
+| ---------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-02 | Frame    | Developer approved nine known requirements and four proposed requirements.                                                                                                                                                                     |
+| 2026-12-02 | Research | Product architect researched 12 options across edge storage, migration, and dogfood web delivery. Developer approved the revised Frame, options, and question classifications.                                                                 |
+| 2026-12-02 | Evaluate | Developer approved the recommendations and specified a small TSV-to-JSON build adapter to replace browser SQLite bundling. WAF found no unresolved architecture P1 items.                                                                      |
+| 2026-12-02 | Frame    | During Publish the developer retired SQLite completely. EC2, EC4, EC6, EC7, EC13 and a Runtime constraint now require an ignored JSON cache and no SQLite after cutover.                                                                       |
+| 2026-12-02 | Evaluate | Cache rows, diagram and WAF Performance row updated for the JSON cache. Tracked SQLite stays a rejected option.                                                                                                                                |
+| 2026-12-02 | Solution | All six artifacts reworked for the JSON cache. Review settled the one-time `migrate-edges.mjs` script, the pre-authority gate, OKF `migrate` leaving edges alone, and a read-only `check`.                                                     |
+| 2026-12-02 | Publish  | Self-approved by developer; docs updated: 07 Operational Graph (00–05, index), 09 Distribution (00 Overview, 02 Update, 03 Versioning and Releases, index), Engineering Guide Terminology. Documents Flow left unchanged at developer request. |
 
 ## Implementation Tickets
 

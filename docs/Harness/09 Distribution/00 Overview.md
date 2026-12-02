@@ -19,7 +19,7 @@ tags:
     harness state,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:okf-migration, at: 2026-11-18T13:12:59Z }
+updated: { by: process:design-publish, at: 2026-12-02T21:04:05Z }
 ---
 
 # Distribution
@@ -135,6 +135,8 @@ The installed package is read-only and replaceable; everything a project owns li
 | Update           | Refresh the package through its channel, then run `patch apply`, then `reindex-graph` when OG changed. |
 | Runtime state    | Lives in the project at `.harness/state/`.                                                             |
 
+Each project tracks its own authored edges in `docs/.og/edges.tsv`. The package ships an empty seed file for fresh installs. Generated graph data stays out of Git. [Update → Updating to 4.6.0](<02 Update.md#updating-to-460-authored-edges-in-tsv>)
+
 ## Improvements from projects
 
 Downstream teams send improvements to the source repository; they come back to every project with the next release.
@@ -145,8 +147,8 @@ Downstream teams send improvements to the source repository; they come back to e
 
 ## In this section
 
-| Page                                                            | Contents                                                                                                 |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [01 Install](<./01 Install.md>)                                 | Install checklist per channel, checking and verifying an install, `init` options, project state          |
-| [02 Update](<./02 Update.md>)                                   | Pinned update commands, CLI update rules, `doctor`, baselines in `patch apply`, the `reindex-graph` step |
-| [03 Versioning and Releases](<./03 Versioning and Releases.md>) | One version, the release workflow and re-runs, integrity, rollback                                       |
+| Page                                                            | Contents                                                                                                                              |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [01 Install](<./01 Install.md>)                                 | Install checklist per channel, checking and verifying an install, `init` options, project state                                       |
+| [02 Update](<./02 Update.md>)                                   | Pinned update commands, CLI update rules, `doctor`, baselines in `patch apply`, the `reindex-graph` step, the 4.2.0 and 4.6.0 updates |
+| [03 Versioning and Releases](<./03 Versioning and Releases.md>) | One version, the release workflow and re-runs, integrity, rollback                                                                    |

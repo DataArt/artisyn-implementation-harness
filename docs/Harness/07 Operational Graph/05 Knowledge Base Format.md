@@ -15,12 +15,10 @@ tags:
     operational graph,
   ]
 generated: { by: process:okf-migration, at: 2026-11-18T13:12:59Z }
-updated: { by: process:dev-document, at: 2026-11-21T21:35:00Z }
+updated: { by: process:design-publish, at: 2026-12-02T21:04:05Z }
 ---
 
 # Knowledge Base Format
-
-> Applies from harness 4.2.0, which introduces OG schema v1.
 
 The docs tree is an OKF 0.2 knowledge base: five OKF bundles, one frontmatter contract, and the operational graph (OG) as the only query source. Skills query OG only. No skill reads a bundle file as a query source.
 
@@ -45,7 +43,7 @@ flowchart LR
         direction LR
         H["docs/index.md<br/>VitePress home · OG node · untouched"]:::outside
         R["docs/README.md<br/>type: Reference"]:::outside
-        O["docs/.og/<br/>OG tool and DB"]:::outside
+        O["docs/.og/<br/>OG tool, edges.tsv and cache"]:::outside
     end
     IN ~~~ OUT
 
@@ -67,7 +65,7 @@ A missing tier root is an absent bundle. A project with no Product folder has fo
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `docs/index.md`  | VitePress home. An in-scope OG node. `migrate` never changes it. The only doc with `layout`, `hero` and `features` keys. |
 | `docs/README.md` | Root router. A graph node with `type: Reference`.                                                                        |
-| `docs/.og/`      | OG tool, DB and `og.config.json`. Never a doc.                                                                           |
+| `docs/.og/`      | OG tool, `edges.tsv`, `og.config.json` and the ignored JSON cache. Never a doc.                                          |
 
 `log.md` is not adopted. The scope guard keeps every `index.md` and `log.md` except `docs/index.md` out of the graph. See [Ops Model → Scope guard](<./01 Ops Model.md#scope-guard>).
 
@@ -218,6 +216,8 @@ OG gives a doc its default `type` from the canonical type map. Patterns are rela
 ## Links and IDs
 
 Links are file-relative. A doc's OKF concept ID is its path inside the bundle. A Story's concept IDs change when its folder moves to `approved/`, `declined/` or `archive/`. The OG `id` does not change, so graph edges stay attached.
+
+`edges.tsv` uses the Markdown IDs as stored. A document move keeps its authored edges when its ID stays the same. The read-only graph calculation leaves document IDs unchanged and reports unresolved or ambiguous endpoints. Authoring and indexing assign IDs. [Storage and Build Model](<02 Storage and Build Model.md#edge-file>)
 
 ## Conformance check
 
