@@ -1,0 +1,16 @@
+diff --git a/references/launch/01b-launch-install.md b/references/launch/01b-launch-install.md
+index 1f5fedb..089ed16 100644
+--- a/references/launch/01b-launch-install.md
++++ b/references/launch/01b-launch-install.md
+@@ -94,7 +94,10 @@ need that role; `architect/` for review even with one container;
+ `docs-writer/` and `onboarding/` for launch; `scrum-master/` only with applicable tracker;
+ `product-architect/` additionally for Product-context/Two-track Design.
+ Layer agents retain Role, Layer scope, What to enforce, Satellite review, What never
+-to do. Preserve required shared behavior in every specialist.
++to do. Every `layer` and `infra` agent keeps its `Search` line with the default
++owned-path rule. Fill `LAYER_SEARCH_WARNINGS` or `INFRA_SEARCH_WARNINGS` with the
++search warnings noted for that component in the plan inventory, as written; remove
++the placeholder when there are none. Preserve required shared behavior in every specialist.
+ Register installed skills/agents/companions in `.harness/state/registry.md` using the canonical
+ schema, and record canonical/rendered bytes and hashes per Patch State. At Block B's boundary,
+ inspect every generated agent file, resolve project-specific tokens, and validate its native

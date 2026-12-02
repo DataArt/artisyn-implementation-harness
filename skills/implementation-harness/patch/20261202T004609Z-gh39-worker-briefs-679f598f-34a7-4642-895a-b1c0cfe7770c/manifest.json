@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "id": "679f598f-34a7-4642-895a-b1c0cfe7770c",
+  "created_at": "2026-12-02T00:46:09.615833Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "GH-39: worker briefs name the directories a worker may search and the files it reads first, hand off earlier workers' findings (files mapped, traps hit), and ask workers to return them (Claude, Codex, Copilot delegation pages). Component agents (layer, infra) get a Search line with the owned-path rule and a warnings placeholder filled from the component's own instruction files; launch copies the warnings and patch apply fills them for agents already installed. 10 files updated (5 mapped, 5 canonical-only).",
+  "package_version": "4.3.0",
+  "base_release": "4.3.0",
+  "requires": [
+    "6630df3d-f6bf-4651-8732-8048942ad1fe",
+    "6ceda622-d5e0-4df0-bc91-395f67ead813",
+    "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
+  ],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/adaptors/claude/delegation.md",
+      "old_path": null,
+      "before_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "after_sha256": "0b87d3e46708f4ff533b67acf40446c7a950ebf9f83181dc430714eefbbccb53",
+      "payload": "diffs/canonical/adaptors/claude/delegation.md.patch",
+      "payload_sha256": "85dd618df7c2a927da17564f570e05c532fa753dba52d60666edbe1d7e2fd623",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "runtime",
+        "intent": null,
+        "output_rule": "Resolve runtimeSource, agentRuntime and skill runtime companions through canonical/manifest.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/adaptors/codex/delegation.md",
+      "old_path": null,
+      "before_sha256": "ac26f76079b9f586915860c1f37f7c3c8643c346d68750a884ad45f80ddb1705",
+      "after_sha256": "0b87d3e46708f4ff533b67acf40446c7a950ebf9f83181dc430714eefbbccb53",
+      "payload": "diffs/canonical/adaptors/codex/delegation.md.patch",
+      "payload_sha256": "b4f7b8bd80443bb10f3006d4f005e7affae5c8f8c0a0da3429ac41e1d972362f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "runtime",
+        "intent": null,
+        "output_rule": "Resolve runtimeSource, agentRuntime and skill runtime companions through canonical/manifest.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/adaptors/copilot/delegation.md",
+      "old_path": null,
+      "before_sha256": "42e05bd4674e2facd3c8f4e985278a21b58f24344d3aa9acd005929fe1458df0",
+      "after_sha256": "8f6d7ea27a9ac0fe429ce697d3744056fb469abe29ee62732d186a25b2e89de5",
+      "payload": "diffs/canonical/adaptors/copilot/delegation.md.patch",
+      "payload_sha256": "06ee7729c83a494c10fa523bb4ed9b564907ee2eae35b241900d954f5c1ca124",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "runtime",
+        "intent": null,
+        "output_rule": "Resolve runtimeSource, agentRuntime and skill runtime companions through canonical/manifest.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/agents/infra/INTENT.md",
+      "old_path": null,
+      "before_sha256": "0c9e73d8329326419ee03aa4592e2185a26e03649196ae2eefa3432953933bc4",
+      "after_sha256": "7e014bc9097ff8573eb814aa4c1f5ea822473df0043ee5ede3fe55e66bc5ee43",
+      "payload": "diffs/canonical/agents/infra/INTENT.md.patch",
+      "payload_sha256": "7c88cbfdc62c6f676e0143c0e2557e4a03e4429e4cad4a05f434005f19b5ae53",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/agents/infra/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "dc86743d039e81ef10d03e7db345d118fa0e627f2d94e78773494fe3b3b4f8c0",
+      "after_sha256": "0d385e7dafba88b73a065612c01dfbf557cad9468e6d6c80231f64a51e4e304e",
+      "payload": "diffs/canonical/agents/infra/TEMPLATE.md.patch",
+      "payload_sha256": "b1f91ad96b912f3731e10c31b83f2203df8fef8f1922d1272fc55938f1a537de",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "agent",
+        "intent": "canonical/agents/infra/INTENT.md",
+        "output_rule": "{{provider:agents_root}}/infra.{{provider:agent_extension}}",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/agents/layer/INTENT.md",
+      "old_path": null,
+      "before_sha256": "a935d0562564097be9067cce930fa16063a285006b304c8b6f81f73c730f66b0",
+      "after_sha256": "315661fc763408870f200a7055c16aa9d5c77e2f83e1c3ba546a1862a2c5502a",
+      "payload": "diffs/canonical/agents/layer/INTENT.md.patch",
+      "payload_sha256": "7fe5bda6d8712808ca8ea0ec03efb1ac7347fcda8ebbf3923f780c96c8184e82",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/agents/layer/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "b53dc6c4503a9e1cfbf8c7a9621f4aff400e20ca70ba9985734ce7a1ed480144",
+      "after_sha256": "b79b678ddee2f292e3b12ba82e620d8e41c789e514871131d8967a86a29841e2",
+      "payload": "diffs/canonical/agents/layer/TEMPLATE.md.patch",
+      "payload_sha256": "5e40498924a1a3d50aeb3923f92e6be8e490daefe8741441020c6bdc4ae6ccaa",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "agent",
+        "intent": "canonical/agents/layer/INTENT.md",
+        "output_rule": "{{provider:agents_root}}/{{LAYER_NAME}}.{{provider:agent_extension}}",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/01a-launch-plan.md",
+      "old_path": null,
+      "before_sha256": "8fda3dc1450984b2fe134854c94e65a8a58d00b36241fbb71e0696b2d5343c06",
+      "after_sha256": "4c36808df5508eb9f9a3c7b8297ddcdbfd84cb2b47220d14396bead155e7a182",
+      "payload": "diffs/references/launch/01a-launch-plan.md.patch",
+      "payload_sha256": "f511d8b099462dfdb5f4cdcb3b7be7cc252ea3a170f4c0936e0e257920864613",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/01b-launch-install.md",
+      "old_path": null,
+      "before_sha256": "b33a87f6a7a08be0ffcf9969686ef8a0e20aaa91d5e8860d5c2f18def821a1e2",
+      "after_sha256": "c9595068d066abd1bdf80ca52536d4303f23e5d52d59fb616cf3af4d26ae9d00",
+      "payload": "diffs/references/launch/01b-launch-install.md.patch",
+      "payload_sha256": "4f7ddf5f84db715fa9604451a9e9c1bb564262527871777e68b6f117ea220f6e",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/05-patch-apply.md",
+      "old_path": null,
+      "before_sha256": "2ea865f591b25b1856b8c0a6a1a95b2bc0d35a758ed266fd3ce20a3b8581bb86",
+      "after_sha256": "cb5be4b4ad0e76f64ccdcd44b4a288eebb5484713d1ad38b68a77353314078c7",
+      "payload": "diffs/references/patch/05-patch-apply.md.patch",
+      "payload_sha256": "2053aa5503b19447c55ecb6dded6744b402ae79e115c5a66f2e9cc9b7e36cdab",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}

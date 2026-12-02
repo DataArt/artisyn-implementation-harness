@@ -1,0 +1,17 @@
+diff --git a/canonical/adaptors/claude/delegation.md b/canonical/adaptors/claude/delegation.md
+index 33039f0..18cd7d6 100644
+--- a/canonical/adaptors/claude/delegation.md
++++ b/canonical/adaptors/claude/delegation.md
+@@ -5,6 +5,12 @@ A role name in prose is not a tool call. Respect host authorization and concurre
+ limits. Give each worker explicit inputs, output paths, scope and evidence requirements.
+ The orchestrator owns shared reports and validates returned outputs.
+ 
++Every worker brief names the directories the worker may search and the files it
++reads first. Never send a worker to search from the repository root unless the
++brief says why. Pass on what earlier workers in this run found: the files they
++mapped and the traps they hit. Ask each worker to return the files it mapped and
++any traps it hit, so the next brief can pass them on.
++
+ If a worker cannot spawn a reviewer, return to the orchestrator, which dispatches
+ the independent reviewer. Do not replace independent review with an unlabelled
+ self-review. If independent review is unavailable, record it as incomplete and obtain
