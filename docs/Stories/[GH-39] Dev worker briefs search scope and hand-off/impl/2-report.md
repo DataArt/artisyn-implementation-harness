@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-02T00:30:00Z }
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan 🔄 · 🔨 Implement ⏳ · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -46,8 +46,14 @@ sources. -->
 
 ## Progress
 
-| #   | Step | Status | Notes | Test | Docs |
-| --- | ---- | ------ | ----- | ---- | ---- |
+| #   | Step                                                               | Status  | Notes                                                                                       | Test | Docs |
+| --- | ------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------- | ---- | ---- |
+| 1   | Tests: delegation page rules and rendered agent search lines       | ✅ Done | `worker-briefs.spec.ts`: 4 cases, red for the expected reason                               |      |      |
+| 2   | Harness adaptors: worker brief rules in the delegation pages       | ✅ Done | Brief rules in 3 adaptor pages; Claude and Codex identical                                  |      |      |
+| 3   | Harness agents: `Search` line in the `layer` and `infra` templates | ✅ Done | `Search` line and warnings placeholder in `layer` and `infra`                               |      |      |
+| 4   | Harness procedures: launch and patch apply carry the warnings      | ✅ Done | Launch 01a/01b and patch apply 05 carry the warnings                                        |      |      |
+| 5   | Dogfood: sync this repo's installed copies                         | ✅ Done | 14 delegation copies identical to canonical; `web.md` and `web.toml` have the `Search` line |      |      |
+| 6   | Ship: prepare the patch bundle                                     | ✅ Done | Bundle `679f598f`, 10 files; unit suite 342/342                                             |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -60,19 +66,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 7m 41s · Wait: 7m 26s · Unclassified: 8s
+Observed work: 14m 58s · Wait: 16m 48s · Unclassified: 9s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
-| context    | 2026-12-02T00:15:38.945Z | 2026-12-02T00:23:34.139Z | 7m 55s      | 1m 27s | 6m 28s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| ceremony   | 2026-12-02T00:23:42.161Z | 2026-12-02T00:25:24.534Z | 1m 42s      | 44s    | 58s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| plan       | 2026-12-02T00:25:24.593Z | unavailable              | unavailable | 5m 30s | 0s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| implement  | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| test       | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| document   | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| completion | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
+| context    | 2026-12-02T00:15:38.945Z | 2026-12-02T00:23:34.139Z | 7m 55s      | 1m 27s | 6m 28s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| ceremony   | 2026-12-02T00:23:42.161Z | 2026-12-02T00:25:24.534Z | 1m 42s      | 44s    | 58s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| plan       | 2026-12-02T00:25:24.593Z | 2026-12-02T00:40:16.040Z | 14m 51s     | 5m 30s | 9m 21s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| implement  | 2026-12-02T00:40:16.096Z | unavailable              | unavailable | 7m 17s | 0s     | unavailable  | unavailable   | from_tracking_start | 1        | 2             | ⚠️ failed check |
+| test       | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| document   | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| completion | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
 
-Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 2. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -81,10 +87,16 @@ Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 7m 41s · Wait: 7m 26s · Unclassified: 8s
+Observed work: 14m 58s · Wait: 16m 48s · Unclassified: 9s
 
-| Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
-| ---- | ------------- | --------------- | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
+| Step                                                    | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
+| ------------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
+| step-01: Tests: delegation rules and agent search lines | 2026-12-02T00:40:34.280Z | 2026-12-02T00:41:19.153Z | 45s     | 45s    | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| step-02: Adaptors: worker brief rules                   | 2026-12-02T00:41:19.212Z | 2026-12-02T00:41:58.617Z | 39s     | 39s    | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 2             | ⚠️ failed check |
+| step-03: Agents: Search line in layer and infra         | 2026-12-02T00:41:58.670Z | 2026-12-02T00:43:33.972Z | 1m 35s  | 1m 35s | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| step-04: Procedures: launch and patch apply             | 2026-12-02T00:43:34.094Z | 2026-12-02T00:44:11.058Z | 37s     | 37s    | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| step-05: Dogfood: sync installed copies                 | 2026-12-02T00:44:11.117Z | 2026-12-02T00:44:35.620Z | 25s     | 25s    | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| step-06: Ship: prepare patch bundle                     | 2026-12-02T00:44:35.681Z | 2026-12-02T00:47:33.674Z | 2m 58s  | 2m 58s | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
 
 <!-- dev-metrics-step:end -->
 
@@ -103,6 +115,30 @@ Observed work: 7m 41s · Wait: 7m 26s · Unclassified: 8s
 ## Implementation Notes
 
 _Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+
+### Step 1 — Tests: delegation page rules and rendered agent search lines
+
+New `apps/implementation-harness-e2e/src/tests/unit/worker-briefs.spec.ts` (4 cases). First run: all 4 red because the pages and templates lacked the rules; materialization exited 0.
+
+### Step 2 — Harness adaptors: worker brief rules in the delegation pages
+
+Added one paragraph to each page (Claude and Codex byte-identical; Copilot says "Each `task` brief"). The first rerun stayed red because of the test, not the pages. Root cause: the spec matched phrases such as "files it reads first", but the Markdown wraps lines, so the phrase spans a newline. Fix: the spec collapses whitespace before matching. The 3 delegation cases then passed; the agent case stayed red until Step 3, as planned. The step's recorded check was rerun on the delegation cases only (`-t "delegation page"`).
+
+### Step 3 — Harness agents: `Search` line in the `layer` and `infra` templates
+
+As planned. Plain-English check: no warnings on new lines. Full unit suite passed.
+
+### Step 4 — Harness procedures: launch and patch apply carry the warnings
+
+As planned. One new sentence in 01a was 29 words (lint warning); split into two.
+
+### Step 5 — Dogfood: sync this repo's installed copies
+
+As planned: 14 copies `cp` from canonical; `Search` line for `apps/web-docs/` added to `web.md` and to the TOML `developer_instructions` string. `deployed_sha256` baselines in `index.json` stay behind until the next self-apply (RF-4).
+
+### Step 6 — Ship: prepare the patch bundle
+
+Bundle `679f598f-34a7-4642-895a-b1c0cfe7770c` (10 updates: 5 mapped, 5 canonical-only; requires `6630df3d`, `6ceda622`, `6e3afd49`). All diffs reconstruct `after_sha256` from the HEAD base. Index checkpoints advanced for the 10 paths only. Prepare also found older drift outside this ticket: `CHANGELOG.md`, `SKILL.md`, absent `canonical/skills/dev/templates/intent.md` and `registry.md`, and the binary seed DB. It also found stale checkpoints for the two `approval-sign-off.md` deletes, which `6546e9dd` already captured. All of it is left untouched and recorded in the operation record.
 
 - **Ceremony:** auto-approved tracker start. GH-39 was already assigned to antonioMerkulov; `@scrum-master` moved it from New (`idea`) to In Progress (`development`) on 2026-12-02.
 
