@@ -16,8 +16,8 @@ updated: { by: process:dev-context, at: 2026-12-02T00:30:00Z }
 | Branch | `feat/dev-worker-briefs`                                                                                       |
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
-| Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                    |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Context Sources
 
@@ -67,17 +67,17 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 27m 18s · Wait: 22m 11s · Unclassified: 48s
+Observed work: 27m 50s · Wait: 24m 54s · Unclassified: 1m 28s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
-| context    | 2026-12-02T00:15:38.945Z | 2026-12-02T00:23:34.139Z | 7m 55s      | 1m 27s | 6m 28s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| ceremony   | 2026-12-02T00:23:42.161Z | 2026-12-02T00:25:24.534Z | 1m 42s      | 44s    | 58s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| plan       | 2026-12-02T00:25:24.593Z | 2026-12-02T00:40:16.040Z | 14m 51s     | 5m 30s | 9m 21s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| implement  | 2026-12-02T00:40:16.096Z | 2026-12-02T00:49:41.828Z | 9m 26s      | 7m 17s | 2m 8s  | unavailable  | unavailable   | from_tracking_start | 1        | 2             | ⚠️ failed check |
-| test       | 2026-12-02T00:49:57.964Z | 2026-12-02T00:55:19.565Z | 5m 22s      | 3m 44s | 1m 38s | unavailable  | unavailable   | from_tracking_start | 1        | 1             | ⚠️ failed check |
-| document   | 2026-12-02T00:55:42.462Z | unavailable              | unavailable | 8m 35s | 1m 37s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| completion | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | ------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
+| context    | 2026-12-02T00:15:38.945Z | 2026-12-02T00:23:34.139Z | 7m 55s  | 1m 27s | 6m 28s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| ceremony   | 2026-12-02T00:23:42.161Z | 2026-12-02T00:25:24.534Z | 1m 42s  | 44s    | 58s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| plan       | 2026-12-02T00:25:24.593Z | 2026-12-02T00:40:16.040Z | 14m 51s | 5m 30s | 9m 21s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| implement  | 2026-12-02T00:40:16.096Z | 2026-12-02T00:49:41.828Z | 9m 26s  | 7m 17s | 2m 8s  | unavailable  | unavailable   | from_tracking_start | 1        | 2             | ⚠️ failed check |
+| test       | 2026-12-02T00:49:57.964Z | 2026-12-02T00:55:19.565Z | 5m 22s  | 3m 44s | 1m 38s | unavailable  | unavailable   | from_tracking_start | 1        | 1             | ⚠️ failed check |
+| document   | 2026-12-02T00:55:42.462Z | 2026-12-02T01:07:38.986Z | 11m 57s | 8m 35s | 3m 21s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| completion | 2026-12-02T01:08:18.719Z | 2026-12-02T01:09:50.311Z | 1m 32s  | 33s    | 59s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
 
 Quality (recorded inventory): findings 13 · open 0 · PR findings 3 · critical 0 · debt 0 · tests written 4 · latest failed cases unavailable · failed test runs 2. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -88,7 +88,7 @@ Quality (recorded inventory): findings 13 · open 0 · PR findings 3 · critical
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 27m 18s · Wait: 22m 11s · Unclassified: 48s
+Observed work: 27m 50s · Wait: 24m 54s · Unclassified: 1m 28s
 
 | Step                                                    | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
 | ------------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
@@ -194,6 +194,16 @@ is touched; Done is ticked as @docs-writer returns each row. Tier is one from
 Documentation/02 Structure.md. Action: new · updated · retired. Why points at the
 plan Solution, an implementation note or an RF row. Empty means no doc impact was
 identified, not that docs were skipped; say so in a line below the table. -->
+
+## Completion
+
+- **Date:** 2026-12-02
+- **Archive:** `docs/Stories/archive/[GH-39] Dev worker briefs search scope and hand-off/`
+- **PR title:** `feat(harness): scope worker briefs and component agent searches`
+- **Tracker:** GH-39 stays In Progress (dev) until the PR is opened. Then move it to **Testing** (`@scrum-master` posts the PR link; no label change). **Done** follows the merge (`Closes #39`).
+- **Issue acceptance criteria:** developer approved ticking all 6 boxes on GH-39 (via `@scrum-master`).
+- **Tech debt tickets:** none (no Tech Debt rows).
+- **Archive commit:** approved.
 
 ## Efforts Spent
 
