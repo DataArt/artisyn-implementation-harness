@@ -28,12 +28,36 @@ updated: { by: process:design-context, at: 2026-12-02T01:33:57Z }
 ## State
 
 ```yaml
-current_stage: solution
-completed_stages: [context-gathering, ceremony, frame, research, evaluate]
-selected_artifacts: []
-next_action: Design strict TSV, the verified patch upgrade, and a CI JSON adapter that replaces browser SQLite bundling.
+current_stage: publish
+completed_stages:
+  [context-gathering, ceremony, frame, research, evaluate, solution, review-gate, address-feedback]
+selected_artifacts:
+  - Architecture.md
+  - Design - Authored Edge Format and Git Merge Behavior.md
+  - Design - Migration and Downstream Patch Cutover.md
+  - Design - Browser Graph Delivery.md
+  - Stack.md
+  - Efforts.md
+next_action: Publish the self-approved design to product documentation.
 context_fingerprint: GH-42|Product|07 Operational Graph|authored-edge-format-migration-patch-web
 ```
+
+## Solution scope and concern scan
+
+| Concern                                  | Applicability and owning artifact                                                                                                                                                                                 |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Boundaries and behavior                  | Material. Architecture covers the project-owned edge file, downstream patch, and both independent dogfood builds. Browser Design preserves the graph views and document list.                                     |
+| Data and compatibility                   | Material. Edge and Migration Design cover stable IDs, validation, the historical OKF upgrade, the 4.6 storage switch, and retirement of `graph.mmd`. Browser Design replaces the SQLite asset with JSON.          |
+| Reliability and operations               | Material. Architecture and Design cover merge conflicts, atomic writes, stale caches, migration recovery, failure before publication, and clean site builds. Efforts owns sequencing and release proof.           |
+| Security, performance, and accessibility | Material. Browser Design references existing site policies and requires public field projection, current accessibility behavior, and asset and rendering checks. Migration Design keeps recovery snapshots local. |
+| Cost and licensing                       | Informational. Stack records native JSON and the browser SQL runtime removal. Existing build and hosting budgets continue to apply.                                                                               |
+| Compliance and infrastructure            | No new applicability. The same public GitHub Pages routes, site policies, and release channels apply.                                                                                                             |
+
+Selected Architecture for cross-boundary contracts, three Design companions for implementation behavior, Stack for the browser dependency change, and Efforts for staged delivery. A separate data model or migration artifact is unnecessary because the corresponding Design companion covers each.
+
+The developer clarified three boundaries. Reuse existing document IDs and their current ownership. Generate web JSON in the existing Nx site build targets, which CI already runs. Apply the tracked legacy SQLite deletion only after migration is verified.
+
+The independent review verified safe JSON rendering and the staged conversion that protects legacy SQLite and divergent TSV. The updated design preserves the current document IDs and graph filters. Migration still checks the full internal graph. The cleanup patch retires legacy tracked SQLite, and the CLI keeps its ignored derived cache under EC4.
 
 ## Evidence
 
@@ -66,8 +90,8 @@ context_fingerprint: GH-42|Product|07 Operational Graph|authored-edge-format-mig
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ticket | GH-42                                                                                                                                                                               |
 | Branch | `docs/gh-42-operational-graph-storage`                                                                                                                                              |
-| Status | Evaluate approved.                                                                                                                                                                  |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution 🔄 · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Status | Solution approved; estimates skipped. Publish in progress.                                                                                                                          |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review ✅ · 💬 Address Feedback ✅ · 📤 Publish 🔄 · 🏁 Completion ⏳ |
 
 Ceremony verified that the backlog ticket was assigned to the authenticated user and met tracker readiness. The scrum-master moved it to In Progress (design) and verified that it remained open and assigned to antonioMerkulov.
 
@@ -77,7 +101,7 @@ Ceremony verified that the backlog ticket was assigned to the authenticated user
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 37m 58s · Wait to date: 7h 14m 50s (closed 7h 14m 50s + current 0s) · Unclassified: 10h 48m 51s
+Observed work: 44m 11s · Wait to date: 7h 18m 15s (closed 7h 18m 15s + current 0s) · Unclassified: 11h 0m 57s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- |
@@ -85,11 +109,11 @@ Observed work: 37m 58s · Wait to date: 7h 14m 50s (closed 7h 14m 50s + current 
 | ceremony (completed)          | 2026-12-02T01:36:03.449Z | 2026-12-02T01:38:54.848Z | 2m 51s      | 2m 2s   | 49s        | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | frame (completed)             | 2026-12-02T01:38:54.897Z | 2026-12-02T12:46:20.170Z | 11h 7m 25s  | 2m 37s  | 16m 11s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | research (completed)          | 2026-12-02T12:46:20.232Z | 2026-12-02T19:59:52.121Z | 7h 13m 32s  | 28m 53s | 6h 44m 38s | unavailable  | unavailable   | from_tracking_start | 5        | 0             |
-| evaluate (active)             | 2026-12-02T19:59:52.168Z | unavailable              | unavailable | 4m 24s  | 11m 10s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| solution (pending)            | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| publish (pending)             | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| evaluate (completed)          | 2026-12-02T19:59:52.168Z | 2026-12-02T20:18:24.791Z | 18m 33s     | 7m 23s  | 11m 10s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| solution (completed)          | 2026-12-02T20:18:24.844Z | 2026-12-02T20:37:03.339Z | 18m 38s     | 3m 15s  | 3m 25s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
+| review-gate (completed)       | 2026-12-02T20:37:03.394Z | 2026-12-02T20:37:03.541Z | 0s          | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| address-feedback (skipped)    | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| publish (active)              | 2026-12-02T20:37:03.595Z | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 
 <!-- design-metrics:end -->
@@ -128,11 +152,34 @@ No unresolved architecture P1 items. The recommended paths require their verific
 
 The full findings and verification criteria are in [Authored Edge Format and Git Merge Behavior](<02 Evaluate - Authored Edge Format and Git Merge Behavior.md>), [Migration and Downstream Patch Cutover](<02 Evaluate - Migration and Downstream Patch Cutover.md>), and [Browser Graph Delivery](<02 Evaluate - Browser Graph Delivery.md>).
 
+### WAF — Solution (2026-12-02)
+
+The solution uses the existing Nx site builds, a small shared JSON adapter, and staged 4.6 patches. Verified migration authorizes the cleanup patch. [Solution Architecture](../solution/Architecture.md)
+
+| Pillar                 | Rating | Strength                                                                                          | Verification                                                                        |
+| ---------------------- | ------ | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Operational Excellence | 🟡     | Existing Nx entry points and ordered patches.                                                     | P2 · Verify standalone clean builds and upgrade recovery in the supported channels. |
+| Security               | 🟢     | Allowlisted same-origin JSON, safe text and link handling, and existing CSP.                      | P2 · Test malicious labels, malformed paths, and external links.                    |
+| Reliability            | 🟡     | Durable migration verification, a protected snapshot, safe retries, and a document list fallback. | P2 · Exercise crash and cleanup retries and verify full graph parity.               |
+| Performance Efficiency | 🟡     | Browser JSON replaces SQL and WASM.                                                               | P2 · Measure both graph views and run the existing size and bundle gates.           |
+| Cost Optimization      | 🟢     | Existing static hosting and CLI, with no new services.                                            | P3 · Measure graph generation time in each build.                                   |
+| Sustainability         | 🟢     | Git excludes generated binaries, and the browser graph no longer loads SQL.                       | P3 · Measure duplicate generation work across the site builds.                      |
+
+No unresolved architecture P1 items.
+
+Estimates were skipped at the developer’s request. Review and feedback were skipped; the developer self-approved the design.
+
+## Solution quality gate
+
+The six selected artifacts cover EC1–EC13, the concern scan, and the agreed storage, upgrade, and browser behavior. The independent re-review passed after the author aligned output ownership and added cleanup retry checks. The AWS Well-Architected assessment found no unresolved P1 findings.
+
+All relative links, Plain English lint, formatting, and diagram syntax checks passed. The installed Mermaid CLI could not start because Puppeteer is missing. Headless Chromium was blocked inside the sandbox, so the diagram check used the Mermaid parser.
+
 ## Gate
 
-- Approver: —
-- Draft MR: —
-- Approved: —
+- Approver: developer (self-approved)
+- Draft MR: skipped at developer request
+- Approved: 2026-12-02 (developer self-approval)
 - Decline reason: —
 
 ## Efforts

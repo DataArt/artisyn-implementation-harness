@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "lifecycle": "design",
-  "design_revision": 4,
+  "design_revision": 5,
   "ticket": "GH-42",
   "tracking_started_at": "2026-12-02T01:34:02.073Z",
   "ticket_created_at": null,
@@ -92,36 +92,70 @@
     },
     {
       "id": "evaluate",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "557581bb-b349-49e7-b01d-be290a0d9d03",
           "started_at": "2026-12-02T19:59:52.168Z",
-          "ended_at": null,
+          "ended_at": "2026-12-02T20:18:24.791Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "solution",
-      "status": "pending",
-      "attempts": []
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "919215e2-bcdb-4999-9dcc-9f068108a227",
+          "started_at": "2026-12-02T20:18:24.844Z",
+          "ended_at": "2026-12-02T20:30:23.429Z",
+          "trigger": "initial",
+          "outcome": "superseded"
+        },
+        {
+          "id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+          "started_at": "2026-12-02T20:30:23.429Z",
+          "ended_at": "2026-12-02T20:37:03.339Z",
+          "trigger": "review_feedback",
+          "outcome": "completed"
+        }
+      ]
     },
     {
       "id": "review-gate",
-      "status": "pending",
-      "attempts": []
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "02fe164e-9d8c-4ce7-8d20-b606547eff24",
+          "started_at": "2026-12-02T20:37:03.394Z",
+          "ended_at": "2026-12-02T20:37:03.541Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
     },
     {
       "id": "address-feedback",
-      "status": "pending",
-      "attempts": []
+      "status": "skipped",
+      "attempts": [],
+      "skip_reason": "no_concerns",
+      "evidence_ref": "Developer self-approved and skipped feedback.",
+      "skipped_at": "2026-12-02T20:37:03.496Z"
     },
     {
       "id": "publish",
-      "status": "pending",
-      "attempts": []
+      "status": "active",
+      "attempts": [
+        {
+          "id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
+          "started_at": "2026-12-02T20:37:03.595Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "completion",
@@ -503,8 +537,109 @@
       "kind": "work",
       "activity": "review",
       "started_at": "2026-12-02T20:15:26.672Z",
+      "ended_at": "2026-12-02T20:18:24.791Z",
+      "last_observed_at": "2026-12-02T20:18:24.791Z"
+    },
+    {
+      "id": "b86d3565-2375-4948-bb58-6c2bdf19a38d",
+      "stage_id": "solution",
+      "stage_attempt_id": "919215e2-bcdb-4999-9dcc-9f068108a227",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:18:24.844Z",
+      "ended_at": "2026-12-02T20:18:24.844Z",
+      "last_observed_at": "2026-12-02T20:18:24.844Z"
+    },
+    {
+      "id": "7b8ee645-5aba-47d2-aaf6-ddebb55834a3",
+      "stage_id": "solution",
+      "stage_attempt_id": "919215e2-bcdb-4999-9dcc-9f068108a227",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:30:23.376Z",
+      "ended_at": "2026-12-02T20:30:23.429Z",
+      "last_observed_at": "2026-12-02T20:30:23.429Z"
+    },
+    {
+      "id": "3533460a-706c-4748-8d93-fd93402ce3c2",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:30:23.429Z",
+      "ended_at": "2026-12-02T20:33:38.528Z",
+      "last_observed_at": "2026-12-02T20:33:38.528Z"
+    },
+    {
+      "id": "349df523-ad65-4692-aea3-f1c0188a2921",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting Solution sign-off and seven effort estimates",
+      "started_at": "2026-12-02T20:33:38.528Z",
+      "ended_at": "2026-12-02T20:35:09.985Z",
+      "last_observed_at": "2026-12-02T20:35:09.985Z"
+    },
+    {
+      "id": "20234ba6-11bb-46bb-902d-0fc150e2cc7f",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:35:09.985Z",
+      "ended_at": "2026-12-02T20:35:10.057Z",
+      "last_observed_at": "2026-12-02T20:35:10.057Z"
+    },
+    {
+      "id": "d17adc37-cb35-4876-bd92-b085dfd2486b",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Solution approved. Awaiting seven developer estimates.",
+      "started_at": "2026-12-02T20:35:10.057Z",
+      "ended_at": "2026-12-02T20:37:03.234Z",
+      "last_observed_at": "2026-12-02T20:37:03.234Z"
+    },
+    {
+      "id": "72e7ce83-f62f-4ff7-891c-40fd4679463b",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:37:03.234Z",
+      "ended_at": "2026-12-02T20:37:03.339Z",
+      "last_observed_at": "2026-12-02T20:37:03.339Z"
+    },
+    {
+      "id": "a1153d58-c3e4-4647-a317-efed57b371d7",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "02fe164e-9d8c-4ce7-8d20-b606547eff24",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T20:37:03.394Z",
+      "ended_at": "2026-12-02T20:37:03.541Z",
+      "last_observed_at": "2026-12-02T20:37:03.541Z"
+    },
+    {
+      "id": "5425fe08-985f-4e38-b83b-c877ab9d17f3",
+      "stage_id": "publish",
+      "stage_attempt_id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:37:03.595Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-02T20:15:26.672Z"
+      "last_observed_at": "2026-12-02T20:37:03.595Z"
     }
   ],
   "checks": [
@@ -635,22 +770,102 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "solution-architecture-review-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "919215e2-bcdb-4999-9dcc-9f068108a227",
+      "step": null,
+      "design_revision": 4,
+      "name": "Independent architecture review",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:22:58.949Z",
+      "ended_at": "2026-12-02T20:22:58.949Z",
+      "result": "passed",
+      "evidence_ref": "Verified ID write boundary, public JSON validation, and durable staged cutover. Indexed-endpoint precision carried forward as a mechanical clarification.",
+      "source": "@product-architect",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "solution-architecture-review-02",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "design_revision": 5,
+      "name": "Independent architecture review",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:32:27.050Z",
+      "ended_at": "2026-12-02T20:32:27.050Z",
+      "result": "passed",
+      "evidence_ref": "Verified existing ID reuse, unchanged CI and per-target Nx adapter, and the guarded dependent cleanup patch. No P1 findings.",
+      "source": "@product-architect",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "solution-quality-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "design_revision": 5,
+      "name": "Solution design quality gate",
+      "kind": "test",
+      "started_at": "2026-12-02T20:33:38.397Z",
+      "ended_at": "2026-12-02T20:33:38.397Z",
+      "result": "passed",
+      "evidence_ref": "Six artifacts, EC1–EC13 coverage, 60 local links, seven Mermaid syntax checks, formatting and Plain English. Render CLI unavailable; syntax fallback recorded.",
+      "source": "Artifact checks and independent architecture review",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "solution-signoff-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "design_revision": 5,
+      "name": "Solution sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:37:03.285Z",
+      "ended_at": "2026-12-02T20:37:03.285Z",
+      "result": "passed",
+      "evidence_ref": "Approved Solution, requested skipping estimates and review, and self-approved design.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "gate-round-01",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "02fe164e-9d8c-4ce7-8d20-b606547eff24",
+      "step": null,
+      "design_revision": 5,
+      "name": "Design approval",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:37:03.442Z",
+      "ended_at": "2026-12-02T20:37:03.442Z",
+      "result": "passed",
+      "evidence_ref": "Developer self-approved design and explicitly skipped review and feedback.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-02T20:15:40.817Z",
+    "as_of": "2026-12-02T20:37:25.227Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 2277.6839999999997,
-    "observed_wait_seconds": 26089.918,
+    "observed_work_seconds": 2651.279,
+    "observed_wait_seconds": 26294.552,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 26089.918,
-    "unclassified_seconds": 38931.14200000001,
-    "rework_seconds": 1049.821,
+    "wait_seconds_to_date": 26294.552,
+    "unclassified_seconds": 39657.323000000004,
+    "rework_seconds": 1245.0969999999998,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 25923.221,
+    "approval_wait_seconds": 26014.678,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
