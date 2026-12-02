@@ -1,0 +1,24 @@
+diff --git a/canonical/skills/dev/templates/report.md b/canonical/skills/dev/templates/report.md
+index 2fbf974..f351b53 100644
+--- a/canonical/skills/dev/templates/report.md
++++ b/canonical/skills/dev/templates/report.md
+@@ -28,6 +28,19 @@ updated: { by: process:dev-context, at: <same as generated> }
+ | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
+ | Phase  | 🎯 Context 🔄 · 🚀 Ceremony ⏳ · 📋 Plan ⏳ · 🔨 Implement ⏳ · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+ 
++## Context Sources
++
++| Source | How found | What it supplied | Gaps |
++| ------ | --------- | ---------------- | ---- |
++
++<!-- The one list of sources for this story. Context Gathering writes it
++(references/01-context-gathering.md Step 4); later stages add a row when they read
++a new source. One row per ticket, page, doc, code path, design artifact or developer
++message actually read; link each. How found: tracker, graph query, search, link in
++another source, developer, approved design. Gaps: unavailable, stale or conflicting
++content, or a graph fallback to search. 0-intent.md links here instead of listing
++sources. -->
++
+ ## Progress
+ 
+ | #   | Step         | Status     | Notes | Test | Docs |

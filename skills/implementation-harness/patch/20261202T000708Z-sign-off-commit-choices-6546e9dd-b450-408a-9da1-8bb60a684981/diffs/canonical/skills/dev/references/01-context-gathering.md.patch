@@ -1,0 +1,38 @@
+diff --git a/canonical/skills/dev/references/01-context-gathering.md b/canonical/skills/dev/references/01-context-gathering.md
+index 8c5731d..4a86529 100644
+--- a/canonical/skills/dev/references/01-context-gathering.md
++++ b/canonical/skills/dev/references/01-context-gathering.md
+@@ -129,7 +129,7 @@ the URL is known, or `WebSearch` to find it. Skip this for things you know well
+ (a standard `package.json`, common language idioms). This is for cases where getting
+ it wrong is plausible, not a mandate to fetch docs for everything.
+ 
+-Cite what you consulted (the URL) in the intent's sources.
++Add what you consulted (the URL) to the report's `## Context Sources`.
+ 
+ ## Step 3.6 — Identify the HLD container(s) in scope
+ 
+@@ -159,8 +159,13 @@ Give it B+ frontmatter with `type: Dev Intent` and `generated`/`updated` set to
+ That file is an interface, not a template: it lists the questions the intent must
+ answer (problem, what better looks like, who is affected, out of scope, constraints,
+ open questions) and leaves the shape to you. Write in the originator's own words,
+-link every source, keep it short. No steps, no acceptance criteria, no solution;
+-those belong to the plan.
++keep it short. No steps, no acceptance criteria, no solution; those belong to the
++plan. No source list either: link to the report's `## Context Sources`.
++
++Then fill `## Context Sources` in `2-report.md`. Add one row per source you read in
++Steps 2 to 3.7: the ticket, pages, docs, code, an approved design, the developer's
++message. Say how you found it and what it supplied. Note any gap: unavailable,
++stale, conflicting, or a graph fallback to search.
+ 
+ Write it even when the context is incomplete. Anything you could not settle goes in
+ as an open question, with what you found so far: a missing description or
+@@ -182,7 +187,7 @@ intent, not a chat summary (`patterns/write-confirm.md`). Present:
+ > - **Out of scope**: `<one line or 'nothing stated'>`
+ > - **Constraints**: `<one line or 'none'>`
+ > - **Open questions**: `<list or 'none'>`
+-> - **Sources**: `<ticket, pages, design, your message>`
++> - **Sources**: `<N sources in the report's Context Sources; any gaps>`
+ >
+ > Is this the right intent? Anything missing, wrong, or out of scope before I
+ > plan against it? {If there are open questions: "I need your answer on the open

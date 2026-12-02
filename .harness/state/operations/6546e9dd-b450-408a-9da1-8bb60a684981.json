@@ -1,0 +1,366 @@
+{
+  "schema_version": 2,
+  "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-02T00:07:08.191363Z",
+  "files": [
+    {
+      "path": "canonical/adaptors/claude/interaction.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "canonical_post_sha256": "3ef08086f79a34aa552455c2bd373501e4e8e6870754e020e32c103519fb7cf4"
+    },
+    {
+      "path": "canonical/adaptors/codex/interaction.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "canonical_post_sha256": "bb71fd240a4b348459bce5c571c287339f0be298dd6d0fca62dfbb91036eeaaf"
+    },
+    {
+      "path": "canonical/adaptors/copilot/interaction.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "7dfdbb52c1d84f62c1722e7232b4c99427f08b2c3991e8f532b2db87ddf086c7",
+      "canonical_post_sha256": "5bf18e797be866705c5e676a36d413d26b7f2f62f19ff1db0cf10ca2857315cd"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "b12289b05eeddb1ad35d0a79d02f6ef21c9c29a26da9c054ce10c2bf171d8179",
+      "canonical_post_sha256": "e9c2ab6d6cb54c0b4db0d123141931ed98a3dcef27fd0ddbb427ff7d858ce784"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "a71a72e49f5042201fcfdb27e63a952a87a0b977838bfefa43f96c3ca21324a2",
+      "canonical_post_sha256": "7735574960e7db73808e67da943c1299a8c32fe8b2380af9ff089967466e6b26"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "78123cd95a946e006ed90b0456de1c2bfc45df51b3c1b6b44c5ca449acd7c8b8",
+      "canonical_post_sha256": "3f05c5acc922d67df671508ec84b7ae5ca55d4ea143d11b35a17b4a5cf057f12"
+    },
+    {
+      "path": "canonical/settings.json",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f1ae06a32d9d73132b1798b979e54ce07a11b8863c0e085fc7c7b591f70e0d22",
+      "canonical_post_sha256": "4f520be1ee5e260368a8295f9bd8a0e99be4ec096d9830d255bb5b60cc43928f"
+    },
+    {
+      "path": "canonical/skills/design/INTENT.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "b13d68ff8cd056246563d5c7dd875cd5be4547d165d98ddf659f368e499ccc86",
+      "canonical_post_sha256": "f8625e4e10480c37f797416e7d92ef945ee080e602d265cb60fa4d54c23295bd"
+    },
+    {
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "e82dfc6bc679459b9924fa0e328dbf5d45b6efb0c13e5ecfa6262b6ace908191",
+      "canonical_post_sha256": "39f700ca09f5b8d73b037ef37877c01544a2b2c036d67d7e95bf9346d0a04525"
+    },
+    {
+      "path": "canonical/skills/design/patterns/approval-intelligent.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "canonical_post_sha256": "b903ff3aecd61d67277780cd64a1df7f78ca55cd58253e6cbf345f03cee4d5cb"
+    },
+    {
+      "path": "canonical/skills/design/patterns/approval-sign-off.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "de76f10d1317bff44b46d44b2e3e025ef35208b0a49e335a760925f9570f75e8",
+      "canonical_post_sha256": null
+    },
+    {
+      "path": "canonical/skills/design/patterns/context-resolution.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "cdd4cc4c38d71feffde7860b6cee79607bbdc566d883d2ead647c709a22813d1",
+      "canonical_post_sha256": "5a71b29874d67c5f9b268c9c03794c812024d2e61e1c755226f77bf6d3445d83"
+    },
+    {
+      "path": "canonical/skills/design/patterns/do-report-commit.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "d23350185d655d0669a3ce9ff2e89471d946d3bd498403094f6a2c1816cda51e",
+      "canonical_post_sha256": "149a5222bcf69016fea82882e66119859f2c5f8cc718c5929490ecbb4dab3bf3"
+    },
+    {
+      "path": "canonical/skills/design/patterns/phase-sign-off.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "ed166e1c68164889d748f1e4af2ea9fd08d3099338b7315800353ab81bfb654f",
+      "canonical_post_sha256": "a51511f307f21712bb200f635671f83e419f9edd2474b961e84f0cdcb809f123"
+    },
+    {
+      "path": "canonical/skills/design/patterns/waf-review.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "74e6385968887ea973fd97f1802ce7ea1535f88478665ee62e24bd184b7feb95",
+      "canonical_post_sha256": "904b2fcc06d20225082822883c23a0e2fa93779e0f984481a66eeecb5c9b224a"
+    },
+    {
+      "path": "canonical/skills/design/references/02-ceremony.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "30cde67705b1c5b60d5594a04fb2a4afc83a437a590d5e7cb2f32a6f3065e4d7",
+      "canonical_post_sha256": "a5679f9d079656ffa770ae090fc0fe80757dbf2ad3193b2606df516c4b63b3e3"
+    },
+    {
+      "path": "canonical/skills/design/references/03-frame.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "2b1e182d9fbc0b22d2c15dde971cc38edd185ff37e4df87e375121708d14c684",
+      "canonical_post_sha256": "008fa1e788b4590073eeaa3be28e5079af4bbb9c619e03c30da2271a2af48799"
+    },
+    {
+      "path": "canonical/skills/design/references/04-research.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "d25b633154267f3d6acd55eb02186d241552d9757ad79f9423596c3dc1a355b1",
+      "canonical_post_sha256": "c3a699525ae5239e139e39d19c6d2bae25e07568f87b6c7a9770347e5c3069c5"
+    },
+    {
+      "path": "canonical/skills/design/references/05-evaluate.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "a569a09a7a3e1bab85740a7bb2cb286d529b2747a6c2372d5842cbc4550ecd74",
+      "canonical_post_sha256": "8294fcb34ce1ca0ea618c6af1a338db56c89317c13169d4aef102e8a78d4f464"
+    },
+    {
+      "path": "canonical/skills/design/references/06-solution.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "9718d155e8a17a86692a8462cfc1a275902c5060be0345dfcefa5fab4335c857",
+      "canonical_post_sha256": "8c54e44a7f813ad3641a72f380e336ea4d341876e4041303ffb707211a284c59"
+    },
+    {
+      "path": "canonical/skills/design/references/07-review-gate.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "8a9abd37b9efc5003f3157f80cf65490080f06a69b0f3dca4e5a9df838525f5c",
+      "canonical_post_sha256": "d60a139f5d0ff33a096514ef30d35951a2ca190da97b8e51fc8b0879e8d54e5a"
+    },
+    {
+      "path": "canonical/skills/design/references/08-address-feedback.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "1b2438ad80a2e456b2f3e471d202f9df857875bca3e23431e5bc54c87ba6f75a",
+      "canonical_post_sha256": "b7267e4fb07860c22b0c9badb1961f1fcf2f5d5aec106a9107d9dda4ae35485e"
+    },
+    {
+      "path": "canonical/skills/design/references/09-publish.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "dae78bcd08c9c57756e455cfb04529342919d17cdd279c5fb1f6b55dd741a590",
+      "canonical_post_sha256": "1544b3a0cd5acd49b50bb442b85897dd7cd1bdfbe61bcc8430f86e6e0a8a1b5d"
+    },
+    {
+      "path": "canonical/skills/design/references/10-completion.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "1e70e9b3586a95c75541e2e6c5bd4ba27f4fe4643c5569963fac88562b4404a8",
+      "canonical_post_sha256": "9f1d3d3cb0e20fe2a34d3fdb28b5857c497d01f1d89a350299b4cb7c5fd32c91"
+    },
+    {
+      "path": "canonical/skills/dev/INTENT.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "5e76bf47b7dbdfed00af0bd469414f50d7a7049650e7e6b80da8063340220661",
+      "canonical_post_sha256": "f0a70d1292482527ea2f36b36bd29e35190faf6d446258e85c5c3f6977dafab1"
+    },
+    {
+      "path": "canonical/skills/dev/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "28c413127e4702732c3e4e02907b8e05f853b9851fdeacced037690345cf564f",
+      "canonical_post_sha256": "c4cb425e09ae6188924c06dcfbe0e87cdb9a45b468f31b20f0ed291029f831c2"
+    },
+    {
+      "path": "canonical/skills/dev/interfaces/intent.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "canonical_post_sha256": "40f70d18d19c97ea5f0d2f806613b4bd9d01376726524c74d0dff0a6f681b7de"
+    },
+    {
+      "path": "canonical/skills/dev/patterns/approval-intelligent.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "canonical_post_sha256": "1c4747c868d1687109505ff32ff8cd3c9a013a8768c7ac72746656b5a24f9a0e"
+    },
+    {
+      "path": "canonical/skills/dev/patterns/approval-sign-off.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "canonical_post_sha256": null
+    },
+    {
+      "path": "canonical/skills/dev/patterns/do-report-commit.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "canonical_post_sha256": "962f2b0ac745671d5a1fa40efa9b8c14bd893c46b5e78b576f84fbd59d09bd0a"
+    },
+    {
+      "path": "canonical/skills/dev/patterns/phase-sign-off.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "41d3e3c7aa09478cc4a59d32e49598d52d4107824349abdea2e2b2f0aa8f1087",
+      "canonical_post_sha256": "fe36f6de7f8e3efb105260fbd1346c2f7c9c45773f584841939f6c0bf1711b5c"
+    },
+    {
+      "path": "canonical/skills/dev/patterns/review-gate.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "canonical_post_sha256": "3576a303dc0094273740a8dc96701d92c5b06ec0ad91c940b7613f5ded9876d7"
+    },
+    {
+      "path": "canonical/skills/dev/references/01-context-gathering.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "62565c40c1616bb25cec11abf497eb8bbadb12c1f4f42ad6d63872c2d1acc55d",
+      "canonical_post_sha256": "dbbddd439fc8baadbd09bb4ac09ef01067473222fecf52c1c6d783efbb1aae61"
+    },
+    {
+      "path": "canonical/skills/dev/references/02-ceremony.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "d50a933e6ff095aacd5148e72b45ca70158846cc2cfab6e0cd8a4a01c77dffe9",
+      "canonical_post_sha256": "163318dc2917184d5a81cadf9d5a1487de98891af9277d581fe0adab363c8e20"
+    },
+    {
+      "path": "canonical/skills/dev/references/03-plan.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "b7d734c35274293a5cba4570ce45ea83817aaf1f712cbf4cb04cb8f8001d50cd",
+      "canonical_post_sha256": "443bae8b5efe2332468651957e16d6e0bddc14948b1c9a617124ab09c599ec2c"
+    },
+    {
+      "path": "canonical/skills/dev/references/04-implement.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "fa66c08fec28a01e1d0f62614a2e191134f772200952755ecaa57e87aa890790",
+      "canonical_post_sha256": "aef783b6797bf34c885a1f33e8908c23960a08231cfb66760b0f5a77fe9c310e"
+    },
+    {
+      "path": "canonical/skills/dev/references/05-test.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "dfc251095e51b76dbc83544f25687a13ae715d3944d1de3c50bbf1857b1eb7ea",
+      "canonical_post_sha256": "e92df17652c22d6f374ecaf6b663f15ac655ed3e066dd5909bba6f1a353a9d3a"
+    },
+    {
+      "path": "canonical/skills/dev/references/06-document.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "d1685676367e2f372cb9224a86e3388fd783d0e77c69aa0cb90136d8f6afd907",
+      "canonical_post_sha256": "c473b957d8ea02db9e9b4400fa3112b55535f2b125af30811f5c2544d722d758"
+    },
+    {
+      "path": "canonical/skills/dev/references/07-completion.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "236173c7501fd432358e42c07c12c9bd1e9fa6592b796229b68621b418bb5dd5",
+      "canonical_post_sha256": "ef5291f83b76abeaeed81526979829dd23f46390f6ede0d126565918d1da784a"
+    },
+    {
+      "path": "canonical/skills/dev/templates/report.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "76f2871bf75b18d765a1b22bcb382785e070925f34f1bdb7e85024e6f95a4d98",
+      "canonical_post_sha256": "e02fa17c7c9ddc87a430ccb3be4c3d5dcf5e4d1c3665ebb1cd74cdf674c59f73"
+    },
+    {
+      "path": "canonical/skills/evolve/INTENT.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "daafa32917e1ac69d784e365e949e3676da13b07f6caaa1d03655e36d5563950",
+      "canonical_post_sha256": "9652188065201116fbac7d0fa28aa7fcc1fc747bcc2de98b9af0b1c01176cd3a"
+    },
+    {
+      "path": "canonical/skills/evolve/interfaces/improvement.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "58a545bb9753e6f75cae9f4df47564a36ec91c0806255f359e32de524a977769",
+      "canonical_post_sha256": "976ea114bcdf825c537668ed1f260bbe0d8564be20c730412087e596a9d10043"
+    },
+    {
+      "path": "canonical/skills/evolve/interfaces/validation.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "85e19416fd333bfa8063dabe3b4959762e1a28cc232367211ddc1c6ba7b90a20",
+      "canonical_post_sha256": "58345925045f91a89a0613758fd704476429d1c86e389f53a15b5ced7c31aafe"
+    },
+    {
+      "path": "canonical/skills/evolve/references/02-triage.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "ba58bc90e29380ae83c10070bbefebe7229c8ac5b3d4f78db375a3100b59e6c1",
+      "canonical_post_sha256": "63207d20d3f54741eb28313cc94b48ddd3649b7e804a4b0a2ea1a7a6a4233dfd"
+    },
+    {
+      "path": "canonical/skills/evolve/references/03-draft.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "5df5fbe4a9fec555557e05ef8498c629e2457c88962b7ba1ef1c1c5b311ae93b",
+      "canonical_post_sha256": "1af145e843c5efe81a3433ca0ab18df5052bd9d5b78d02244ccd100dd23e8c6e"
+    },
+    {
+      "path": "canonical/skills/evolve/references/04-validate.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "345793a32dc61a2b2926fca75b804ee4fb133d3bfa66a55ff2621499f9da4539",
+      "canonical_post_sha256": "c662eb34aeda1db86c43fa9e3e4db61b62a01e50b3117caf995b4cbeda405aae"
+    },
+    {
+      "path": "canonical/skills/evolve/references/05-adopt.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "7e9791e5e11d149f2ae2ce77215a9d8160ed4c2eaff3bc7e1b92ae5f30bbdd42",
+      "canonical_post_sha256": "2e67ffddf3c3cfe30f5abb05827f8ae031016fad09ced6e063391c4fcea8babd"
+    },
+    {
+      "path": "scripts/lib/agent-format.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "412ef20ee5e4ed34bd6f018e504d932b578d1282b6fea7089b56efac9895fa01",
+      "canonical_post_sha256": "113b115678ce76040146a3f58c364a2415dbff5eb0f426198a66e6c252156b97"
+    }
+  ],
+  "skipped": [
+    {
+      "path": "CHANGELOG.md",
+      "reason": "release pipeline owns the changelog"
+    },
+    {
+      "path": "SKILL.md",
+      "reason": "only the 4.3.0 release version stamp changed; package version is not bumped by prepare"
+    },
+    {
+      "path": "canonical/docs/.og/docs-operational-graph.sqlite",
+      "reason": "binary; text-diff format cannot carry it (unresolved, as in earlier bundles)"
+    },
+    {
+      "path": "registry.md",
+      "reason": "local registry is excluded from payloads"
+    }
+  ],
+  "verification": "Reconstructed all 46 update payloads from their recorded checkpoint bytes; result hashes match. Deletes carry before hashes only."
+}

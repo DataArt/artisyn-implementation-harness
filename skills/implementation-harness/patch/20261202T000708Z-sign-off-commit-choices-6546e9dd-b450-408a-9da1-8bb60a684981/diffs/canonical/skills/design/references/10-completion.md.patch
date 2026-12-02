@@ -1,0 +1,36 @@
+diff --git a/canonical/skills/design/references/10-completion.md b/canonical/skills/design/references/10-completion.md
+index d64ad3a..de678c0 100644
+--- a/canonical/skills/design/references/10-completion.md
++++ b/canonical/skills/design/references/10-completion.md
+@@ -53,8 +53,8 @@ approved WBS from `solution/Efforts.md` — summaries, types, layer, and
+ dependency links. Report the created ticket keys in one line.
+ 
+ Condition fails (a WBS row is ambiguous, or the developer's repo topology
+-means tickets are built downstream, not here) → this is a sign-off gate
+-(`patterns/approval-sign-off.md`):
++means tickets are built downstream, not here) → this is a mid-phase stop
++(`patterns/phase-sign-off.md`):
+ 
+ > "Publish the {N} implementation tickets from `solution/Efforts.md` to the tracker? (**yes** / **no**)"
+ 
+@@ -126,15 +126,14 @@ Then metrics `report`, `stage complete --stage completion`, `complete`.
+ 
+ ## Step 7 — Commit and PR
+ 
+-Propose the commit:
++The commit, listed in the sign-off:
+ 
+ > `docs({TICKET}): complete, archive design folder ({outcome}), sync tracker`
+ 
+-This is a manual-operation sign-off (`patterns/approval-sign-off.md`) — the
+-developer runs the commit, never you. `wait start --reason user_input`.
+-**Stop and wait.** On the reply, check `git log`/`git status`: the commit
+-exists and the worktree holds nothing from this phase. If not, say what is
+-missing and wait again.
++No stop here: the phase sign-off already approved this commit
++(`{{provider:skills_root}}/dev/patterns/do-report-commit.md`, Commit on sign-off).
++Make it, then verify it in Git. If something differs from what was approved, ask
++again.
+ 
+ Before either closing message below, mark the Completion stage's native task
+ `completed` (`patterns/task-tracking.md`): the tracker shows it done and no later

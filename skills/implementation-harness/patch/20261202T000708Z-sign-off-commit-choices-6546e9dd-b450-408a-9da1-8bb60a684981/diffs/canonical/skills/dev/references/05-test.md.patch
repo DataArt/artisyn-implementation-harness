@@ -1,0 +1,29 @@
+diff --git a/canonical/skills/dev/references/05-test.md b/canonical/skills/dev/references/05-test.md
+index e9860f7..f89e55c 100644
+--- a/canonical/skills/dev/references/05-test.md
++++ b/canonical/skills/dev/references/05-test.md
+@@ -8,8 +8,8 @@ with `check --kind <kind> --name <name> -- <command>`.
+ Routing and stage tracking live in `{{provider:skills_root}}/dev/SKILL.md`. This stage
+ proves the implementation: it runs, it is reviewed, the acceptance criteria hold.
+ 
+-Two stops in this stage: the sign-off in Step 5 (`patterns/phase-sign-off.md`) and the
+-commit in Step 7. Steps 2, 3 and 4 are intelligent checkpoints
++One stop in this stage: the sign-off in Step 5 (`patterns/phase-sign-off.md`). It
++also approves the commit made in Step 7. Steps 2, 3 and 4 are intelligent checkpoints
+ (`patterns/approval-intelligent.md`): do it yourself, ask only for a guarded
+ command, access you lack, or something only the developer can see.
+ 
+@@ -145,9 +145,10 @@ then metrics `report`.
+ One commit per review fix block (`fix(...)`, `test(...)`), then
+ `docs({ticket-lowercase}): record test results and review`.
+ 
+-Manual-operation sign-off (`patterns/approval-sign-off.md`): `wait start --reason
+-user_input --detail "Awaiting commit"`, **stop and wait**. On the reply, check
+-`git log`/`git status`; if something is missing, say what and wait again. Then
++No stop here: the phase sign-off already approved these commits
++(`patterns/do-report-commit.md`, Commit on sign-off). Make them, then verify them in
++Git. If something differs from what was approved, ask again. Then
++
+ `stage complete --stage test`. Continue to Document.
+ 
+ 🔁 Re-read `{{provider:skills_root}}/dev/SKILL.md` and resume the router from the next stage (Document).

@@ -1,0 +1,12 @@
+diff --git a/canonical/skills/dev/INTENT.md b/canonical/skills/dev/INTENT.md
+index a51e78f..a6dcb85 100644
+--- a/canonical/skills/dev/INTENT.md
++++ b/canonical/skills/dev/INTENT.md
+@@ -6,7 +6,6 @@ companion_templates:
+   - scripts/utils.mjs
+   - scripts/quality.mjs
+   - scripts/quality.test.mjs
+-  - patterns/approval-sign-off.md
+   - patterns/approval-intelligent.md
+   - patterns/phase-sign-off.md
+   - scripts/timing.mjs
