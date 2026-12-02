@@ -1,0 +1,205 @@
+{
+  "schema_version": 2,
+  "lifecycle": "design",
+  "design_revision": 0,
+  "ticket": "GH-42",
+  "tracking_started_at": "2026-12-02T01:34:02.073Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-02T01:34:02.132Z",
+  "completed_at": null,
+  "coverage": "from_tracking_start",
+  "stages": [
+    {
+      "id": "context-gathering",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+          "started_at": "2026-12-02T01:34:02.132Z",
+          "ended_at": "2026-12-02T01:36:03.365Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "ceremony",
+      "status": "active",
+      "attempts": [
+        {
+          "id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+          "started_at": "2026-12-02T01:36:03.449Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "research",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "evaluate",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "solution",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "review-gate",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "address-feedback",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "publish",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "completion",
+      "status": "pending",
+      "attempts": []
+    }
+  ],
+  "steps": [],
+  "intervals": [
+    {
+      "id": "3c908ffc-882c-44ab-813c-e6791ebb3ae2",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T01:34:02.132Z",
+      "ended_at": "2026-12-02T01:34:02.271Z",
+      "last_observed_at": "2026-12-02T01:34:02.271Z"
+    },
+    {
+      "id": "e092f295-90b8-455d-926a-3acdbec9a89a",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context-gathering sign-off",
+      "started_at": "2026-12-02T01:34:02.271Z",
+      "ended_at": "2026-12-02T01:36:03.230Z",
+      "last_observed_at": "2026-12-02T01:36:03.230Z"
+    },
+    {
+      "id": "d167a51e-10a4-474e-99ee-6c96f182f0db",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:36:03.230Z",
+      "ended_at": "2026-12-02T01:36:03.365Z",
+      "last_observed_at": "2026-12-02T01:36:03.365Z"
+    },
+    {
+      "id": "c02fec1e-3a38-4849-9930-2c6603b09436",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-02T01:36:03.449Z",
+      "ended_at": "2026-12-02T01:37:29.357Z",
+      "last_observed_at": "2026-12-02T01:37:29.357Z"
+    },
+    {
+      "id": "857b02aa-bf3d-4a83-ad87-2063fa77056e",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting feature branch checkout and Ceremony sign-off",
+      "started_at": "2026-12-02T01:37:29.357Z",
+      "ended_at": "2026-12-02T01:38:18.488Z",
+      "last_observed_at": "2026-12-02T01:38:18.488Z"
+    },
+    {
+      "id": "8fd81460-9cfc-40f7-9254-353d8c36726f",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:38:18.488Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-02T01:38:18.488Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-gathering-signoff-01",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+      "step": null,
+      "design_revision": 0,
+      "name": "Context Gathering sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T01:36:03.298Z",
+      "ended_at": "2026-12-02T01:36:03.298Z",
+      "result": "passed",
+      "evidence_ref": "continue",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+      "step": null,
+      "design_revision": 0,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T01:38:18.541Z",
+      "ended_at": "2026-12-02T01:38:18.541Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied 'on it'; verified docs/gh-42-operational-graph-storage in Git.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-02T01:38:18.682Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": null,
+    "observed_work_seconds": 86.182,
+    "observed_wait_seconds": 170.09,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0,
+    "wait_seconds_to_date": 170.09,
+    "unclassified_seconds": 0.33699999999996066,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 170.09,
+    "failed_checks": 0,
+    "first_pass_verification_rate": 1,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  }
+}
