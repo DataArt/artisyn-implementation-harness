@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "e8639697-9ceb-46be-affc-f48809e59f8d",
+  "created_at": "2026-12-02T21:47:46.202315Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "Design Completion never writes to the tracker without the developer's explicit choice: Step 2 always shows the implementation ticket list and asks Publish all / Skip / Other; Step 4 asks a status choice with a recommended state (Done only when tickets were published, hand-over kept open when skipped, won't-do when declined) and Leave status as is. Design template 7.1.0. 2 files updated (2 mapped).",
+  "package_version": "4.4.0",
+  "base_release": "4.4.0",
+  "requires": ["6546e9dd-b450-408a-9da1-8bb60a684981"],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/10-completion.md",
+      "old_path": null,
+      "before_sha256": "9f1d3d3cb0e20fe2a34d3fdb28b5857c497d01f1d89a350299b4cb7c5fd32c91",
+      "after_sha256": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
+      "payload": "diffs/canonical/skills/design/references/10-completion.md.patch",
+      "payload_sha256": "8c4977a6bb03d1bb1b007eff5da7cfc3313fee051684ac5767f1aa7e7967ba7b",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/10-completion.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "39f700ca09f5b8d73b037ef37877c01544a2b2c036d67d7e95bf9346d0a04525",
+      "after_sha256": "4dba63da59aa62322fb012c6614a34ad8308287d51d6a9ad5e232052571a52d6",
+      "payload": "diffs/canonical/skills/design/TEMPLATE.md.patch",
+      "payload_sha256": "ddba64eaca6202fa6de74522b46a183310cb6761f83ba7589f7010060ad121c9",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/SKILL.md",
+        "compare": "content"
+      }
+    }
+  ]
+}

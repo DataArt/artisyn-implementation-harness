@@ -1,0 +1,13 @@
+diff --git a/skills/implementation-harness/canonical/skills/design/TEMPLATE.md b/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
+index 3e5f61a..efb1eb1 100644
+--- a/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
++++ b/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
+@@ -1,7 +1,7 @@
+ ---
+ name: design
+ metadata:
+-  version: 7.0.0
++  version: 7.1.0
+ description: >
+   Full design lifecycle ({{provider:invoke:design}} {ticket}): Context Gathering → Ceremony → Frame
+   → Research → Evaluate → Solution → Review Gate → Address Feedback → Publish → Completion, or a

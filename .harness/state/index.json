@@ -260,10 +260,10 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/skills/design/TEMPLATE.md": {
-      "recorded_sha256": "39f700ca09f5b8d73b037ef37877c01544a2b2c036d67d7e95bf9346d0a04525",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "4dba63da59aa62322fb012c6614a34ad8308287d51d6a9ad5e232052571a52d6",
+      "snapshot": "bundle:e8639697-9ceb-46be-affc-f48809e59f8d",
+      "bundle_id": "e8639697-9ceb-46be-affc-f48809e59f8d",
+      "note": "prepare: design Completion tracker sign-off"
     },
     "canonical/skills/design/interfaces/architecture.md": {
       "recorded_sha256": "9cf39916c24401ca61d5f64193e79c5dc9b26c3a2065845139a8221bb7ffbb1e",
@@ -846,10 +846,10 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/skills/design/references/10-completion.md": {
-      "recorded_sha256": "9f1d3d3cb0e20fe2a34d3fdb28b5857c497d01f1d89a350299b4cb7c5fd32c91",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
+      "snapshot": "bundle:e8639697-9ceb-46be-affc-f48809e59f8d",
+      "bundle_id": "e8639697-9ceb-46be-affc-f48809e59f8d",
+      "note": "prepare: design Completion tracker sign-off"
     },
     "references/launch/01d-launch-graph-verify.md": {
       "recorded_sha256": "4684f415b0a866ae8f1aaec56982784ef4d297c6fe9cfdf42df5538317ae0c2c",
@@ -2512,10 +2512,10 @@
     },
     ".claude/skills/design/references/10-completion.md": {
       "canonical_source": "canonical/skills/design/references/10-completion.md",
-      "canonical_sha256": "1e70e9b3586a95c75541e2e6c5bd4ba27f4fe4643c5569963fac88562b4404a8",
-      "deployed_sha256": "91daca4b2110f9700a74133af7cd3b611925566ae23a554f48838ab2dae81237",
-      "rendered_base": "91daca4b2110f9700a74133af7cd3b611925566ae23a554f48838ab2dae81237",
-      "note": "baseline from apply of bundle 991523ee-2a51-4f30-90f4-678ab0e95243 | harvest receipt from bundle bcbb6844-621e-4f82-82d9-67145e2b86fd; deployment baseline left as recorded (harvest never advances it)",
+      "canonical_sha256": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
+      "deployed_sha256": "16ae7f21c62e111f1b94c31fa1bf0922189404d7dbfb6691666637d41ea25504",
+      "rendered_base": "16ae7f21c62e111f1b94c31fa1bf0922189404d7dbfb6691666637d41ea25504",
+      "note": "apply of bundle e8639697-9ceb-46be-affc-f48809e59f8d: Steps 2 and 4 rendered onto the installed copy (existing substitutions kept)",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "641cb1ee9a40d89122a57c060f870afc9e1367b877ae817d2f29d3fd73d9f35a",
@@ -3161,10 +3161,10 @@
     ".agents/skills/design/references/10-completion.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/design/references/10-completion.md",
-      "canonical_sha256": "1e70e9b3586a95c75541e2e6c5bd4ba27f4fe4643c5569963fac88562b4404a8",
-      "rendered_base": "013f1c35088faa1a040ac5ba200c3364c60cbfa7564a5dadacfd72ab4cf4858e",
-      "deployed_sha256": "013f1c35088faa1a040ac5ba200c3364c60cbfa7564a5dadacfd72ab4cf4858e",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "canonical_sha256": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
+      "rendered_base": "75d721afc2ebd0aec7c163068bd18527c7216dd834fb3ab0b5013d84fe6599e4",
+      "deployed_sha256": "75d721afc2ebd0aec7c163068bd18527c7216dd834fb3ab0b5013d84fe6599e4",
+      "note": "apply of bundle e8639697-9ceb-46be-affc-f48809e59f8d: Steps 2 and 4 rendered onto the installed copy (existing substitutions kept)"
     },
     ".agents/skills/design/scripts/constants.mjs": {
       "provider": "codex",
