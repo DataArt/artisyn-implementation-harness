@@ -82,6 +82,7 @@ Code often lands in plain chat with no lifecycle run active (no `/dev` story, no
 | `@architect`   | All (reviewer + doc author)                | Read, Glob, Grep, Bash, Write, Edit |
 | `@docs-writer` | `docs/` (content authoring)                | Read, Edit, Write, Glob, Grep, Bash |
 | `@product-architect` | `docs/Harness/` (product-track governance, read-only) | Read, Glob, Grep |
+| `@implementation-harness` | Harness package (`skills/implementation-harness/`, `apps/implementation-harness-e2e/`); repo-local, never shipped | Read, Edit, Write, Glob, Grep, Bash |
 | `@scrum-master` | GitHub Issues only (issue reads/writes/status) | Read, Bash (`gh issue`, `gh label`, `gh search issues`) |
 
 ### Issue tracker
