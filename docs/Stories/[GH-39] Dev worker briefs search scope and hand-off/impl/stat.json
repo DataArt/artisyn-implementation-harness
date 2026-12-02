@@ -26,22 +26,30 @@
     },
     {
       "id": "ceremony",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "b8ca20ce-381e-43db-b6ab-7c3d3873328f",
           "started_at": "2026-12-02T00:23:42.161Z",
-          "ended_at": null,
+          "ended_at": "2026-12-02T00:25:24.534Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "plan",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "81482e78-5813-4ca9-8665-60958131ffa1",
+          "started_at": "2026-12-02T00:25:24.593Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -114,8 +122,31 @@
       "reason": "approval",
       "detail": "Awaiting ceremony sign-off (branch)",
       "started_at": "2026-12-02T00:24:26.462Z",
+      "ended_at": "2026-12-02T00:25:24.534Z",
+      "last_observed_at": "2026-12-02T00:25:24.534Z"
+    },
+    {
+      "id": "4d7ce015-8a2b-4250-b81a-fbb7e6e2ff01",
+      "stage_id": "plan",
+      "stage_attempt_id": "81482e78-5813-4ca9-8665-60958131ffa1",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-02T00:25:24.593Z",
+      "ended_at": "2026-12-02T00:30:54.647Z",
+      "last_observed_at": "2026-12-02T00:30:54.647Z"
+    },
+    {
+      "id": "caa3ce30-d55e-467a-9c98-0dcf0eab2103",
+      "stage_id": "plan",
+      "stage_attempt_id": "81482e78-5813-4ca9-8665-60958131ffa1",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-02T00:30:54.647Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-02T00:24:26.462Z"
+      "last_observed_at": "2026-12-02T00:30:54.647Z"
     }
   ],
   "checks": [
@@ -148,21 +179,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "81482e78-5813-4ca9-8665-60958131ffa1",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T00:39:55.647Z",
+      "ended_at": "2026-12-02T00:39:55.647Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it' on the 6-step plan with 11 ACs and RF-1..RF-5 auto-applied",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-02T00:25:00.414Z",
+    "as_of": "2026-12-02T00:39:55.822Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 131.21800000000002,
-    "observed_wait_seconds": 388.277,
+    "observed_work_seconds": 461.272,
+    "observed_wait_seconds": 446.349,
     "open_work_seconds": 0,
-    "open_wait_seconds": 33.952,
-    "unclassified_seconds": 8.080000000000041,
+    "open_wait_seconds": 541.175,
+    "unclassified_seconds": 8.139000000000124,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 388.277,
+    "approval_wait_seconds": 446.349,
     "failed_checks": 0,
     "first_pass_verification_rate": null,
     "human_reported_seconds": null,
@@ -171,36 +217,36 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-02T00:25:00.412Z",
+    "as_of": "2026-12-02T00:39:55.820Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "99446f18f23501e355312dcfb8cbdb74c3e5339172756105dc1894cea55dba00",
     "findings": {
-      "total": 0,
+      "total": 5,
       "by_kind": {
         "deviation": 0,
         "bug": 0,
         "design": 0,
-        "improve": 0,
+        "improve": 3,
         "security": 0,
         "performance": 0,
-        "docs": 0
+        "docs": 2
       },
       "by_severity": {
         "critical": 0,
         "high": 0,
         "medium": 0,
-        "low": 0,
-        "info": 0
+        "low": 3,
+        "info": 2
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 3,
         "pre-existing": 0,
         "ruled-out": 0,
-        "advisory": 0
+        "advisory": 2
       },
       "by_resolution": {
         "open": 0,
-        "fixed": 0,
+        "fixed": 5,
         "accepted": 0,
         "tech-debt": 0,
         "doc-updated": 0
