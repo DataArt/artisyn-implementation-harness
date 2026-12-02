@@ -51,7 +51,7 @@
     },
     {
       "id": "research",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "310b6197-85c2-4d47-807e-801e7465e503",
@@ -84,16 +84,24 @@
         {
           "id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
           "started_at": "2026-12-02T19:51:12.257Z",
-          "ended_at": null,
+          "ended_at": "2026-12-02T19:59:52.121Z",
           "trigger": "review_feedback",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "evaluate",
-      "status": "pending",
-      "attempts": []
+      "status": "active",
+      "attempts": [
+        {
+          "id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+          "started_at": "2026-12-02T19:59:52.168Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "solution",
@@ -438,8 +446,65 @@
       "kind": "work",
       "activity": "review",
       "started_at": "2026-12-02T19:55:34.584Z",
+      "ended_at": "2026-12-02T19:59:52.121Z",
+      "last_observed_at": "2026-12-02T19:59:52.121Z"
+    },
+    {
+      "id": "bdac79dd-8c18-4802-a593-51935a2e5f1b",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T19:59:52.168Z",
+      "ended_at": "2026-12-02T20:00:01.004Z",
+      "last_observed_at": "2026-12-02T20:00:01.004Z"
+    },
+    {
+      "id": "4a1baf03-51fe-47b5-95a2-dffa2d56bc66",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting Evaluate viability decisions on hosted merge behavior, the pre-4.2 upgrade path, and conditional direct browser rendering",
+      "started_at": "2026-12-02T20:00:01.004Z",
+      "ended_at": "2026-12-02T20:02:47.701Z",
+      "last_observed_at": "2026-12-02T20:02:47.701Z"
+    },
+    {
+      "id": "2bf0333d-f125-4142-9f20-17a9527a01a4",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T20:02:47.701Z",
+      "ended_at": "2026-12-02T20:07:03.332Z",
+      "last_observed_at": "2026-12-02T20:07:03.332Z"
+    },
+    {
+      "id": "5b3e8bdb-4216-430e-bcdd-5f7d443edab9",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting Evaluate sign-off",
+      "started_at": "2026-12-02T20:07:03.332Z",
+      "ended_at": "2026-12-02T20:15:26.672Z",
+      "last_observed_at": "2026-12-02T20:15:26.672Z"
+    },
+    {
+      "id": "65718a2d-b9b3-4b85-9982-668ec49d3cd8",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T20:15:26.672Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-02T19:55:34.584Z"
+      "last_observed_at": "2026-12-02T20:15:26.672Z"
     }
   ],
   "checks": [
@@ -538,22 +603,54 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "evaluate-git-tree-01",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "design_revision": 4,
+      "name": "TSV repository merge fixtures",
+      "kind": "test",
+      "started_at": "2026-12-02T20:05:23.325Z",
+      "ended_at": "2026-12-02T20:05:23.325Z",
+      "result": "passed",
+      "evidence_ref": "Default text merged two separated cases and explicitly conflicted on overlapping inserts and adjacent delete-and-add.",
+      "source": "Temporary Git 2.39.3 repository",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "evaluate-signoff-01",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "design_revision": 4,
+      "name": "Evaluate sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:15:26.721Z",
+      "ended_at": "2026-12-02T20:15:26.721Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied ok, makes sense and specified a simple TSV-to-JSON web build adapter replacing SQLite bundling.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-02T19:55:47.732Z",
+    "as_of": "2026-12-02T20:15:40.817Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 1755.6799999999998,
-    "observed_wait_seconds": 25419.881,
+    "observed_work_seconds": 2277.6839999999997,
+    "observed_wait_seconds": 26089.918,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 25419.881,
-    "unclassified_seconds": 38930.098,
-    "rework_seconds": 792.284,
+    "wait_seconds_to_date": 26089.918,
+    "unclassified_seconds": 38931.14200000001,
+    "rework_seconds": 1049.821,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 25419.881,
+    "approval_wait_seconds": 25923.221,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,

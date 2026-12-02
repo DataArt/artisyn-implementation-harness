@@ -28,10 +28,10 @@ updated: { by: process:design-context, at: 2026-12-02T01:33:57Z }
 ## State
 
 ```yaml
-current_stage: evaluate
-completed_stages: [context-gathering, ceremony, frame, research]
+current_stage: solution
+completed_stages: [context-gathering, ceremony, frame, research, evaluate]
 selected_artifacts: []
-next_action: Resolve viability questions. Use the edge format selected in Decision 1 as input to the dogfood web evaluation.
+next_action: Design strict TSV, the verified patch upgrade, and a CI JSON adapter that replaces browser SQLite bundling.
 context_fingerprint: GH-42|Product|07 Operational Graph|authored-edge-format-migration-patch-web
 ```
 
@@ -58,6 +58,7 @@ context_fingerprint: GH-42|Product|07 Operational Graph|authored-edge-format-mig
 | [Migration and Downstream Patch Cutover](<01 Research - Migration and Downstream Patch Cutover.md>)           | research          | The 4.2 bundle sequence deploys tooling. The tagged CLI fixture advanced the schema before OKF was complete, and `pending: false` did not detect a reintroduced retired edge type. Check the documents and the authored edges before the 4.6 storage switch.                        | 4.2.0 manifests and tagged CLI fixture                                          |
 | [Browser Graph Delivery](<01 Research - Browser Graph Delivery.md>)                                           | research          | Decision 1 supplies the input format. The web decision compares CI conversion to CSV, JSON, or SQLite with passing that input through unchanged for both dogfood sites. The checked-in Dogfood JSON had 24 fewer node IDs and 33 fewer authored edges than the stale SQLite sample. | Local consumer code, read-only artifact comparison, and developer clarification |
 | [Graph build](../../../../../docs/.og/cli.mjs) and revised [Frame](<00 Frame.md>)                             | research          | The IDE mindmap groups documents by tier and draws no edges. The revised scope retires it and covers both web views. Test whether either site build can serve the tracked authored-edge data unchanged, and whether both can draw complete graphs from browser-ready inputs.        | Current implementation and developer direction                                  |
+| Local Git merge fixture                                                                                       | evaluate          | Default text merging retained separated edits, including a deletion and a distant addition. Same-gap additions and a deletion next to an addition produced explicit conflicts.                                                                                                      | Git 2.39.3 temporary commits and `merge-tree --write-tree`                      |
 
 ## Status
 
@@ -65,8 +66,8 @@ context_fingerprint: GH-42|Product|07 Operational Graph|authored-edge-format-mig
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ticket | GH-42                                                                                                                                                                               |
 | Branch | `docs/gh-42-operational-graph-storage`                                                                                                                                              |
-| Status | Research approved.                                                                                                                                                                  |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate 🔄 · 📦 Solution ⏳ · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Status | Evaluate approved.                                                                                                                                                                  |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution 🔄 · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
 
 Ceremony verified that the backlog ticket was assigned to the authenticated user and met tracker readiness. The scrum-master moved it to In Progress (design) and verified that it remained open and assigned to antonioMerkulov.
 
@@ -76,15 +77,15 @@ Ceremony verified that the backlog ticket was assigned to the authenticated user
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 29m 16s · Wait to date: 7h 3m 40s (closed 7h 3m 40s + current 0s) · Unclassified: 10h 48m 50s
+Observed work: 37m 58s · Wait to date: 7h 14m 50s (closed 7h 14m 50s + current 0s) · Unclassified: 10h 48m 51s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- |
 | context-gathering (completed) | 2026-12-02T01:34:02.132Z | 2026-12-02T01:36:03.365Z | 2m 1s       | 0s      | 2m 1s      | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | ceremony (completed)          | 2026-12-02T01:36:03.449Z | 2026-12-02T01:38:54.848Z | 2m 51s      | 2m 2s   | 49s        | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | frame (completed)             | 2026-12-02T01:38:54.897Z | 2026-12-02T12:46:20.170Z | 11h 7m 25s  | 2m 37s  | 16m 11s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| research (active)             | 2026-12-02T12:46:20.232Z | unavailable              | unavailable | 24m 36s | 6h 44m 38s | unavailable  | unavailable   | from_tracking_start | 5        | 0             |
-| evaluate (pending)            | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| research (completed)          | 2026-12-02T12:46:20.232Z | 2026-12-02T19:59:52.121Z | 7h 13m 32s  | 28m 53s | 6h 44m 38s | unavailable  | unavailable   | from_tracking_start | 5        | 0             |
+| evaluate (active)             | 2026-12-02T19:59:52.168Z | unavailable              | unavailable | 4m 24s  | 11m 10s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | solution (pending)            | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 | review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 | address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
@@ -97,18 +98,35 @@ Observed work: 29m 16s · Wait to date: 7h 3m 40s (closed 7h 3m 40s + current 0s
 
 _Classifications approved in Research (2026-12-02)._
 
-| ID  | Open question                                                                                                                        | V/E | Answer / status                                                                                                                                                                                               |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M1  | Format and merge. Must hosted pull requests merge independent same-gap inserts without conflict?                                     | (V) | Open with the developer. Default text depends on a separated-gap acceptance case. Verify custom driver support on the required merge path, or confirm that local resolution is acceptable.                    |
-| M2  | Format and merge. Which delimiter and control characters must the format preserve from legacy IDs?                                   | (E) | Open with the Operational Graph maintainer. Sample canonical data and add legacy ID fixtures. Choose field restrictions or reversible escaping from the evidence.                                             |
-| C1  | Migration. Must 4.6 support a direct upgrade from pre-4.2, or can those projects use a verified 4.2 OKF migration first?             | (V) | Open with the release maintainer and developer. The intermediate path depends on access to 4.2 tooling and a verified end-to-end run. Check document migration, configuration, and authored edges separately. |
-| C2  | Migration. How long do we keep the snapshot, and how do we recover after edits begin in text?                                        | (E) | Open with the Operational Graph maintainer. Use interruption and downgrade fixtures to define retention and recovery while preserving project edits.                                                          |
-| B1  | Browser delivery. Can both dogfood sites read the selected input and construct their complete graphs without a CI format conversion? | (V) | Open with the Web Docs and Web Explorer maintainers. Verify byte-for-byte serving, document nodes, authored edges in both views, and derived edges in Web Docs. Partial reuse is still measurable.            |
-| B2  | Browser delivery. What are the CI conversion and browser costs at representative graph sizes?                                        | (E) | Open with the Web Docs and Web Explorer maintainers. Compare build work, transfer, decoding, and rendering at equivalent per-view graph coverage.                                                             |
+| ID  | Open question                                                                                                                        | V/E | Answer / status                                                                                                                                                                                                                  |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------ | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1  | Format and merge. Must hosted pull requests merge independent same-gap inserts without conflict?                                     | (V) | Developer prefers as much safe automatic merging as possible. Merge non-overlapping edits automatically. Raise a conflict for overlaps Git cannot reconcile safely and allow local resolution.                                   |
+| M2  | Format and merge. Which delimiter and control characters must the format preserve from legacy IDs?                                   | (E) | Open with the Operational Graph maintainer. Sample canonical data and add legacy ID fixtures. Choose field restrictions or reversible escaping from the evidence.                                                                |
+| C1  | Migration. Must 4.6 support a direct upgrade from pre-4.2, or can those projects use a verified 4.2 OKF migration first?             | (V) | Developer accepts the ordered patch path through 4.2. Verify that the historical tooling is available and that the full upgrade preserves authored edges before releasing 4.6. Patch receipts alone do not prove data migration. |
+| C2  | Migration. How long do we keep the snapshot, and how do we recover after edits begin in text?                                        | (E) | Open with the Operational Graph maintainer. Use interruption and downgrade fixtures to define retention and recovery while preserving project edits.                                                                             |
+| B1  | Browser delivery. Can both dogfood sites read the selected input and construct their complete graphs without a CI format conversion? | (V) | Direct delivery is conditional. Both sites must serve the original bytes and render their complete views, including derived edges in Web Docs. Partial reuse can still reduce build conversion work.                             |
+| B2  | Browser delivery. What are the CI conversion and browser costs at representative graph sizes?                                        | (E) | Open with the Web Docs and Web Explorer maintainers. Compare build work, transfer, decoding, and rendering at equivalent per-view graph coverage.                                                                                |
 
 ## WAF Assessment
 
 <!-- Append dated blocks here. -->
+
+### WAF — Evaluate (2026-12-02)
+
+The assessment covers strict TSV with default Git text merging. Older projects verify the 4.2 migration before switching storage in 4.6. CI-generated JSON is the baseline for this repository's two graph views. Serving unchanged graph inputs remains conditional on complete parity and comparable browser performance for both sites. [AWS Well-Architected Framework pillars](https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html)
+
+| Pillar                 | Authored edge format                                                       | Migration and downstream patch cutover                             | Browser graph delivery                                                |
+| ---------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| Operational Excellence | 🟡 Verify hosted merge behavior and document local resolution.             | 🟡 Prove the ordered patch and migration path by channel.          | 🟡 Verify independent clean builds and composed asset paths.          |
+| Security               | 🟢 Validate authored edge fields and endpoints before use.                 | 🟢 Keep the verified snapshot within the project.                  | 🟢 Project approved fields and edges into public assets.              |
+| Reliability            | 🟡 Prove overlap resolution, legacy ID round trips, and serialized writes. | 🟡 Prove exact export, recovery, and retry after the switch.       | 🟡 Prove graph parity and the document list fallback.                 |
+| Performance Efficiency | 🟢 Keep compact tracked rows and the indexed local cache.                  | 🟢 Only projects that still need OKF migration run both steps.     | 🟡 Measure transfer, decoding, and rendering at representative sizes. |
+| Cost Optimization      | 🟢 Use Git and the local toolchain.                                        | 🟢 Reuse historical tools and migrate verified installations once. | 🟢 Use existing static builds and hosting.                            |
+| Sustainability         | 🟢 Keep generated caches outside Git.                                      | 🟢 Retire generated files after verification.                      | 🟢 Publish scoped JSON without a browser SQL runtime.                 |
+
+No unresolved architecture P1 items. The recommended paths require their verification checks before release or shipping the web changes.
+
+The full findings and verification criteria are in [Authored Edge Format and Git Merge Behavior](<02 Evaluate - Authored Edge Format and Git Merge Behavior.md>), [Migration and Downstream Patch Cutover](<02 Evaluate - Migration and Downstream Patch Cutover.md>), and [Browser Graph Delivery](<02 Evaluate - Browser Graph Delivery.md>).
 
 ## Gate
 
@@ -123,6 +141,7 @@ _Classifications approved in Research (2026-12-02)._
 | ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 2026-12-02 | Frame    | Developer approved nine known requirements and four proposed requirements.                                                                                                     |
 | 2026-12-02 | Research | Product architect researched 12 options across edge storage, migration, and dogfood web delivery. Developer approved the revised Frame, options, and question classifications. |
+| 2026-12-02 | Evaluate | Developer approved the recommendations and specified a small TSV-to-JSON build adapter to replace browser SQLite bundling. WAF found no unresolved architecture P1 items.      |
 
 ## Implementation Tickets
 

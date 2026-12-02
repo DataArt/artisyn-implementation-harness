@@ -4,7 +4,7 @@ title: GH-42 Migration and Downstream Patch Cutover
 description: Compare direct and staged upgrades to the proposed 4.6 storage change.
 tags: [operational graph, authored edges, migration, patch apply]
 generated: { by: process:design-research, at: 2026-12-02T12:51:38Z }
-updated: { by: process:design-research, at: 2026-12-02T14:07:21Z }
+updated: { by: process:design-evaluate, at: 2026-12-02T20:05:22Z }
 ---
 
 # GH-42: Migration and Downstream Patch Cutover — Research
@@ -147,7 +147,7 @@ flowchart LR
 
 ## Open Questions
 
-| #   | Question                                                                                                                                                                                                                       | Owner                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
-| C1  | (V) Must 4.6 support a direct upgrade from pre-4.2, or can those projects use a verified 4.2 OKF migration first? Option C depends on access to 4.2 tooling and a verified end-to-end run. Option B starts with completed OKF. | Release maintainer and developer |
-| C2  | (E) How long do we keep the snapshot, and how do we recover after edits begin in text? Test interruptions and downgrades to identify the evidence needed to preserve those edits.                                              | Operational Graph maintainer     |
+| #   | Question                                                                                                                                                                                                                            | Owner                            |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| C1  | (V, resolved) Must 4.6 support a direct upgrade from pre-4.2? The developer accepted an ordered upgrade through 4.2. Option C still depends on historical access and a verified end-to-end run. Option B starts with completed OKF. | Release maintainer and developer |
+| C2  | (E) How long do we keep the snapshot, and how do we recover after edits begin in text? Test interruptions and downgrades to identify the evidence needed to preserve those edits.                                                   | Operational Graph maintainer     |

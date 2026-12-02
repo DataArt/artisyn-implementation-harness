@@ -4,7 +4,7 @@ title: GH-42 Browser Graph Delivery
 description: Compare four browser delivery options for this repository's two graph views.
 tags: [operational graph, graph explorer, dogfood, static build]
 generated: { by: process:design-research, at: 2026-12-02T12:55:05Z }
-updated: { by: process:design-research, at: 2026-12-02T19:53:18Z }
+updated: { by: process:design-evaluate, at: 2026-12-02T20:06:04Z }
 ---
 
 # GH-42: Browser Graph Delivery — Research
@@ -209,7 +209,7 @@ flowchart LR
 
 ## Open Questions
 
-| #   | Question                                                                                                                                                                                                            | Owner                                 |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| B1  | (V) Can both sites serve the original public inputs and construct their complete graphs without a CI graph format conversion? Verify source bytes, runtime graph parity, and document list fallback.                | Web Docs and Web Explorer maintainers |
-| B2  | (E) At the same graph parity, how do CI conversion cost, transferred bytes, browser decoding, and rendering compare? Measure fresh hosted builds at representative graph sizes and keep each view's renderer fixed. | Web Docs and Web Explorer maintainers |
+| #   | Question                                                                                                                                                                                                                                                   | Owner                                 |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| B1  | (V, conditional) Can both sites serve original public inputs and construct complete graphs without a CI graph format conversion? Keep Option D conditional until both sites prove byte-for-byte serving, node and edge parity, and document list fallback. | Web Docs and Web Explorer maintainers |
+| B2  | (E) At the same graph parity, how do CI conversion cost, transferred bytes, browser decoding, and rendering compare? Measure fresh hosted builds at representative graph sizes and keep each view's renderer fixed.                                        | Web Docs and Web Explorer maintainers |

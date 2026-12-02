@@ -4,7 +4,7 @@ title: GH-42 Authored Edge Format and Git Merge Behavior
 description: Compare four text formats with tracked SQLite and document how each handles Git merges.
 tags: [operational graph, authored edges, storage, git]
 generated: { by: process:design-research, at: 2026-12-02T12:48:39Z }
-updated: { by: process:design-research, at: 2026-12-02T14:53:57Z }
+updated: { by: process:design-evaluate, at: 2026-12-02T20:04:32Z }
 ---
 
 # GH-42: Authored Edge Format and Git Merge Behavior — Research
@@ -207,7 +207,7 @@ flowchart LR
 
 ## Open Questions
 
-| #   | Question                                                                                                                                                                                                                                                                                                                                                                                                  | Owner                        |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| M1  | (V) Must independent same-gap insertions merge conflict-free on hosted pull requests? The answer changes whether default text qualifies and where an automatic custom driver must run. Default text is conditional on a separated-gap acceptance case. A custom driver is conditional on support in the required merge path. An explicit local resolver is conditional on acceptance of local resolution. | Developer                    |
-| M2  | (E) Which delimiter and control characters must the format preserve from legacy IDs? Sample the canonical data and add fixtures for valid legacy IDs. Use the results to choose field restrictions or reversible escaping.                                                                                                                                                                                | Operational Graph maintainer |
+| #   | Question                                                                                                                                                                                                                                                                                             | Owner                        |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| M1  | (V, resolved) Must hosted pull requests merge independent same-gap inserts without conflict? The developer prefers automatic merges where safe. An explicit conflict and local resolution are acceptable for unsafe or ambiguous cases. Automatic custom Git driver support on the host is optional. | Developer                    |
+| M2  | (E) Which delimiter and control characters must the format preserve from legacy IDs? Sample the canonical data and add fixtures for valid legacy IDs. Use the results to choose field restrictions or reversible escaping.                                                                           | Operational Graph maintainer |
