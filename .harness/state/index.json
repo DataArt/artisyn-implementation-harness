@@ -168,10 +168,10 @@
       "snapshot": "bundle:63cc5487-12a1-4dc8-9841-6752e0372404"
     },
     "canonical/docs/Engineering Guide/04 AI Coding Tool Compatibility.md": {
-      "recorded_sha256": "14957ab8159b84fa6bb335e87ecbf203326ec328ec47c6c828af6fb9b6bf0bbb",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "d5996cc14092ec1a2e27592fb85bd6987416c9b7e5ff63850f8a522c1feb92fa",
+      "snapshot": "bundle:00df373b-5e33-4859-9417-3660ec0453f4",
+      "bundle_id": "00df373b-5e33-4859-9417-3660ec0453f4",
+      "note": "prepare GH-39: worker brief guide docs"
     },
     "canonical/docs/Engineering Guide/05 MCP Setup.md": {
       "recorded_sha256": "9e189f70abd4756357653011f7fcaaf82dd4e6281c2666cf44218d1d2569b635",
@@ -211,10 +211,10 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md": {
-      "recorded_sha256": "e9c2ab6d6cb54c0b4db0d123141931ed98a3dcef27fd0ddbb427ff7d858ce784",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "10492fb94d207ecd0ede2fce5202a5d789975d2cda297c2ba2b437eb35c06091",
+      "snapshot": "bundle:00df373b-5e33-4859-9417-3660ec0453f4",
+      "bundle_id": "00df373b-5e33-4859-9417-3660ec0453f4",
+      "note": "prepare GH-39: worker brief guide docs"
     },
     "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md": {
       "recorded_sha256": "7735574960e7db73808e67da943c1299a8c32fe8b2380af9ff089967466e6b26",

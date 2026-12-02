@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "00df373b-5e33-4859-9417-3660ec0453f4",
+  "created_at": "2026-12-02T01:05:03.323328Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "GH-39 guide docs: the Dev Lifecycle guide (Implement) and the AI Coding Tool Compatibility guide (Delegation) describe the worker brief rule: search directories, first reads, the hand-off of earlier findings and what workers return. 2 files updated (2 mapped).",
+  "package_version": "4.4.0",
+  "base_release": "4.3.0",
+  "requires": [
+    "679f598f-34a7-4642-895a-b1c0cfe7770c",
+    "6546e9dd-b450-408a-9da1-8bb60a684981",
+    "6ceda622-d5e0-4df0-bc91-395f67ead813"
+  ],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/04 AI Coding Tool Compatibility.md",
+      "old_path": null,
+      "before_sha256": "14957ab8159b84fa6bb335e87ecbf203326ec328ec47c6c828af6fb9b6bf0bbb",
+      "after_sha256": "d5996cc14092ec1a2e27592fb85bd6987416c9b7e5ff63850f8a522c1feb92fa",
+      "payload": "diffs/canonical/docs/Engineering Guide/04 AI Coding Tool Compatibility.md.patch",
+      "payload_sha256": "7cb6b62c5b46214e65e92d2f6d347ddad3eba3078d3ac11821030e272f04cdec",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/04 AI Coding Tool Compatibility.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "e9c2ab6d6cb54c0b4db0d123141931ed98a3dcef27fd0ddbb427ff7d858ce784",
+      "after_sha256": "10492fb94d207ecd0ede2fce5202a5d789975d2cda297c2ba2b437eb35c06091",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md.patch",
+      "payload_sha256": "892cc038a985721a34a70decc8c2aaf93ce43a3ba8ecb83912a1c75df235deae",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+        "compare": "content"
+      }
+    }
+  ]
+}
