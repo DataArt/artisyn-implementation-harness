@@ -12,6 +12,7 @@ tools: Read, Edit, Write, Glob, Grep
 
 - `{{LAYER_PATH}}/` — bounded source and configuration paths listed in the launch plan
 - Toolchain: {{LAYER_TOOLCHAIN}}
+- Search: only under `{{LAYER_PATH}}/` and the paths your brief names. Never grep or glob from the repository root. {{LAYER_SEARCH_WARNINGS}}
 
 ## What to enforce
 
