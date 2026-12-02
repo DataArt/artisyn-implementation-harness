@@ -38,28 +38,28 @@ this stage from its `Approved:` field:
 
 ---
 
-## Step 2 — Publish implementation tickets _(approved only)_
+## Step 2 — Implementation tickets _(approved only)_
 
 Skip this step entirely when `{outcome}` is **declined** — go straight to Step 3.
 
 Read the Implementation note from `design/Report.md`'s `## Context` section before publishing implementation tickets.
 
-This is an intelligent-approval checkpoint (`patterns/approval-intelligent.md`).
-Auto-approval condition: `solution/Efforts.md`'s WBS is unambiguous — every row
-is a clear, outcome-sized ticket with no open question about scope or owner.
+Never create tickets without the developer's explicit choice. This step is
+always a mid-phase stop (`patterns/phase-sign-off.md`), however clear the WBS is.
 
-Condition met → publish without asking: delegate to `@scrum-master` with the
-approved WBS from `solution/Efforts.md` — summaries, types, layer, and
-dependency links. Report the created ticket keys in one line.
+Prepare the list from `solution/Efforts.md`, one ticket per WBS row: its title,
+a short body (outcome, owner role, completion evidence), its dependencies and
+its link to `{TICKET}`. Show the full list. Then ask one choice through
+`runtime/interaction.md`:
 
-Condition fails (a WBS row is ambiguous, or the developer's repo topology
-means tickets are built downstream, not here) → this is a mid-phase stop
-(`patterns/phase-sign-off.md`):
+- **Publish all {N}** → delegate exactly this list to `@scrum-master`. Report
+  the created ticket keys in one line.
+- **Skip** → record in `design/Report.md` that implementation tickets were not
+  published.
+- **Other** → apply the requested changes, show the list again and ask again.
 
-> "Publish the {N} implementation tickets from `solution/Efforts.md` to the tracker? (**yes** / **no**)"
-
-**Stop and wait.** If **no**, record in `design/Report.md` that implementation
-tickets were not published.
+`wait start --reason approval --detail "Awaiting implementation ticket choice"`.
+**Stop and wait.** Silence or a closed question is never a choice.
 
 ---
 
@@ -86,17 +86,30 @@ Report to the developer: "Design folder archived to `{stories root}{approved|dec
 
 ## Step 4 — Tracker sync
 
-Derive the worklog effort from the design metrics: total observed work time in
-`design/stat.json` (via the `report` output), rounded to a sensible worklog
-unit. Delegate to `@scrum-master`: log the worklog with that effort, then:
+Never write to the tracker without the developer's explicit choice. This step
+is always a mid-phase stop (`patterns/phase-sign-off.md`).
 
-- **Approved** → transition `{TICKET}` to Done, or ask which status only if
-  the ticket's workflow offers alternatives.
-- **Declined** → transition `{TICKET}` to the workflow's rejected/won't-do
-  status, or ask which status if none is obvious. Do not mark it Done.
+Prepare first. Write nothing yet.
 
-Report the outcome in one line, naming the logged effort, the transition, and
-its source.
+- **Worklog:** total observed work time in `design/stat.json` (via the `report`
+  output), rounded to a sensible worklog unit.
+- **Next status:** ask `@scrum-master`, read-only, which states `{TICKET}` can
+  move to and whether a check blocks one, such as unticked acceptance criteria.
+  Recommend one:
+  - Approved, implementation tickets published → Done.
+  - Approved, tickets skipped → hand the ticket over to delivery and keep it
+    open, so it carries the build. Done would mark unbuilt work as complete.
+  - Declined → the workflow's rejected or won't-do status. Never Done.
+
+Ask one choice through `runtime/interaction.md`. The options are the
+recommended state (marked Recommended), the realistic alternatives, and
+**Leave status as is**. Each option says what it changes. Name the worklog in
+the question; every option logs it unless the developer says otherwise.
+
+`wait start --reason approval --detail "Awaiting tracker status choice"`.
+**Stop and wait.** On the reply, delegate only the worklog and the chosen
+change to `@scrum-master`. Report the outcome in one line, naming the logged
+effort, the transition, and its source.
 
 ---
 
