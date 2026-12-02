@@ -34,6 +34,7 @@ apply/launch, after updating callers. Do not ship parallel orchestrators.
 - All four command routes and direct-entry prerequisites resolve; Draft is internal to Triage.
 - Native tasks and durable report use the same stage evidence.
 - Candidate content stays inactive until adoption; skills deploy as name/SKILL.md.
-- Validation records evidence and hashes, with no elapsed-time promotion gate.
+- Validation records evidence and the patch hashes, with no elapsed-time promotion gate.
+- Candidates store one patch per affected file under candidate/, not full file copies; legacy full copies stay readable.
 - Dev hooks invoke {{provider:invoke:evolve}} reflect; docs and discovery use /evolve.
 - Adoption completion requires verified local integration; there is no subsequent stage.

@@ -1,0 +1,47 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/references/07-completion.md b/skills/implementation-harness/canonical/skills/dev/references/07-completion.md
+index 8b6d00b..a00c201 100644
+--- a/skills/implementation-harness/canonical/skills/dev/references/07-completion.md
++++ b/skills/implementation-harness/canonical/skills/dev/references/07-completion.md
+@@ -74,6 +74,10 @@ answer is a yes/no:
+   Review, Done, whatever this project uses) and name it. Skip for local DEV IDs.
+ - **Tech debt tickets:** for each `## Tech Debt` row without a Tracker key, show
+   the prepared title, description, owner, linked RF IDs and next action.
++- **Archive commit:** the branch, the message
++  `docs({ticket-lowercase}): archive {TICKET} and close the story` and its files
++  (the moved story folder). Approval covers committing it in Step 6, after metrics
++  are final (`patterns/do-report-commit.md`, Commit on sign-off).
+ - **Worklog**, only if the project requires one: ask for the human time; never
+   estimate it.
+ 
+@@ -81,6 +85,7 @@ answer is a yes/no:
+ >
+ > 1. Move {TICKET} to **{next status}**
+ > 2. Create tracker tickets for: TD-1 `{title}`, TD-2 `{title}`
++> 3. Commit the archive on `{branch}`: `docs({ticket-lowercase}): archive {TICKET} and close the story`
+ >
+ > (**all** / numbers / **none**)"
+ 
+@@ -105,8 +110,10 @@ coverage, `complete` still records the end; that is correct.
+ 
+ ## Step 6 — Commit, PR text, and say it is done
+ 
+-Nothing waits after this; the lifecycle is over. Hand the developer everything in
+-one message. The archive commit:
++Nothing waits after this; the lifecycle is over. If the archive commit was approved
++in Step 4, stage only the story folder paths, make the commit and verify it in Git
++now. Otherwise hand it over. Then hand the developer everything else in one message.
++The archive commit:
+ 
+ ```
+ docs({ticket-lowercase}): archive {TICKET} and close the story
+@@ -155,7 +162,9 @@ Then the closing message. This is the signal the team asked for; do not bury it.
+ > - Tech debt tickets: {keys / none}
+ > - Elapsed {Xh Ym} · work {Xh Ym} · wait {Xh Ym} (from `stat.json`)
+ >
+-> Remaining on your side: commit, push, open the PR with the text above.
++> - Archive commit: {hash / not approved — run it yourself}
++>
++> Remaining on your side: push, open the PR with the text above.
+ > If anything surprised you this ticket, `{{provider:invoke:evolve}} reflect <one sentence>` captures it."
+ 
+ Direct-stage entry ends here. For a full-flow request this is also the end; there is

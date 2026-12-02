@@ -15,7 +15,7 @@ tags:
     install channels,
   ]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-21T19:46:47Z }
+updated: { by: process:dev-document, at: 2026-12-02T01:04:05Z }
 ---
 
 # AI Coding Tool Compatibility
@@ -68,8 +68,10 @@ session capabilities; installing a skill does not enable every native feature.
 - Tasks: workflow reports own durable progress; native tracking mirrors them when available.
 - Planning: explicit proposal and persisted-plan sign-offs survive either native Plan mode
   or the documented planning-only fallback. Respect host write restrictions.
-- Delegation: preserve role scope and independent review. If nested delegation is unavailable,
-  the orchestrator dispatches the reviewer. Self-review is never labelled independent review.
+- Delegation: preserve role scope and independent review. Each brief names the directories to search
+  and the files to read first. It passes on what earlier workers found. Each worker returns the
+  files it mapped and the traps it hit. If nested delegation is unavailable, the orchestrator
+  dispatches the reviewer. Self-review is never labelled independent review.
 - Context: persist a checkpoint and re-read artifacts on resume. Compaction is optional.
 - Browser: check navigation, console, network and DOM capabilities separately. Record missing
   verification rather than claiming a screenshot proves an unavailable check.

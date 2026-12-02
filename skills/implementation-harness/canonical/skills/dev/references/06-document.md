@@ -13,8 +13,8 @@ Completion's job.
 This stage knows **where** things live and **what** changed. **How** to write a doc
 (diagram-first, certainty, length) is `@docs-writer`'s concern; do not restate it here.
 
-Two stops in this stage: the sign-off in Step 6 (`patterns/phase-sign-off.md`) and
-the commit in Step 8. Steps 2 to 5 are intelligent checkpoints
+One stop in this stage: the sign-off in Step 6 (`patterns/phase-sign-off.md`). It
+also approves the commit made in Step 8. Steps 2 to 5 are intelligent checkpoints
 (`patterns/approval-intelligent.md`).
 
 > 🔁 **After context compaction:** re-read this file and run metrics `recover`
@@ -200,9 +200,10 @@ then metrics `report`.
 `docs({ticket-lowercase}): close findings and tech debt` for the report, or one
 commit if small.
 
-Manual-operation sign-off (`patterns/approval-sign-off.md`): `wait start --reason
-user_input --detail "Awaiting commit"`, **Stop and wait.** On the reply, check
-`git log`/`git status`; if something is missing, say what and wait again. Then
+No stop here: the phase sign-off already approved these commits
+(`patterns/do-report-commit.md`, Commit on sign-off). Make them, then verify them in
+Git. If something differs from what was approved, ask again. Then
+
 `stage complete --stage document`. For direct-stage entry, stop here and tell the
 developer to run `{{provider:invoke:dev}} complete {TICKET}`.
 

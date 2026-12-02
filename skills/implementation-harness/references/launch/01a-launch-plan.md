@@ -41,7 +41,9 @@ before context inspection or Q&A.
 Read the canonical Engineering Guide, then inspect project code/config, build tools,
 lockfiles, conventions, existing HLD/Engineering Guide/LLD, and the latest five stories.
 Inventory root and nested README/AI-context files, existing skills/agents/settings,
-and any shared product-context documentation. Exclude the bootstrap package from
+and any shared product-context documentation. Note each component's search
+warnings from its own instruction files, such as "do not grep from the repo root".
+Block B copies them into its agent. Exclude the bootstrap package from
 project scans and cleanup: its files are neither installed harness nor project evidence.
 Present detected stack, containers, harness state, implementation presence, and proposed
 cleanup scope. Resolve contradictions; do not infer target requirements from code.

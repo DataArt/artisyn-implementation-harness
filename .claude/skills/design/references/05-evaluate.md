@@ -45,7 +45,7 @@ Auto-approval condition: no OQ classified **(V) Viability** is still unresolved.
 
 Condition met → continue to Step 2 without asking.
 
-Unresolved `(V)` OQs exist → this is a sign-off gate (`patterns/approval-sign-off.md`):
+Unresolved `(V)` OQs exist → this is a mid-phase stop (`patterns/phase-sign-off.md`):
 
 > "The following viability OQs from Research are still open and would block the matrix if left unresolved: [list]. Can you answer any of these now, or should I mark the affected option as conditional?"
 
@@ -197,14 +197,13 @@ Then metrics `report`.
 
 ## Step 9 — Commit
 
-Propose:
+The commit, listed in the sign-off:
 
 > `docs({TICKET}): evaluate, recommend <option name>`
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`) — the
-developer runs the commit, never you. `wait start --reason user_input`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit exists
-and the worktree holds nothing from this phase. If not, say what is missing and
-wait again. Then `stage complete --stage evaluate`.
+No stop here: the phase sign-off already approved this commit
+(`.claude/skills/dev/patterns/do-report-commit.md`, Commit on sign-off).
+Make it, then verify it in Git. If something differs from what was approved, ask
+again. Then `stage complete --stage evaluate`.
 
 🔁 Re-read `.claude/skills/design/SKILL.md` and resume the router from the next stage.

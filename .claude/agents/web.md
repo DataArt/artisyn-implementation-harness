@@ -12,6 +12,7 @@ Owns the VitePress documentation site (`apps/web-docs`) — the Web Docs contain
 
 - `apps/web-docs/` — bounded source and configuration paths (`.vitepress/`, Vue components, content pages, `.env.*`)
 - Toolchain: TypeScript, VitePress 1.x / Vite, Vue 3 components (e.g. `GiscusComments.vue`), Nx (`yarn nx run web-docs:*`), ESLint + Prettier
+- Search: only under `apps/web-docs/` and the paths your brief names. Never grep or glob from the repository root.
 
 ## What to enforce
 

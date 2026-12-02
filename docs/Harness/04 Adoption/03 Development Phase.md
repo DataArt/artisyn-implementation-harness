@@ -5,7 +5,7 @@ title: Development Phase
 description: Explain how the harness governs day-to-day delivery to keep AI output consistent and traceable
 tags: [development phase, delivery governance, context decay, consistency]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: process:dev-document, at: 2026-12-02T01:04:05Z }
 ---
 
 # Development Phase
@@ -77,7 +77,7 @@ flowchart LR
 | `@db`    | `apps/bff/src/migrations/` | PostgreSQL schema, TypeORM migrations, seed data    |
 | `@infra` | `apps/infra/`              | AWS CDK constructs, CloudFront, ECS, RDS            |
 
-Each agent sees only its container — no noise from the rest of the stack. The HLD governs every implementation decision; deviations are logged, never silently introduced.
+Each agent works within its container plus the paths its brief names. Its `Search` line limits its searches to its owned path and the paths its brief names, never the repository root. Each brief names the directories to search and the files to read first. It also passes on what earlier workers found. The HLD governs every implementation decision; deviations are logged, never silently introduced.
 
 ### Test — Quality Gate Before Merge
 

@@ -1,0 +1,38 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/references/03-plan.md b/skills/implementation-harness/canonical/skills/dev/references/03-plan.md
+index 52d70fe..3be4b83 100644
+--- a/skills/implementation-harness/canonical/skills/dev/references/03-plan.md
++++ b/skills/implementation-harness/canonical/skills/dev/references/03-plan.md
+@@ -8,8 +8,8 @@ Routing and stage tracking live in `{{provider:skills_root}}/dev/SKILL.md`. This
+ is planning only: read `0-intent.md` and the codebase, write `1-plan.md`, get it
+ signed off. Context and Ceremony already happened.
+ 
+-Two stops in this stage: the sign-off in Step 5 (`patterns/phase-sign-off.md`) and the
+-commit in Step 7. Report sits between them.
++One stop in this stage: the sign-off in Step 5 (`patterns/phase-sign-off.md`). It
++also approves the commit made in Step 7. Report sits between them.
+ Everything before it is routine work.
+ 
+ > 🔁 **After context compaction:** re-read this file and run metrics `recover`
+@@ -216,7 +216,7 @@ Then metrics `report`.
+ 
+ ## Step 7 — Commit
+ 
+-Propose:
++The commit, listed in the sign-off:
+ 
+ ```
+ docs({ticket-lowercase}): add implementation plan for {short-name}
+@@ -224,10 +224,9 @@ docs({ticket-lowercase}): add implementation plan for {short-name}
+ 
+ covering `impl/1-plan.md` and the report update.
+ 
+-This is a manual-operation sign-off (`patterns/approval-sign-off.md`): the developer
+-runs the commit, you wait. `wait start --reason user_input --detail "Awaiting commit"`.
+-**Stop and wait.** On the reply, check `git log`/`git status`: the commit exists and the
+-worktree holds nothing from this phase. If not, say what is missing and wait again.
++No stop here: the phase sign-off already approved this commit
++(`patterns/do-report-commit.md`, Commit on sign-off). Make it, then verify it in Git.
++If something differs from what was approved, ask again.
+ Then `stage complete --stage plan`. Tell the developer Implement starts with {N} steps and continue.
+ 
+ 🔁 Re-read `{{provider:skills_root}}/dev/SKILL.md` and resume the router from the next stage (Implement).

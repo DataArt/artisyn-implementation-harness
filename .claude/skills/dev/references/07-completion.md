@@ -70,17 +70,28 @@ Then metrics `report`.
 The one stop in this stage. One combined ask, once. Prepare everything first so the
 answer is a yes/no:
 
-- **Tracker:** ask `@scrum-master` what the next status after In Progress is (In
-  Review, Done, whatever this project uses) and name it. Skip for local DEV IDs.
+- **Tracker:** always end with a closure recommendation. Ask `@scrum-master` what
+  the next status after In Progress is (In Review, Done, whatever this project
+  uses) and name it. If the ticket is ready, offer that move. A prerequisite may
+  still be pending: a release, a deploy, a dependent merge. Then name it and say how
+  it will be verified. Recommend the move for when it is. Never leave the ticket's
+  next status implicit. Skip for local DEV IDs.
 - **Tech debt tickets:** for each `## Tech Debt` row without a Tracker key, show
   the prepared title, description, owner, linked RF IDs and next action.
+- **Archive commit:** the branch, the message
+  `docs({ticket-lowercase}): archive {TICKET} and close the story` and its files
+  (the moved story folder). Approval covers committing it in Step 6, after metrics
+  are final (`patterns/do-report-commit.md`, Commit on sign-off).
 - **Worklog**, only if the project requires one: ask for the human time; never
   estimate it.
 
 > "Story archived. Want me to:
 >
 > 1. Move {TICKET} to **{next status}**
+>    _(or, with a pending prerequisite: "{TICKET} stays In Progress until
+>    {prerequisite} is verified. I recommend moving it to **{next status}** then.")_
 > 2. Create tracker tickets for: TD-1 `{title}`, TD-2 `{title}`
+> 3. Commit the archive on `{branch}`: `docs({ticket-lowercase}): archive {TICKET} and close the story`
 >
 > (**all** / numbers / **none**)"
 
@@ -88,7 +99,7 @@ answer is a yes/no:
 **Stop and wait.** On the reply, `resume --activity documentation`, record the
 acceptance check (`--name "Completion sign-off"`, `--source developer`, their answer
 as evidence; "none" is a valid answer), and do only what was approved, through
-`@scrum-master`. Record returned keys in the TD rows and the `## Completion`
+`@scrum-master`. Record a pending closure and its prerequisite in `## Completion`. Record returned keys in the TD rows and the `## Completion`
 section. If a creation fails, keep the local row and say so; never invent a key.
 
 ## Step 5 — Finalise metrics
@@ -105,8 +116,10 @@ coverage, `complete` still records the end; that is correct.
 
 ## Step 6 — Commit, PR text, and say it is done
 
-Nothing waits after this; the lifecycle is over. Hand the developer everything in
-one message. The archive commit:
+Nothing waits after this; the lifecycle is over. If the archive commit was approved
+in Step 4, stage only the story folder paths, make the commit and verify it in Git
+now. Otherwise hand it over. Then hand the developer everything else in one message.
+The archive commit:
 
 ```
 docs({ticket-lowercase}): archive {TICKET} and close the story
@@ -151,11 +164,13 @@ Then the closing message. This is the signal the team asked for; do not bury it.
 > "🏁 **{TICKET} is complete.**
 >
 > - Archived: `docs/Stories/archive/[{TICKET}] {name}/`
-> - Tracker: {moved to X / skipped}
+> - Tracker: {moved to X / move to X after {prerequisite} is verified / skipped}
 > - Tech debt tickets: {keys / none}
 > - Elapsed {Xh Ym} · work {Xh Ym} · wait {Xh Ym} (from `stat.json`)
 >
-> Remaining on your side: commit, push, open the PR with the text above.
+> - Archive commit: {hash / not approved — run it yourself}
+>
+> Remaining on your side: push, open the PR with the text above.
 > If anything surprised you this ticket, `/evolve reflect <one sentence>` captures it."
 
 Direct-stage entry ends here. For a full-flow request this is also the end; there is

@@ -7,8 +7,8 @@ Apply `.agents/skills/dev/patterns/metrics.md`; this stage's metrics unit is
 Routing and stage tracking live in `.agents/skills/dev/SKILL.md`. This stage
 executes the approved `1-plan.md` one step at a time.
 
-Two stops in this stage: the sign-off in Step 4 (`patterns/phase-sign-off.md`) and the
-commits by block in Step 6. Report sits between them.
+One stop in this stage: the sign-off in Step 4 (`patterns/phase-sign-off.md`). It
+also approves the commits by block made in Step 6. Report sits between them.
 Each step ends with an intelligent checkpoint (Step 3), not a stop. Stop mid-phase
 only when a step genuinely needs the developer: a check only they can do, a guarded
 command, or a divergence from the plan.
@@ -134,9 +134,10 @@ For each step:
    what is next. Commits are proposed once, by block, at the end of the phase
    (Step 6); do not stop for one here.
 
-> ⚠️ **Never commit yourself.** Do not run `git add` or `git commit`. Other local,
-> reversible git operations (`git mv` in Completion)
-> are fine. Follow the project's guarded-command rules for everything else.
+> ⚠️ **No commit inside a step.** Commit only in Step 6, with the list the phase
+> sign-off approved (`patterns/do-report-commit.md`). Other local, reversible git
+> operations (`git mv` in Completion) are fine. Follow the project's guarded-command
+> rules for everything else.
 
 ### While working on a step: external blockers
 
@@ -209,25 +210,24 @@ Then metrics `report`.
 ## Step 6 — Commit, by block
 
 One commit per step, or per logical block when several small steps belong together,
-in plan order, each with its files:
+in plan order, each with its files. The sign-off in Step 4 lists them like this:
 
-> "Commits, in order:
+> "On `{branch}`, commits in order:
 >
 > 1. `feat(web-portal): assemble the Pages artifact` — `apps/web-portal/...`
 > 2. `fix(web-docs): correct documentation navigation` — `apps/web-docs/...`
 > 3. `docs({ticket-lowercase}): update implementation report` — `impl/2-report.md`, `impl/stat.json`
 >
-> Let me know when they're in."
+> **Yes, commit it** / **No, I'll explain what to change**"
 
 Conventional Commits: `{type}({scope}): {description}`, lowercase, imperative, no
 period. Types: `feat`, `fix`, `chore`, `refactor`, `docs`, `test`, `ci`, `build`.
 Scope: the NX project name or layer (`web-portal`, `web-explorer`, `web-docs`). No body unless breaking. A commit
 that would need two types to be honest means the block is too broad; split it.
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`): the developer
-runs the commit, you wait. `wait start --reason user_input --detail "Awaiting commit"`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit exists and the
-worktree holds nothing from this phase. If not, say what is missing and wait again.
+No stop here: the phase sign-off already approved this commit
+(`patterns/do-report-commit.md`, Commit on sign-off). Make it, then verify it in Git.
+If something differs from what was approved, ask again.
 Then `stage complete --stage implement`.
 
 🔁 Re-read `.agents/skills/dev/SKILL.md` and resume the router from the next stage (Test).

@@ -57,7 +57,7 @@ Condition met → note the list in one line and continue to Step 3 without
 asking; the full list is still shown at Step 5's sign-off for the record.
 
 A row is ambiguous (ties to no clear settled decision, or the scope is a
-judgment call) → this is a sign-off gate (`patterns/approval-sign-off.md`):
+judgment call) → this is a mid-phase stop (`patterns/phase-sign-off.md`):
 
 > "Here's what needs updating in `{dest docs}`:
 >
@@ -167,14 +167,13 @@ Then metrics `report`.
 
 ## Step 7 — Commit
 
-Propose:
+The commit, listed in the sign-off:
 
 > `docs({TICKET}): publish, update permanent docs`
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`) — the
-developer runs the commit, never you. `wait start --reason user_input`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit exists
-and the worktree holds nothing from this phase. If not, say what is missing and
-wait again. Then `stage complete --stage publish`.
+No stop here: the phase sign-off already approved this commit
+(`.agents/skills/dev/patterns/do-report-commit.md`, Commit on sign-off).
+Make it, then verify it in Git. If something differs from what was approved, ask
+again. Then `stage complete --stage publish`.
 
 🔁 Re-read `.agents/skills/design/SKILL.md` and resume the router from the next stage (Completion).

@@ -18,7 +18,6 @@ companion_templates:
   - interfaces/design.md
   - interfaces/stack.md
   - interfaces/efforts.md
-  - patterns/approval-sign-off.md
   - patterns/approval-intelligent.md
   - patterns/announce-progress.md
   - patterns/phase-sign-off.md
@@ -53,8 +52,7 @@ companion_templates:
 The full design lifecycle in one skill: Context Gathering → Ceremony → Frame →
 Research → Evaluate → Solution → Review Gate → Address Feedback → Publish →
 Completion. Routes to each stage reference in order (or directly to one stage,
-on request), stopping once per phase for developer confirmation (two stops —
-sign-off, then commit — except Context Gathering, which has no commit of its own
+on request), stopping once per phase for developer confirmation (one stop — the sign-off, which also approves the commit — except Context Gathering, which has no commit of its own
 and rides in Ceremony's first commit after checkout, and Review Gate/Address
 Feedback, which wait on the
 real external MR approval state). Replaces the former separate `design-frame`,

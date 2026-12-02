@@ -1,0 +1,13 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/patterns/review-gate.md b/skills/implementation-harness/canonical/skills/dev/patterns/review-gate.md
+index b537ff5..6c6c8a5 100644
+--- a/skills/implementation-harness/canonical/skills/dev/patterns/review-gate.md
++++ b/skills/implementation-harness/canonical/skills/dev/patterns/review-gate.md
+@@ -1,7 +1,7 @@
+ # Review findings and resolution
+ 
+ All Plan, Implement, PR, HLD deviation and documentation consistency reviews use one
+-`## Review Findings` table in `2-report.md`. Apply `patterns/approval-sign-off.md`.
++`## Review Findings` table in `2-report.md`. A decision only the developer can make is a mid-phase stop (`patterns/phase-sign-off.md`).
+ Write findings before acting, then update the same rows as evidence and decisions
+ arrive. Reviewers return findings; the orchestrator owns the ledger.
+ 

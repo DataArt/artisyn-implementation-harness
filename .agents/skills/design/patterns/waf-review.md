@@ -73,8 +73,8 @@ human-approval gate, so treat any P1 here as blocking.
 
 Present the full assessment in the console.
 
-**Default (no caller instruction says otherwise):** this is a sign-off gate
-(`patterns/approval-sign-off.md`). Say:
+**Default (no caller instruction says otherwise):** this is a mid-phase stop
+(`patterns/phase-sign-off.md`). Say:
 
 > "Review complete. Any corrections before I append to `design/Report.md`? (**yes** to save / **no** to discuss)"
 

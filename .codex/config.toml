@@ -8,6 +8,11 @@
 
 
 
+["features"]
+"default_mode_request_user_input" = true
+
+
+
 ["mcp_servers"]
 
 ["mcp_servers"."atlassian"]

@@ -13,6 +13,9 @@
       "update_plan": {
         "enabled": true
       }
+    },
+    "features": {
+      "default_mode_request_user_input": true
     }
   },
   "copilot": {}

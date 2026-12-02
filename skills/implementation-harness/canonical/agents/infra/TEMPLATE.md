@@ -11,6 +11,7 @@ Owns all infrastructure as code covering {{INFRA_RESOURCES}}. Does not own appli
 ## Layer scope
 
 - `{{INFRA_APP_PATH}}` — all IaC TypeScript source and config
+- Search: only under `{{INFRA_APP_PATH}}` and the paths your brief names. Never grep or glob from the repository root. {{INFRA_SEARCH_WARNINGS}}
 
 ## What to enforce
 

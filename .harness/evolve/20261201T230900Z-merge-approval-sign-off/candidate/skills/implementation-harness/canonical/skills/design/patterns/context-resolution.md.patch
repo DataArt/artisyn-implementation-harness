@@ -1,0 +1,13 @@
+diff --git a/skills/implementation-harness/canonical/skills/design/patterns/context-resolution.md b/skills/implementation-harness/canonical/skills/design/patterns/context-resolution.md
+index 6342a74..405f3e9 100644
+--- a/skills/implementation-harness/canonical/skills/design/patterns/context-resolution.md
++++ b/skills/implementation-harness/canonical/skills/design/patterns/context-resolution.md
+@@ -20,7 +20,7 @@ Condition met → auto-approve: state the resolved track and why in one line
+ (the specific reference that made it unambiguous), and continue.
+ 
+ Condition fails or is uncertain (nothing names a track, or the input could
+-plausibly be either) → this is a sign-off gate (`patterns/approval-sign-off.md`):
++plausibly be either) → this is a mid-phase stop (`patterns/phase-sign-off.md`):
+ 
+ > "Is this a **Product** design (cross-project product architecture — lands in `docs/{{PRODUCT_CONTEXT_DIR}}/`) or a **Project** design (this repo's own target architecture — lands in `docs/Target Architecture (HLD)/`)? {If the input leans one way: "My read: probably {track}, because {reason} — confirm or correct."}"
+ 

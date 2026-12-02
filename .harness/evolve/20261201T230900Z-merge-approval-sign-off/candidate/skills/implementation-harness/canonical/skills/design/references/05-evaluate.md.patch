@@ -1,0 +1,13 @@
+diff --git a/skills/implementation-harness/canonical/skills/design/references/05-evaluate.md b/skills/implementation-harness/canonical/skills/design/references/05-evaluate.md
+index 91ecfa2..0cd2e2d 100644
+--- a/skills/implementation-harness/canonical/skills/design/references/05-evaluate.md
++++ b/skills/implementation-harness/canonical/skills/design/references/05-evaluate.md
+@@ -45,7 +45,7 @@ Auto-approval condition: no OQ classified **(V) Viability** is still unresolved.
+ 
+ Condition met → continue to Step 2 without asking.
+ 
+-Unresolved `(V)` OQs exist → this is a sign-off gate (`patterns/approval-sign-off.md`):
++Unresolved `(V)` OQs exist → this is a mid-phase stop (`patterns/phase-sign-off.md`):
+ 
+ > "The following viability OQs from Research are still open and would block the matrix if left unresolved: [list]. Can you answer any of these now, or should I mark the affected option as conditional?"
+ 

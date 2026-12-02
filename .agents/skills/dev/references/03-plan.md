@@ -8,8 +8,8 @@ Routing and stage tracking live in `.agents/skills/dev/SKILL.md`. This stage
 is planning only: read `0-intent.md` and the codebase, write `1-plan.md`, get it
 signed off. Context and Ceremony already happened.
 
-Two stops in this stage: the sign-off in Step 5 (`patterns/phase-sign-off.md`) and the
-commit in Step 7. Report sits between them.
+One stop in this stage: the sign-off in Step 5 (`patterns/phase-sign-off.md`). It
+also approves the commit made in Step 7. Report sits between them.
 Everything before it is routine work.
 
 > 🔁 **After context compaction:** re-read this file and run metrics `recover`
@@ -28,6 +28,7 @@ first, always:
   developer said. Only then continue here.
 - If it is thin (a one-line problem, no outcome, no boundaries), say so, fill the
   gaps from the sources, and append what you found to the intent before planning.
+  Add any new source to the report's `## Context Sources`.
   Ask the developer only for what no source can answer.
 
 Keep the intent open while drafting. Every part of the plan should point back to
@@ -216,7 +217,7 @@ Then metrics `report`.
 
 ## Step 7 — Commit
 
-Propose:
+The commit, listed in the sign-off:
 
 ```
 docs({ticket-lowercase}): add implementation plan for {short-name}
@@ -224,10 +225,9 @@ docs({ticket-lowercase}): add implementation plan for {short-name}
 
 covering `impl/1-plan.md` and the report update.
 
-This is a manual-operation sign-off (`patterns/approval-sign-off.md`): the developer
-runs the commit, you wait. `wait start --reason user_input --detail "Awaiting commit"`.
-**Stop and wait.** On the reply, check `git log`/`git status`: the commit exists and the
-worktree holds nothing from this phase. If not, say what is missing and wait again.
+No stop here: the phase sign-off already approved this commit
+(`patterns/do-report-commit.md`, Commit on sign-off). Make it, then verify it in Git.
+If something differs from what was approved, ask again.
 Then `stage complete --stage plan`. Tell the developer Implement starts with {N} steps and continue.
 
 🔁 Re-read `.agents/skills/dev/SKILL.md` and resume the router from the next stage (Implement).

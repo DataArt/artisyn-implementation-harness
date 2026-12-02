@@ -74,13 +74,13 @@ Ask:
 
 > "Who should be the approver? (name or @handle)"
 
-This is a sign-off gate (`patterns/approval-sign-off.md`). **Stop and wait for the approver name.**
+This is a mid-phase stop (`patterns/phase-sign-off.md`). **Stop and wait for the approver name.**
 
 Then say:
 
 > "Open a draft MR using the title and body above and paste the resulting PR URL here."
 
-This is a manual operation (`patterns/approval-sign-off.md`) — never open the MR yourself. **Stop and wait for the PR URL.**
+This is a manual operation (`patterns/phase-sign-off.md`) — never open the MR yourself. **Stop and wait for the PR URL.**
 
 ---
 

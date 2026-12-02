@@ -1,0 +1,767 @@
+{
+  "schema_version": 2,
+  "id": "6546e9dd-b450-408a-9da1-8bb60a684981",
+  "created_at": "2026-12-02T00:07:08.191363Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "Phase sign-off is the single stop per stage and approves the commit (dev and design); approval-sign-off merged into phase-sign-off and retired; Completion tracker closure recommendation; context sources live in the dev report; native choices for sign-offs (Claude AskUserQuestion, Codex request_user_input with its [features] flag, Copilot ask_user); evolve candidates stored as per-file patches; Codex agent prompts render as multiline TOML. Dev template 4.0.0, design 7.0.0.",
+  "package_version": "4.3.0",
+  "base_release": "4.3.0",
+  "requires": [
+    "6630df3d-f6bf-4651-8732-8048942ad1fe",
+    "6ceda622-d5e0-4df0-bc91-395f67ead813",
+    "bcbb6844-621e-4f82-82d9-67145e2b86fd",
+    "e2e05348-016e-463c-94ae-5cb7aa06b1b5"
+  ],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/adaptors/claude/interaction.md",
+      "old_path": null,
+      "before_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "after_sha256": "3ef08086f79a34aa552455c2bd373501e4e8e6870754e020e32c103519fb7cf4",
+      "payload": "diffs/canonical/adaptors/claude/interaction.md.patch",
+      "payload_sha256": "ba1641cfdb52604db201b284784c2b92e0dc1929ad527e83a3a051cb2b8e2815",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "runtime",
+        "intent": null,
+        "output_rule": "Resolve runtimeSource, agentRuntime and skill runtime companions through canonical/manifest.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/adaptors/codex/interaction.md",
+      "old_path": null,
+      "before_sha256": "03a09bc8308f4a370c070b77042f68a6b1ec1d3662f0fcaf24f52752408ee612",
+      "after_sha256": "bb71fd240a4b348459bce5c571c287339f0be298dd6d0fca62dfbb91036eeaaf",
+      "payload": "diffs/canonical/adaptors/codex/interaction.md.patch",
+      "payload_sha256": "89a847bb544e1edc73a09fb25e9d15a5031fb7b38b8583d110c873df4a687709",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "runtime",
+        "intent": null,
+        "output_rule": "Resolve runtimeSource, agentRuntime and skill runtime companions through canonical/manifest.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/adaptors/copilot/interaction.md",
+      "old_path": null,
+      "before_sha256": "7dfdbb52c1d84f62c1722e7232b4c99427f08b2c3991e8f532b2db87ddf086c7",
+      "after_sha256": "5bf18e797be866705c5e676a36d413d26b7f2f62f19ff1db0cf10ca2857315cd",
+      "payload": "diffs/canonical/adaptors/copilot/interaction.md.patch",
+      "payload_sha256": "d8af70fd94b4e4ac3e92784f3ba64ce5e1953dec14d2bbc98d47b88c3ae3d08a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "runtime",
+        "intent": null,
+        "output_rule": "Resolve runtimeSource, agentRuntime and skill runtime companions through canonical/manifest.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "b12289b05eeddb1ad35d0a79d02f6ef21c9c29a26da9c054ce10c2bf171d8179",
+      "after_sha256": "e9c2ab6d6cb54c0b4db0d123141931ed98a3dcef27fd0ddbb427ff7d858ce784",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md.patch",
+      "payload_sha256": "960598ae10a2bd02e1600570cc1615914e8a4f776826580b51378c606ca39b18",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "a71a72e49f5042201fcfdb27e63a952a87a0b977838bfefa43f96c3ca21324a2",
+      "after_sha256": "7735574960e7db73808e67da943c1299a8c32fe8b2380af9ff089967466e6b26",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md.patch",
+      "payload_sha256": "d8e380d91593349737bc212576e7d7fa29726fa0637501b19ef524e9609171bf",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "78123cd95a946e006ed90b0456de1c2bfc45df51b3c1b6b44c5ca449acd7c8b8",
+      "after_sha256": "3f05c5acc922d67df671508ec84b7ae5ca55d4ea143d11b35a17b4a5cf057f12",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md.patch",
+      "payload_sha256": "0fc83ddb298f5c7d8a7f13ef4bd8b0d490c6165a91b3863fd838061ae7352742",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/settings.json",
+      "old_path": null,
+      "before_sha256": "f1ae06a32d9d73132b1798b979e54ce07a11b8863c0e085fc7c7b591f70e0d22",
+      "after_sha256": "4f520be1ee5e260368a8295f9bd8a0e99be4ec096d9830d255bb5b60cc43928f",
+      "payload": "diffs/canonical/settings.json.patch",
+      "payload_sha256": "53b87e385dce0481467e65f3bbec8d78d59f168a6efb20a7b194eef3c35719b1",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "adapter",
+        "intent": null,
+        "output_rule": "Selected provider adapter input resolved through canonical/manifest.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/INTENT.md",
+      "old_path": null,
+      "before_sha256": "b13d68ff8cd056246563d5c7dd875cd5be4547d165d98ddf659f368e499ccc86",
+      "after_sha256": "f8625e4e10480c37f797416e7d92ef945ee080e602d265cb60fa4d54c23295bd",
+      "payload": "diffs/canonical/skills/design/INTENT.md.patch",
+      "payload_sha256": "3fa26a298f385f45a12b3c6748271ca954dc683ef4379a03121ff4f983588616",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "e82dfc6bc679459b9924fa0e328dbf5d45b6efb0c13e5ecfa6262b6ace908191",
+      "after_sha256": "39f700ca09f5b8d73b037ef37877c01544a2b2c036d67d7e95bf9346d0a04525",
+      "payload": "diffs/canonical/skills/design/TEMPLATE.md.patch",
+      "payload_sha256": "15a84eda4949eca245f7f2c418538cf3e1bdd9c2b8a3969038980b53e5a46431",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/approval-intelligent.md",
+      "old_path": null,
+      "before_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "after_sha256": "b903ff3aecd61d67277780cd64a1df7f78ca55cd58253e6cbf345f03cee4d5cb",
+      "payload": "diffs/canonical/skills/design/patterns/approval-intelligent.md.patch",
+      "payload_sha256": "d4707659a8c1b386dafe440e679f4a75e3f40973038bff93d457bc6ed6a3c34e",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/approval-intelligent.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "delete",
+      "path": "canonical/skills/design/patterns/approval-sign-off.md",
+      "old_path": null,
+      "before_sha256": "de76f10d1317bff44b46d44b2e3e025ef35208b0a49e335a760925f9570f75e8",
+      "after_sha256": null,
+      "payload": null,
+      "payload_sha256": null,
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/approval-sign-off.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/context-resolution.md",
+      "old_path": null,
+      "before_sha256": "cdd4cc4c38d71feffde7860b6cee79607bbdc566d883d2ead647c709a22813d1",
+      "after_sha256": "5a71b29874d67c5f9b268c9c03794c812024d2e61e1c755226f77bf6d3445d83",
+      "payload": "diffs/canonical/skills/design/patterns/context-resolution.md.patch",
+      "payload_sha256": "439562db29218aace0148cac5c0e74a3cd850909d6ceb63f7942ca7f1a036a38",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/context-resolution.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/do-report-commit.md",
+      "old_path": null,
+      "before_sha256": "d23350185d655d0669a3ce9ff2e89471d946d3bd498403094f6a2c1816cda51e",
+      "after_sha256": "149a5222bcf69016fea82882e66119859f2c5f8cc718c5929490ecbb4dab3bf3",
+      "payload": "diffs/canonical/skills/design/patterns/do-report-commit.md.patch",
+      "payload_sha256": "ebc38ec30b6ac3a6f9fded0c83959b44fe7afdb279530833c9aea4ea75e06fc3",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/do-report-commit.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/phase-sign-off.md",
+      "old_path": null,
+      "before_sha256": "ed166e1c68164889d748f1e4af2ea9fd08d3099338b7315800353ab81bfb654f",
+      "after_sha256": "a51511f307f21712bb200f635671f83e419f9edd2474b961e84f0cdcb809f123",
+      "payload": "diffs/canonical/skills/design/patterns/phase-sign-off.md.patch",
+      "payload_sha256": "999deab02a6ff5828d183226dfe9247e7a5c2b98a2a8c91c05b3c2514903e82f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/phase-sign-off.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/waf-review.md",
+      "old_path": null,
+      "before_sha256": "74e6385968887ea973fd97f1802ce7ea1535f88478665ee62e24bd184b7feb95",
+      "after_sha256": "904b2fcc06d20225082822883c23a0e2fa93779e0f984481a66eeecb5c9b224a",
+      "payload": "diffs/canonical/skills/design/patterns/waf-review.md.patch",
+      "payload_sha256": "b763de7b919df5193a5f70f9084c963a32fbc48f7e0f5616dd6da994273d1c9a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/waf-review.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/02-ceremony.md",
+      "old_path": null,
+      "before_sha256": "30cde67705b1c5b60d5594a04fb2a4afc83a437a590d5e7cb2f32a6f3065e4d7",
+      "after_sha256": "a5679f9d079656ffa770ae090fc0fe80757dbf2ad3193b2606df516c4b63b3e3",
+      "payload": "diffs/canonical/skills/design/references/02-ceremony.md.patch",
+      "payload_sha256": "df15199c5e6552b37481bece5c3444c849bd0f2a328cf68eae0d07e331382d1f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/02-ceremony.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/03-frame.md",
+      "old_path": null,
+      "before_sha256": "2b1e182d9fbc0b22d2c15dde971cc38edd185ff37e4df87e375121708d14c684",
+      "after_sha256": "008fa1e788b4590073eeaa3be28e5079af4bbb9c619e03c30da2271a2af48799",
+      "payload": "diffs/canonical/skills/design/references/03-frame.md.patch",
+      "payload_sha256": "c3c4853c07270dc9a6fa9ff026b524e77d86497a41fce0e3e24410ec71b81f20",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/03-frame.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/04-research.md",
+      "old_path": null,
+      "before_sha256": "d25b633154267f3d6acd55eb02186d241552d9757ad79f9423596c3dc1a355b1",
+      "after_sha256": "c3a699525ae5239e139e39d19c6d2bae25e07568f87b6c7a9770347e5c3069c5",
+      "payload": "diffs/canonical/skills/design/references/04-research.md.patch",
+      "payload_sha256": "edfba5b6f7cc05d8bfd418858671cf6c01cc6aa1c63f0937bf3092b75c382789",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/04-research.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/05-evaluate.md",
+      "old_path": null,
+      "before_sha256": "a569a09a7a3e1bab85740a7bb2cb286d529b2747a6c2372d5842cbc4550ecd74",
+      "after_sha256": "8294fcb34ce1ca0ea618c6af1a338db56c89317c13169d4aef102e8a78d4f464",
+      "payload": "diffs/canonical/skills/design/references/05-evaluate.md.patch",
+      "payload_sha256": "82f2fc9af3752d5783f3f7873613512eb3ded914ca12f41f3c8463f482eabd4f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/05-evaluate.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/06-solution.md",
+      "old_path": null,
+      "before_sha256": "9718d155e8a17a86692a8462cfc1a275902c5060be0345dfcefa5fab4335c857",
+      "after_sha256": "8c54e44a7f813ad3641a72f380e336ea4d341876e4041303ffb707211a284c59",
+      "payload": "diffs/canonical/skills/design/references/06-solution.md.patch",
+      "payload_sha256": "c1fea121c192c2f065ef0f510ac7453c1f3f77f45baf80dad29eda81b564c6fb",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/06-solution.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/07-review-gate.md",
+      "old_path": null,
+      "before_sha256": "8a9abd37b9efc5003f3157f80cf65490080f06a69b0f3dca4e5a9df838525f5c",
+      "after_sha256": "d60a139f5d0ff33a096514ef30d35951a2ca190da97b8e51fc8b0879e8d54e5a",
+      "payload": "diffs/canonical/skills/design/references/07-review-gate.md.patch",
+      "payload_sha256": "5c059b608aeb08c9df5960aad070cb4b52b5c929b16a225afedf3959c8b30ee7",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/07-review-gate.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/08-address-feedback.md",
+      "old_path": null,
+      "before_sha256": "1b2438ad80a2e456b2f3e471d202f9df857875bca3e23431e5bc54c87ba6f75a",
+      "after_sha256": "b7267e4fb07860c22b0c9badb1961f1fcf2f5d5aec106a9107d9dda4ae35485e",
+      "payload": "diffs/canonical/skills/design/references/08-address-feedback.md.patch",
+      "payload_sha256": "c76191e9ab41ced55892243a55cd2966445b692add76b87fca423c29fdae0200",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/08-address-feedback.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/09-publish.md",
+      "old_path": null,
+      "before_sha256": "dae78bcd08c9c57756e455cfb04529342919d17cdd279c5fb1f6b55dd741a590",
+      "after_sha256": "1544b3a0cd5acd49b50bb442b85897dd7cd1bdfbe61bcc8430f86e6e0a8a1b5d",
+      "payload": "diffs/canonical/skills/design/references/09-publish.md.patch",
+      "payload_sha256": "24650a3efd812b45e4627d1e47f1e34d755468081493e1a87985dcccfbcc90d0",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/09-publish.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/10-completion.md",
+      "old_path": null,
+      "before_sha256": "1e70e9b3586a95c75541e2e6c5bd4ba27f4fe4643c5569963fac88562b4404a8",
+      "after_sha256": "9f1d3d3cb0e20fe2a34d3fdb28b5857c497d01f1d89a350299b4cb7c5fd32c91",
+      "payload": "diffs/canonical/skills/design/references/10-completion.md.patch",
+      "payload_sha256": "f4c4dede6a17154214a8790f13fddb7fd9499d61b56de51e2ab4a901dfe4256c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/10-completion.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/INTENT.md",
+      "old_path": null,
+      "before_sha256": "5e76bf47b7dbdfed00af0bd469414f50d7a7049650e7e6b80da8063340220661",
+      "after_sha256": "f0a70d1292482527ea2f36b36bd29e35190faf6d446258e85c5c3f6977dafab1",
+      "payload": "diffs/canonical/skills/dev/INTENT.md.patch",
+      "payload_sha256": "80f1a42d65cd51b0fc2c46732a4b3b5aa399445fd5b1b2aa766f91bacd553142",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "28c413127e4702732c3e4e02907b8e05f853b9851fdeacced037690345cf564f",
+      "after_sha256": "c4cb425e09ae6188924c06dcfbe0e87cdb9a45b468f31b20f0ed291029f831c2",
+      "payload": "diffs/canonical/skills/dev/TEMPLATE.md.patch",
+      "payload_sha256": "8d5189e4be5307b13406d78789bf170aba6fbabfc0a3287e9d5623aa6a1db1cd",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/interfaces/intent.md",
+      "old_path": null,
+      "before_sha256": "dbce01d8b97bdbde0ab4b29792818b6a160a6043d8c940d2c8bb276f9995e40c",
+      "after_sha256": "40f70d18d19c97ea5f0d2f806613b4bd9d01376726524c74d0dff0a6f681b7de",
+      "payload": "diffs/canonical/skills/dev/interfaces/intent.md.patch",
+      "payload_sha256": "5518d2e36cfc8958b6b602ee84cb3e0bfd2052847a447cde66e1b623b1e01433",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/interfaces/intent.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/patterns/approval-intelligent.md",
+      "old_path": null,
+      "before_sha256": "ea4c59c138ba2ee3948f6d5886ec2c6ea6831461b8f9fd487ebe2e4ea319d7c2",
+      "after_sha256": "1c4747c868d1687109505ff32ff8cd3c9a013a8768c7ac72746656b5a24f9a0e",
+      "payload": "diffs/canonical/skills/dev/patterns/approval-intelligent.md.patch",
+      "payload_sha256": "86c522cb42ecb95bb58e1221ebece479ecb306e7de413c526ac1aa9059f0cbaf",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/approval-intelligent.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "delete",
+      "path": "canonical/skills/dev/patterns/approval-sign-off.md",
+      "old_path": null,
+      "before_sha256": "41e5a1c3ceb16b709d28a7991aeca56c0beddd81972ce24c3fb68b433b7c219e",
+      "after_sha256": null,
+      "payload": null,
+      "payload_sha256": null,
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/approval-sign-off.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/patterns/do-report-commit.md",
+      "old_path": null,
+      "before_sha256": "79e9db5d54ddf5ecc34ca3931dbd4d9aa0722d1822d3667b079f6da32bae90eb",
+      "after_sha256": "962f2b0ac745671d5a1fa40efa9b8c14bd893c46b5e78b576f84fbd59d09bd0a",
+      "payload": "diffs/canonical/skills/dev/patterns/do-report-commit.md.patch",
+      "payload_sha256": "574d7a0be1b92d9e35cf2e0a62c07faa3ac2a2d33ef2062405ccb3c27bd686c8",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/do-report-commit.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/patterns/phase-sign-off.md",
+      "old_path": null,
+      "before_sha256": "41d3e3c7aa09478cc4a59d32e49598d52d4107824349abdea2e2b2f0aa8f1087",
+      "after_sha256": "fe36f6de7f8e3efb105260fbd1346c2f7c9c45773f584841939f6c0bf1711b5c",
+      "payload": "diffs/canonical/skills/dev/patterns/phase-sign-off.md.patch",
+      "payload_sha256": "0688861da94bc62acdbf522ccd6a890b5e377c3560d429f9e3127001c33df702",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/phase-sign-off.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/patterns/review-gate.md",
+      "old_path": null,
+      "before_sha256": "233d98827ba0f6f839310843ea23395f863b9ba620acc936f1eae0bdc4ddc784",
+      "after_sha256": "3576a303dc0094273740a8dc96701d92c5b06ec0ad91c940b7613f5ded9876d7",
+      "payload": "diffs/canonical/skills/dev/patterns/review-gate.md.patch",
+      "payload_sha256": "925c0ebb1c3d4fdcdc0e08714715cd4f5e638138149152dc7e2ff76e8fef6eec",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/review-gate.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/01-context-gathering.md",
+      "old_path": null,
+      "before_sha256": "62565c40c1616bb25cec11abf497eb8bbadb12c1f4f42ad6d63872c2d1acc55d",
+      "after_sha256": "dbbddd439fc8baadbd09bb4ac09ef01067473222fecf52c1c6d783efbb1aae61",
+      "payload": "diffs/canonical/skills/dev/references/01-context-gathering.md.patch",
+      "payload_sha256": "d16bed73fac9571bc0579aed8dbc6ef5a203d569f6345801534cdae33213f27d",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/01-context-gathering.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/02-ceremony.md",
+      "old_path": null,
+      "before_sha256": "d50a933e6ff095aacd5148e72b45ca70158846cc2cfab6e0cd8a4a01c77dffe9",
+      "after_sha256": "163318dc2917184d5a81cadf9d5a1487de98891af9277d581fe0adab363c8e20",
+      "payload": "diffs/canonical/skills/dev/references/02-ceremony.md.patch",
+      "payload_sha256": "0c29f90db8678bd005443d9a7d51e13ddc4a701171549245b036944273071731",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/02-ceremony.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/03-plan.md",
+      "old_path": null,
+      "before_sha256": "b7d734c35274293a5cba4570ce45ea83817aaf1f712cbf4cb04cb8f8001d50cd",
+      "after_sha256": "443bae8b5efe2332468651957e16d6e0bddc14948b1c9a617124ab09c599ec2c",
+      "payload": "diffs/canonical/skills/dev/references/03-plan.md.patch",
+      "payload_sha256": "432d0eba798387bdec167f3a8f45755078e3d9a6496cefe48e381ee4d5d02f2c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/03-plan.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/04-implement.md",
+      "old_path": null,
+      "before_sha256": "fa66c08fec28a01e1d0f62614a2e191134f772200952755ecaa57e87aa890790",
+      "after_sha256": "aef783b6797bf34c885a1f33e8908c23960a08231cfb66760b0f5a77fe9c310e",
+      "payload": "diffs/canonical/skills/dev/references/04-implement.md.patch",
+      "payload_sha256": "5b88084ee4060977201cf87ca8cb1d29f76d1615c04d1d7f8a7e22990a6192ad",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/04-implement.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/05-test.md",
+      "old_path": null,
+      "before_sha256": "dfc251095e51b76dbc83544f25687a13ae715d3944d1de3c50bbf1857b1eb7ea",
+      "after_sha256": "e92df17652c22d6f374ecaf6b663f15ac655ed3e066dd5909bba6f1a353a9d3a",
+      "payload": "diffs/canonical/skills/dev/references/05-test.md.patch",
+      "payload_sha256": "c3a2fb6e74cfcfecd369cc12e6b8a7b4332cb2f92d8606e9738ad9ea89d4f0de",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/05-test.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/06-document.md",
+      "old_path": null,
+      "before_sha256": "d1685676367e2f372cb9224a86e3388fd783d0e77c69aa0cb90136d8f6afd907",
+      "after_sha256": "c473b957d8ea02db9e9b4400fa3112b55535f2b125af30811f5c2544d722d758",
+      "payload": "diffs/canonical/skills/dev/references/06-document.md.patch",
+      "payload_sha256": "0a78afb1e2fe5cd2babfc2448a3c0dc5c4a505306e69596302c1b5c7b3a2adac",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/06-document.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/07-completion.md",
+      "old_path": null,
+      "before_sha256": "236173c7501fd432358e42c07c12c9bd1e9fa6592b796229b68621b418bb5dd5",
+      "after_sha256": "ef5291f83b76abeaeed81526979829dd23f46390f6ede0d126565918d1da784a",
+      "payload": "diffs/canonical/skills/dev/references/07-completion.md.patch",
+      "payload_sha256": "3e024d9c83144f74576a25d59c63511b6b248fac20c2e6c5967a9b299ea884f0",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/07-completion.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/templates/report.md",
+      "old_path": null,
+      "before_sha256": "76f2871bf75b18d765a1b22bcb382785e070925f34f1bdb7e85024e6f95a4d98",
+      "after_sha256": "e02fa17c7c9ddc87a430ccb3be4c3d5dcf5e4d1c3665ebb1cd74cdf674c59f73",
+      "payload": "diffs/canonical/skills/dev/templates/report.md.patch",
+      "payload_sha256": "116f72dae41551079f54350a59e6d94c21528a09b6b03137aac9cd784c3020bb",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/templates/report.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/evolve/INTENT.md",
+      "old_path": null,
+      "before_sha256": "daafa32917e1ac69d784e365e949e3676da13b07f6caaa1d03655e36d5563950",
+      "after_sha256": "9652188065201116fbac7d0fa28aa7fcc1fc747bcc2de98b9af0b1c01176cd3a",
+      "payload": "diffs/canonical/skills/evolve/INTENT.md.patch",
+      "payload_sha256": "2bdffd95743a608872d38f423f2036b090706f3528c813ae1bec7013543096bb",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/evolve/interfaces/improvement.md",
+      "old_path": null,
+      "before_sha256": "58a545bb9753e6f75cae9f4df47564a36ec91c0806255f359e32de524a977769",
+      "after_sha256": "976ea114bcdf825c537668ed1f260bbe0d8564be20c730412087e596a9d10043",
+      "payload": "diffs/canonical/skills/evolve/interfaces/improvement.md.patch",
+      "payload_sha256": "d98cd4a7f03d7f6398751e9efeaf3d38f0e29f8485624a273707180913d0870b",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/evolve/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/evolve/interfaces/improvement.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/evolve/interfaces/validation.md",
+      "old_path": null,
+      "before_sha256": "85e19416fd333bfa8063dabe3b4959762e1a28cc232367211ddc1c6ba7b90a20",
+      "after_sha256": "58345925045f91a89a0613758fd704476429d1c86e389f53a15b5ced7c31aafe",
+      "payload": "diffs/canonical/skills/evolve/interfaces/validation.md.patch",
+      "payload_sha256": "62bc4ac94f3b25a097b3e1b665a00048bbe22c1c0453485d49c5a16d379fe927",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/evolve/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/evolve/interfaces/validation.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/evolve/references/02-triage.md",
+      "old_path": null,
+      "before_sha256": "ba58bc90e29380ae83c10070bbefebe7229c8ac5b3d4f78db375a3100b59e6c1",
+      "after_sha256": "63207d20d3f54741eb28313cc94b48ddd3649b7e804a4b0a2ea1a7a6a4233dfd",
+      "payload": "diffs/canonical/skills/evolve/references/02-triage.md.patch",
+      "payload_sha256": "b630f8fdada1c44a35c7cef265787d8b969e52c48d96f75123b3e69c7b7b8f6f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/evolve/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/evolve/references/02-triage.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/evolve/references/03-draft.md",
+      "old_path": null,
+      "before_sha256": "5df5fbe4a9fec555557e05ef8498c629e2457c88962b7ba1ef1c1c5b311ae93b",
+      "after_sha256": "1af145e843c5efe81a3433ca0ab18df5052bd9d5b78d02244ccd100dd23e8c6e",
+      "payload": "diffs/canonical/skills/evolve/references/03-draft.md.patch",
+      "payload_sha256": "3a314b6e2ad56d455c09cf8be12d667c443c48e12ca3690d79c10e0a0f7eb843",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/evolve/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/evolve/references/03-draft.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/evolve/references/04-validate.md",
+      "old_path": null,
+      "before_sha256": "345793a32dc61a2b2926fca75b804ee4fb133d3bfa66a55ff2621499f9da4539",
+      "after_sha256": "c662eb34aeda1db86c43fa9e3e4db61b62a01e50b3117caf995b4cbeda405aae",
+      "payload": "diffs/canonical/skills/evolve/references/04-validate.md.patch",
+      "payload_sha256": "527e48bb3c553fdb01d18f4858f895875c56fb9fdc2ec04f37d129d989061ac3",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/evolve/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/evolve/references/04-validate.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/evolve/references/05-adopt.md",
+      "old_path": null,
+      "before_sha256": "7e9791e5e11d149f2ae2ce77215a9d8160ed4c2eaff3bc7e1b92ae5f30bbdd42",
+      "after_sha256": "2e67ffddf3c3cfe30f5abb05827f8ae031016fad09ced6e063391c4fcea8babd",
+      "payload": "diffs/canonical/skills/evolve/references/05-adopt.md.patch",
+      "payload_sha256": "e6e23f830a284d19430832e397f7e66c1870cc371e67ef788dca72bd203a052a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/evolve/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/evolve/references/05-adopt.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "scripts/lib/agent-format.mjs",
+      "old_path": null,
+      "before_sha256": "412ef20ee5e4ed34bd6f018e504d932b578d1282b6fea7089b56efac9895fa01",
+      "after_sha256": "113b115678ce76040146a3f58c364a2415dbff5eb0f426198a66e6c252156b97",
+      "payload": "diffs/scripts/lib/agent-format.mjs.patch",
+      "payload_sha256": "56e64ca23bf5ce33982bf83cbfe482cd00a1f7e904f84d69b26ef3c13af07258",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}

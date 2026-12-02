@@ -89,6 +89,11 @@ can affect several outputs; record a separate result for each local mapping.
 For `structure` rows, inspect required categories semantically, not exact heading
 names. Preserve all project LLD/HLD/NFR prose. Record any agreed missing-category
 scaffolding as a local deployment action, never as portable source content.
+Agents already rendered from the `layer` or `infra` template are mapped outputs.
+Merge the `Search` line into each one that lacks it, like any template change,
+and keep local edits. Fill `LAYER_SEARCH_WARNINGS` or `INFRA_SEARCH_WARNINGS` from the
+component's own instruction files under its owned path. Do not ask when that
+evidence is clear; remove the placeholder when there is no warning.
 Provider instruction files (AGENTS.md, CLAUDE.md and `.github/copilot-instructions.md`)
 remain project-maintained: record scoped catalog edits for
 new/renamed/retired commands without regenerating the whole file.

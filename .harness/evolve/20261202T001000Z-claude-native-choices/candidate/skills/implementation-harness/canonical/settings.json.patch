@@ -1,0 +1,14 @@
+diff --git a/skills/implementation-harness/canonical/settings.json b/skills/implementation-harness/canonical/settings.json
+index df3605d..400c0c0 100644
+--- a/skills/implementation-harness/canonical/settings.json
++++ b/skills/implementation-harness/canonical/settings.json
+@@ -13,6 +13,9 @@
+       "update_plan": {
+         "enabled": true
+       }
++    },
++    "features": {
++      "default_mode_request_user_input": true
+     }
+   },
+   "copilot": {}

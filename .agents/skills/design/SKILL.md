@@ -34,9 +34,9 @@ Do not ask again per file, per finding, per step, or per phase.
 The developer should feel like they are reviewing a senior colleague's work, not
 approving every move of a junior one. So:
 
-- **Two stops per phase, both at its end.** The sign-off
-  (`patterns/phase-sign-off.md`) and then the commit: proposed, run by the
-  developer, checked in Git before the stage closes. Context Gathering has no
+- **One stop per phase, at its end.** The sign-off
+  (`patterns/phase-sign-off.md`) also proposes the commit; after a yes you make it
+  and check it in Git before the stage closes. Context Gathering has no
   commit of its own; its files ride in Ceremony's first commit after the checkout.
   Review Gate and Address
   Feedback are the exception — their stop waits on a real external fact (the
@@ -55,8 +55,9 @@ approving every move of a junior one. So:
 - **Never invent extra gates.** If a stage reference does not name a stop,
   there is no stop.
 
-Commits are always the developer's. Each phase ends by proposing the commit(s)
-and waiting for them; the next phase starts on a clean worktree.
+Commits need the developer's approval, given in the phase sign-off
+(`patterns/do-report-commit.md`). After a yes, make and verify exactly that
+commit; the next phase starts on a clean worktree. Never push.
 
 ## Route
 

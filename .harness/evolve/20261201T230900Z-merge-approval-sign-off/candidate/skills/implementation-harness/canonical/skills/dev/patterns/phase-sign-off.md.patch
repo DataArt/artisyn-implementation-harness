@@ -1,0 +1,39 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/patterns/phase-sign-off.md b/skills/implementation-harness/canonical/skills/dev/patterns/phase-sign-off.md
+index eb8701e..fdca0ed 100644
+--- a/skills/implementation-harness/canonical/skills/dev/patterns/phase-sign-off.md
++++ b/skills/implementation-harness/canonical/skills/dev/patterns/phase-sign-off.md
+@@ -38,6 +38,34 @@ After an approval, run the stage's Report step, then make the approved commits
+ If you skip step 4, the whole reply gap counts as work time. That is the main way
+ wait numbers go wrong.
+ 
++
++## Mid-phase stop
++
++The phase sign-off is the normal stop. A step stops inside the phase only when its
++stage reference names the stop, or when an intelligent checkpoint escalates
++(`patterns/approval-intelligent.md`). Such a stop is unconditional. Never skip it,
++turn it into an announcement, or treat routine-work authorization as the answer.
++Changing whether a step stops is its own explicit edit, never a side effect.
++
++Three kinds:
++
++- **Decision** — the developer reviews content and decides: an escalated
++  checkpoint, a scope or risk choice, input only they can supply. Show the actual
++  content, in full if short, or a faithful summary. A summary that hides what
++  changed is not a basis for approval.
++- **Manual operation** — something only the developer runs: branch checkout, push,
++  opening the MR, another guarded command. Propose the exact command and wait. Then
++  check the result yourself where you can (Git, a file). Never run it yourself,
++  even after a yes.
++- **External confirmation** — a fact only the developer can attest to: the MR was
++  approved, a manual check passed, the UI looks right. Never infer it or
++  self-certify it. A WAF pass or a clean review is evidence to report, not a
++  substitute.
++
++Ask once, run `wait start --dir "$IMPL_DIR" --reason approval --detail "<what>"`, then stop and wait.
++Silence, a later unrelated message or an automated notification is never an
++answer. Anything that can wait goes into the phase sign-off instead.
++
+ ## What the summary contains
+ 
+ Short, scannable, honest. Lead with what the developer must decide.
