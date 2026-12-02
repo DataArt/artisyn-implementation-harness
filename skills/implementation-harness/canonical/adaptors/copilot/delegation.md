@@ -14,6 +14,12 @@ Give each worker explicit inputs, disjoint output paths, scope and evidence. The
 orchestrator owns shared reports and verifies returned files. Never enable fleet
 mode, auto-delegation or extra permissions merely to satisfy an instruction.
 
+Each `task` brief names the directories the worker may search and the files it
+reads first. Never send a worker to search from the repository root unless the
+brief says why. Pass on what earlier workers in this run found: the files they
+mapped and the traps they hit. Ask each worker to return the files it mapped and
+any traps it hit, so the next brief can pass them on.
+
 For docs-writer authoring only, if delegation is unavailable or prohibited, apply
 the installed role inline and record the fallback. This is not independent review.
 If independent review is unavailable, report it as pending for human review or
