@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-02T00:30:00Z }
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -48,12 +48,12 @@ sources. -->
 
 | #   | Step                                                               | Status  | Notes                                                                                       | Test | Docs |
 | --- | ------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------- | ---- | ---- |
-| 1   | Tests: delegation page rules and rendered agent search lines       | ✅ Done | `worker-briefs.spec.ts`: 4 cases, red for the expected reason                               |      |      |
-| 2   | Harness adaptors: worker brief rules in the delegation pages       | ✅ Done | Brief rules in 3 adaptor pages; Claude and Codex identical                                  |      |      |
-| 3   | Harness agents: `Search` line in the `layer` and `infra` templates | ✅ Done | `Search` line and warnings placeholder in `layer` and `infra`                               |      |      |
-| 4   | Harness procedures: launch and patch apply carry the warnings      | ✅ Done | Launch 01a/01b and patch apply 05 carry the warnings                                        |      |      |
-| 5   | Dogfood: sync this repo's installed copies                         | ✅ Done | 14 delegation copies identical to canonical; `web.md` and `web.toml` have the `Search` line |      |      |
-| 6   | Ship: prepare the patch bundle                                     | ✅ Done | Bundle `679f598f`, 10 files; unit suite 342/342                                             |      |      |
+| 1   | Tests: delegation page rules and rendered agent search lines       | ✅ Done | `worker-briefs.spec.ts`: 4 cases, red for the expected reason                               | ✅   |      |
+| 2   | Harness adaptors: worker brief rules in the delegation pages       | ✅ Done | Brief rules in 3 adaptor pages; Claude and Codex identical                                  | ✅   |      |
+| 3   | Harness agents: `Search` line in the `layer` and `infra` templates | ✅ Done | `Search` line and warnings placeholder in `layer` and `infra`                               | ✅   |      |
+| 4   | Harness procedures: launch and patch apply carry the warnings      | ✅ Done | Launch 01a/01b and patch apply 05 carry the warnings                                        | ✅   |      |
+| 5   | Dogfood: sync this repo's installed copies                         | ✅ Done | 14 delegation copies identical to canonical; `web.md` and `web.toml` have the `Search` line | ✅   |      |
+| 6   | Ship: prepare the patch bundle                                     | ✅ Done | Bundle `679f598f`, 10 files; unit suite 342/342                                             | ✅   |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -66,19 +66,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 14m 58s · Wait: 16m 48s · Unclassified: 9s
+Observed work: 18m 42s · Wait: 18m 56s · Unclassified: 25s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
 | ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
 | context    | 2026-12-02T00:15:38.945Z | 2026-12-02T00:23:34.139Z | 7m 55s      | 1m 27s | 6m 28s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
 | ceremony   | 2026-12-02T00:23:42.161Z | 2026-12-02T00:25:24.534Z | 1m 42s      | 44s    | 58s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
 | plan       | 2026-12-02T00:25:24.593Z | 2026-12-02T00:40:16.040Z | 14m 51s     | 5m 30s | 9m 21s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| implement  | 2026-12-02T00:40:16.096Z | unavailable              | unavailable | 7m 17s | 0s     | unavailable  | unavailable   | from_tracking_start | 1        | 2             | ⚠️ failed check |
-| test       | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| implement  | 2026-12-02T00:40:16.096Z | 2026-12-02T00:49:41.828Z | 9m 26s      | 7m 17s | 2m 8s  | unavailable  | unavailable   | from_tracking_start | 1        | 2             | ⚠️ failed check |
+| test       | 2026-12-02T00:49:57.964Z | unavailable              | unavailable | 3m 44s | 0s     | unavailable  | unavailable   | from_tracking_start | 1        | 1             | ⚠️ failed check |
 | document   | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
 | completion | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
 
-Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 2. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 8 · open 0 · PR findings 3 · critical 0 · debt 0 · tests written 4 · latest failed cases unavailable · failed test runs 2. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -87,7 +87,7 @@ Quality (recorded inventory): findings 5 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 14m 58s · Wait: 16m 48s · Unclassified: 9s
+Observed work: 18m 42s · Wait: 18m 56s · Unclassified: 25s
 
 | Step                                                    | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
 | ------------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
@@ -102,13 +102,16 @@ Observed work: 14m 58s · Wait: 16m 48s · Unclassified: 9s
 
 ## Review Findings
 
-| ID   | Stage | Origin     | Kind    | Deviation type | Severity | Classification | Finding                                                                                                            | Evidence                                                                            | Resolution | TD  | Decision                                                                                            |
-| ---- | ----- | ---------- | ------- | -------------- | -------- | -------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------- | --- | --------------------------------------------------------------------------------------------------- |
-| RF-1 | plan  | plan-audit | improve | —              | low      | introduced     | AC-7 and Step 5 counted 16 installed `delegation.md` copies; the repo has 14                                       | `@architect` plan audit finding 6; `find` over `.claude/`, `.agents/`, `.codex/`    | fixed      | —   | Auto-applied, no scope change: AC-7 and Step 5 now say 14 and list the locations                    |
-| RF-2 | plan  | plan-audit | improve | —              | low      | introduced     | AC-3 would fail on `web`, whose `Search` line keeps the unresolved `{{LAYER_SEARCH_WARNINGS}}` token by design     | `@architect` finding 5; `scripts/lib/tokens.mjs` keeps unknown tokens               | fixed      | —   | Auto-applied, no scope change: Step 1 spec accepts the token on `web`; only AC-4 is strict          |
-| RF-3 | plan  | plan-audit | improve | —              | low      | introduced     | Step 3 adds instruction prose but had no plain-English check                                                       | `@architect` finding 10                                                             | fixed      | —   | Auto-applied, no scope change: check added to Step 3 verification                                   |
-| RF-4 | plan  | plan-audit | docs    | —              | info     | advisory       | After Step 5, `deployed_sha256` for the synced copies no longer matches; prepare never advances deployed baselines | `@architect` finding 7; precedent cb0deb7; 109 of 332 mapped outputs already behind | fixed      | —   | Auto-applied, no scope change: plan Decisions state baselines stay behind until the next self-apply |
-| RF-5 | plan  | plan-audit | docs    | —              | info     | advisory       | Intent says installed copies are "never edited by hand", but Step 5 edits `web.md` / `web.toml` directly           | `@architect` finding 8                                                              | fixed      | —   | Auto-applied, no scope change: plan Decisions name the exception; confirmed intent left unchanged   |
+| ID   | Stage | Origin     | Kind    | Deviation type | Severity | Classification | Finding                                                                                                                             | Evidence                                                                                                                               | Resolution | TD  | Decision                                                                                                                                                            |
+| ---- | ----- | ---------- | ------- | -------------- | -------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-1 | plan  | plan-audit | improve | —              | low      | introduced     | AC-7 and Step 5 counted 16 installed `delegation.md` copies; the repo has 14                                                        | `@architect` plan audit finding 6; `find` over `.claude/`, `.agents/`, `.codex/`                                                       | fixed      | —   | Auto-applied, no scope change: AC-7 and Step 5 now say 14 and list the locations                                                                                    |
+| RF-2 | plan  | plan-audit | improve | —              | low      | introduced     | AC-3 would fail on `web`, whose `Search` line keeps the unresolved `{{LAYER_SEARCH_WARNINGS}}` token by design                      | `@architect` finding 5; `scripts/lib/tokens.mjs` keeps unknown tokens                                                                  | fixed      | —   | Auto-applied, no scope change: Step 1 spec accepts the token on `web`; only AC-4 is strict                                                                          |
+| RF-3 | plan  | plan-audit | improve | —              | low      | introduced     | Step 3 adds instruction prose but had no plain-English check                                                                        | `@architect` finding 10                                                                                                                | fixed      | —   | Auto-applied, no scope change: check added to Step 3 verification                                                                                                   |
+| RF-4 | plan  | plan-audit | docs    | —              | info     | advisory       | After Step 5, `deployed_sha256` for the synced copies no longer matches; prepare never advances deployed baselines                  | `@architect` finding 7; precedent cb0deb7; 109 of 332 mapped outputs already behind                                                    | fixed      | —   | Auto-applied, no scope change: plan Decisions state baselines stay behind until the next self-apply                                                                 |
+| RF-5 | plan  | plan-audit | docs    | —              | info     | advisory       | Intent says installed copies are "never edited by hand", but Step 5 edits `web.md` / `web.toml` directly                            | `@architect` finding 8                                                                                                                 | fixed      | —   | Auto-applied, no scope change: plan Decisions name the exception; confirmed intent left unchanged                                                                   |
+| RF-6 | test  | pr-review  | bug     | —              | low      | introduced     | `worker-briefs.spec.ts` created its temp root in the `describe` body, so a filtered or skipped agent case leaked an empty directory | Self-review (inline; no specialist owns the E2E project). Filtered run `-t "delegation page"` in Step 2 left one `worker-briefs-*` dir | fixed      | —   | Temp root moved inside the test; filtered rerun created none; leaked dir removed; typecheck, lint, unit 342/342 and integration 5/5 rerun green                     |
+| RF-7 | test  | pr-review  | design  | —              | low      | ruled-out      | Delegation page allows a root-wide search when the brief says why, while the agent `Search` line says never                         | Self-review of the canonical diff                                                                                                      | fixed      | —   | Ruled out, no change: component agents never search from the root (the ticket's problem); a brief widens scope by naming directories ("the paths your brief names") |
+| RF-8 | test  | pr-review  | improve | —              | info     | pre-existing   | `` `{{LAYER_PATH}}/` `` renders a double slash when the value already ends in `/`, as INTENT examples do                            | Self-review; the existing `Layer scope` bullet uses the same pattern                                                                   | fixed      | —   | Ruled out for this ticket: the new line follows the existing template convention; no behaviour change                                                               |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -155,8 +158,11 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 ## Test Results
 
-| Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
-| ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| Project                                  | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                                                 |
+| ---------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------------------------------------------------------------------------------------------------------- |
+| implementation-harness-e2e (unit)        | —     | ✅    | ✅        | ✅   | 4       | 342    | 0      | 0       | `nx run implementation-harness-e2e:test`, check `test-test-run-02`; new cases in `worker-briefs.spec.ts` |
+| implementation-harness-e2e (integration) | —     | ✅    | ✅        | ✅   | 0       | 5      | 0      | 0       | same run, `vitest.config.ts`                                                                             |
+| artisyn-implementation-harness (package) | ✅    | —     | —         | —    | 0       | —      | —      | —       | `nx run artisyn-implementation-harness:package` dry-run, check `test-package-run-02`; bundle included    |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
