@@ -28,10 +28,10 @@ updated: { by: process:design-context, at: 2026-12-02T01:33:57Z }
 ## State
 
 ```yaml
-current_stage: frame
-completed_stages: [context-gathering, ceremony]
+current_stage: research
+completed_stages: [context-gathering, ceremony, frame]
 selected_artifacts: []
-next_action: Draft the Frame and confirm its requirements.
+next_action: Research options for the three confirmed decisions.
 context_fingerprint: GH-42|Product|07 Operational Graph|authored-edge-format-migration-patch-web
 ```
 
@@ -61,8 +61,8 @@ context_fingerprint: GH-42|Product|07 Operational Graph|authored-edge-format-mig
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ticket | GH-42                                                                                                                                                                               |
 | Branch | `docs/gh-42-operational-graph-storage`                                                                                                                                              |
-| Status | Frame in progress                                                                                                                                                                   |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame 🔄 · 🔍 Research ⏳ · 🏗 Evaluate ⏳ · 📦 Solution ⏳ · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Status | Frame approved                                                                                                                                                                      |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research 🔄 · 🏗 Evaluate ⏳ · 📦 Solution ⏳ · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
 
 Ceremony verified that the backlog ticket was assigned to the authenticated user and met tracker readiness. The scrum-master moved it to In Progress (design) and verified that it remained open and assigned to antonioMerkulov.
 
@@ -72,20 +72,20 @@ Ceremony verified that the backlog ticket was assigned to the authenticated user
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 26s · Wait to date: 2m 50s (closed 2m 50s + current 0s) · Unclassified: 0s
+Observed work: 4m 40s · Wait to date: 19m 1s (closed 19m 1s + current 0s) · Unclassified: 0s
 
-| Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait  | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
-| ----------------------------- | ------------------------ | ------------------------ | ----------- | ------ | ----- | ------------ | ------------- | ------------------- | -------- | ------------- |
-| context-gathering (completed) | 2026-12-02T01:34:02.132Z | 2026-12-02T01:36:03.365Z | 2m 1s       | 0s     | 2m 1s | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| ceremony (active)             | 2026-12-02T01:36:03.449Z | unavailable              | unavailable | 1m 26s | 49s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| frame (pending)               | unavailable              | unavailable              | unavailable | 0s     | 0s    | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| research (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s    | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| evaluate (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s    | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| solution (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s    | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s     | 0s    | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s     | 0s    | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| publish (pending)             | unavailable              | unavailable              | unavailable | 0s     | 0s    | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| completion (pending)          | unavailable              | unavailable              | unavailable | 0s     | 0s    | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
+| ----------------------------- | ------------------------ | ------------------------ | ----------- | ------ | ------- | ------------ | ------------- | ------------------- | -------- | ------------- |
+| context-gathering (completed) | 2026-12-02T01:34:02.132Z | 2026-12-02T01:36:03.365Z | 2m 1s       | 0s     | 2m 1s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| ceremony (completed)          | 2026-12-02T01:36:03.449Z | 2026-12-02T01:38:54.848Z | 2m 51s      | 2m 2s  | 49s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| frame (active)                | 2026-12-02T01:38:54.897Z | unavailable              | unavailable | 2m 37s | 16m 11s | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| research (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| evaluate (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| solution (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| publish (pending)             | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| completion (pending)          | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 
 <!-- design-metrics:end -->
 
@@ -107,8 +107,9 @@ Observed work: 1m 26s · Wait to date: 2m 50s (closed 2m 50s + current 0s) · Un
 
 ## Efforts
 
-| Date | Phase | Notes |
-| ---- | ----- | ----- |
+| Date       | Phase | Notes                                                                      |
+| ---------- | ----- | -------------------------------------------------------------------------- |
+| 2026-12-02 | Frame | Developer approved nine known requirements and four proposed requirements. |
 
 ## Implementation Tickets
 

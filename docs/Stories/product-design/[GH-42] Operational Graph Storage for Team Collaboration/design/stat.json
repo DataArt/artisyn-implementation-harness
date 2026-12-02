@@ -25,21 +25,29 @@
     },
     {
       "id": "ceremony",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
           "started_at": "2026-12-02T01:36:03.449Z",
-          "ended_at": null,
+          "ended_at": "2026-12-02T01:38:54.848Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "frame",
-      "status": "pending",
-      "attempts": []
+      "status": "active",
+      "attempts": [
+        {
+          "id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+          "started_at": "2026-12-02T01:38:54.897Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "research",
@@ -144,8 +152,88 @@
       "kind": "work",
       "activity": "review",
       "started_at": "2026-12-02T01:38:18.488Z",
+      "ended_at": "2026-12-02T01:38:54.848Z",
+      "last_observed_at": "2026-12-02T01:38:54.848Z"
+    },
+    {
+      "id": "78ea4cf9-5c5a-4d8b-a227-1b9a014f55c4",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-02T01:38:54.897Z",
+      "ended_at": "2026-12-02T01:40:33.734Z",
+      "last_observed_at": "2026-12-02T01:40:33.734Z"
+    },
+    {
+      "id": "a30c5159-b455-4822-a176-436f390e7220",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting frame sign-off",
+      "started_at": "2026-12-02T01:40:33.734Z",
+      "ended_at": "2026-12-02T01:46:20.165Z",
+      "last_observed_at": "2026-12-02T01:46:20.165Z"
+    },
+    {
+      "id": "29fc33c7-8edb-4e84-8b4c-3dcebbad6cc7",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:46:20.165Z",
+      "ended_at": "2026-12-02T01:47:11.475Z",
+      "last_observed_at": "2026-12-02T01:47:11.475Z"
+    },
+    {
+      "id": "312ea3ea-94f3-4df7-a0fc-00a057afe410",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting decisions sign-off",
+      "started_at": "2026-12-02T01:47:11.475Z",
+      "ended_at": "2026-12-02T01:48:39.995Z",
+      "last_observed_at": "2026-12-02T01:48:39.995Z"
+    },
+    {
+      "id": "64fe5ebc-e6a6-43bb-8918-febba06bf360",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:48:39.995Z",
+      "ended_at": "2026-12-02T01:48:47.131Z",
+      "last_observed_at": "2026-12-02T01:48:47.131Z"
+    },
+    {
+      "id": "ff0d1190-1251-40d8-83a7-c3efc0a40fb5",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting frame sign-off",
+      "started_at": "2026-12-02T01:48:47.131Z",
+      "ended_at": "2026-12-02T01:57:43.474Z",
+      "last_observed_at": "2026-12-02T01:57:43.474Z"
+    },
+    {
+      "id": "433682bf-12de-432b-a50d-4fc34d42cebc",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:57:43.474Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-02T01:38:18.488Z"
+      "last_observed_at": "2026-12-02T01:57:43.474Z"
     }
   ],
   "checks": [
@@ -180,22 +268,54 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "frame-decisions-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame decisions sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T01:48:40.037Z",
+      "ended_at": "2026-12-02T01:48:40.037Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied \"ok, makes sense\" to the three-way split.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "frame-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T01:57:43.519Z",
+      "ended_at": "2026-12-02T01:57:43.519Z",
+      "result": "passed",
+      "evidence_ref": "Selected Yes, commit it in the GH-42 Frame choice bar.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-02T01:38:18.682Z",
+    "as_of": "2026-12-02T01:57:43.645Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 86.182,
-    "observed_wait_seconds": 170.09,
+    "observed_work_seconds": 279.82500000000005,
+    "observed_wait_seconds": 1141.384,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 170.09,
-    "unclassified_seconds": 0.33699999999996066,
+    "wait_seconds_to_date": 1141.384,
+    "unclassified_seconds": 0.362999999999829,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 170.09,
+    "approval_wait_seconds": 1141.384,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
