@@ -47,13 +47,14 @@ describe('worker brief rules in the canonical delegation pages', () => {
 });
 
 describe('search-scope line in generated component agents', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'worker-briefs-'));
-  const pkg = path.join(root, 'implementation-harness');
+  // Created inside the test, so a filtered or skipped run leaves no temp directory.
+  let root = '';
   const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8');
   const agent = (provider: keyof typeof OUTPUTS, name: string) =>
     read(`${OUTPUTS[provider].agents}/${name}.${OUTPUTS[provider].extension}`);
 
   const materialize = () => {
+    const pkg = path.join(root, 'implementation-harness');
     fs.mkdirSync(pkg);
     for (const folder of ['canonical', 'scripts'])
       fs.cpSync(path.join(origin, folder), path.join(pkg, folder), { recursive: true });
@@ -111,6 +112,7 @@ describe('search-scope line in generated component agents', () => {
   };
 
   it('renders the default search rule, copies warnings only where known, and installs the brief rules', () => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'worker-briefs-'));
     try {
       materialize();
       for (const provider of ADAPTORS) {
