@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "lifecycle": "design",
-  "design_revision": 0,
+  "design_revision": 4,
   "ticket": "GH-42",
   "tracking_started_at": "2026-12-02T01:34:02.073Z",
   "ticket_created_at": null,
@@ -38,21 +38,57 @@
     },
     {
       "id": "frame",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
           "started_at": "2026-12-02T01:38:54.897Z",
-          "ended_at": null,
+          "ended_at": "2026-12-02T12:46:20.170Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "research",
-      "status": "pending",
-      "attempts": []
+      "status": "active",
+      "attempts": [
+        {
+          "id": "310b6197-85c2-4d47-807e-801e7465e503",
+          "started_at": "2026-12-02T12:46:20.232Z",
+          "ended_at": "2026-12-02T14:05:40.246Z",
+          "trigger": "initial",
+          "outcome": "superseded"
+        },
+        {
+          "id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+          "started_at": "2026-12-02T14:05:40.246Z",
+          "ended_at": "2026-12-02T14:15:01.147Z",
+          "trigger": "review_feedback",
+          "outcome": "superseded"
+        },
+        {
+          "id": "e911f072-1cf7-4fab-8b82-cac96693966e",
+          "started_at": "2026-12-02T14:15:01.147Z",
+          "ended_at": "2026-12-02T14:53:26.871Z",
+          "trigger": "review_feedback",
+          "outcome": "superseded"
+        },
+        {
+          "id": "08cde2c1-0137-43c8-94ee-a0bf63df4e1c",
+          "started_at": "2026-12-02T14:53:26.871Z",
+          "ended_at": "2026-12-02T19:51:12.257Z",
+          "trigger": "scope_change",
+          "outcome": "superseded"
+        },
+        {
+          "id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+          "started_at": "2026-12-02T19:51:12.257Z",
+          "ended_at": null,
+          "trigger": "review_feedback",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "evaluate",
@@ -232,8 +268,178 @@
       "kind": "work",
       "activity": "review",
       "started_at": "2026-12-02T01:57:43.474Z",
-      "ended_at": null,
+      "ended_at": "2026-12-02T01:57:43.474Z",
       "last_observed_at": "2026-12-02T01:57:43.474Z"
+    },
+    {
+      "id": "93bbe187-806c-4e20-a613-9f95090bc703",
+      "stage_id": "research",
+      "stage_attempt_id": "310b6197-85c2-4d47-807e-801e7465e503",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T12:46:20.232Z",
+      "ended_at": "2026-12-02T12:57:43.755Z",
+      "last_observed_at": "2026-12-02T12:57:43.755Z"
+    },
+    {
+      "id": "4dff83dd-adbb-4b3d-99ec-ddfa4e669992",
+      "stage_id": "research",
+      "stage_attempt_id": "310b6197-85c2-4d47-807e-801e7465e503",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting research sign-off",
+      "started_at": "2026-12-02T12:57:43.755Z",
+      "ended_at": "2026-12-02T14:05:40.198Z",
+      "last_observed_at": "2026-12-02T14:05:40.198Z"
+    },
+    {
+      "id": "f955698c-88de-4cce-bd0b-8509f2009ef7",
+      "stage_id": "research",
+      "stage_attempt_id": "310b6197-85c2-4d47-807e-801e7465e503",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:05:40.198Z",
+      "ended_at": "2026-12-02T14:05:40.246Z",
+      "last_observed_at": "2026-12-02T14:05:40.246Z"
+    },
+    {
+      "id": "9cfec8d5-250a-499b-ae7a-815e46e5b657",
+      "stage_id": "research",
+      "stage_attempt_id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:05:40.246Z",
+      "ended_at": "2026-12-02T14:09:39.519Z",
+      "last_observed_at": "2026-12-02T14:09:39.519Z"
+    },
+    {
+      "id": "06fd85f4-46f9-4021-a52b-1729297a9df7",
+      "stage_id": "research",
+      "stage_attempt_id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting revised research sign-off",
+      "started_at": "2026-12-02T14:09:39.519Z",
+      "ended_at": "2026-12-02T14:15:01.076Z",
+      "last_observed_at": "2026-12-02T14:15:01.076Z"
+    },
+    {
+      "id": "1cf42d9b-2f69-42c4-9f71-e56183a56d4d",
+      "stage_id": "research",
+      "stage_attempt_id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:15:01.076Z",
+      "ended_at": "2026-12-02T14:15:01.147Z",
+      "last_observed_at": "2026-12-02T14:15:01.147Z"
+    },
+    {
+      "id": "ea694695-d162-4566-96ba-7fae8e134024",
+      "stage_id": "research",
+      "stage_attempt_id": "e911f072-1cf7-4fab-8b82-cac96693966e",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:15:01.147Z",
+      "ended_at": "2026-12-02T14:18:08.185Z",
+      "last_observed_at": "2026-12-02T14:18:08.185Z"
+    },
+    {
+      "id": "8fdd5257-1e87-4552-9970-1cab30fff6a1",
+      "stage_id": "research",
+      "stage_attempt_id": "e911f072-1cf7-4fab-8b82-cac96693966e",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting revised research sign-off",
+      "started_at": "2026-12-02T14:18:08.185Z",
+      "ended_at": "2026-12-02T14:53:26.821Z",
+      "last_observed_at": "2026-12-02T14:53:26.821Z"
+    },
+    {
+      "id": "0934e35c-b2fc-4418-84f0-a44883be200b",
+      "stage_id": "research",
+      "stage_attempt_id": "e911f072-1cf7-4fab-8b82-cac96693966e",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:53:26.821Z",
+      "ended_at": "2026-12-02T14:53:26.871Z",
+      "last_observed_at": "2026-12-02T14:53:26.871Z"
+    },
+    {
+      "id": "6339cfd5-875e-40d6-8f82-c531b1ed09ab",
+      "stage_id": "research",
+      "stage_attempt_id": "08cde2c1-0137-43c8-94ee-a0bf63df4e1c",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:53:26.871Z",
+      "ended_at": "2026-12-02T14:56:30.602Z",
+      "last_observed_at": "2026-12-02T14:56:30.602Z"
+    },
+    {
+      "id": "d28ca5f4-d9e9-4df5-84c2-8a0465abbafe",
+      "stage_id": "research",
+      "stage_attempt_id": "08cde2c1-0137-43c8-94ee-a0bf63df4e1c",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting sign-off on browser scope and research",
+      "started_at": "2026-12-02T14:56:30.602Z",
+      "ended_at": "2026-12-02T19:51:12.205Z",
+      "last_observed_at": "2026-12-02T19:51:12.205Z"
+    },
+    {
+      "id": "7abfce7d-2977-4699-a9d4-b54956974b8f",
+      "stage_id": "research",
+      "stage_attempt_id": "08cde2c1-0137-43c8-94ee-a0bf63df4e1c",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T19:51:12.205Z",
+      "ended_at": "2026-12-02T19:51:12.257Z",
+      "last_observed_at": "2026-12-02T19:51:12.257Z"
+    },
+    {
+      "id": "e1f81e1b-f433-4487-8431-45495a463085",
+      "stage_id": "research",
+      "stage_attempt_id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T19:51:12.257Z",
+      "ended_at": "2026-12-02T19:54:14.326Z",
+      "last_observed_at": "2026-12-02T19:54:14.326Z"
+    },
+    {
+      "id": "4d96d50e-8d64-41e7-a8b8-e1172c0fb26e",
+      "stage_id": "research",
+      "stage_attempt_id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting sign-off on dogfood delivery research",
+      "started_at": "2026-12-02T19:54:14.326Z",
+      "ended_at": "2026-12-02T19:55:34.584Z",
+      "last_observed_at": "2026-12-02T19:55:34.584Z"
+    },
+    {
+      "id": "c50c67e6-6b71-4ec9-bd00-596e07aa88d2",
+      "stage_id": "research",
+      "stage_attempt_id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T19:55:34.584Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-02T19:55:34.584Z"
     }
   ],
   "checks": [
@@ -300,22 +506,54 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "research-okf-fixture-01",
+      "stage_id": "research",
+      "stage_attempt_id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+      "step": null,
+      "design_revision": 1,
+      "name": "Tagged 4.2 OKF migration fixture",
+      "kind": "test",
+      "started_at": "2026-12-02T14:09:39.335Z",
+      "ended_at": "2026-12-02T14:09:39.335Z",
+      "result": "passed",
+      "evidence_ref": "Observed schema v1 with OKF pending, expected edge retyping on migrate, and a pending false result after reintroducing a retired edge.",
+      "source": "disposable fixture with v4.1.0 schema and v4.2.0 CLI",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "research-signoff-01",
+      "stage_id": "research",
+      "stage_attempt_id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+      "step": null,
+      "design_revision": 4,
+      "name": "Research sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T19:55:34.658Z",
+      "ended_at": "2026-12-02T19:55:34.658Z",
+      "result": "passed",
+      "evidence_ref": "Selected Yes, commit it for the revised GH-42 research, including the Frame and project Plain English rule.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-02T01:57:43.645Z",
+    "as_of": "2026-12-02T19:55:47.732Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 279.82500000000005,
-    "observed_wait_seconds": 1141.384,
+    "observed_work_seconds": 1755.6799999999998,
+    "observed_wait_seconds": 25419.881,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 1141.384,
-    "unclassified_seconds": 0.362999999999829,
-    "rework_seconds": 0,
+    "wait_seconds_to_date": 25419.881,
+    "unclassified_seconds": 38930.098,
+    "rework_seconds": 792.284,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1141.384,
+    "approval_wait_seconds": 25419.881,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,

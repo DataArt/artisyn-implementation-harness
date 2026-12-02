@@ -4,7 +4,7 @@ title: GH-42 Operational Graph Storage for Team Collaboration
 description: Requirements for mergeable authored edges and a data-preserving Operational Graph upgrade.
 tags: [operational graph, authored edges, storage]
 generated: { by: process:design-frame, at: 2026-12-02T01:39:40Z }
-updated: { by: process:design-frame, at: 2026-12-02T01:46:50Z }
+updated: { by: process:design-frame, at: 2026-12-02T19:53:18Z }
 ---
 
 # GH-42 — Operational Graph Storage for Team Collaboration
@@ -32,52 +32,54 @@ Independent edge changes land in the same tracked SQLite file. Git cannot reconc
 
 The ticket proposes TSV with `merge=union`. The developer asked to compare CSV, TSV and JSON before settling that choice. [GH-42](https://github.com/DataArt/artisyn-implementation-harness/issues/42)
 
-| ID  | Criterion                                                                                                                                                                             |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| EC1 | The ticket baseline stores authored edges in `docs/.og/edges.tsv`, keyed by document ID, sorted and deduplicated, with `merge=union`.                                                 |
-| EC2 | Git ignores SQLite and `graph.mmd`. Remove both files from version control in this repo and in the canonical templates.                                                               |
-| EC3 | `index --edge`, `unedge` and the `reindex-graph` scan write authored edges to the tracked store. `reindex` and `build` load them.                                                     |
-| EC4 | Read commands check a fingerprint and rebuild a missing or stale cache.                                                                                                               |
-| EC5 | Pruning a deleted document also removes its authored edges. `check` validates the tracked edge file.                                                                                  |
-| EC6 | `og migrate` exports existing authored edges. The rebuilt graph matches this repo's graph before migration.                                                                           |
-| EC7 | Tests cover an edge round trip, independent additions merging cleanly in a temporary Git repository, preserved deletion, missing and stale cache rebuilds, and migration equivalence. |
-| EC8 | Ship a harness release with a patch for consumer upgrades through `patch apply`. Release notes explain the cutover conflict.                                                          |
-| EC9 | Update the Operational Graph implementation docs, Documents Flow article and `reindex-graph` reference.                                                                               |
+On 2026-12-02, the developer made Web Docs and Web Explorer the two dogfood consumers in scope for graph visualization. The ticket's EC2 originally called for untracking and ignoring `graph.mmd`. The earlier EC12 called for regenerating it in CI. The updated criteria retire the file and require both web views to build independently from one agreed input contract.
+
+| ID  | Criterion                                                                                                                                                                                                                                                                    |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EC1 | The ticket baseline stores authored edges in `docs/.og/edges.tsv`, keyed by document ID, sorted and deduplicated, with `merge=union`.                                                                                                                                        |
+| EC2 | Remove generated SQLite from version control in this repo and the canonical templates. Keep it as an ignored cache. Stop generating `graph.mmd`, remove the tracked copy from this repo and the canonical payload, and remove installed copies through the downstream patch. |
+| EC3 | `index --edge`, `unedge` and the `reindex-graph` scan write authored edges to the tracked store. `reindex` and `build` load them.                                                                                                                                            |
+| EC4 | Read commands check a fingerprint and rebuild a missing or stale cache.                                                                                                                                                                                                      |
+| EC5 | Pruning a deleted document also removes its authored edges. `check` validates the tracked edge file.                                                                                                                                                                         |
+| EC6 | `og migrate` exports existing authored edges. The rebuilt graph matches this repo's graph before migration.                                                                                                                                                                  |
+| EC7 | Tests cover an edge round trip, independent additions merging cleanly in a temporary Git repository, preserved deletion, missing and stale cache rebuilds, and migration equivalence.                                                                                        |
+| EC8 | Ship a harness release with a patch for consumer upgrades through `patch apply`. Release notes explain the cutover conflict.                                                                                                                                                 |
+| EC9 | Update the Operational Graph implementation docs, Documents Flow article and `reindex-graph` reference.                                                                                                                                                                      |
 
 ### Proposed ECs
 
-| ID   | Criterion                                                                                                                                                                                                                    |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| EC10 | [proposed] Preserve a deletion or raise an explicit conflict when another branch adds a neighboring edge. Verify Git's result and restore canonical file order after the merge.                                              |
-| EC11 | [proposed] A retry after interruption preserves authored edges specific to the consumer or branch. Verify the export before retiring legacy data. Test clean checkouts and checkouts with local authored changes.            |
-| EC12 | [proposed] A clean CI checkout builds the IDE Mermaid file and both browser views without checked-in generated files. Verify node and edge parity against each view's contract, asset URLs and the Web Docs static fallback. |
-| EC13 | [proposed] Concurrent local writes preserve both authored updates. A read that rebuilds the cache leaves the tracked edge file untouched.                                                                                    |
+| ID   | Criterion                                                                                                                                                                                                                                                               |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EC10 | [proposed] Preserve a deletion or raise an explicit conflict when another branch adds a neighboring edge. Verify Git's result and restore canonical file order after the merge.                                                                                         |
+| EC11 | [proposed] A retry after interruption preserves authored edges specific to the consumer or branch. Verify the export before retiring legacy data. Test clean checkouts and checkouts with local authored changes.                                                       |
+| EC12 | Build Web Docs Graph Explorer and Web Explorer's Dogfood graph independently in clean CI from one agreed input contract, without checked-in generated assets or `graph.mmd`. Verify node and edge parity per view, asset URLs, and the Web Docs document list fallback. |
+| EC13 | [proposed] Concurrent local writes preserve both authored updates. A read that rebuilds the cache leaves the tracked edge file untouched.                                                                                                                               |
 
 ## Decisions
 
-These three decisions are proposed for developer confirmation.
+Decision 1 selects the tracked edge format. Decision 3 takes that choice as an input and applies only to this repository's two dogfood sites.
 
-| #   | Decision                                                                                                                                                                                                                             | Why it's independent                                                                                                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Authored edge format and Git merge behavior.** Compare CSV, TSV, JSON arrays, JSON Lines and tracked SQLite. For each text format, assess how merges preserve deletions or raise a conflict.                                       | This choice defines what authors commit and how Git merges changes. The rollout and browser asset can be chosen separately. |
-| 2   | **Migration and downstream patch cutover.** Compare exporting and verifying edges before a one-time switch with a compatibility period across releases. Assess how each option preserves branch-local and downstream edges on retry. | Either rollout can deliver the chosen format. The tradeoffs are upgrade timing, retry behavior and data preservation.       |
-| 3   | **Browser graph delivery.** Compare publishing rebuilt SQLite with producing a versioned JSON snapshot at build time. Check the Web Docs static fallback and the Dogfood page export of authored edges.                              | The static sites can use either generated asset with any chosen Git source format.                                          |
+| #   | Decision                                                                                                                                                                                                                               | Why it's independent                                                                                                        |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Authored edge format and Git merge behavior.** Compare CSV, TSV, JSON arrays, JSON Lines and tracked SQLite. For each text format, assess how merges preserve deletions or raise a conflict.                                         | This choice defines what authors commit and how Git merges changes. The rollout and browser asset can be chosen separately. |
+| 2   | **Migration and downstream patch cutover.** Compare exporting and verifying edges before a one-time switch with a compatibility period across releases. Assess how each option preserves branch-local and downstream edges on retry.   | Either rollout can deliver the chosen format. The tradeoffs are upgrade timing, retry behavior and data preservation.       |
+| 3   | **Browser graph delivery.** Compare CI conversion to CSV, JSON, or SQLite with serving the selected source unchanged and decoding it in the browser. Preserve the Web Docs document list fallback and the Dogfood authored-only graph. | Decision 1 fixes the Git format. Decision 3 selects delivery for the two local sites.                                       |
 
 ## Boundaries
 
-| Boundary     | Scope                                                                                                                                                                                                                                                                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| In scope     | Compare strict CSV, TSV, JSON arrays, JSON Lines and the current SQLite baseline. Cover graph commands, cache behavior, the canonical payload and launch, repository migration and downstream patch upgrades. Check compatibility with IDE Mermaid, the Web Docs Graph Explorer and its fallback, and the Web Explorer Dogfood page export. |
-| Out of scope | Site redesign, changes to the wider frontmatter contract and standing infrastructure.                                                                                                                                                                                                                                                       |
+| Boundary     | Scope                                                                                                                                                                                                                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| In scope     | Compare strict CSV, TSV, JSON arrays, JSON Lines and the current SQLite baseline. Cover graph commands, cache behavior, the canonical payload and launch, repository migration, downstream patch upgrades, and retirement of `graph.mmd`. Cover delivery for both dogfood sites and possible direct reuse of the chosen source. |
+| Out of scope | Site redesign, changes to the wider frontmatter contract, standing infrastructure, and distributing browser graph delivery with the harness.                                                                                                                                                                                    |
 
 ## Constraints
 
-| Area           | Constraint                                                                                                                                                                                           |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identity       | Authored edges use stable document IDs from Markdown frontmatter. Document moves preserve those IDs.                                                                                                 |
-| Installed data | The upgrade must account for the existing SQLite schema v0 to v1 compatibility path. The current repo database contains 258 authored edges and 2,507 derived edges. The canonical seed has no edges. |
-| Patch delivery | `patch apply` supports text diffs and explicit deletions. The existing upgrade flow runs graph migration and reindexing after patch application.                                                     |
-| Web rendering  | Both sites are public and static. Web Docs reads a SQLite asset and has a static fallback. The Dogfood page consumes a JSON export of nodes and authored edges.                                      |
+| Area           | Constraint                                                                                                                                                                                                |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity       | Authored edges use stable document IDs from Markdown frontmatter. Document moves preserve those IDs.                                                                                                      |
+| Installed data | The upgrade must account for the existing SQLite schema v0 to v1 compatibility path. The current repo database contains 258 authored edges and 2,507 derived edges. The canonical seed has no edges.      |
+| Patch delivery | `patch apply` supports text diffs and explicit deletions. The existing upgrade flow runs graph migration and reindexing after patch application.                                                          |
+| Web rendering  | Both sites are public and static. Web Docs Graph Explorer shows authored and derived edges and has a document list fallback. Web Explorer's Dogfood graph shows authored edges between indexed documents. |
 
 ## Links
 
