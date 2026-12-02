@@ -5,7 +5,7 @@ title: Dev Lifecycle — Context → Ceremony → Plan → Implement → Test �
 description: The Dev lifecycle's seven stages, invariants, patterns, and approval model for delivering a ticket
 tags: [dev lifecycle, plan, implement, test, document, completion, review findings ledger]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: process:dev-document, at: 2026-12-02T01:04:05Z }
 ---
 
 # Dev Lifecycle — Context → Ceremony → Plan → Implement → Test → Document → Completion
@@ -128,6 +128,7 @@ All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), a
 - **Satellite review:** after a non-trivial step, the worker invokes `@architect` read-only before presenting verification. Verdict is go or reiterate, at most three rounds, then escalate. Skip for mechanical steps.
 - **Implementation notes:** a step that passed first try needs one line. A step that required troubleshooting needs the full record — initial error, each hypothesis ruled out, root cause, fix. A terse "fixed" is not acceptable for a troubleshooting chain. Notes go at the bottom in ascending step order.
 - Surface deviations from the plan as they appear, rather than at the end.
+- **Worker briefs:** each brief names the directories the worker may search and the files it reads first. It passes on what earlier workers found: files mapped and traps hit. Each worker returns both for the next brief. Generated component agents carry a `Search` line that keeps them under their owned path and the paths their brief names.
 
 **Test:**
 
