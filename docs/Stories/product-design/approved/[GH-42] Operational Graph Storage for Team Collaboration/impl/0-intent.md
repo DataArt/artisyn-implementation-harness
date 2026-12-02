@@ -65,3 +65,7 @@ Answered by the developer at Context sign-off (2026-12-02). Developer answers wi
 3. **Historical upgrade proof.** → **No proof of the pre-4.2 path.** The upgrade path is verified from 4.2 or later. The pre-4.2 route stays documented as it is.
 4. **Snapshot retention (design C2).** → Confirmed: the protected backup is an ignored local file, `docs/.og/docs-operational-graph.pre-tsv.bak.sqlite`. No patch deletes it. The release notes and the Update page say it is safe to delete once the migration commit is merged. This is the same pattern the 4.2 `v0.bak.sqlite` backup uses today.
 5. **Browser cost (design B2).** → **No measured comparison.** The existing size, bundle and performance gates are enough.
+
+Appended at Plan (2026-12-02), correcting a Constraints line above:
+
+6. **Which permanent docs are already updated?** Only `docs/Harness/` and Terminology were updated at design Publish (commit `3ca5cc0`). The HLD and LLD pages still describe SQLite and the committed snapshot. They are Document-stage work (RF-19).
