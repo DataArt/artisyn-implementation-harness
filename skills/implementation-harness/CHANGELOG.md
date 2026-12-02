@@ -1,3 +1,14 @@
+## [4.4.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.3.0...v4.4.0) (2026-12-02)
+
+### Features
+
+- **harness:** add search-scope line to component agents ([66f9dc9](https://github.com/DataArt/artisyn-implementation-harness/commit/66f9dc9cd323fc40a52d3e2fe2a0cfb44c1d2f6e))
+- **harness:** make the phase sign-off the single stop and commit approval ([866b5be](https://github.com/DataArt/artisyn-implementation-harness/commit/866b5bebe3e1fcbf2c76bcc8b01cb0ecf9108be3))
+- **harness:** offer sign-off choices natively in claude, codex and copilot ([c1908b7](https://github.com/DataArt/artisyn-implementation-harness/commit/c1908b73458c1f7257fd25ae74f9523beb5abb9d))
+- **harness:** render codex agent prompts as multiline toml ([960d619](https://github.com/DataArt/artisyn-implementation-harness/commit/960d6191530bd0c209023428de20152f1ab121d7))
+- **harness:** require search scope and hand-off in worker briefs ([bf88922](https://github.com/DataArt/artisyn-implementation-harness/commit/bf889225b2018a9cd83f121d2c45cac512efed87))
+- **harness:** store evolve candidates as per-file patches ([15e8bd0](https://github.com/DataArt/artisyn-implementation-harness/commit/15e8bd0529383141d948b348a2b1783718f49b2a))
+
 ## [4.3.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.2.0...v4.3.0) (2026-12-01)
 
 ### Features
