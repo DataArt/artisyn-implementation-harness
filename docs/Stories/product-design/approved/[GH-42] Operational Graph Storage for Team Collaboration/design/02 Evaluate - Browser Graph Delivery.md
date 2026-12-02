@@ -1,4 +1,5 @@
 ---
+id: 4baf98ab
 type: Design Evaluation
 title: GH-42 Browser Graph Delivery
 description: Evaluate delivery formats for this repository's two graph views using tracked TSV as input.
@@ -41,7 +42,7 @@ Use the Decision 1 TSV decision as fixed input. In CI, assemble the graph from T
 
 This gives both sites the same source of graph rules and separate public data shapes. It meets EC12 by design once clean-build, URL, parity, and fallback checks pass. CSV is feasible and needs row typing and file version coordination. Generated SQLite is also feasible. It adds SQL and WASM to the browser and requires a smaller public database than the full CLI cache. The existing cache can assist CI if useful. Its format does not create a web delivery requirement.
 
-Prefer unchanged inputs only if independent clean builds and hosted tests prove all of the following. Both sites serve the original public bytes. Both views match the baseline document IDs and edges without CI re-encoding any interactive graph inputs, including nodes and Web Docs derived edges. Runtime performance is comparable when each site keeps its renderer fixed. A CI-rendered document list remains valid. The existing published agent index has paths and text but lacks stable document IDs and derived edges. It cannot provide all these inputs on its own. If CI still converts companion data, record partial reuse and count that work. [Agent index fields](../../../../../apps/web-explorer/src/agent/tools.ts)
+Prefer unchanged inputs only if independent clean builds and hosted tests prove all of the following. Both sites serve the original public bytes. Both views match the baseline document IDs and edges without CI re-encoding any interactive graph inputs, including nodes and Web Docs derived edges. Runtime performance is comparable when each site keeps its renderer fixed. A CI-rendered document list remains valid. The existing published agent index has paths and text but lacks stable document IDs and derived edges. It cannot provide all these inputs on its own. If CI still converts companion data, record partial reuse and count that work. [Agent index fields](../../../../../../apps/web-explorer/src/agent/tools.ts)
 
 Test both site builds in clean checkouts and then compose their outputs. Verify asset URLs under the Web Explorer root and Web Docs `/docs/` base. Compare each view's node IDs and edge sets, block the live asset, and check the Web Docs document list. Confirm that neither build creates `graph.mmd`. The Research sizes describe local samples. Production comparison requires fresh builds and representative browsers.
 

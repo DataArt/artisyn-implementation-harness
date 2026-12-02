@@ -24,7 +24,7 @@ flowchart LR
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
 
-The project tracks one strict TSV file at `docs/.og/edges.tsv`. Edge endpoints use existing in-scope Markdown IDs as stored. An ignored JSON cache holds the calculated graph for the CLI. [Architecture](Architecture.md) · [Graph constants and edge types](../../../../../docs/.og/constants.mjs) · [Operational Graph storage](<../../../../Harness/07 Operational Graph/02 Storage and Build Model.md>)
+The project tracks one strict TSV file at `docs/.og/edges.tsv`. Edge endpoints use existing in-scope Markdown IDs as stored. An ignored JSON cache holds the calculated graph for the CLI. [Architecture](Architecture.md) · [Graph constants and edge types](../../../../../../docs/.og/constants.mjs) · [Operational Graph storage](<../../../../../Harness/07 Operational Graph/02 Storage and Build Model.md>)
 
 | Field or rule   | Contract                                                                                                                                                                                                                                                        |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -34,7 +34,7 @@ The project tracks one strict TSV file at `docs/.og/edges.tsv`. Edge endpoints u
 | Canonical order | Sort by decoded source ID, then target ID, then type, using locale-independent UTF-8 byte order for each field. Writers produce unique records.                                                                                                                 |
 | Validation      | Reject invalid encoding, incorrect header, empty fields, duplicate records, noncanonical order, and any type outside the existing authored edge type allowlist. Check both endpoints against in-scope indexed documents. Derived types are computed separately. |
 
-Existing authoring and indexing keep today's document ID behavior. The read-only graph calculation uses those IDs exactly as stored. It reports an unresolved or ambiguous referenced endpoint and leaves documents and edge records unchanged. [Current CLI entry points](../../../../../docs/.og/cli.mjs)
+Existing authoring and indexing keep today's document ID behavior. The read-only graph calculation uses those IDs exactly as stored. It reports an unresolved or ambiguous referenced endpoint and leaves documents and edge records unchanged. [Current CLI entry points](../../../../../../docs/.og/cli.mjs)
 
 ## Authoring and merge behavior
 

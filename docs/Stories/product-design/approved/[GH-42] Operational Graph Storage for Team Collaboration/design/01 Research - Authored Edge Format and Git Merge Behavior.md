@@ -1,4 +1,5 @@
 ---
+id: 2d9d0346
 type: Design Research
 title: GH-42 Authored Edge Format and Git Merge Behavior
 description: Compare four text formats with tracked SQLite and document how each handles Git merges.
@@ -13,7 +14,7 @@ _Produced by the 🔍 Research phase. Owned by `@product-architect`. Do not edit
 
 ## Context
 
-The [Frame](<00 Frame.md>) calls for independent additions to merge cleanly and for deletions to survive adjacent additions or raise a conflict (EC7 and EC10). Graph commands remain the authoring path. The four text options store one record per directed edge. Its fields are the source document ID (`from_id`), the target document ID (`to_id`), and the edge type (`edge_type`). Each option can validate field syntax, known edge types, unique keys, canonical order and endpoints under the scope guard. The tracked rows and Markdown supply the graph used by SQLite caching and both web views. [Storage and Build Model](<../../../../Harness/07 Operational Graph/02 Storage and Build Model.md>) · [Ops Model](<../../../../Harness/07 Operational Graph/01 Ops Model.md>) · [Knowledge Base Format](<../../../../Harness/07 Operational Graph/05 Knowledge Base Format.md>)
+The [Frame](<00 Frame.md>) calls for independent additions to merge cleanly and for deletions to survive adjacent additions or raise a conflict (EC7 and EC10). Graph commands remain the authoring path. The four text options store one record per directed edge. Its fields are the source document ID (`from_id`), the target document ID (`to_id`), and the edge type (`edge_type`). Each option can validate field syntax, known edge types, unique keys, canonical order and endpoints under the scope guard. The tracked rows and Markdown supply the graph used by SQLite caching and both web views. [Storage and Build Model](<../../../../../Harness/07 Operational Graph/02 Storage and Build Model.md>) · [Ops Model](<../../../../../Harness/07 Operational Graph/01 Ops Model.md>) · [Knowledge Base Format](<../../../../../Harness/07 Operational Graph/05 Knowledge Base Format.md>)
 
 The graph lookup returned results from a stale index. Product documents supplied the current context directly. [Design report](Report.md)
 

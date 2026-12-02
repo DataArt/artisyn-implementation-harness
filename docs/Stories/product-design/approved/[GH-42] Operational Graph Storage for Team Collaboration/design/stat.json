@@ -7,7 +7,7 @@
   "ticket_created_at": null,
   "ticket_created_source": null,
   "started_at": "2026-12-02T01:34:02.132Z",
-  "completed_at": null,
+  "completed_at": "2026-12-02T21:30:13.608Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -146,7 +146,7 @@
     },
     {
       "id": "publish",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
@@ -158,16 +158,24 @@
         {
           "id": "ff90195b-d94c-4083-9509-cf63aa351541",
           "started_at": "2026-12-02T20:59:02.513Z",
-          "ended_at": null,
+          "ended_at": "2026-12-02T21:19:17.617Z",
           "trigger": "scope_change",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": []
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+          "started_at": "2026-12-02T21:19:17.685Z",
+          "ended_at": "2026-12-02T21:30:13.542Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
     }
   ],
   "steps": [],
@@ -748,8 +756,53 @@
       "kind": "work",
       "activity": "documentation",
       "started_at": "2026-12-02T21:18:23.009Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-02T21:18:23.009Z"
+      "ended_at": "2026-12-02T21:19:17.617Z",
+      "last_observed_at": "2026-12-02T21:19:17.617Z"
+    },
+    {
+      "id": "69eddad0-4b78-4328-bea0-c5dd8d42d10c",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T21:19:17.685Z",
+      "ended_at": "2026-12-02T21:19:17.685Z",
+      "last_observed_at": "2026-12-02T21:19:17.685Z"
+    },
+    {
+      "id": "59b28dfb-0bc9-4654-8087-53a8e52b7587",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T21:27:06.378Z",
+      "ended_at": "2026-12-02T21:29:14.001Z",
+      "last_observed_at": "2026-12-02T21:29:14.001Z"
+    },
+    {
+      "id": "310cf82d-d202-4817-b04d-751795836cde",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-12-02T21:29:14.001Z",
+      "ended_at": "2026-12-02T21:30:12.577Z",
+      "last_observed_at": "2026-12-02T21:30:12.577Z"
+    },
+    {
+      "id": "ecf01083-dfe1-40bc-a0c9-3447115b08bb",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T21:30:12.577Z",
+      "ended_at": "2026-12-02T21:30:13.542Z",
+      "last_observed_at": "2026-12-02T21:30:13.542Z"
     }
   ],
   "checks": [
@@ -976,22 +1029,54 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "gate-round-02",
+      "stage_id": "publish",
+      "stage_attempt_id": "ff90195b-d94c-4083-9509-cf63aa351541",
+      "step": null,
+      "design_revision": 6,
+      "name": "Design approval",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T21:19:17.541Z",
+      "ended_at": "2026-12-02T21:19:17.541Z",
+      "result": "passed",
+      "evidence_ref": "Developer answered 'Yes, commit it' to 'Approve the rework and make the three commits (Frame; Evaluate + Solution; Publish)', approving the SQLite-retirement rework of Frame, Evaluate and Solution, 2026-12-02",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "design_revision": 6,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T21:30:12.620Z",
+      "ended_at": "2026-12-02T21:30:12.620Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it' at Completion sign-off (tickets skipped, archive, worklog 1h 5m, GH-42 design->development kept open), 2026-12-02",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-02T21:18:34.909Z",
+    "as_of": "2026-12-02T21:30:18.501Z",
     "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 3798.0170000000003,
-    "observed_wait_seconds": 27202.178999999996,
+    "cycle_time_seconds": 71771.476,
+    "observed_work_seconds": 3981.2130000000006,
+    "observed_wait_seconds": 27260.754999999997,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 27202.178999999996,
-    "unclassified_seconds": 40072.63999999999,
-    "rework_seconds": 2074.892,
+    "wait_seconds_to_date": 27260.754999999997,
+    "unclassified_seconds": 40529.567,
+    "rework_seconds": 2129.5,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 26922.304999999997,
+    "approval_wait_seconds": 26980.880999999998,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,

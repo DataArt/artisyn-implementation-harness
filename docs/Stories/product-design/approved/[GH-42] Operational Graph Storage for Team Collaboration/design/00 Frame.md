@@ -89,6 +89,6 @@ Decision 1 selects the tracked edge format. Decision 3 takes that choice as an i
 
 - [GH-42](https://github.com/DataArt/artisyn-implementation-harness/issues/42)
 - [Context, merge fixtures and storage evidence](Report.md)
-- [Storage and Build Model](<../../../../Harness/07 Operational Graph/02 Storage and Build Model.md>)
-- [Visualization Model](<../../../../Harness/07 Operational Graph/03 Visualization Model.md>)
-- [Harness Update](<../../../../Harness/09 Distribution/02 Update.md>)
+- [Storage and Build Model](<../../../../../Harness/07 Operational Graph/02 Storage and Build Model.md>)
+- [Visualization Model](<../../../../../Harness/07 Operational Graph/03 Visualization Model.md>)
+- [Harness Update](<../../../../../Harness/09 Distribution/02 Update.md>)

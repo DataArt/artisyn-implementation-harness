@@ -1,4 +1,5 @@
 ---
+id: ae52a053
 type: Design Research
 title: GH-42 Browser Graph Delivery
 description: Compare four browser delivery options for this repository's two graph views.
@@ -13,7 +14,7 @@ _Produced by the 🔍 Research phase. Owned by `@product-architect`. Do not edit
 
 ## Context
 
-Web Docs and Web Explorer are this repository's two dogfood consumers and the primary graph visualizations. Browser delivery is local to these sites and outside the distributed harness. Build them independently from one agreed contract for Markdown and tracked authored edges. Then compose the outputs under the Web Docs `/docs/` base and the Web Explorer root. The design retires the existing IDE artifact `docs/.og/graph.mmd`. [Frame](<00 Frame.md>) · [Design report](Report.md) · [Visualization Model](<../../../../Harness/07 Operational Graph/03 Visualization Model.md>) · [Graph Explorer](<../../../../Harness/07 Operational Graph/04 Graph Explorer.md>)
+Web Docs and Web Explorer are this repository's two dogfood consumers and the primary graph visualizations. Browser delivery is local to these sites and outside the distributed harness. Build them independently from one agreed contract for Markdown and tracked authored edges. Then compose the outputs under the Web Docs `/docs/` base and the Web Explorer root. The design retires the existing IDE artifact `docs/.og/graph.mmd`. [Frame](<00 Frame.md>) · [Design report](Report.md) · [Visualization Model](<../../../../../Harness/07 Operational Graph/03 Visualization Model.md>) · [Graph Explorer](<../../../../../Harness/07 Operational Graph/04 Graph Explorer.md>)
 
 | Consumer                          | Current contract and build behavior                                                                                                                                                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -38,7 +39,7 @@ flowchart LR
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
 
-Web Docs maps validated records to Cytoscape.js elements. Node elements carry an ID, and edge elements identify their source and target nodes. The Dogfood component renders the authored-only data independently. [Cytoscape.js elements](https://js.cytoscape.org/#notation/elements-json) · [Web Docs Graph Explorer source](../../../../../apps/web-docs/.vitepress/theme/GraphExplorer/script.ts) · [Web Docs document list template](../../../../../apps/web-docs/.vitepress/theme/GraphExplorer/template.html) · [Dogfood Graph Explorer source](../../../../../apps/web-explorer/src/views/cookbook/case/dogfood/GraphExplorer.tsx)
+Web Docs maps validated records to Cytoscape.js elements. Node elements carry an ID, and edge elements identify their source and target nodes. The Dogfood component renders the authored-only data independently. [Cytoscape.js elements](https://js.cytoscape.org/#notation/elements-json) · [Web Docs Graph Explorer source](../../../../../../apps/web-docs/.vitepress/theme/GraphExplorer/script.ts) · [Web Docs document list template](../../../../../../apps/web-docs/.vitepress/theme/GraphExplorer/template.html) · [Dogfood Graph Explorer source](../../../../../../apps/web-explorer/src/views/cookbook/case/dogfood/GraphExplorer.tsx)
 
 ### Local asset evidence
 

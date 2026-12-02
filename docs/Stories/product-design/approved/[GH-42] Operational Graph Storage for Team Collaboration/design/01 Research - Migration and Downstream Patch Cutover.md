@@ -1,4 +1,5 @@
 ---
+id: 0d9bde35
 type: Design Research
 title: GH-42 Migration and Downstream Patch Cutover
 description: Compare direct and staged upgrades to the proposed 4.6 storage change.
@@ -15,7 +16,7 @@ _Produced by the 🔍 Research phase. Owned by `@product-architect`. Do not edit
 
 The upgrade must preserve each checkout's authored edges and verify the rebuilt graph before retiring the legacy SQLite database. The canonical seed has zero edges. The recorded repository snapshot has 258 authored edges, and installed projects have their own data. [Frame](<00 Frame.md>) · [Design report](Report.md)
 
-Harness 4.2.0 introduced Open Knowledge Format (OKF) migration and SQLite schema v1. The schema changes when 4.2 tooling opens a v0 database. Project documents can still need OKF migration after that change. Harness 4.6 is the proposed release for tracked edge storage. The local tags go through 4.4.0, so no complete 4.6 upgrade has been verified. [Harness Update](<../../../../Harness/09 Distribution/02 Update.md>) · [Storage and Build Model](<../../../../Harness/07 Operational Graph/02 Storage and Build Model.md>)
+Harness 4.2.0 introduced Open Knowledge Format (OKF) migration and SQLite schema v1. The schema changes when 4.2 tooling opens a v0 database. Project documents can still need OKF migration after that change. Harness 4.6 is the proposed release for tracked edge storage. The local tags go through 4.4.0, so no complete 4.6 upgrade has been verified. [Harness Update](<../../../../../Harness/09 Distribution/02 Update.md>) · [Storage and Build Model](<../../../../../Harness/07 Operational Graph/02 Storage and Build Model.md>)
 
 The tagged 4.2.0 patch chain runs from prerequisite `e2e05348` through `6ceda622`, `073228ff`, and `237ddaf6`. The three 4.2.0 manifests share a 4.1.0 canonical base. They update tooling and omit the binary database. `patch apply` deploys the selected bundles in dependency order. A separate `reindex-graph` run checks and, after confirmation, runs the OKF migration. [4.2.0 patch registry](https://github.com/DataArt/artisyn-implementation-harness/blob/v4.2.0/skills/implementation-harness/patch/REGISTRY.md) · [4.2.0 patch apply procedure](https://github.com/DataArt/artisyn-implementation-harness/blob/v4.2.0/skills/implementation-harness/references/patch/05-patch-apply.md) · [4.2.0 reindex procedure](https://github.com/DataArt/artisyn-implementation-harness/blob/v4.2.0/skills/implementation-harness/references/reindex-graph.md)
 
@@ -32,7 +33,7 @@ In a disposable two-document project with a 4.1.0 schema v0 database, the tagged
 | Reconcile live branches and recovery | Preserve working-copy edits and compare edges from the common base, each affected branch, and migrated main. Validate the result against the merged documents. A rollback before cutover can restore the legacy source. A later downgrade must reconcile edits made in the edge file.    |
 | Test each supported path             | Cover local additions and deletions, a populated tracked file, a fresh checkout, and interruptions before and after the switch. Include a schema v1 database with OKF migration still pending.                                                                                           |
 
-SQLite's Online Backup API can capture a consistent database snapshot. [SQLite Backup API](https://sqlite.org/backup.html) · [Ops Model](<../../../../Harness/07 Operational Graph/01 Ops Model.md>)
+SQLite's Online Backup API can capture a consistent database snapshot. [SQLite Backup API](https://sqlite.org/backup.html) · [Ops Model](<../../../../../Harness/07 Operational Graph/01 Ops Model.md>)
 
 ## Options
 

@@ -82,7 +82,7 @@ The independent review verified safe JSON rendering and the staged conversion th
 | [Authored Edge Format and Git Merge Behavior](<01 Research - Authored Edge Format and Git Merge Behavior.md>) | research          | Across four text encodings, default text flagged the adjacent deletion overlap and union restored the deleted row. A separate JSON array append fixture produced invalid JSON with a successful union exit.                                                                         | Git 2.39.3 synthetic fixtures                                                   |
 | [Migration and Downstream Patch Cutover](<01 Research - Migration and Downstream Patch Cutover.md>)           | research          | The 4.2 bundle sequence deploys tooling. The tagged CLI fixture advanced the schema before OKF was complete, and `pending: false` did not detect a reintroduced retired edge type. Check the documents and the authored edges before the 4.6 storage switch.                        | 4.2.0 manifests and tagged CLI fixture                                          |
 | [Browser Graph Delivery](<01 Research - Browser Graph Delivery.md>)                                           | research          | Decision 1 supplies the input format. The web decision compares CI conversion to CSV, JSON, or SQLite with passing that input through unchanged for both dogfood sites. The checked-in Dogfood JSON had 24 fewer node IDs and 33 fewer authored edges than the stale SQLite sample. | Local consumer code, read-only artifact comparison, and developer clarification |
-| [Graph build](../../../../../docs/.og/cli.mjs) and revised [Frame](<00 Frame.md>)                             | research          | The IDE mindmap groups documents by tier and draws no edges. The revised scope retires it and covers both web views. Test whether either site build can serve the tracked authored-edge data unchanged, and whether both can draw complete graphs from browser-ready inputs.        | Current implementation and developer direction                                  |
+| [Graph build](../../../../../../docs/.og/cli.mjs) and revised [Frame](<00 Frame.md>)                          | research          | The IDE mindmap groups documents by tier and draws no edges. The revised scope retires it and covers both web views. Test whether either site build can serve the tracked authored-edge data unchanged, and whether both can draw complete graphs from browser-ready inputs.        | Current implementation and developer direction                                  |
 | Local Git merge fixture                                                                                       | evaluate          | Default text merging retained separated edits, including a deletion and a distant addition. Same-gap additions and a deletion next to an addition produced explicit conflicts.                                                                                                      | Git 2.39.3 temporary commits and `merge-tree --write-tree`                      |
 
 ## Status
@@ -91,8 +91,8 @@ The independent review verified safe JSON rendering and the staged conversion th
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ticket | GH-42                                                                                                                                                                               |
 | Branch | `docs/gh-42-operational-graph-storage`                                                                                                                                              |
-| Status | Design reworked to retire SQLite; permanent docs published. Completion in progress.                                                                                                 |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review ✅ · 💬 Address Feedback ✅ · 📤 Publish ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                                                                                         |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review ✅ · 💬 Address Feedback ✅ · 📤 Publish ✅ · 🏁 Completion ✅ |
 
 Ceremony verified that the backlog ticket was assigned to the authenticated user and met tracker readiness. The scrum-master moved it to In Progress (design) and verified that it remained open and assigned to antonioMerkulov.
 
@@ -102,7 +102,7 @@ Ceremony verified that the backlog ticket was assigned to the authenticated user
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 3m 18s · Wait to date: 7h 33m 22s (closed 7h 33m 22s + current 0s) · Unclassified: 11h 7m 53s
+Observed work: 1h 6m 21s · Wait to date: 7h 34m 21s (closed 7h 34m 21s + current 0s) · Unclassified: 11h 15m 30s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- |
@@ -114,8 +114,8 @@ Observed work: 1h 3m 18s · Wait to date: 7h 33m 22s (closed 7h 33m 22s + curren
 | solution (completed)          | 2026-12-02T20:18:24.844Z | 2026-12-02T20:37:03.339Z | 18m 38s     | 3m 15s  | 3m 25s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
 | review-gate (completed)       | 2026-12-02T20:37:03.394Z | 2026-12-02T20:37:03.541Z | 0s          | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | address-feedback (skipped)    | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| publish (active)              | 2026-12-02T20:37:03.595Z | unavailable              | unavailable | 19m 7s  | 15m 8s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
-| completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| publish (completed)           | 2026-12-02T20:37:03.595Z | 2026-12-02T21:19:17.617Z | 42m 14s     | 20m 1s  | 15m 8s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
+| completion (completed)        | 2026-12-02T21:19:17.685Z | 2026-12-02T21:30:13.542Z | 10m 56s     | 2m 9s   | 59s        | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 
 <!-- design-metrics:end -->
 
@@ -185,17 +185,20 @@ All relative links, Plain English lint, formatting, and diagram syntax checks pa
 
 ## Efforts
 
-| Date       | Phase    | Notes                                                                                                                                                                                                                                          |
-| ---------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-02 | Frame    | Developer approved nine known requirements and four proposed requirements.                                                                                                                                                                     |
-| 2026-12-02 | Research | Product architect researched 12 options across edge storage, migration, and dogfood web delivery. Developer approved the revised Frame, options, and question classifications.                                                                 |
-| 2026-12-02 | Evaluate | Developer approved the recommendations and specified a small TSV-to-JSON build adapter to replace browser SQLite bundling. WAF found no unresolved architecture P1 items.                                                                      |
-| 2026-12-02 | Frame    | During Publish the developer retired SQLite completely. EC2, EC4, EC6, EC7, EC13 and a Runtime constraint now require an ignored JSON cache and no SQLite after cutover.                                                                       |
-| 2026-12-02 | Evaluate | Cache rows, diagram and WAF Performance row updated for the JSON cache. Tracked SQLite stays a rejected option.                                                                                                                                |
-| 2026-12-02 | Solution | All six artifacts reworked for the JSON cache. Review settled the one-time `migrate-edges.mjs` script, the pre-authority gate, OKF `migrate` leaving edges alone, and a read-only `check`.                                                     |
-| 2026-12-02 | Publish  | Self-approved by developer; docs updated: 07 Operational Graph (00–05, index), 09 Distribution (00 Overview, 02 Update, 03 Versioning and Releases, index), Engineering Guide Terminology. Documents Flow left unchanged at developer request. |
+| Date       | Phase      | Notes                                                                                                                                                                                                                                          |
+| ---------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-02 | Frame      | Developer approved nine known requirements and four proposed requirements.                                                                                                                                                                     |
+| 2026-12-02 | Research   | Product architect researched 12 options across edge storage, migration, and dogfood web delivery. Developer approved the revised Frame, options, and question classifications.                                                                 |
+| 2026-12-02 | Evaluate   | Developer approved the recommendations and specified a small TSV-to-JSON build adapter to replace browser SQLite bundling. WAF found no unresolved architecture P1 items.                                                                      |
+| 2026-12-02 | Frame      | During Publish the developer retired SQLite completely. EC2, EC4, EC6, EC7, EC13 and a Runtime constraint now require an ignored JSON cache and no SQLite after cutover.                                                                       |
+| 2026-12-02 | Evaluate   | Cache rows, diagram and WAF Performance row updated for the JSON cache. Tracked SQLite stays a rejected option.                                                                                                                                |
+| 2026-12-02 | Solution   | All six artifacts reworked for the JSON cache. Review settled the one-time `migrate-edges.mjs` script, the pre-authority gate, OKF `migrate` leaving edges alone, and a read-only `check`.                                                     |
+| 2026-12-02 | Publish    | Self-approved by developer; docs updated: 07 Operational Graph (00–05, index), 09 Distribution (00 Overview, 02 Update, 03 Versioning and Releases, index), Engineering Guide Terminology. Documents Flow left unchanged at developer request. |
+| 2026-12-02 | Completion | Implementation tickets skipped by developer. Story archived to `approved/`. Worklog 1h 5m on GH-42; label `design` → `development`, issue kept open for the build.                                                                             |
 
 ## Implementation Tickets
 
 | Ticket | Summary | Tracker |
 | ------ | ------- | ------- |
+
+Implementation tickets were not published; the developer chose to skip them at Completion (2026-12-02). Three issues created by mistake before that decision (#50, #51, #52) were closed as not planned.
