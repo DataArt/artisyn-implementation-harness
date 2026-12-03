@@ -30,8 +30,16 @@ import {
 /** Bump when a derived rule or a node field changes, so every cache rebuilds. */
 export const GRAPH_RULES_VERSION = 1;
 
-/** Shape version of the JSON cache file. */
-const CACHE_VERSION = 1;
+/** Shape version of the JSON cache file. 2 adds `fingerprint.builtAtMs`. */
+const CACHE_VERSION = 2;
+
+/**
+ * A file whose recorded mtime is not at least this much older than the moment
+ * its fingerprint was taken is "racy": an edit in the same clock tick keeps the
+ * same mtime (Linux uses a coarse kernel clock; FAT and some network file
+ * systems keep 2-second times). Racy files are compared by content hash.
+ */
+const RACY_WINDOW_MS = 2000;
 
 /** Errors in the graph inputs: the command fails, inputs and any usable cache stay as they are. */
 export class GraphInputError extends Error {}
@@ -99,9 +107,11 @@ function lldFolders(root) {
 
 /**
  * The cheap half of the fingerprint: every Markdown path under `docs/` with
- * its mtime and size, plus the small inputs, hashed. File contents are not read.
+ * its mtime and size, plus the small inputs, hashed. Markdown contents are not
+ * read. `builtAtMs` is the clock before any input is read, for the racy rule.
  */
 function statInputs(root) {
+  const builtAtMs = Date.now();
   const files = {};
   for (const file of walkMarkdownFiles(path.join(root, 'docs'))) {
     const stat = fs.statSync(file);
@@ -114,6 +124,7 @@ function statInputs(root) {
     ogignore: hashFile(path.join(root, 'docs/.ogignore')),
     edges: hashFile(path.join(root, EDGES_FILE)),
     lld: sha256(lldFolders(root).join('\n')),
+    builtAtMs,
     files,
   };
 }
@@ -128,8 +139,10 @@ function withContentHashes(root, stats) {
 
 /**
  * Whether the cached fingerprint still describes the inputs. Paths and the
- * small inputs must match exactly; a file whose mtime or size changed is
- * hashed and still matches when its bytes are the same.
+ * small inputs (all content hashes) must match exactly. A Markdown file is
+ * trusted by mtime and size only when its recorded mtime is safely older than
+ * the cached `builtAtMs` (Git's racily-clean rule); otherwise, or when its mtime
+ * or size changed, it is hashed and still matches when its bytes are the same.
  */
 function fresh(root, cached, stats) {
   for (const key of ['rules', 'tool', 'config', 'ogignore', 'edges', 'lld'])
@@ -140,7 +153,8 @@ function fresh(root, cached, stats) {
     const before = cached.files[rel];
     if (!Array.isArray(before)) return false;
     const [mtimeMs, size] = stats.files[rel];
-    if (before[0] === mtimeMs && before[1] === size) continue;
+    const settled = before[0] < cached.builtAtMs - RACY_WINDOW_MS;
+    if (settled && before[0] === mtimeMs && before[1] === size) continue;
     if (before[2] !== hashFile(path.join(root, rel))) return false;
   }
   return true;
@@ -288,6 +302,7 @@ function readCache(root) {
     const ok =
       cache?.version === CACHE_VERSION &&
       cache.fingerprint &&
+      typeof cache.fingerprint.builtAtMs === 'number' &&
       typeof cache.fingerprint.files === 'object' &&
       Array.isArray(cache.docs) &&
       Array.isArray(cache.edges);

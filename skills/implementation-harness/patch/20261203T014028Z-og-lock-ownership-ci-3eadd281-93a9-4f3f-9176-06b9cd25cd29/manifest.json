@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+  "created_at": "2026-12-03T01:40:28.560177Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "OG fixes for Linux CI. The edge-write lock now holds <pid>\\n<token>\\n, and release and stale-lock removal delete a lock only when both its inode and its content still match, because Linux file systems reuse a freed inode at once and a newer lock could be deleted. The stale-lock reader takes the PID from the first line, so an old PID-only lock still works. The JSON cache follows Git's racily-clean rule: the fingerprint records builtAtMs, and a Markdown file is trusted by mtime and size only when its recorded mtime is more than 2 s older than that; otherwise its content hash is compared, because a same-size edit within one coarse clock tick keeps the mtime. Cache version 2, so older caches rebuild. Tests: the real-Git merge fixtures run with the fixture identity (a runner without a global Git identity made every merge exit 128), and new tests cover a newer lock on our reused inode, an old PID-only lock, a racy same-size edit with a restored mtime, the settled fast path and a version-1 cache. 3 files updated (2 mapped, 1 canonical-only).",
+  "package_version": "4.5.0",
+  "base_release": "4.4.0",
+  "requires": ["947158e9-9338-4361-976e-de2b8820c448"],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/graph.mjs",
+      "old_path": null,
+      "before_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "after_sha256": "0afe7ac907563b61df2090169cbe924ffc62172b63e204b05adbd3d1765988d9",
+      "payload": "diffs/canonical/docs/.og/graph.mjs.patch",
+      "payload_sha256": "53589a5111d43d55f6ec349bf6c5eb14a2e45b37f7de92492dee156f886ecad3",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/graph.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/tsv.mjs",
+      "old_path": null,
+      "before_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "after_sha256": "823cecc07e63534e7210fc53a463fa1c0ab9f2bb4982f8baa391e15627569ddd",
+      "payload": "diffs/canonical/docs/.og/tsv.mjs.patch",
+      "payload_sha256": "1b4988f11464e191aa086f819a35443ea9e1790111c0e0a2e58c4761fd2ad9da",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/tsv.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/cli.test.mjs",
+      "old_path": null,
+      "before_sha256": "f74b6098998fdc291e23b57d21e2e7e046cebb8144f9c22d9325f976f80cb824",
+      "after_sha256": "c5a87f5faa6dbb1381064efb650f9e10b2f18374f777fea19dfeb519cbe4f5e6",
+      "payload": "diffs/canonical/docs/.og/cli.test.mjs.patch",
+      "payload_sha256": "1fda99a76fbd5c55c5f995320790048c6279e8d6385e86b47dccf6f7d06e2862",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}

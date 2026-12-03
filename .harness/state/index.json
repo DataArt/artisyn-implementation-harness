@@ -870,10 +870,10 @@
       "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/docs/.og/cli.test.mjs": {
-      "recorded_sha256": "f74b6098998fdc291e23b57d21e2e7e046cebb8144f9c22d9325f976f80cb824",
-      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
-      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
-      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
+      "recorded_sha256": "c5a87f5faa6dbb1381064efb650f9e10b2f18374f777fea19dfeb519cbe4f5e6",
+      "snapshot": "bundle:3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+      "bundle_id": "3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+      "note": "prepare og-lock-ownership-ci: lock ownership by inode and content; racily-clean cache; CI Git identity in tests"
     },
     "canonical/docs/.og/constants.mjs": {
       "recorded_sha256": "c9fea61b2a8df7ef47a72beae87da5af41612c17385e223f3945efc95ecfaee8",
@@ -1059,16 +1059,16 @@
       "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/docs/.og/graph.mjs": {
-      "recorded_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
-      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
-      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
-      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+      "recorded_sha256": "0afe7ac907563b61df2090169cbe924ffc62172b63e204b05adbd3d1765988d9",
+      "snapshot": "bundle:3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+      "bundle_id": "3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+      "note": "prepare og-lock-ownership-ci: lock ownership by inode and content; racily-clean cache; CI Git identity in tests"
     },
     "canonical/docs/.og/tsv.mjs": {
-      "recorded_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
-      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
-      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
-      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+      "recorded_sha256": "823cecc07e63534e7210fc53a463fa1c0ab9f2bb4982f8baa391e15627569ddd",
+      "snapshot": "bundle:3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+      "bundle_id": "3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+      "note": "prepare og-lock-ownership-ci: lock ownership by inode and content; racily-clean cache; CI Git identity in tests"
     },
     "canonical/docs/.og/gitattributes": {
       "recorded_sha256": "4d2ec9597460578e5c65d01b59ee4cb85e02be95c9591173863c9fe3bb8ca03c",
@@ -3921,9 +3921,9 @@
     },
     "docs/.og/graph.mjs": {
       "canonical_source": "canonical/docs/.og/graph.mjs",
-      "canonical_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
-      "deployed_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
-      "note": "apply 947158e9 (4.5.0, GH-42); redeploy (deployed in GH-42 Step 19)",
+      "canonical_sha256": "0afe7ac907563b61df2090169cbe924ffc62172b63e204b05adbd3d1765988d9",
+      "deployed_sha256": "0afe7ac907563b61df2090169cbe924ffc62172b63e204b05adbd3d1765988d9",
+      "note": "apply 3eadd281 (OG lock ownership and racily-clean cache)",
       "provider": "claude",
       "rendered_base": null
     },
@@ -3937,9 +3937,9 @@
     },
     "docs/.og/tsv.mjs": {
       "canonical_source": "canonical/docs/.og/tsv.mjs",
-      "canonical_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
-      "deployed_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
-      "note": "apply 947158e9 (4.5.0, GH-42)",
+      "canonical_sha256": "823cecc07e63534e7210fc53a463fa1c0ab9f2bb4982f8baa391e15627569ddd",
+      "deployed_sha256": "823cecc07e63534e7210fc53a463fa1c0ab9f2bb4982f8baa391e15627569ddd",
+      "note": "apply 3eadd281 (OG lock ownership and racily-clean cache)",
       "provider": "claude",
       "rendered_base": null
     },

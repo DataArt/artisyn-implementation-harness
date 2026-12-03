@@ -193,9 +193,28 @@ function readLock(lock) {
 }
 
 /**
+ * The PID on the first line of a lock, or NaN when it has none. A lock holds
+ * `<pid>\n<token>\n`; a lock from an older version holds only `<pid>\n`.
+ */
+function lockHolder(text) {
+  const match = /^(\d+)(?:\n|$)/.exec(text);
+  return match ? Number.parseInt(match[1], 10) : NaN;
+}
+
+/**
+ * True when `current` is still the lock file that `owned` describes. The inode
+ * alone is not enough: Linux file systems reuse a freed inode at once, so a
+ * newer lock can carry the same inode. Its content (PID and random token) differs.
+ */
+function sameLock(current, owned) {
+  return Boolean(current && owned && current.ino === owned.ino && current.text === owned.text);
+}
+
+/**
  * Remove a stale lock only if it is still the file that was judged stale. The
  * lock is renamed to a unique tombstone first (one process wins the rename);
- * if the tombstone turns out to be a different, newer lock, it is linked back.
+ * if the tombstone turns out to be a different, newer lock (other inode or
+ * other content), it is linked back.
  */
 function removeStaleLock(lock, seen) {
   const tomb = `${lock}.${process.pid}.${randomBytes(4).toString('hex')}.stale.tmp`;
@@ -205,8 +224,7 @@ function removeStaleLock(lock, seen) {
     if (error.code === 'ENOENT') return;
     throw error;
   }
-  const taken = fs.statSync(tomb, { bigint: true }).ino;
-  if (taken !== seen.ino) {
+  if (!sameLock(readLock(tomb), seen)) {
     try {
       fs.linkSync(tomb, lock);
     } catch (error) {
@@ -217,17 +235,19 @@ function removeStaleLock(lock, seen) {
 }
 
 /**
- * Take the lock atomically: write this PID to a private temp file, then
- * hard-link it to the lock name. The link either creates a complete lock file
- * or fails with EEXIST, so no reader ever sees a half-written lock of ours.
- * @returns {bigint | null} The inode of our lock, or null when it is held.
+ * Take the lock atomically: write this PID and a random token to a private
+ * temp file, then hard-link it to the lock name. The link either creates a
+ * complete lock file or fails with EEXIST, so no reader ever sees a
+ * half-written lock of ours.
+ * @returns {{ino: bigint, text: string} | null} Our lock, or null when it is held.
  */
 function tryAcquire(lock) {
   const tmp = `${lock}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`;
-  fs.writeFileSync(tmp, `${process.pid}\n`);
+  const text = `${process.pid}\n${randomBytes(16).toString('hex')}\n`;
+  fs.writeFileSync(tmp, text);
   try {
     fs.linkSync(tmp, lock);
-    return fs.statSync(tmp, { bigint: true }).ino;
+    return { ino: fs.statSync(tmp, { bigint: true }).ino, text };
   } catch (error) {
     if (error.code === 'EEXIST') return null;
     throw error;
@@ -238,10 +258,12 @@ function tryAcquire(lock) {
 
 /**
  * Run `fn` holding the project's edge-write lock: a lock file holding this
- * process's PID, created atomically. A lock whose process is dead is removed;
- * a live holder is waited for up to `timeoutMs`. A lock with no readable PID
- * counts as held while it is younger than two seconds (a writer from an older
- * version may still be filling it), and as stale after that.
+ * process's PID and a random token, created atomically. A lock whose process
+ * is dead is removed; a live holder is waited for up to `timeoutMs`. A lock
+ * with no readable PID counts as held while it is younger than two seconds (a
+ * writer from an older version may still be filling it), and as stale after
+ * that. On release the lock is deleted only while it still has our inode and
+ * our content.
  */
 export function withEdgeLock(root, fn, { timeoutMs = 10000 } = {}) {
   const lock = path.join(root, LOCK_FILE);
@@ -253,7 +275,7 @@ export function withEdgeLock(root, fn, { timeoutMs = 10000 } = {}) {
     if (mine !== null) break;
     const seen = readLock(lock);
     if (!seen) continue;
-    const holder = /^\d+\n?$/.test(seen.text) ? Number.parseInt(seen.text, 10) : NaN;
+    const holder = lockHolder(seen.text);
     const unreadable = !Number.isInteger(holder);
     const held = unreadable ? Date.now() - seen.mtimeMs < YOUNG_LOCK_MS : alive(holder);
     if (!held) {
@@ -271,8 +293,7 @@ export function withEdgeLock(root, fn, { timeoutMs = 10000 } = {}) {
   try {
     return fn();
   } finally {
-    const current = readLock(lock);
-    if (current && current.ino === mine) fs.rmSync(lock, { force: true });
+    if (sameLock(readLock(lock), mine)) fs.rmSync(lock, { force: true });
   }
 }
 
