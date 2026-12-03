@@ -10,6 +10,7 @@
     "graph": [
       "{workspaceRoot}/docs/**/*.md",
       "{workspaceRoot}/docs/.og/edges.tsv",
+      "{workspaceRoot}/docs/.ogignore",
       "{workspaceRoot}/docs/.og/og.config.json",
       "{workspaceRoot}/docs/.og/*.mjs",
       "{workspaceRoot}/scripts/ci/graph-json*.mjs"
