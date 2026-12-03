@@ -1,6 +1,6 @@
 # web-explorer
 
-Promotional site for the Artisyn Implementation Harness: a Next.js 16 App Router app exported to static HTML, one pre-rendered page per route. Its pages: landing, Get started, the Onboarding section, the Cookbook pages under `/cookbook/` (Context Topology, Team Adoption Path, Knowledge Flow, Agents, and the Dogfood, Migration and Adoption case studies), and the comic. The Onboarding section is `/onboarding/` and six stub step pages, all `noindex`. Old paths such as `/inside-the-loop/` are redirect pages. Served at the GitHub Pages project-site root and composed with Web Docs by Web Portal. Browser agents get WebMCP tools; see `/cookbook/agents/`.
+Promotional site for the Artisyn Implementation Harness: a Next.js 16 App Router app exported to static HTML, one pre-rendered page per route. Its pages are the landing page, Get started, the comic, and the Onboarding and Harness sections. The Cookbook pages sit under `/cookbook/`: Context Topology, Team Adoption Path, Knowledge Flow, Agents, and the Dogfood, Migration and Adoption case studies. The Onboarding section is `/onboarding/` and six stub step pages, all `noindex`. The Harness section is a visual feature overview at `/harness/` and eight stub comparison pages, `/harness/vs/<slug>/`, all `noindex`. Old paths such as `/inside-the-loop/` are redirect pages. Served at the GitHub Pages project-site root and composed with Web Docs by Web Portal. Browser agents get WebMCP tools; see `/cookbook/agents/`.
 
 ## Run locally
 

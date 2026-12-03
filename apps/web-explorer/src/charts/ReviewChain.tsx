@@ -142,9 +142,10 @@ function Box({
   /** what this box represents — independent of `tone`, which only drives color */
   icon?: 'human' | 'agent' | 'file';
 }) {
-  const fill = tone === 'human' ? '#1A2433' : tone === 'agent' ? '#241C0E' : '#131B26';
-  const stroke = tone === 'human' ? '#a8c8ee' : tone === 'agent' ? '#f0bfa4' : '#718399';
-  const iconColor = icon === 'human' ? series[0] : series[1];
+  // Site-wide roles: a person is orange, an agent blue.
+  const fill = tone === 'human' ? '#241C0E' : tone === 'agent' ? '#1A2433' : '#131B26';
+  const stroke = tone === 'human' ? '#f0bfa4' : tone === 'agent' ? '#a8c8ee' : '#718399';
+  const iconColor = icon === 'human' ? series[1] : series[0];
   const textX = x + (icon ? 34 : 14);
   const titleY = sub ? y + 24 : y + BOX_H / 2 + 5;
   return (

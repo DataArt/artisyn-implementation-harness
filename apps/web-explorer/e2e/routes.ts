@@ -1,4 +1,4 @@
-/** The 27 routes the export must contain, written independently of src/routes.ts. */
+/** The 36 routes the export must contain, written independently of src/routes.ts. */
 export const TEAM_ADOPTION_PATH_SLUGS = [
   'requirements',
   'context',
@@ -22,12 +22,26 @@ export const ONBOARDING_SLUGS = [
   'well-architected-review',
 ] as const;
 
+/** Comparison pages; stubs, so noindex until each is researched. */
+export const ALTERNATIVE_SLUGS = [
+  'superpowers',
+  'spec-kit',
+  'bmad-method',
+  'aidlc-workflows',
+  'openspec',
+  'kiro',
+  'pi',
+  'glean',
+] as const;
+
 export const ROUTES: string[] = [
   '/',
   '/cookbook/context-topology/',
   '/cookbook/team-adoption-path/',
   ...TEAM_ADOPTION_PATH_SLUGS.map((slug) => `/cookbook/team-adoption-path/${slug}/`),
   '/get-started/',
+  '/harness/',
+  ...ALTERNATIVE_SLUGS.map((slug) => `/harness/vs/${slug}/`),
   '/onboarding/',
   ...ONBOARDING_SLUGS.map((slug) => `/onboarding/${slug}/`),
   '/cookbook/knowledge-flow/',
@@ -39,6 +53,7 @@ export const ROUTES: string[] = [
 ];
 
 export const NOINDEX_ROUTES = [
+  ...ALTERNATIVE_SLUGS.map((slug) => `/harness/vs/${slug}/`),
   '/onboarding/',
   ...ONBOARDING_SLUGS.map((slug) => `/onboarding/${slug}/`),
   '/comic/',

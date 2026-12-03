@@ -4,9 +4,7 @@ import { test, expect, url } from './pages-emulation';
 const nav = (page: import('@playwright/test').Page) =>
   page.getByRole('navigation', { name: 'Main navigation' });
 
-test('the main navigation has six entries with Onboarding and Cookbook as disclosures', async ({
-  page,
-}) => {
+test('the main navigation has seven entries with three disclosures', async ({ page }) => {
   await page.goto(url('/'));
   const main = nav(page);
   await expect(main.getByRole('link', { name: 'How It Works' })).toBeVisible();
@@ -16,10 +14,19 @@ test('the main navigation has six entries with Onboarding and Cookbook as disclo
   const cookbook = main.getByRole('button', { name: 'Cookbook' });
   await expect(cookbook).toHaveAttribute('aria-expanded', 'false');
   await expect(main.getByRole('link', { name: /Team Adoption Path/ })).toBeHidden();
-  await expect(main.getByRole('button', { name: 'Onboarding' })).toHaveAttribute(
-    'aria-expanded',
-    'false'
-  );
+  for (const name of ['Onboarding', 'Harness'])
+    await expect(main.getByRole('button', { name })).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Harness lists the feature overview and eight comparisons under vs', async ({ page }) => {
+  await page.goto(url('/'));
+  const alternatives = nav(page).getByRole('button', { name: 'Harness' });
+  await alternatives.click();
+  const panel = page.locator(`#${await alternatives.getAttribute('aria-controls')}`);
+  await expect(panel.getByRole('link')).toHaveCount(9);
+  await expect(panel.getByRole('list', { name: 'vs' }).getByRole('link')).toHaveCount(8);
+  await panel.getByRole('link', { name: /^Feature overview/ }).click();
+  await expect(page).toHaveURL(url('/harness/'));
 });
 
 test('Onboarding lists the overview and its six steps, and marks only the open step', async ({

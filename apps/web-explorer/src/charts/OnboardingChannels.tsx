@@ -67,8 +67,9 @@ function Node({
   sub?: string;
   tone?: 'plain' | 'human' | 'store' | 'agent';
 }) {
+  // A store stays neutral: blue is the agent's colour and orange the person's, site-wide.
   const fill = tone === 'store' ? '#1A2433' : '#131B26';
-  const stroke = tone === 'store' ? '#a8c8ee' : '#718399';
+  const stroke = tone === 'store' ? ui.textMuted : '#718399';
   return (
     <g>
       <rect
@@ -81,8 +82,8 @@ function Node({
         stroke={stroke}
         strokeWidth={1.4}
       />
-      {tone === 'human' && <PersonIcon x={x + 8} y={y + 4} color={ui.textSecondary} />}
-      {tone === 'agent' && <RobotIcon x={x + 8} y={y + 4} color={ui.textSecondary} />}
+      {tone === 'human' && <PersonIcon x={x + 8} y={y + 4} color={series[1]} />}
+      {tone === 'agent' && <RobotIcon x={x + 8} y={y + 4} color={series[0]} />}
       <text
         x={x + w / 2}
         y={sub ? y + 20 : y + 28}

@@ -1,0 +1,1886 @@
+/* Alternatives pages — al- prefix. The hub builds on the migration case's mc- parts (hero,
+   facts, kickers), which it imports; comparison pages use only these rules. */
+
+.al-page {
+  padding-bottom: 96px;
+  /* Site-wide roles, as on the migration and adoption pages: engineer orange, AI blue. */
+  --al-engineer: #d95926;
+  --al-ai: #3987e5;
+}
+
+/* #A99FF7 passes AA on the page; the site eyebrow does not (TD-2). */
+.al-eyebrow {
+  font-size: 11px;
+  color: #a99ff7;
+  letter-spacing: 0.14em;
+  font-weight: 790;
+}
+
+.al-page h1 {
+  font-size: clamp(32px, 4.1vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 14px 0 16px;
+}
+
+/* Four big counts across the hero. */
+.al-stats {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid #293541;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #293541;
+}
+
+.al-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px;
+  background: rgba(13, 19, 27, 0.92);
+}
+
+.al-stat-value {
+  font-size: clamp(40px, 4.4vw, 56px);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.al-stat-label {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+/* ---------- Concepts ---------- */
+
+.al-concepts {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.al-concept {
+  min-width: 0;
+  padding: 24px 26px;
+  border: 1px solid #293541;
+  border-radius: 12px;
+  background: #111821;
+}
+
+.al-concept h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.al-concept-lead {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* Ownership: one bar per concern, orange share for the engineer, blue for the AI. */
+.al-owners {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.al-owners div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.al-owners dt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.al-owners dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.al-owner-bar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+}
+
+.al-owner-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+}
+
+.al-owner-bar span:first-child {
+  background: var(--al-engineer);
+}
+
+.al-owner-bar span:last-child {
+  background: var(--al-ai);
+}
+
+.is-engineer .al-owner-bar span:first-child,
+.is-ai .al-owner-bar span:last-child {
+  flex: 1;
+}
+
+.is-engineer .al-owner-bar span:last-child,
+.is-ai .al-owner-bar span:first-child {
+  display: none;
+}
+
+.is-both .al-owner-bar span {
+  flex: 1;
+}
+
+.al-owner-legend {
+  margin: 14px 0 0;
+  display: flex;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.al-owner-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.al-owner-legend .is-engineer::before {
+  background: var(--al-engineer);
+}
+
+.al-owner-legend .is-ai::before {
+  background: var(--al-ai);
+}
+
+/* Wide concept cards span the grid; the layers sit side by side, the owned one stands out. */
+.al-concept.is-wide {
+  grid-column: 1 / -1;
+}
+
+.al-concept.is-layers .al-layers {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.al-concept.is-layers .al-layers li {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px;
+}
+
+/* The layer the harness can also run, as a product setup. */
+.al-layers li.is-product {
+  background: rgba(124, 108, 240, 0.1);
+  outline: 1px dashed #a99ff7;
+}
+
+.al-layer-tag.is-product {
+  background: transparent;
+  border: 1px dashed #a99ff7;
+  color: #a99ff7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.al-layer-tag.is-product:focus-visible {
+  outline: 2px solid #a99ff7;
+  outline-offset: 2px;
+}
+
+.al-concept.is-layers .al-layer-tag {
+  margin-left: 0;
+  margin-top: 6px;
+}
+
+.al-layers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.al-layers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #1a2433;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.al-layers strong {
+  min-width: 92px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.al-layers li.is-owned {
+  background: rgba(124, 108, 240, 0.22);
+  outline: 1px solid #a99ff7;
+}
+
+.al-layer-tag {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #6a59e8;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Ownership card: the bars beside how the harness enforces them. */
+.al-ownership {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.al-enforced {
+  padding: 16px 18px;
+  border: 1px solid #293541;
+  border-radius: 10px;
+  background: #0f151d;
+}
+
+.al-enforced-title {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.al-enforced-title svg {
+  color: var(--al-engineer);
+}
+
+.al-enforced ul,
+.al-bounds ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.al-enforced li,
+.al-bounds li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.al-enforced li svg {
+  flex: none;
+  color: var(--al-engineer);
+}
+
+/* Boundaries: what is in focus beside what is left to other tools. */
+.al-bounds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.al-bounds > div {
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+
+.al-bounds .is-in {
+  border: 1px solid #a99ff7;
+  background: rgba(124, 108, 240, 0.12);
+}
+
+.al-bounds .is-out {
+  border: 1px dashed #3a4a5c;
+}
+
+.al-bounds p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.al-bounds .is-in svg {
+  color: #5fd0a6;
+}
+
+.al-bounds .is-out li {
+  color: var(--muted);
+}
+
+/* Docs on every level: a stack that narrows from product to ticket, each level checked. */
+.al-doc-levels {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.al-doc-levels li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #1a2433;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.al-doc-levels li:nth-child(2) {
+  margin-left: 14px;
+}
+
+.al-doc-levels li:nth-child(3) {
+  margin-left: 28px;
+}
+
+.al-doc-levels li:nth-child(4) {
+  margin-left: 42px;
+}
+
+.al-doc-levels li:nth-child(5) {
+  margin-left: 56px;
+}
+
+.al-doc-levels strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.al-doc-levels svg {
+  margin-left: auto;
+  align-self: center;
+  flex: none;
+  color: #5fd0a6;
+}
+
+/* Protocol: humans and AI members either side of the shared protocols. */
+.al-protocol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.al-members {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.al-members li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f151d;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.al-members.is-humans li {
+  border: 1px solid var(--al-engineer);
+}
+
+.al-members.is-humans svg {
+  color: #f09a72;
+}
+
+.al-members.is-ai li {
+  border: 1px solid var(--al-ai);
+}
+
+.al-members.is-ai svg {
+  color: #7db2f0;
+}
+
+.al-protocols {
+  list-style: none;
+  padding: 16px;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  border: 2px solid #a99ff7;
+  border-radius: 14px;
+  background: rgba(124, 108, 240, 0.12);
+}
+
+.al-protocols li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #0f151d;
+  font-size: 14px;
+}
+
+.al-protocols strong {
+  color: var(--ink);
+}
+
+.al-concept-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.al-concept-note a {
+  color: #a99ff7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Shift left: findings by the stage that caught them, earliest first. */
+.al-shiftleft {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.al-shiftleft li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.al-shiftleft-bar {
+  height: 14px;
+}
+
+.al-shiftleft-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: #3a4a5c;
+}
+
+.al-shiftleft li:first-child .al-shiftleft-bar span {
+  background: #5fd0a6;
+}
+
+.al-shiftleft strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A solution as one unit, beside loose decision records. */
+.al-unit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) auto minmax(0, 1.3fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.al-unit-adr {
+  display: grid;
+  gap: 6px;
+}
+
+.al-unit-adr span {
+  padding: 8px 10px;
+  border: 1px dashed #3a4a5c;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.al-unit-adr span:nth-child(2) {
+  margin-left: 10px;
+}
+
+.al-unit-adr span:nth-child(3) {
+  margin-left: 4px;
+}
+
+.al-unit-vs {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a99ff7;
+}
+
+.al-unit-solution {
+  list-style: none;
+  padding: 12px 14px;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  border: 2px solid #a99ff7;
+  border-radius: 12px;
+  background: rgba(124, 108, 240, 0.12);
+}
+
+.al-unit-solution li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.al-unit-solution svg {
+  flex: none;
+  color: #5fd0a6;
+}
+
+/* The design governs the build: a chain, then the deviation loop under it. */
+.al-governs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.al-governs li {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 8px 11px 18px;
+  background: rgba(124, 108, 240, 0.28);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+}
+
+.al-governs li:first-child {
+  padding-left: 12px;
+  border-radius: 6px 0 0 6px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+}
+
+.al-deviation {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px dashed var(--al-engineer);
+  border-radius: 10px;
+}
+
+.al-deviation .al-chips {
+  margin: 0;
+}
+
+.al-deviation-title {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #f09a72;
+}
+
+.al-deviation-steps {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+/* Every run measured: the tracked time of one real run by lane. */
+.al-measured {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.al-measured li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #0f151d;
+  border-top: 3px solid #3a4a5c;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.al-measured strong {
+  font-size: 26px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.al-measured .is-ai {
+  border-top-color: var(--al-ai);
+}
+
+.al-measured .is-engineer {
+  border-top-color: var(--al-engineer);
+}
+
+.al-measured .is-ci {
+  border-top-color: #199e70;
+}
+
+.al-measured .is-source {
+  justify-content: center;
+  border-top-color: transparent;
+}
+
+.al-measured .is-source a {
+  color: #a99ff7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13.5px;
+}
+
+/* ---------- Feature groups ---------- */
+
+.al-groups {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.al-group {
+  position: relative;
+  min-width: 0;
+  padding: 24px 26px;
+  border: 1px solid #293541;
+  border-radius: 12px;
+  background: #111821;
+}
+
+.al-group-num {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #a99ff7;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-group h3 {
+  margin: 0 40px 6px 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.al-group-summary {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* The most important group and the lifecycles span the full width. */
+.al-group.is-architecture,
+.al-group.is-lifecycles {
+  grid-column: 1 / -1;
+}
+
+/* Shared chips: small labelled pills. */
+.al-chips {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.al-chips span {
+  padding: 5px 11px;
+  border: 1px solid #293541;
+  border-radius: 999px;
+  background: #0f151d;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.al-group code {
+  font-size: 12.5px;
+  color: #a99ff7;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(124, 108, 240, 0.14);
+  white-space: nowrap;
+}
+
+/* ---------- Lifecycles ---------- */
+
+.al-v-life {
+  display: grid;
+  gap: 10px;
+}
+
+/* Each lifecycle is an accordion: the stage chain is the row, its gates open beneath it. */
+.al-pipe {
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.al-pipe[open] {
+  border-color: #293541;
+  background: #0f151d;
+}
+
+.al-pipe summary {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.al-pipe summary::-webkit-details-marker {
+  display: none;
+}
+
+.al-pipe summary:hover {
+  background: #151d2a;
+}
+
+.al-pipe summary:focus-visible {
+  outline: 2px solid #a99ff7;
+  outline-offset: 2px;
+}
+
+.al-pipe-toggle {
+  color: #a99ff7;
+  transition: transform 0.15s ease;
+}
+
+.al-pipe[open] .al-pipe-toggle {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-pipe-toggle {
+    transition: none;
+  }
+}
+
+.al-pipe-gates {
+  padding: 8px 16px 16px;
+}
+
+/* The legend and the rules share one line under the gates. */
+.al-pipe-foot {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.al-pipe-foot .al-gate-legend,
+.al-pipe-foot .al-chips {
+  margin: 0;
+}
+
+.al-pipe-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.al-pipe-head code {
+  align-self: flex-start;
+}
+
+.al-pipe-stages {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.al-pipe-stages span {
+  display: block;
+}
+
+/* Chevron-shaped stages that read left to right. */
+.al-pipe-stages span {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 8px 11px 18px;
+  background: #1a2433;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+}
+
+.al-pipe-stages span:first-child {
+  padding-left: 12px;
+  border-radius: 6px 0 0 6px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+}
+
+.al-pipe:nth-child(1) .al-pipe-stages span {
+  background: rgba(124, 108, 240, 0.28);
+}
+
+.al-pipe:nth-child(2) .al-pipe-stages span {
+  background: rgba(57, 135, 229, 0.3);
+}
+
+.al-pipe:nth-child(3) .al-pipe-stages span {
+  background: rgba(25, 158, 112, 0.3);
+}
+
+.al-checks {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.al-checks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px dashed #3a4a5c;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* ---------- Architecture scope ---------- */
+
+.al-scopes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.al-scopes > li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.al-scope-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.al-scope-head strong {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.al-scope-bar {
+  display: grid;
+  gap: 4px;
+}
+
+.al-scope-blocks {
+  display: flex;
+  gap: 6px;
+}
+
+.al-scope-blocks span,
+.al-scope-under span {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Specs: small, separate, muted — one per feature. */
+.is-spec .al-scope-blocks {
+  justify-content: flex-start;
+}
+
+.is-spec .al-scope-blocks span {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px dashed #3a4a5c;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.is-project .al-scope-blocks span {
+  background: rgba(124, 108, 240, 0.28);
+  border: 1px solid #a99ff7;
+  color: var(--ink);
+}
+
+.is-product .al-scope-blocks span {
+  background: rgba(124, 108, 240, 0.45);
+  border: 1px solid #a99ff7;
+  color: var(--ink);
+}
+
+.al-scope-under {
+  display: flex;
+  gap: 6px;
+}
+
+.al-scope-under span {
+  padding: 6px 10px;
+  background: #1a2433;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.al-versions {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.al-versions li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.al-versions strong {
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.al-versions .is-active {
+  border: 1px solid #199e70;
+  background: rgba(25, 158, 112, 0.12);
+}
+
+.al-versions .is-next {
+  border: 1px dashed #a99ff7;
+}
+
+.al-version-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #090d12;
+}
+
+.is-active .al-version-status {
+  background: #5fd0a6;
+}
+
+.is-next .al-version-status {
+  background: #a99ff7;
+}
+
+/* ---------- Flows: docs and evals ---------- */
+
+.al-flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 22px;
+}
+
+.al-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid #293541;
+  border-radius: 10px;
+  background: #0f151d;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.al-flow li strong {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.al-flow li:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  color: #a99ff7;
+  font-weight: 700;
+}
+
+.al-flow li:last-child {
+  border-color: #199e70;
+}
+
+.al-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #a99ff7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.al-more-link:focus-visible {
+  outline: 2px solid #a99ff7;
+  outline-offset: 2px;
+}
+
+/* ---------- Run metrics ---------- */
+
+.al-run-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.al-run-rows li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 104px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.al-run-name {
+  color: var(--ink);
+}
+
+.al-run-bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+}
+
+.al-run-bar span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 3px;
+}
+
+.al-run-bar .is-ai {
+  background: var(--al-ai);
+}
+
+.al-run-bar .is-engineer {
+  background: var(--al-engineer);
+}
+
+.al-run-value {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Context on demand ---------- */
+
+.al-ondemand-label {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.al-ondemand {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.al-ondemand li {
+  padding: 10px 8px;
+  border: 1px dashed #293541;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  color: #718399;
+}
+
+.al-ondemand li.is-loaded {
+  border: 1px solid #a99ff7;
+  background: rgba(124, 108, 240, 0.22);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.al-topologies {
+  margin: 0 0 14px;
+  align-items: center;
+}
+
+.al-topologies .al-more-link {
+  margin: 0 0 0 4px;
+}
+
+/* ---------- Agents ---------- */
+
+.al-v-agents {
+  position: relative;
+}
+
+.al-agents {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.al-agents li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border: 1px solid #293541;
+  border-radius: 10px;
+  background: #0f151d;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+
+.al-agents svg {
+  color: #a99ff7;
+}
+
+/* The layer agent takes a row of its own: it is the one that adapts to the project. */
+.al-agents li.is-adaptive {
+  grid-column: 1 / -1;
+  border-color: #a99ff7;
+  background: rgba(124, 108, 240, 0.12);
+}
+
+.al-agent-instances {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* Each instance is its own agent, shown as a small stacked card. */
+.al-agent-instances span {
+  padding: 4px 10px;
+  border: 1px solid #a99ff7;
+  border-radius: 6px;
+  background: #0f151d;
+  box-shadow:
+    3px 3px 0 -1px #0f151d,
+    3px 3px 0 0 #3a4a5c;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.al-agent-note {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.al-agents-core {
+  display: block;
+  margin: 10px auto 0;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #6a59e8;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Gates ---------- */
+
+.al-gates {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.al-gates li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.al-gates li:last-child {
+  flex: 0 1 auto;
+}
+
+.al-gate-stage {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #1a2433;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.al-gate {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* The line a stage hands over on, broken by the gate. */
+.al-gate::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px solid #3a4a5c;
+}
+
+.al-gate svg,
+.al-gate.is-legend {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  /* A sign-off is the engineer's call, so it takes the engineer's colour. */
+  background: var(--al-engineer);
+  color: #090d12;
+}
+
+.al-gate.is-none {
+  min-height: 24px;
+}
+
+.al-gate.is-approval svg,
+.al-gate.is-legend.is-approval {
+  background: #a99ff7;
+}
+
+.al-gate.is-verdict svg,
+.al-gate.is-legend.is-verdict {
+  background: #5fd0a6;
+}
+
+.al-gate.is-legend {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+}
+
+.al-gate.is-legend::before {
+  content: none;
+}
+
+.al-gate.is-legend svg {
+  background: none;
+  padding: 0;
+  width: 13px;
+  height: 13px;
+}
+
+.al-gate-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.al-gate-legend {
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Learning loop ---------- */
+
+.al-v-loop {
+  position: relative;
+}
+
+.al-loop {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 46px 56px;
+}
+
+.al-loop li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px;
+  border: 1px solid #293541;
+  border-radius: 10px;
+  background: #0f151d;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Read clockwise: 1 top-left, 2 top-right, 3 bottom-right, 4 bottom-left. */
+.al-loop li.is-3 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.al-loop li.is-4 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.al-loop li::after {
+  position: absolute;
+  color: #5fd0a6;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.al-loop li.is-1::after {
+  content: '→';
+  right: -38px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.al-loop li.is-2::after {
+  content: '↓';
+  bottom: -36px;
+  left: 50%;
+}
+
+.al-loop li.is-3::after {
+  content: '←';
+  left: -38px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.al-loop li.is-4::after {
+  content: '↑';
+  top: -36px;
+  left: 50%;
+}
+
+.al-loop-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #199e70;
+  color: #090d12;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.al-loop-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #5fd0a6;
+  opacity: 0.5;
+}
+
+/* ---------- Context ---------- */
+
+.al-v-context {
+  margin: 0;
+}
+
+.al-v-context svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.al-v-context line {
+  stroke: #3a4a5c;
+  stroke-width: 2;
+}
+
+.al-v-context line.is-lit {
+  stroke: #a99ff7;
+  stroke-width: 3;
+}
+
+.al-v-context circle {
+  fill: #1a2433;
+  stroke: #3a4a5c;
+  stroke-width: 2;
+}
+
+.al-v-context circle.is-lit {
+  fill: #a99ff7;
+  stroke: #a99ff7;
+}
+
+.al-v-context circle.is-agent {
+  fill: #6a59e8;
+  stroke: #a99ff7;
+}
+
+.al-v-context figcaption {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.al-v-context figcaption svg {
+  display: inline;
+  width: 14px;
+  vertical-align: -2px;
+}
+
+/* ---------- Install ---------- */
+
+.al-providers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.al-providers li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border: 1px solid #293541;
+  border-radius: 10px;
+  background: #0f151d;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+.al-install-flow {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.al-install-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(124, 108, 240, 0.1);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.al-install-flow li code {
+  align-self: flex-start;
+}
+
+.al-install-flow li:first-child::after {
+  content: '→';
+  position: absolute;
+  right: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a99ff7;
+  font-weight: 700;
+}
+
+.al-install-meta {
+  margin: 4px 0 0;
+}
+
+.al-install-meta div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.al-install-meta dt {
+  padding-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.al-install-meta dd {
+  margin: 14px 0 0;
+}
+
+/* ---------- Compare grid ---------- */
+
+.al-alts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.al-alt {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 20px 18px;
+  border: 1px solid #293541;
+  border-radius: 12px;
+  background: #111821;
+  color: inherit;
+  text-decoration: none;
+}
+
+.al-alt:hover {
+  border-color: #a99ff7;
+}
+
+.al-alt:focus-visible,
+.al-others a:focus-visible {
+  outline: 2px solid #a99ff7;
+  outline-offset: 2px;
+}
+
+.al-alt-vs {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a99ff7;
+}
+
+.al-alt-name {
+  font-size: 19px;
+  font-weight: 720;
+  color: var(--ink);
+}
+
+.al-alt-summary {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.al-alt-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #1e2835;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.al-alt-foot svg {
+  color: #a99ff7;
+}
+
+/* ---------- Comparison stub ---------- */
+
+.al-crumbs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.al-crumbs a,
+.al-stub a,
+.al-others a {
+  color: #a99ff7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.al-stub {
+  padding: 20px 22px;
+  border: 1px dashed #3a4a5c;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.al-stub strong {
+  color: var(--ink);
+}
+
+.al-stub ul {
+  margin: 10px 0 12px;
+  padding-left: 20px;
+  color: var(--ink);
+  columns: 2;
+}
+
+.al-others {
+  margin-top: 36px;
+}
+
+.al-others-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.al-others ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 15px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .al-protocol,
+  .al-unit,
+  .al-measured {
+    grid-template-columns: 1fr;
+  }
+  .al-unit-vs {
+    justify-self: center;
+  }
+  .al-scopes > li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .al-versions {
+    grid-template-columns: 1fr;
+  }
+  .al-concept.is-layers .al-layers {
+    grid-template-columns: 1fr;
+  }
+  .al-concepts,
+  .al-ownership {
+    grid-template-columns: 1fr;
+  }
+  .al-gates {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .al-gates li,
+  .al-gates li:last-child {
+    flex: 0 0 auto;
+  }
+  .al-gate {
+    flex: 0 0 auto;
+    width: 34px;
+  }
+  .al-pipe-stages {
+    flex-wrap: wrap;
+  }
+  .al-pipe-stages span {
+    flex: 1 0 auto;
+  }
+  .al-agents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .al-groups {
+    grid-template-columns: 1fr;
+  }
+  .al-stats,
+  .al-alts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .al-shiftleft li {
+    grid-template-columns: 1fr 28px;
+  }
+  .al-shiftleft-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .al-governs {
+    flex-wrap: wrap;
+  }
+  .al-governs li {
+    flex: 1 0 auto;
+  }
+  .al-run-rows li {
+    grid-template-columns: 80px minmax(0, 1fr) 92px;
+    gap: 6px;
+  }
+  .al-scope-blocks,
+  .al-scope-under {
+    flex-wrap: wrap;
+  }
+  .al-doc-levels li:nth-child(n) {
+    margin-left: 0;
+  }
+  .al-owners div,
+  .al-bounds {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .al-pipe-gates .al-gate-stage {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  .al-pipe-gates .al-gate {
+    min-width: 18px;
+  }
+  .al-pipe-gates .al-gate svg {
+    width: 18px;
+    height: 18px;
+    padding: 3px;
+  }
+  .al-gate-stage {
+    padding: 8px 7px;
+    font-size: 12.5px;
+  }
+  .al-gate {
+    min-width: 24px;
+  }
+  .al-pipe summary {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 6px;
+  }
+  .al-pipe-stages {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .al-pipe-head {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .al-checks,
+  .al-providers {
+    grid-template-columns: 1fr;
+  }
+  .al-alts,
+  .al-stub ul {
+    grid-template-columns: 1fr;
+    columns: 1;
+  }
+}

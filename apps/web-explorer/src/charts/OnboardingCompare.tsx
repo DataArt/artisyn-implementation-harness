@@ -73,8 +73,8 @@ function PersonAgentNode({ x, y, w }: { x: number; y: number; w: number }) {
         strokeWidth={1.4}
       />
       <line x1={x + half} x2={x + half} y1={y} y2={y + NODE_H} stroke="#718399" strokeWidth={1.2} />
-      <PersonIcon x={x + 8} y={y + 4} color={ui.textSecondary} />
-      <RobotIcon x={x + half + 8} y={y + 4} color={ui.textSecondary} />
+      <PersonIcon x={x + 8} y={y + 4} color={series[1]} />
+      <RobotIcon x={x + half + 8} y={y + 4} color={series[0]} />
       <text
         x={x + half / 2}
         y={y + 20}
@@ -117,15 +117,23 @@ function Node({
   sub?: string;
   tone?: 'plain' | 'human' | 'store' | 'agent';
 }) {
+  // Site-wide roles: an agent is blue, a person orange; a store stays neutral.
   const fill =
     tone === 'store'
-      ? '#1A2433'
+      ? '#131B26'
       : tone === 'agent'
-        ? '#241C0E'
+        ? '#1A2433'
         : tone === 'human'
-          ? '#131B26'
+          ? '#241C0E'
           : '#0F151D';
-  const stroke = tone === 'store' ? '#a8c8ee' : tone === 'agent' ? '#f0bfa4' : '#718399';
+  const stroke =
+    tone === 'store'
+      ? ui.textMuted
+      : tone === 'agent'
+        ? '#a8c8ee'
+        : tone === 'human'
+          ? '#f0bfa4'
+          : '#718399';
   return (
     <g>
       <rect
@@ -138,7 +146,7 @@ function Node({
         stroke={stroke}
         strokeWidth={1.4}
       />
-      {tone === 'human' && <PersonIcon x={x + 8} y={y + 4} color={ui.textSecondary} />}
+      {tone === 'human' && <PersonIcon x={x + 8} y={y + 4} color={series[1]} />}
       <text
         x={x + w / 2}
         y={sub ? y + 20 : y + 28}

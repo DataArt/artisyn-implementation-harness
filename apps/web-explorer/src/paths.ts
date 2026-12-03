@@ -11,6 +11,7 @@ export const ROUTE_PATHS = {
   migration: '/cookbook/case/migration/',
   adoption: '/cookbook/case/adoption/',
   onboarding: '/onboarding/',
+  harness: '/harness/',
 } as const;
 
 export type OnboardingStep = {
@@ -61,6 +62,55 @@ export const ONBOARDING_STEPS = [
 ] as const satisfies readonly OnboardingStep[];
 
 export type OnboardingSlug = (typeof ONBOARDING_STEPS)[number]['slug'];
+
+/** Tools the Harness section compares the harness with under "vs", closest first. */
+export const ALTERNATIVES = [
+  {
+    slug: 'superpowers',
+    name: 'Superpowers',
+    summary: 'A popular skills framework for Claude Code',
+  },
+  {
+    slug: 'spec-kit',
+    name: 'GitHub Spec Kit',
+    summary: "GitHub's toolkit for spec-driven development: specify, plan, tasks, implement",
+  },
+  {
+    slug: 'bmad-method',
+    name: 'BMAD Method',
+    summary: 'A multi-agent method that runs an AI team from brief and PRD to stories',
+  },
+  {
+    slug: 'aidlc-workflows',
+    name: 'AI-DLC Workflows',
+    summary: 'A gated, phase-based method for AI-driven development, from the awslabs repository',
+  },
+  {
+    slug: 'openspec',
+    name: 'OpenSpec',
+    summary: 'A lightweight, change-centric spec workflow that works across AI tools',
+  },
+  {
+    slug: 'kiro',
+    name: 'Kiro',
+    summary: 'An AWS IDE with spec-driven development built in',
+  },
+  {
+    slug: 'pi',
+    name: 'Pi',
+    summary: 'A minimal, extensible agent harness for coding work',
+  },
+  {
+    slug: 'glean',
+    name: 'Glean',
+    summary: 'An enterprise AI platform for search, assistant and agents over company data',
+  },
+] as const;
+
+export type AlternativeSlug = (typeof ALTERNATIVES)[number]['slug'];
+
+/** A comparison page, e.g. `/harness/vs/superpowers/`. */
+export const vsPath = (slug: string) => `${ROUTE_PATHS.harness}vs/${slug}/`;
 
 /** An onboarding step page, e.g. `/onboarding/kick-off/`. */
 export const onboardingPath = (slug: string) => `${ROUTE_PATHS.onboarding}${slug}/`;

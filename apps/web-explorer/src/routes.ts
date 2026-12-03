@@ -4,7 +4,14 @@
  * keeps to erasable TypeScript and `.ts` import extensions.
  */
 import type { Metadata } from 'next';
-import { ONBOARDING_STEPS, ROUTE_PATHS, onboardingPath, topicPath } from './paths.ts';
+import {
+  ALTERNATIVES,
+  ONBOARDING_STEPS,
+  ROUTE_PATHS,
+  vsPath,
+  onboardingPath,
+  topicPath,
+} from './paths.ts';
 import { siteUrl } from './site.ts';
 
 export type RouteEntry = {
@@ -70,7 +77,7 @@ export const TEAM_ADOPTION_PATH_SLUGS = [
 
 export type TeamAdoptionPathSlug = (typeof TEAM_ADOPTION_PATH_SLUGS)[number];
 
-export { ONBOARDING_STEPS, ROUTE_PATHS, onboardingPath, topicPath };
+export { ALTERNATIVES, ONBOARDING_STEPS, ROUTE_PATHS, vsPath, onboardingPath, topicPath };
 
 /**
  * Paths published before the Cookbook restructure. Each stays as a noindex redirect page to its
@@ -204,6 +211,30 @@ export const routes: RouteEntry[] = [
     index: false,
     keywords: ['onboarding', step.slug],
     sources: ['src/views/onboarding'],
+  })),
+  {
+    path: ROUTE_PATHS.harness,
+    title: 'The Implementation Harness, feature by feature',
+    description:
+      'What the Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec, Kiro, Pi and Glean.',
+    index: true,
+    keywords: [
+      'features',
+      'alternatives',
+      'comparison',
+      'spec-driven-development',
+      'claude-code-skills',
+    ],
+    sources: ['src/views/alternatives'],
+  },
+  // Comparison pages are stubs until each one is researched; they stay out of search till then.
+  ...ALTERNATIVES.map((alt): RouteEntry => ({
+    path: vsPath(alt.slug),
+    title: `${alt.name} vs Implementation Harness`,
+    description: `How ${alt.name} compares with the Artisyn Implementation Harness, feature by feature.`,
+    index: false,
+    keywords: ['alternatives', 'comparison', alt.slug],
+    sources: ['src/views/alternatives'],
   })),
   {
     path: '/get-started/',
