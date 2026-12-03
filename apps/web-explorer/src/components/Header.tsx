@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CookbookMenu from './CookbookMenu';
+import OnboardingMenu from './OnboardingMenu';
 import { ArrowUpRight, Code2 } from 'lucide-react';
 import { repoUrl, docsUrl } from '../env';
 import { asset, basePath } from '../site';
@@ -18,6 +19,7 @@ export default function Header() {
           <a href={`${basePath}/#how-it-works`}>How It Works</a>
           <a href={`${basePath}/#capabilities`}>Capabilities</a>
           <Link href="/get-started/">Get Started</Link>
+          <OnboardingMenu />
           <CookbookMenu />
           <a href={docsUrl} target="_blank" rel="noopener noreferrer">
             Docs <ArrowUpRight size={13} />

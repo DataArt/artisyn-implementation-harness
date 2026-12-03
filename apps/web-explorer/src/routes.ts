@@ -4,7 +4,7 @@
  * keeps to erasable TypeScript and `.ts` import extensions.
  */
 import type { Metadata } from 'next';
-import { ROUTE_PATHS, topicPath } from './paths.ts';
+import { ONBOARDING_STEPS, ROUTE_PATHS, onboardingPath, topicPath } from './paths.ts';
 import { siteUrl } from './site.ts';
 
 export type RouteEntry = {
@@ -70,7 +70,7 @@ export const TEAM_ADOPTION_PATH_SLUGS = [
 
 export type TeamAdoptionPathSlug = (typeof TEAM_ADOPTION_PATH_SLUGS)[number];
 
-export { ROUTE_PATHS, topicPath };
+export { ONBOARDING_STEPS, ROUTE_PATHS, onboardingPath, topicPath };
 
 /**
  * Paths published before the Cookbook restructure. Each stays as a noindex redirect page to its
@@ -186,6 +186,24 @@ export const routes: RouteEntry[] = [
     index: true,
     keywords: ['team-adoption-path', slug],
     sources: [`src/views/cookbook/team-adoption-path/${teamAdoptionPathFiles[slug]}`],
+  })),
+  // Onboarding pages are stubs for now; they stay out of search until their guides are written.
+  {
+    path: ROUTE_PATHS.onboarding,
+    title: 'Onboarding',
+    description:
+      'Six steps that bring a team onto the Artisyn Implementation Harness, from the kick-off to the Well-Architected Review.',
+    index: false,
+    keywords: ['onboarding'],
+    sources: ['src/views/onboarding'],
+  },
+  ...ONBOARDING_STEPS.map((step, i): RouteEntry => ({
+    path: onboardingPath(step.slug),
+    title: `${step.title} · Onboarding`,
+    description: `Onboarding step ${i + 1} of ${ONBOARDING_STEPS.length}: ${step.summary.toLowerCase()}.`,
+    index: false,
+    keywords: ['onboarding', step.slug],
+    sources: ['src/views/onboarding'],
   })),
   {
     path: '/get-started/',

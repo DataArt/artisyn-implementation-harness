@@ -4,7 +4,9 @@ import { test, expect, url } from './pages-emulation';
 const nav = (page: import('@playwright/test').Page) =>
   page.getByRole('navigation', { name: 'Main navigation' });
 
-test('the main navigation has five entries with Cookbook as a disclosure', async ({ page }) => {
+test('the main navigation has six entries with Onboarding and Cookbook as disclosures', async ({
+  page,
+}) => {
   await page.goto(url('/'));
   const main = nav(page);
   await expect(main.getByRole('link', { name: 'How It Works' })).toBeVisible();
@@ -14,6 +16,33 @@ test('the main navigation has five entries with Cookbook as a disclosure', async
   const cookbook = main.getByRole('button', { name: 'Cookbook' });
   await expect(cookbook).toHaveAttribute('aria-expanded', 'false');
   await expect(main.getByRole('link', { name: /Team Adoption Path/ })).toBeHidden();
+  await expect(main.getByRole('button', { name: 'Onboarding' })).toHaveAttribute(
+    'aria-expanded',
+    'false'
+  );
+});
+
+test('Onboarding lists the overview and its six steps, and marks only the open step', async ({
+  page,
+}) => {
+  await page.goto(url('/'));
+  const main = nav(page);
+  const onboarding = main.getByRole('button', { name: 'Onboarding' });
+  await onboarding.click();
+  await expect(onboarding).toHaveAttribute('aria-expanded', 'true');
+  const panel = page.locator(`#${await onboarding.getAttribute('aria-controls')}`);
+  await expect(panel.getByRole('link')).toHaveCount(7);
+  await panel.getByRole('link', { name: /^3\. The Evolution Protocol/ }).click();
+  await expect(page).toHaveURL(url('/onboarding/evolution-protocol/'));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Evolution Protocol');
+
+  await onboarding.click();
+  await expect(panel.getByRole('link', { name: /^3\./ })).toHaveAttribute('aria-current', 'page');
+  // The overview sits above every step, so it is not marked on a step page.
+  await expect(panel.getByRole('link', { name: /^Overview/ })).not.toHaveAttribute(
+    'aria-current',
+    'page'
+  );
 });
 
 test('Cookbook opens its recipes and case studies, and Escape closes it', async ({ page }) => {
