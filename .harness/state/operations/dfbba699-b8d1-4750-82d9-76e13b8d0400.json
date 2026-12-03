@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "bundle_id": "dfbba699-b8d1-4750-82d9-76e13b8d0400",
+  "mode": "harvest",
+  "providers": ["claude", "codex"],
+  "status": "harvested",
+  "execution_host": "claude",
+  "created_at": "2026-12-03T01:08:10.000000Z",
+  "files": [
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "provider": "shared",
+      "providers": ["claude", "codex"],
+      "permanent_path": "docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "observed_permanent_sha256": "2d802636bc08cecd578cdd416ff7ab39fde1e32bc8c2feea8095b84428e464e9",
+      "canonical_pre_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
+      "canonical_post_sha256": "e932576eb8f73907ce21bc8a27b409a3ff70f8dc0598d4ceeb5c375c3ead2c4c",
+      "expected_sha256": "e932576eb8f73907ce21bc8a27b409a3ff70f8dc0598d4ceeb5c375c3ead2c4c",
+      "result": "harvested",
+      "verification": "diff reconstructs after_sha256 from HEAD base; replay of HEAD + bundle equals the working tree"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Documentation/07 Terminology.md",
+      "provider": "shared",
+      "providers": ["claude", "codex"],
+      "permanent_path": "docs/Engineering Guide/Documentation/07 Terminology.md",
+      "observed_permanent_sha256": "ef2e3ccb4fe5f82e3de83a666d428ea482c2b645d9f13c7b20af9f9cf8103790",
+      "canonical_pre_sha256": "02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
+      "canonical_post_sha256": "02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
+      "expected_sha256": "02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
+      "result": "no-op",
+      "verification": "all observed edits are local-only registry rows; receipt stored, no payload"
+    }
+  ],
+  "decisions": [
+    "Harvest of the two docs @docs-writer updated in the GH-42 Document stage (docs/Engineering Guide/Documentation/07 Terminology.md, docs/Engineering Guide/Lifecycles/05 Documents Flow.md).",
+    "Documents Flow: the deployed Navigation sentence is generic as written (no repo values, no placeholders involved) and true for every project on 4.5.0, so it is promoted verbatim. The rest of the deployed file keeps its recorded local customization and is not harvested.",
+    "Terminology: canonical ships an empty registry table, and launch seeds rows only when the table is empty. The edited rows (Bundle root index.md, Scope guard, JSON cache, Authority record, Product folder, Dogfood) are this project's registry data with project 'Introduced in' paths under docs/Harness; promoting them would stop launch seeding. Excluded as local-only; Dogfood is site-specific and the canonical registry has no site terms.",
+    "Swept all 16 canonical docs under canonical/docs/ for statements GH-42 made false (SQLite graph, graph.mmd, sql.js/WASM, docs/index.md indexed, reserved-basename rule, migrate-edges in docs/.og, cleanup bundle, 4.6). The only hit was the Documents Flow Navigation sentence harvested here. 01 Principles keeps 'docs/index.md keeps its own site frontmatter', which is about frontmatter and still true. No direct canonical fixes were needed, so the bundle is harvest-only.",
+    "No TEMPLATE.md changed, so no template version bump. Package version not hand-edited; the branch runs yarn harness:version before the PR.",
+    "Deployment baselines (canonical_sha256, rendered_base) not advanced, per the state contract; deployed_sha256 set to the current files and retained customizations recorded."
+  ],
+  "unresolved": [],
+  "verification": {
+    "written_hashes_match_payload_after": true,
+    "payload_sha256_verified": true,
+    "replay_equals_working_tree": true,
+    "bundle": "patch/20261203T010810Z-gh42-docs-flow-ogignore-dfbba699-b8d1-4750-82d9-76e13b8d0400"
+  }
+}

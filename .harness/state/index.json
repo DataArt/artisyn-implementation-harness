@@ -233,9 +233,9 @@
       "snapshot": "bundle:63cc5487-12a1-4dc8-9841-6752e0372404"
     },
     "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md": {
-      "recorded_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
-      "snapshot": "state/objects/d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
-      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
+      "recorded_sha256": "e932576eb8f73907ce21bc8a27b409a3ff70f8dc0598d4ceeb5c375c3ead2c4c",
+      "snapshot": "state/objects/e932576eb8f73907ce21bc8a27b409a3ff70f8dc0598d4ceeb5c375c3ead2c4c",
+      "bundle_id": "dfbba699-b8d1-4750-82d9-76e13b8d0400"
     },
     "canonical/manifest.json": {
       "recorded_sha256": "d3dcbe9aadcf9491aadb6243f04ed169dcf628861a86abc0e20c8e9e79b22c12",
@@ -2357,10 +2357,23 @@
     "docs/Engineering Guide/Documentation/07 Terminology.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Documentation/07 Terminology.md",
       "canonical_sha256": "e05836f2bb0d58b70980858f766c14f99bcdb35ebd53b2f137cee648a26dd93d",
-      "deployed_sha256": "e05836f2bb0d58b70980858f766c14f99bcdb35ebd53b2f137cee648a26dd93d",
+      "deployed_sha256": "ef2e3ccb4fe5f82e3de83a666d428ea482c2b645d9f13c7b20af9f9cf8103790",
       "rendered_base": null,
-      "note": "initial deployment by apply b102a291-6ae6-4a49-9e75-1f280fa3c613 (bundle b102a291); new file, verbatim copy, no personalization, empty registry table",
-      "provider": "shared"
+      "note": "initial deployment by apply b102a291-6ae6-4a49-9e75-1f280fa3c613 (bundle b102a291); new file, verbatim copy, no personalization, empty registry table | harvest receipt from bundle dfbba699-b8d1-4750-82d9-76e13b8d0400 (GH-42 Document stage): no canonical change; deployed_sha256 is the current file",
+      "provider": "shared",
+      "retained_customization": "this project's populated registry rows and OKF frontmatter; the canonical registry table ships empty so launch can seed it",
+      "providers": ["claude", "codex"],
+      "harvest_receipt": {
+        "observed_permanent_sha256": "ef2e3ccb4fe5f82e3de83a666d428ea482c2b645d9f13c7b20af9f9cf8103790",
+        "promoted_canonical_sha256": "02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
+        "excluded_local_only_changes": [
+          "registry rows Bundle root index.md, Scope guard, JSON cache, Product folder and Dogfood reworded for 4.5.0 (.ogignore defaults, docs/.og/graph-cache.json, build-time graph-data)",
+          "new registry row Authority record (docs/.og/edges-migration.json)",
+          "frontmatter updated stamp (process:dev-document)"
+        ],
+        "bundle": "dfbba699-b8d1-4750-82d9-76e13b8d0400",
+        "observed_at": "2026-12-03T01:08:10.000000Z"
+      }
     },
     "docs/Engineering Guide/Documentation/02 Structure.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Documentation/02 Structure.md",
@@ -2438,12 +2451,19 @@
     "docs/Engineering Guide/Lifecycles/05 Documents Flow.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
       "canonical_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
-      "deployed_sha256": "a9616a9fed142824e7efffb71323503ff80f09c9c14ccfb0b754440370840cc1",
+      "deployed_sha256": "2d802636bc08cecd578cdd416ff7ab39fde1e32bc8c2feea8095b84428e464e9",
       "rendered_base": "e9c154fbcec5ae69fc042905e2f758561c9d1e9dea19d33095b57c778c55ed67",
-      "note": "Applied Documents Flow update from GH-43 bundle 6e3afd49-822a-4e04-9392-ad0a7bbdfb53.",
+      "note": "Applied Documents Flow update from GH-43 bundle 6e3afd49-822a-4e04-9392-ad0a7bbdfb53. | harvest receipt from bundle dfbba699-b8d1-4750-82d9-76e13b8d0400 (GH-42 Document stage, written by docs-writer); deployment baseline (canonical_sha256, rendered_base) left as recorded, deployed_sha256 is the current file",
       "provider": "shared",
-      "retained_customization": "kept local table layout and the rendered Project-track row; App README row taken from canonical",
-      "providers": ["claude", "codex"]
+      "retained_customization": "kept local table layout, frontmatter and the rendered Project-track row; App README row taken from canonical; Navigation sentence already carries the harvested .ogignore wording",
+      "providers": ["claude", "codex"],
+      "harvest_receipt": {
+        "observed_permanent_sha256": "2d802636bc08cecd578cdd416ff7ab39fde1e32bc8c2feea8095b84428e464e9",
+        "promoted_canonical_sha256": "e932576eb8f73907ce21bc8a27b409a3ff70f8dc0598d4ceeb5c375c3ead2c4c",
+        "excluded_local_only_changes": ["frontmatter updated stamp (process:dev-document)"],
+        "bundle": "dfbba699-b8d1-4750-82d9-76e13b8d0400",
+        "observed_at": "2026-12-03T01:08:10.000000Z"
+      }
     },
     ".claude/skills/design/patterns/phase-sign-off.md": {
       "canonical_source": "canonical/skills/design/patterns/phase-sign-off.md",
