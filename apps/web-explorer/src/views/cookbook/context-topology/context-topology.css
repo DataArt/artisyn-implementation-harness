@@ -32,19 +32,10 @@
   margin: 0 0 12px;
 }
 
-.ct-page .section-heading {
-  max-width: none;
-}
-
-.ct-page .section-heading p {
-  max-width: 1000px;
-}
-
 .ct-lead {
   color: var(--muted);
   font-size: 16px;
   line-height: 1.7;
-  max-width: 1000px;
   margin: 0 0 24px;
 }
 

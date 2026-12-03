@@ -11,48 +11,61 @@
 export const STORY_FOLDER =
   'docs/Stories/design/approved/[DESIGN-20261121-UU4L] Web Explorer Next.js Static Export';
 
-export type Headline = { value: string; label: string; detail: string };
+/**
+ * Tracked time, in rounded minutes, from the `metrics` block of each stat.json:
+ * agent = observed work, developer = approval wait (reading, deciding, signing off),
+ * other = the rest of the observed wait (CI runs, tooling, blocked steps).
+ * The overnight pause during design Research was not tracked and is not counted.
+ */
+export const TIME = {
+  design: { agent: 51, developer: 130, other: 13 },
+  development: { agent: 211, developer: 57, other: 46 },
+} as const;
 
-export const HEADLINES: Headline[] = [
-  {
-    value: '4h 21m',
-    label: 'of agent work',
-    detail: '51 min to design it, 3 h 30 min to build, test and document it',
-  },
+/** AI usage cost in US dollars for each lifecycle's sessions, as reported by the developer. */
+export const COST = {
+  design: [45, 41],
+  development: [221],
+} as const;
+
+/** First tracked minute to last, on the calendar, in minutes from the design start. */
+export const CALENDAR = {
+  /** 2026-11-21T22:24Z → 2026-11-22T16:39Z */
+  span: 1094,
+  /** Design: tracking start → completion; Research ran across the night. */
+  design: { start: 0, end: 766, pause: { start: 30, end: 624 } },
+  /** Development: tracking start → completion. */
+  development: { start: 769, end: 1094 },
+} as const;
+
+export type Fact = { value: string; label: string; detail: string };
+
+/** The smaller facts under the headline numbers. */
+export const FACTS: Fact[] = [
   {
     value: '31',
     label: 'delivery steps',
-    detail: '27 planned up front, 4 added mid-flight by the developer, all done',
+    detail: '27 planned, 4 added mid-flight',
   },
   {
     value: '188',
     label: 'files changed',
-    detail: '+22,068 / −1,989 lines across 4 containers and 2 workflows',
+    detail: '+22,068 / −1,989 lines',
   },
   {
     value: '48',
     label: 'decisions on record',
-    detail: '23 architecture decisions and 25 developer sign-offs and choices',
-  },
-  {
-    value: '58',
-    label: 'findings, 0 open',
-    detail: 'caught by five review layers; 43 fixed, 10 documented, 4 accepted, 1 debt',
+    detail: '23 architecture, 25 developer',
   },
   {
     value: '151',
     label: 'tests written',
-    detail: '211 recorded checks; the 5 that failed were fixed and rerun',
+    detail: '211 checks recorded, 5 failed and fixed',
   },
   {
-    value: '25',
-    label: 'docs brought up to date',
-    detail: 'HLD, LLD, engineering guides and READMEs, in the same pull request',
-  },
-  {
-    value: '58 → 97',
-    label: 'landing performance',
-    detail: 'Lighthouse mobile score; blocking time 4,290 → 50 ms',
+    value: '4',
+    label: 'containers touched',
+    detail: 'plus 2 CI workflows',
   },
 ];
 
@@ -87,22 +100,85 @@ export const DEVIATIONS = [
   { label: 'Omissions', value: 2, note: 'requirements not met, fixed or ruled out' },
 ];
 
-export type Comparison = { metric: string; before: string; after: string; note?: string };
+export type Comparison = {
+  metric: string;
+  before: string;
+  after: string;
+  /** The change, as shown on the card. */
+  delta: string;
+  /** `better` when the change helps users, `cost` when it is a price paid. */
+  tone: 'better' | 'same' | 'cost';
+  /** Numbers for the paired bars; omitted when the values are not on one scale. */
+  bars?: [number, number];
+  note?: string;
+};
 
 /** Lighthouse 13.4.1, mobile, simulated throttling, same local setup before and after. */
 export const BEFORE_AFTER: Comparison[] = [
-  { metric: 'Performance score (landing page)', before: '58', after: '97' },
-  { metric: 'Total blocking time (landing page)', before: '4,290 ms', after: '50 ms' },
-  { metric: 'First contentful paint (landing page)', before: '2.6 s', after: '0.9 s' },
-  { metric: 'Largest contentful paint (landing page)', before: '2.8 s', after: '2.7 s' },
-  { metric: 'Pages a crawler can index', before: '1 (hash routes)', after: '16 at real URLs' },
-  { metric: 'SEO score, indexable pages', before: '100 (one page)', after: '100 on all 16' },
-  { metric: 'Tools for browser agents', before: 'none', after: '5 WebMCP tools' },
   {
-    metric: 'JavaScript and CSS on the landing page (gzip)',
+    metric: 'Performance score',
+    before: '58',
+    after: '97',
+    delta: '+39 pts',
+    tone: 'better',
+    bars: [58, 97],
+  },
+  {
+    metric: 'Total blocking time',
+    before: '4,290 ms',
+    after: '50 ms',
+    delta: '−99%',
+    tone: 'better',
+    bars: [4290, 50],
+  },
+  {
+    metric: 'First contentful paint',
+    before: '2.6 s',
+    after: '0.9 s',
+    delta: '−65%',
+    tone: 'better',
+    bars: [2.6, 0.9],
+  },
+  {
+    metric: 'Largest contentful paint',
+    before: '2.8 s',
+    after: '2.7 s',
+    delta: '−4%',
+    tone: 'same',
+    bars: [2.8, 2.7],
+  },
+  {
+    metric: 'Pages a crawler can index',
+    before: '1',
+    after: '16',
+    delta: '16×',
+    tone: 'better',
+    bars: [1, 16],
+    note: 'hash routes before, real URLs after',
+  },
+  {
+    metric: 'SEO score',
+    before: '100 on 1 page',
+    after: '100 on all 16',
+    delta: '16 pages',
+    tone: 'better',
+  },
+  {
+    metric: 'Tools for browser agents',
+    before: 'none',
+    after: '5 WebMCP tools',
+    delta: '+5',
+    tone: 'better',
+    bars: [0, 5],
+  },
+  {
+    metric: 'JS and CSS on the landing page',
     before: '147 KB',
     after: '244 KB',
-    note: 'larger; accepted, with no measured cost to users',
+    delta: '+66%',
+    tone: 'cost',
+    bars: [147, 244],
+    note: 'gzip; accepted, with no measured cost to users',
   },
 ];
 
@@ -205,7 +281,7 @@ export type LifecycleStage = {
 };
 
 export type Lifecycle = {
-  id: 'design' | 'development';
+  id: keyof typeof TIME;
   name: string;
   command: string;
   summary: string;
@@ -364,4 +440,96 @@ export const LIFECYCLES: Lifecycle[] = [
       },
     ],
   },
+];
+
+export type FunnelStep = {
+  value: number;
+  label: string;
+  note: string;
+  /** How the value divides, when it does: settled by evidence vs by the developer. */
+  split?: { evidence: number; developer: number };
+};
+
+/** What the design session weighed before it settled, from design/Report.md and solution/Architecture.md. */
+export const DESIGN_FUNNEL: FunnelStep[] = [
+  { value: 2, label: 'decisions framed', note: 'rendering and routing; security headers' },
+  { value: 8, label: 'options researched', note: '4 per decision, by @architect' },
+  { value: 11, label: 'criteria', note: 'every option scored against each' },
+  {
+    value: 18,
+    label: 'open questions triaged',
+    note: '14 settled by evidence, 4 by the developer',
+    split: { evidence: 14, developer: 4 },
+  },
+  { value: 23, label: 'architecture decisions', note: 'recorded in the decision register' },
+];
+
+/** Reviews that checked the design before any code was written. */
+export const DESIGN_REVIEWS = [
+  {
+    value: '1',
+    label: 'developer pick revised',
+    note: 'routing moved to Server Components at Evaluate',
+  },
+  {
+    value: '30',
+    label: 'architect review points',
+    note: '8 material and 22 mechanical, in 2 rounds',
+  },
+  { value: '6', label: 'Well-Architected pillars', note: '1 priority item, resolved' },
+];
+
+export const ARTICLE = {
+  title: 'Effective harnesses for long-running agents',
+  source: 'Anthropic Engineering',
+  date: 'Nov 26, 2025',
+  url: 'https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents',
+};
+
+export type Practice = { practice: string; harness: string; evidence: string };
+
+/** The article's practices, how the harness applies each, and what this run shows. */
+export const PRACTICES: Practice[] = [
+  {
+    practice: 'Set up before the first change',
+    harness: 'Context and ceremony open a branch, a story folder and metrics tracking.',
+    evidence: 'Both lifecycles started this way; tracking ran from the first minute.',
+  },
+  {
+    practice: 'A full feature list the agent cannot shrink',
+    harness:
+      'The plan fixes every step and acceptance criterion; only the developer can add to it.',
+    evidence: '27 criteria, 27 proven; 4 steps added by the developer, none dropped.',
+  },
+  {
+    practice: 'One feature at a time',
+    harness: 'Implement runs the plan step by step, each step with its own checks.',
+    evidence: '31 steps; the 5 checks that failed were fixed and rerun.',
+  },
+  {
+    practice: 'Progress notes and git',
+    harness:
+      'The report, stat.json and branch hold the state, so a session resumes from the record.',
+    evidence: 'Design paused overnight and resumed the next morning where it stopped.',
+  },
+  {
+    practice: 'Test like a user',
+    harness: 'Browser tests and live checks in Chrome, not only unit tests.',
+    evidence: '105 browser cases; the WebMCP tools checked live in Chrome.',
+  },
+  {
+    practice: 'Leave a state fit to merge',
+    harness: 'Document and Completion align docs and close every finding before the pull request.',
+    evidence: '25 docs updated, 0 findings open, one pull request.',
+  },
+];
+
+/** Public standards the run was measured against. */
+export const STANDARDS = [
+  { name: 'AWS Well-Architected', use: 'design review, 6 pillars' },
+  { name: 'WCAG 2.2 AA', use: 'axe check on every page' },
+  { name: 'Content Security Policy', use: 'hashed policy per page' },
+  { name: 'Lighthouse', use: 'SEO and agent-readiness gate' },
+  { name: 'Conventional Commits', use: 'commit and branch names' },
+  { name: 'Decision records', use: '23 decisions, each with its reason' },
 ];

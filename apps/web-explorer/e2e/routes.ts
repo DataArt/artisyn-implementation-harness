@@ -1,4 +1,4 @@
-/** The 18 routes the export must contain, written independently of src/routes.ts. */
+/** The 36 routes the export must contain, written independently of src/routes.ts. */
 export const TEAM_ADOPTION_PATH_SLUGS = [
   'requirements',
   'context',
@@ -12,20 +12,52 @@ export const TEAM_ADOPTION_PATH_SLUGS = [
   'infrastructure',
 ] as const;
 
+/** Onboarding steps; stubs, so noindex until their guides are written. */
+export const ONBOARDING_SLUGS = [
+  'kick-off',
+  'engineering-protocol',
+  'evolution-protocol',
+  'solution-design-protocol',
+  'documentation-flow',
+  'well-architected-review',
+] as const;
+
+/** Comparison pages; stubs, so noindex until each is researched. */
+export const ALTERNATIVE_SLUGS = [
+  'superpowers',
+  'spec-kit',
+  'bmad-method',
+  'aidlc-workflows',
+  'openspec',
+  'kiro',
+  'pi',
+  'glean',
+] as const;
+
 export const ROUTES: string[] = [
   '/',
   '/cookbook/context-topology/',
   '/cookbook/team-adoption-path/',
   ...TEAM_ADOPTION_PATH_SLUGS.map((slug) => `/cookbook/team-adoption-path/${slug}/`),
   '/get-started/',
+  '/harness/',
+  ...ALTERNATIVE_SLUGS.map((slug) => `/harness/vs/${slug}/`),
+  '/onboarding/',
+  ...ONBOARDING_SLUGS.map((slug) => `/onboarding/${slug}/`),
   '/cookbook/knowledge-flow/',
   '/cookbook/case/dogfood/',
   '/cookbook/agents/',
   '/cookbook/case/migration/',
+  '/cookbook/case/adoption/',
   '/comic/',
 ];
 
-export const NOINDEX_ROUTES = ['/comic/'];
+export const NOINDEX_ROUTES = [
+  ...ALTERNATIVE_SLUGS.map((slug) => `/harness/vs/${slug}/`),
+  '/onboarding/',
+  ...ONBOARDING_SLUGS.map((slug) => `/onboarding/${slug}/`),
+  '/comic/',
+];
 
 /** Paths published before the Cookbook restructure, each a redirect page to its new path. */
 export const MOVED_ROUTES: [string, string][] = [

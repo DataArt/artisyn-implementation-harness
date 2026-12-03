@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import AlternativesMenu from './AlternativesMenu';
 import CookbookMenu from './CookbookMenu';
+import OnboardingMenu from './OnboardingMenu';
 import { ArrowUpRight, Code2 } from 'lucide-react';
 import { repoUrl, docsUrl } from '../env';
 import { asset, basePath } from '../site';
@@ -15,10 +17,17 @@ export default function Header() {
           </span>
         </Link>
         <nav aria-label="Main navigation" className="main-nav">
-          <a href={`${basePath}/#how-it-works`}>How It Works</a>
-          <a href={`${basePath}/#capabilities`}>Capabilities</a>
+          {/* Shortcuts into the landing page; they give way first when the header narrows. */}
+          <a className="nav-landing" href={`${basePath}/#how-it-works`}>
+            How It Works
+          </a>
+          <a className="nav-landing" href={`${basePath}/#capabilities`}>
+            Capabilities
+          </a>
           <Link href="/get-started/">Get Started</Link>
+          <OnboardingMenu />
           <CookbookMenu />
+          <AlternativesMenu />
           <a href={docsUrl} target="_blank" rel="noopener noreferrer">
             Docs <ArrowUpRight size={13} />
           </a>

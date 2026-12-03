@@ -8,6 +8,11 @@ export const minutes = (m: number) =>
 
 export const pct = (value: number, of: number) => `${(value / of) * 100}%`;
 
+export const sum = (values: readonly number[]) => values.reduce((a, b) => a + b, 0);
+
+/** Whole US dollars as `$307`. */
+export const dollars = (n: number) => `$${Math.round(n)}`;
+
 export function Legend({ items }: { items: { label: string; color: string }[] }) {
   return (
     <ul className="mc-legend">

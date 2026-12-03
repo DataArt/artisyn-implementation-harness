@@ -64,8 +64,8 @@ function Row({
             width={boxW}
             height={BOX_H}
             rx={8}
-            fill={s.human ? '#1A2433' : '#131B26'}
-            stroke={s.human ? series[0] : ui.border}
+            fill={s.human ? '#241C0E' : '#131B26'}
+            stroke={s.human ? series[1] : ui.border}
             strokeWidth={s.human ? 2 : 1}
           />
           <text
@@ -74,7 +74,7 @@ function Row({
             textAnchor="middle"
             fontSize={12.5}
             fontWeight={700}
-            fill={s.human ? '#1d4ed8' : ui.textPrimary}
+            fill={s.human ? '#f0bfa4' : ui.textPrimary}
             fontFamily="'JetBrains Mono', monospace"
           >
             {s.label}

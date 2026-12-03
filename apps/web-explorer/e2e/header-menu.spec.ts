@@ -4,7 +4,7 @@ import { test, expect, url } from './pages-emulation';
 const nav = (page: import('@playwright/test').Page) =>
   page.getByRole('navigation', { name: 'Main navigation' });
 
-test('the main navigation has five entries with Cookbook as a disclosure', async ({ page }) => {
+test('the main navigation has seven entries with three disclosures', async ({ page }) => {
   await page.goto(url('/'));
   const main = nav(page);
   await expect(main.getByRole('link', { name: 'How It Works' })).toBeVisible();
@@ -14,6 +14,42 @@ test('the main navigation has five entries with Cookbook as a disclosure', async
   const cookbook = main.getByRole('button', { name: 'Cookbook' });
   await expect(cookbook).toHaveAttribute('aria-expanded', 'false');
   await expect(main.getByRole('link', { name: /Team Adoption Path/ })).toBeHidden();
+  for (const name of ['Onboarding', 'Harness'])
+    await expect(main.getByRole('button', { name })).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Harness lists the feature overview and eight comparisons under vs', async ({ page }) => {
+  await page.goto(url('/'));
+  const alternatives = nav(page).getByRole('button', { name: 'Harness' });
+  await alternatives.click();
+  const panel = page.locator(`#${await alternatives.getAttribute('aria-controls')}`);
+  await expect(panel.getByRole('link')).toHaveCount(9);
+  await expect(panel.getByRole('list', { name: 'vs' }).getByRole('link')).toHaveCount(8);
+  await panel.getByRole('link', { name: /^Feature overview/ }).click();
+  await expect(page).toHaveURL(url('/harness/'));
+});
+
+test('Onboarding lists the overview and its six steps, and marks only the open step', async ({
+  page,
+}) => {
+  await page.goto(url('/'));
+  const main = nav(page);
+  const onboarding = main.getByRole('button', { name: 'Onboarding' });
+  await onboarding.click();
+  await expect(onboarding).toHaveAttribute('aria-expanded', 'true');
+  const panel = page.locator(`#${await onboarding.getAttribute('aria-controls')}`);
+  await expect(panel.getByRole('link')).toHaveCount(7);
+  await panel.getByRole('link', { name: /^3\. The Evolution Protocol/ }).click();
+  await expect(page).toHaveURL(url('/onboarding/evolution-protocol/'));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Evolution Protocol');
+
+  await onboarding.click();
+  await expect(panel.getByRole('link', { name: /^3\./ })).toHaveAttribute('aria-current', 'page');
+  // The overview sits above every step, so it is not marked on a step page.
+  await expect(panel.getByRole('link', { name: /^Overview/ })).not.toHaveAttribute(
+    'aria-current',
+    'page'
+  );
 });
 
 test('Cookbook opens its recipes and case studies, and Escape closes it', async ({ page }) => {
@@ -22,10 +58,17 @@ test('Cookbook opens its recipes and case studies, and Escape closes it', async 
   const cookbook = main.getByRole('button', { name: 'Cookbook' });
   await cookbook.click();
   await expect(cookbook).toHaveAttribute('aria-expanded', 'true');
-  for (const name of [/Team Adoption Path/, /Knowledge Flow/, /Agents/, /Dogfood/, /Migration/])
+  for (const name of [
+    /Team Adoption Path/,
+    /Knowledge Flow/,
+    /Agents/,
+    /Dogfood/,
+    /Migration/,
+    /^Adoption/,
+  ])
     await expect(main.getByRole('link', { name })).toBeVisible();
   const cases = main.getByRole('list', { name: 'Case studies' });
-  await expect(cases.getByRole('link')).toHaveCount(2);
+  await expect(cases.getByRole('link')).toHaveCount(3);
 
   await page.keyboard.press('Escape');
   await expect(cookbook).toHaveAttribute('aria-expanded', 'false');

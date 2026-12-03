@@ -24,7 +24,11 @@ export const ui = {
   textFaint: '#718399',
 } as const;
 
-/** Categorical series slots — kept close to the source palette; these read fine on dark. */
+/**
+ * Categorical series slots — kept close to the source palette; these read fine on dark.
+ * Site-wide roles: series[0] (blue) is the AI or agent, series[1] (orange) is the engineer or
+ * any person. Keep charts to this so the same colour means the same actor on every page.
+ */
 export const series = ['#5B9BE0', '#EB6834', '#2DD4BF', '#C2409A'] as const;
 
 /**

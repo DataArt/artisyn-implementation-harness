@@ -99,7 +99,7 @@ export function RelayLoop() {
                 fontSize={10.5}
                 fontWeight={700}
                 letterSpacing="0.08em"
-                fill={s.actor === 'agent' ? series[0] : ui.textMuted}
+                fill={s.actor === 'agent' ? series[0] : series[1]}
               >
                 {s.actor.toUpperCase()}
               </text>

@@ -3,7 +3,9 @@ import { test, expect, url } from './pages-emulation';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-test('the lifecycle tabs switch the chart and a row opens its stage below it', async ({ page }) => {
+test('the lifecycle tabs switch the chart and a row toggles its stage below it', async ({
+  page,
+}) => {
   await page.goto(url('/cookbook/case/migration/'));
   const tabs = page.getByRole('tablist', { name: 'Lifecycles' });
   const design = tabs.getByRole('tab', { name: /Solution Design/ });
@@ -13,9 +15,8 @@ test('the lifecycle tabs switch the chart and a row opens its stage below it', a
 
   await expect(design).toHaveAttribute('aria-selected', 'true');
   await expect(rows).toHaveAccessibleName('Solution Design stages');
-  await expect(panel.getByRole('heading', { level: 3 })).toHaveText(
-    'Solution Design: Context & ceremony'
-  );
+  // Every stage starts closed.
+  await expect(panel.getByRole('heading', { level: 3 })).toHaveCount(0);
 
   const evaluate = rows.getByRole('button', { name: /Evaluate/ });
   await evaluate.click();
@@ -25,6 +26,12 @@ test('the lifecycle tabs switch the chart and a row opens its stage below it', a
   // The detail opens right after the selected row.
   const detail = page.locator(`#${await evaluate.getAttribute('aria-controls')}`);
   await expect(detail).toContainText('Every option scored against the 11 criteria');
+
+  // A second click closes it again.
+  await evaluate.click();
+  await expect(evaluate).toHaveAttribute('aria-expanded', 'false');
+  await expect(panel.getByRole('heading', { level: 3 })).toHaveCount(0);
+  await evaluate.click();
 
   await development.click();
   await expect(development).toHaveAttribute('aria-selected', 'true');
