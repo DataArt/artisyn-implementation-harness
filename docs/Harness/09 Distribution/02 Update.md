@@ -2,7 +2,7 @@
 id: a07f6c3d
 type: Product Concept
 title: Update
-description: Describe pinned updates, the 4.2.0 OG schema v1 update, and the 4.6.0 move of authored edges to TSV.
+description: Describe pinned updates, the 4.2.0 OG schema v1 update, and the 4.5.0 switch of authored edges to TSV.
 tags:
   [
     update,
@@ -15,9 +15,12 @@ tags:
     harness state,
     baseline,
     patch bundles,
+    edges.tsv,
+    migrate-edges,
+    ogignore,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:design-publish, at: 2026-12-02T21:13:28Z }
+updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
 ---
 
 # Update
@@ -69,7 +72,7 @@ Releases from 4.1.0 are tagged `v<version>`; releases up to 4.0.2 keep the long 
 
 After every update, run `/implementation-harness patch apply`. Plugin installs use `/artisyn:implementation-harness patch apply`.
 
-When `patch apply` reports that OG files changed, run `/implementation-harness reindex-graph` (plugin installs: `/artisyn:implementation-harness reindex-graph`). From 4.2.0, which introduces OG schema v1, it also runs any pending docs migration after a dry-run and your confirmation. See [Ops Model → Bootstrap and upgrade wiring](<../07 Operational Graph/01 Ops Model.md#bootstrap-and-upgrade-wiring>). For the 4.6.0 tooling patch, follow [Cutover](#cutover) instead.
+When `patch apply` reports that OG files changed, run `/implementation-harness reindex-graph` (plugin installs: `/artisyn:implementation-harness reindex-graph`). From 4.2.0, which introduces OG schema v1, it also runs any pending docs migration after a dry-run and your confirmation. See [Ops Model → Bootstrap and upgrade wiring](<../07 Operational Graph/01 Ops Model.md#bootstrap-and-upgrade-wiring>). For the 4.5.0 bundle, follow [Cutover](#cutover) instead.
 
 Host-native installs (marketplace, skills.sh, `gh skill`) record their channel when launch runs with `--channel`; the CLI's `update` on those installs only prints the host command above.
 
@@ -85,53 +88,88 @@ Host-native installs (marketplace, skills.sh, `gh skill`) record their channel w
 
 4.2.0 is a minor release by decision, although older OG cannot read the new database. The read-compat window (`build` and `reindex` still read `purpose` and `keywords`) is removed at the next major release.
 
-## Updating to 4.6.0: authored edges in TSV
+## Updating to 4.5.0: authored edges in TSV
 
-4.6.0 moves each project's authored edges from the tracked SQLite database to `docs/.og/edges.tsv`. Legacy SQLite is read only by `migrate-edges`. The cleanup patch removes both the tracked SQLite and `migrate-edges.mjs`.
+4.5.0 moves each project's authored edges from the tracked SQLite graph to `docs/.og/edges.tsv`. The upgrade is one patch bundle plus one package command, `migrate-edges`. That command is the only code that reads the legacy SQLite, and it removes the legacy files itself.
 
 ```mermaid
 flowchart LR
-    OLD[("Working legacy SQLite")]:::store --> SNAP["Preserve and verify the source"]:::primary
-    SNAP --> OKF["Verify completed 4.2 OKF migration"]:::primary
-    OKF --> TOOL["Apply the 4.6 tooling patch"]:::primary
-    TOOL --> EXPORT["Stage and verify TSV export"]:::primary
-    EXPORT --> AUTH["Record verified TSV authority"]:::primary
-    AUTH --> CLEAN["Apply the dependent cleanup patch"]:::primary
-    CLEAN --> CACHE[("Rebuild the JSON cache")]:::store
+    PRE["Prerequisite<br/>4.2 OKF migration done"]:::primary --> BUILD["patch apply<br/>runs the installed 4.4 build once"]:::primary
+    BUILD --> BUNDLE["patch apply<br/>writes the 4.5.0 bundle"]:::primary
+    BUNDLE --> MIG["migrate-edges<br/>verify · record · remove legacy files"]:::primary
+    MIG --> COMMIT["Commit edges.tsv,<br/>edges-migration.json, .ogignore"]:::primary
+    COMMIT --> RG["reindex-graph"]:::primary --> CACHE[("JSON cache")]:::store
+    LEG[("Legacy SQLite<br/>graph.mmd")]:::store -.->|"read, then untracked and deleted"| MIG
     classDef primary fill:#4A90D9,stroke:#2C5F8A,color:#fff
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
 
 ### Prerequisite
 
-Projects moving from before 4.2 apply prerequisite `e2e05348` and the three [4.2 patches](#updating-to-420-og-schema-v1) in order. Then run the actual OKF migration with matching 4.2 tooling. Use the [one-time manual ZIP update](#update-by-channel) when it applies.
+Projects moving from before 4.2 apply prerequisite `e2e05348` and the three [4.2 patches](#updating-to-4-2-0-og-schema-v1) in order. Then run the actual OKF migration with matching 4.2 tooling. Use the [one-time manual ZIP update](#update-by-channel) when it applies.
 
-- Check schema v1, valid configuration, completed OKF, and preserved document IDs.
-- Audit authored edges separately from patch receipts or the pending flag.
-- Account for intentional retyping and deduplication at the OKF boundary.
+`migrate-edges` checks this baseline itself and refuses when it is not met: schema v1, a valid `og.config.json`, no retired `impl-to-readme` edge, and no pending OKF migration.
 
 ### Cutover
 
-Before any patch, reindex, or prune, preserve a verified copy of the working SQLite database. Include local and branch-specific edges.
+1. Update the package through its channel, then run `/implementation-harness patch apply`.
+2. **Pre-build.** Before it writes the bundle, `patch apply` runs the installed 4.4 `node docs/.og/cli.mjs build --dir .` once. The legacy graph then matches the Markdown and holds this branch's edges. `patch apply` does this only in one case. The legacy SQLite exists, `docs/.og/edges-migration.json` does not, and the installed `cli.mjs` still has the bundle's base hash. On a retry after a partial apply, it skips the build and says so.
+3. **The bundle.** It carries the new `docs/.og/` modules, the `docs/.ogignore` defaults and the deletion of the package's SQLite seed. It never deletes the project's SQLite or `graph.mmd`. From now on, graph commands refuse and name the package command. Do not run `reindex-graph` yet: it stops at the same check.
+4. **Run the package command:** `node <implementation-harness package>/scripts/migrate-edges.mjs --dir .`. `patch apply` names the real package path in its closing message. The command checks parity, installs `edges.tsv` and records `docs/.og/edges-migration.json`. Then it untracks and deletes the legacy SQLite and `graph.mmd`. Its checks are in [Storage and Build Model → Legacy switch](<../07 Operational Graph/02 Storage and Build Model.md#legacy-switch>).
+5. **Commit** `edges.tsv`, `edges-migration.json`, `docs/.ogignore` and the removal of the legacy files.
+6. **Run `/implementation-harness reindex-graph`.** It rebuilds the JSON cache. It also prunes the authored edges `migrate-edges` listed in `leavingScope` (edges on docs the new `.ogignore` defaults exclude, such as `docs/index.md`) and lists them in `orphanedAuthored`.
 
-1. Apply the 4.6 tooling patch. It leaves legacy data in place. Do not run `reindex-graph` after this patch. Until step 4 records authority, graph commands refuse and point to `migrate-edges`.
-2. Run `node docs/.og/migrate-edges.mjs --dir .`. It stages the TSV export, rebuilds the graph from it, runs the checks in step 3 and records authority in step 4.
-3. `migrate-edges` compares exact authored edges, plus node and derived-edge parity. On any difference, or a divergent existing TSV, stop and keep both sources.
-4. `migrate-edges` records the verified TSV as authoritative.
-5. Apply the cleanup patch. It requires verified migration, then removes tracked SQLite, `graph.mmd`, and `migrate-edges.mjs`.
-6. Rebuild the JSON cache. The next graph read does this.
+A rerun of `migrate-edges` after a finished switch verifies the record, completes an interrupted removal and changes nothing else. `migrate-edges --verify` checks the record without writing.
 
-Serialize authoring writes, or detect changes made since the snapshot, until step 4.
+### `.ogignore` defaults
 
-The tooling and cleanup patches are separate. The cleanup bundle depends on the tooling bundle, which orders them. That dependency does not prove the migration ran, so cleanup checks it. The canonical payload no longer ships SQLite or `graph.mmd`. Keep the protected backup and any later TSV edits.
+The bundle carries the package's `.ogignore` defaults, `docs/**/index.md` and `docs/**/log.md`. They replace the rule that used to be built into the code.
+
+- When the project has no `docs/.ogignore`, `patch apply` writes the bundle's file there.
+- When one exists, the project owns it. `patch apply` never replaces it. It appends only the default lines the file lacks and keeps every other line.
+- `.ogignore` lines now also take globs (`**`, `*`). Matching is case-sensitive. See [Ops Model → `.ogignore`](<../07 Operational Graph/01 Ops Model.md#ogignore>).
+
+### Branches created before the switch
+
+A branch keeps its own authored edges only if it migrates before it merges `main`.
+
+1. On the branch, apply the 4.5.0 bundle, run `migrate-edges` and commit.
+2. Merge `main`. `edges.tsv` conflicts as an add/add conflict.
+3. Run `node docs/.og/cli.mjs resolve-edges --dir .`. It keeps the edges of both sides.
+4. Keep `main`'s `docs/.og/edges-migration.json`.
+5. Run `node docs/.og/cli.mjs check --dir .` and confirm `edgeErrors` is 0.
+
+If you merge `main` first, the branch loses its edges. `migrate-edges` then finds `main`'s authority record and never reads the branch's SQLite.
+
+### Backup
+
+`migrate-edges` copies the legacy SQLite to `docs/.og/docs-operational-graph.pre-tsv.bak.sqlite` just before the switch, after every check has passed. Git ignores the file and no patch deletes it. Delete it once the migration commit is merged.
 
 ### Recovery after cutover
 
-Before authority is recorded, resume from the verified snapshot and recorded state, or restore the verified legacy data. On downgrade after cutover, reconcile later TSV edits before you restore a legacy source. Keep the protected backup.
+Every `migrate-edges` refusal writes nothing. The legacy SQLite, the Markdown and any existing `edges.tsv` stay as they were, and you can rerun after the fix.
 
-Before merging branches across the switch, compare branch-local edges against their common base. Compare them by source ID, target ID and edge type. Then validate them against the merged documents.
+| Refusal                                       | Fix                                                                                            |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Node parity failed                            | Rebuild the legacy graph with the previous tooling from a temporary folder (below), then rerun |
+| Bundle not applied, or older `docs/.og/`      | Apply the 4.5.0 bundle, then rerun                                                             |
+| OKF migration pending or incomplete           | Finish the 4.2 path first                                                                      |
+| A divergent `edges.tsv` exists                | Compare the two by `from_id`, `to_id` and `edge_type`, reconcile by hand, then rerun           |
+| The backup exists and differs from the SQLite | Keep it and compare the two. Move it aside only if the current SQLite is the right source.     |
+| The legacy SQLite is missing                  | Restore it from Git or from the backup                                                         |
 
-The 4.6.0 release notes explain the prerequisite, the cutover and this recovery. The release is verified on the supported upgrade and retry paths before publication. [Storage and Build Model](<../07 Operational Graph/02 Storage and Build Model.md#edge-file>)
+To rebuild the legacy graph, run the previous `docs/.og/` from a temporary folder in the project root. Your patched `docs/.og/` stays as it is. `<commit>` is `HEAD` while the patch is uncommitted, otherwise the last commit before it.
+
+```sh
+mkdir -p .og-4.4/og && git archive <commit>:./docs/.og | tar -x -C .og-4.4/og
+node .og-4.4/og/cli.mjs build --dir .
+rm -rf .og-4.4
+node <implementation-harness package>/scripts/migrate-edges.mjs --dir .
+```
+
+On a downgrade after the switch, restore the legacy SQLite from the backup and reconcile any `edges.tsv` edits made since.
+
+The 4.5.0 release notes in the package `CHANGELOG.md` cover the same steps. [Storage and Build Model](<../07 Operational Graph/02 Storage and Build Model.md#edge-file>)
 
 ## CLI update rules
 

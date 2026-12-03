@@ -15,7 +15,7 @@ tags:
     operational graph,
   ]
 generated: { by: process:okf-migration, at: 2026-11-18T13:12:59Z }
-updated: { by: process:design-publish, at: 2026-12-02T21:04:05Z }
+updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
 ---
 
 # Knowledge Base Format
@@ -41,7 +41,7 @@ flowchart LR
     end
     subgraph OUT["Outside every bundle"]
         direction LR
-        H["docs/index.md<br/>VitePress home · OG node · untouched"]:::outside
+        H["docs/index.md<br/>VitePress home · not an OG node · untouched"]:::outside
         R["docs/README.md<br/>type: Reference"]:::outside
         O["docs/.og/<br/>OG tool, edges.tsv and cache"]:::outside
     end
@@ -61,13 +61,13 @@ flowchart LR
 
 A missing tier root is an absent bundle. A project with no Product folder has four bundles.
 
-| Outside item     | Role                                                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `docs/index.md`  | VitePress home. An in-scope OG node. `migrate` never changes it. The only doc with `layout`, `hero` and `features` keys. |
-| `docs/README.md` | Root router. A graph node with `type: Reference`.                                                                        |
-| `docs/.og/`      | OG tool, `edges.tsv`, `og.config.json` and the ignored JSON cache. Never a doc.                                          |
+| Outside item     | Role                                                                                                                                                                    |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/index.md`  | VitePress home. Not an OG node: the shipped `docs/**/index.md` default excludes it. `migrate` never changes it. The only doc with `layout`, `hero` and `features` keys. |
+| `docs/README.md` | Root router. A graph node with `type: Reference`.                                                                                                                       |
+| `docs/.og/`      | OG tool, `edges.tsv`, `og.config.json` and the ignored JSON cache. Never a doc.                                                                                         |
 
-`log.md` is not adopted. The scope guard keeps every `index.md` and `log.md` except `docs/index.md` out of the graph. See [Ops Model → Scope guard](<./01 Ops Model.md#scope-guard>).
+`log.md` is not adopted. The shipped `docs/.ogignore` defaults, `docs/**/index.md` and `docs/**/log.md`, keep every `index.md` and `log.md` out of the graph, `docs/index.md` included. See [Ops Model → `.ogignore`](<./01 Ops Model.md#ogignore>).
 
 ## Bundle root `index.md`
 
@@ -88,7 +88,7 @@ okf_version: '0.2'
 ```
 
 - The body is `# Section` headings, each followed by `* [Title](relative-url) - description` bullets.
-- No other frontmatter key. No `id`. It is never a graph node.
+- No other frontmatter key. No `id`. The shipped `.ogignore` defaults keep it out of the graph.
 - Single and double quotes are both accepted for `okf_version`. `*` and `-` bullets are both accepted.
 
 | Situation                                               | Creator                                                                                          |
@@ -102,7 +102,7 @@ okf_version: '0.2'
 A section `index.md` is navigation only: no frontmatter, and only headings, blank lines and link bullets.
 
 - It is optional. Story folders need none.
-- It is never a graph node.
+- The shipped `.ogignore` defaults keep it out of the graph.
 - Each bullet takes the target doc's `title` and `description`.
 - Links are file-relative, with spaces URL-encoded (`00%20Overview.md`).
 
@@ -223,13 +223,14 @@ Links are file-relative. A doc's OKF concept ID is its path inside the bundle. A
 
 `node docs/.og/cli.mjs check --dir ROOT` prints a JSON conformance report and exits 0. It never writes files. `reindex-graph` prints it after `build`.
 
-| Key                  | Lists                                                                           |
-| -------------------- | ------------------------------------------------------------------------------- |
-| `missingFields`      | In-scope docs that lack `type`, `description` or `tags`                         |
-| `brokenIndexEntries` | `index.md` bullets that point at a missing file                                 |
-| `unlistedConcepts`   | Concept docs whose own folder has an `index.md` that does not link them         |
-| `unversionedBundles` | Present bundle roots with no `index.md`, or an `index.md` without `okf_version` |
-| `frontmatterErrors`  | Docs whose frontmatter uses a rejected YAML form (path, line, reason)           |
-| `counts`             | One count per key above                                                         |
+| Key                  | Lists                                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `missingFields`      | In-scope docs that lack `type`, `description` or `tags`                                                     |
+| `brokenIndexEntries` | `index.md` bullets that point at a missing file                                                             |
+| `unlistedConcepts`   | Concept docs whose own folder has an `index.md` that does not link them                                     |
+| `unversionedBundles` | Present bundle roots with no `index.md`, or an `index.md` without `okf_version`                             |
+| `edgeErrors`         | Invalid `edges.tsv` rows (including duplicate records) and unresolved or ambiguous endpoints (line, reason) |
+| `frontmatterErrors`  | Docs whose frontmatter uses a rejected YAML form (path, line, reason)                                       |
+| `counts`             | One count per key above                                                                                     |
 
-`unlistedConcepts` checks only folders that have an `index.md`. `check` does not report `docs/index.md`.
+`unlistedConcepts` checks only folders that have an `index.md`. `check` finds each `index.md` by its file name, whatever `.ogignore` says. It does not report `docs/index.md`.

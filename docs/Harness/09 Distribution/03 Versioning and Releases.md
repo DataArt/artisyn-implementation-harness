@@ -21,7 +21,7 @@ tags:
     implementation-harness,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:design-publish, at: 2026-12-02T21:04:05Z }
+updated: { by: process:dev-document, at: 2026-12-03T00:58:32Z }
 ---
 
 # Versioning and Releases
@@ -120,4 +120,4 @@ Rollback moves npm and the marketplace back to the previous good version.
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | npm         | The bad version is deprecated and the `latest` dist-tag moves back.                                                                                                                                                    |
 | Marketplace | A patch release re-pins the entries to the previous tag.                                                                                                                                                               |
-| Consumers   | Stay on their pinned tag until they choose to move. For the 4.2.0 schema change, restore the pre-migration DB with the old OG code. For 4.6.0, follow [Recovery after cutover](<02 Update.md#recovery-after-cutover>). |
+| Consumers   | Stay on their pinned tag until they choose to move. For the 4.2.0 schema change, restore the pre-migration DB with the old OG code. For 4.5.0, follow [Recovery after cutover](<02 Update.md#recovery-after-cutover>). |

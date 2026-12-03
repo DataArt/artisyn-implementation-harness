@@ -2,10 +2,22 @@
 id: '92155727'
 type: Product Concept
 title: Storage and Build Model
-description: Describe the tracked edge file, the JSON cache, the graph model, the build paths and migrate.
-tags: [knowledge graph, storage model, edges.tsv, edge file, JSON cache, git merge, migrate]
+description: Describe the edge file and its merges, the JSON cache, the graph model, build paths, migrate and the legacy SQLite switch.
+tags:
+  [
+    knowledge graph,
+    storage model,
+    edges.tsv,
+    edge file,
+    JSON cache,
+    git merge,
+    resolve-edges,
+    edge lock,
+    migrate,
+    migrate-edges,
+  ]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: process:design-publish, at: 2026-12-02T21:13:28Z }
+updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
 ---
 
 # Storage and Build Model
@@ -19,21 +31,29 @@ flowchart LR
     MD[("Scoped Markdown<br/>Existing document IDs")]:::store --> RULES["Read-only graph calculation"]:::primary
     TSV[("Project-owned edges.tsv")]:::store --> RULES
     CFG[("og.config.json<br/>scope config")]:::store --> RULES
+    IGN[("docs/.ogignore<br/>excluded paths")]:::store --> RULES
     AUTHOR["Existing authoring flows"]:::primary -->|"Validate and write atomically"| TSV
-    RULES --> CACHE[("Ignored JSON cache")]:::store
+    RULES --> CACHE[("graph-cache.json<br/>ignored")]:::store
     RULES --> SITES["Site build adapter"]:::primary
     classDef primary fill:#4A90D9,stroke:#2C5F8A,color:#fff
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
 
-| Input or output       | Tracked    | Holds                                                                                               |
-| --------------------- | ---------- | --------------------------------------------------------------------------------------------------- |
-| In-scope Markdown     | Yes        | Nodes and their frontmatter IDs                                                                     |
-| `docs/.og/edges.tsv`  | Yes        | Authored edges only                                                                                 |
-| `og.config.json`      | Yes        | Scope config: the Product folder                                                                    |
-| Graph rules           | In the CLI | Derived edges, calculated from the inputs above                                                     |
-| JSON cache            | No         | The calculated graph, ignored by Git under `docs/.og/`                                              |
-| Site JSON projections | No         | Build output of this repository's two sites; see [Visualization Model](<03 Visualization Model.md>) |
+| Input or output                                      | Tracked    | Holds                                                                                               |
+| ---------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------- |
+| In-scope Markdown                                    | Yes        | Nodes and their frontmatter IDs                                                                     |
+| `docs/.og/edges.tsv`                                 | Yes        | Authored edges only                                                                                 |
+| `docs/.og/og.config.json`                            | Yes        | Scope config: the Product folder                                                                    |
+| `docs/.ogignore`                                     | Yes        | Paths the graph leaves out; see [Ops Model → `.ogignore`](<01 Ops Model.md#ogignore>)               |
+| `docs/.og/.gitattributes`                            | Yes        | `edges.tsv text eol=lf merge=text`                                                                  |
+| `docs/.og/edges-migration.json`                      | Yes        | The authority record of the one-time legacy switch; see [Legacy switch](#legacy-switch)             |
+| Graph rules                                          | In the CLI | Derived edges, calculated from the inputs above                                                     |
+| `docs/.og/graph-cache.json`                          | No         | The JSON cache: the calculated graph                                                                |
+| `docs/.og/.edges.lock`                               | No         | Held while a writer replaces `edges.tsv`                                                            |
+| `docs/.og/docs-operational-graph.pre-tsv.bak.sqlite` | No         | Protected copy of the legacy SQLite graph, taken by the legacy switch                               |
+| Site JSON projections                                | No         | Build output of this repository's two sites; see [Visualization Model](<03 Visualization Model.md>) |
+
+`docs/.og/.gitignore` ignores the cache, the lock, both backups and the legacy SQLite name. The package ships it and `.gitattributes` without the dot; `deployRenames` in `canonical/manifest.json` gives them their dotted names.
 
 ## Edge file
 
@@ -53,28 +73,55 @@ Use existing Markdown IDs exactly as stored. Edge validation rejects unresolved 
 
 ### Merging
 
-Git merges `edges.tsv` with its built-in text merge and LF. Never configure Git's union merge driver for the edge file.
+Git merges `edges.tsv` with its built-in text merge and LF, as `docs/.og/.gitattributes` sets. Never configure Git's union merge driver for the edge file: it brings back an edge that one branch deleted.
 
-- Resolve overlaps against the common base and both sides.
-- Keep conflicts that cannot be resolved safely.
-- Preserve a deletion when the other side leaves that edge untouched.
-- Validate the final merged edge file and its endpoints.
+Two branches that add different edges in the same sorted gap conflict. `node docs/.og/cli.mjs resolve-edges --dir .` settles that conflict by edge identity.
+
+- It reads the merge base and both sides from Git's index (stages 1, 2 and 3).
+- It keeps every edge that one side added or both sides kept. It keeps a deletion when the other side left that edge untouched.
+- It writes the canonical file under the edge lock and leaves it unstaged for review.
+- It validates the result against the merged documents. It exits 1 and lists `endpointErrors` when an endpoint does not resolve.
+- An invalid side stops it, and you resolve the file by hand.
+
+`check` reports invalid rows (including duplicate records) and unresolved or ambiguous endpoints as `edgeErrors`. This repository's `web-docs:build` fails on any of them, so CI validates every merged `edges.tsv`.
 
 ### Writes
 
-Authoring commands (`index --edge`, `unedge` and the authoring scan) serialize their changes. They replace the TSV atomically. Pruning a deleted document also removes its authored edges, under the same write protection. A writer rereads the TSV after acquiring the write lock, so a retry applies to the latest state.
+Every write to `edges.tsv` takes one path. The writer takes the edge lock, rereads the file, changes it, validates it and replaces it atomically. These commands use it: `index --edge`, `unedge`, the authoring scan, the `reindex` prune and `resolve-edges`. Two concurrent writers keep both changes.
+
+| Lock rule      | Behavior                                                                                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Acquire        | The writer writes its PID to a private temp file, then hard-links it to `docs/.og/.edges.lock`. No reader sees a half-written lock. |
+| Wait           | A live holder is waited for, up to 10 seconds                                                                                       |
+| Unreadable PID | A young lock with no readable PID is treated as held, since its writer may still be filling it. An older one is stale.              |
+| Stale lock     | A lock whose process is dead is renamed to a unique tombstone, then removed. Only one process wins the rename.                      |
+| Release        | A writer removes the lock only while it is still its own file (same inode)                                                          |
+
+On Windows, the atomic rename retries when another reader holds the target.
 
 ## JSON cache
 
 The CLI keeps the calculated graph in an ignored JSON cache in `docs/.og/`. A read rebuilds the cache when it is missing, stale or corrupt.
 
-- The cache fingerprint covers in-scope Markdown, `edges.tsv`, the scope config, and the graph rules.
+The fingerprint check reads file stats first. It hashes a Markdown file only when its mtime or size changed.
+
+| Fingerprint input                 | Compared by                                                                         |
+| --------------------------------- | ----------------------------------------------------------------------------------- |
+| Every Markdown path under `docs/` | Path, mtime and size; a content hash when mtime or size changed                     |
+| `edges.tsv`                       | Content hash                                                                        |
+| `og.config.json`                  | Content hash                                                                        |
+| `docs/.ogignore`                  | Content hash                                                                        |
+| LLD folder list                   | Hash of the top-level folder names (mirrors edges depend on them)                   |
+| Graph rules version               | Exact value                                                                         |
+| The tool's own modules            | Hash of every `docs/.og/*.mjs` except tests, so a refreshed tool rebuilds the cache |
+
 - The rebuild writes the cache atomically.
-- The rebuild rechecks the input fingerprint before the atomic rename and retries when inputs changed.
+- The rebuild rechecks the fingerprint before the atomic rename. It retries up to 3 times when inputs changed, then fails.
 - On invalid inputs a read returns a clear error and keeps any usable cache.
 - Git ignores the cache, and the canonical payload does not ship it.
 - `check` reads the graph without writing the cache.
-- No command except `launch` creates `edges.tsv`. A missing edge file is an error.
+- Only a first install (launch / `reindex-graph` Step 0, from the package seed) and the one-time `migrate-edges` create `edges.tsv`; no CLI command does. A missing edge file is an error.
+- No command writes `graph.mmd` or uses SQLite.
 - Reads and site builds never modify Markdown or the TSV.
 - `query`, `search` and `list` answer from this graph.
 
@@ -107,7 +154,7 @@ The same edge between the same two docs is never recorded twice. A repeat write 
 
 ### Why an edge list, not a single parent reference
 
-The graph holds an edge list, not a single parent reference per doc. A doc can have several outgoing edges of different types. For example, one Story doc has edges to an HLD doc, an LLD doc and an Engineering Guide doc, each with a different edge type. A single parent reference allows only one parent per doc. It also cannot hold the derived mirror edge, which relates two existing docs rather than a parent and child.
+The graph holds an edge list, not a single parent reference per doc. A doc can have several outgoing edges of different types. For example, one Story doc has edges to an HLD doc, an LLD doc and an Engineering Guide doc, each with a different edge type. A single parent reference allows only one parent per doc. It also cannot hold the derived mirror edge, which relates an HLD container to its LLD folder rather than a parent and child.
 
 ### Why a stable string identity, not an internal counter
 
@@ -133,7 +180,7 @@ s-20261102-a1b2	hld-web	story-to-hld
 s-20261102-a1b2	lld-web	impl-to-lld
 ```
 
-The graph rules add `hld-web` → `lld-web` as `mirrors-consistent`, from the matching HLD and LLD names. That edge is derived, so it never appears in the TSV.
+The graph rules add `hld-web` → `lld-folder:Web` as `mirrors-consistent`, because the LLD folder `Web/` exists. That edge is derived, so it never appears in the TSV or in either site projection.
 
 ## Build mechanism
 
@@ -227,6 +274,33 @@ An agent or developer calls the CLI for bootstrap, for lifecycle writes at Docum
 | `orphanedAuthored`  | Authored edges on pruned documents                                 |
 
 `migrate` exits 1 only when it refuses to run: dirty `.md` files without `--allow-dirty`. Report-only items exit 0.
+
+## Legacy switch
+
+Releases up to 4.4 kept the whole graph in a tracked SQLite file, `docs/.og/docs-operational-graph.sqlite`. 4.5.0 moves its authored edges to `edges.tsv` once, through the package command `node <implementation-harness package>/scripts/migrate-edges.mjs --dir .`. The upgrade steps are in [Update → Updating to 4.5.0](<../09 Distribution/02 Update.md#updating-to-4-5-0-authored-edges-in-tsv>).
+
+**Legacy gate.** While the legacy SQLite exists and `docs/.og/edges-migration.json` does not, every graph command exits 1, names the package command and writes nothing.
+
+`migrate-edges` is the only code that reads SQLite. It ships in the package and is never deployed into a project. It runs the project's deployed `docs/.og/` modules, so the 4.5.0 bundle must be applied first.
+
+| Check or step        | Rule                                                                                                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| OKF baseline         | Schema v1, a valid `og.config.json`, no retired `impl-to-readme` edge, no unknown authored type, and `migrate --check` not pending                                                                           |
+| Endpoints            | Every authored edge resolves to exactly one in-scope doc ID                                                                                                                                                  |
+| Node parity          | The graph rebuilt from Markdown and the exported edges matches the legacy nodes on eight fields                                                                                                              |
+| Derived parity       | `keyword-match` matches exactly. A `mirrors-*` row only the legacy graph has is stale history: it is dropped and listed in `droppedStaleMirrors`.                                                            |
+| Leaving scope        | A legacy node that `.ogignore` now excludes, such as `docs/index.md`, is not compared. Its authored edges are exported and listed in `leavingScope`; the next `reindex` prunes them into `orphanedAuthored`. |
+| Existing `edges.tsv` | An identical file is accepted. A divergent one stops the run, and both sources are kept.                                                                                                                     |
+| Switch               | Under the edge lock: recheck the SQLite hash, copy the protected backup, install `edges.tsv`, then write `edges-migration.json`                                                                              |
+| Removal              | After the record is written: `git rm --cached` in a Git repository, then delete the legacy SQLite and `graph.mmd`                                                                                            |
+
+- Every refusal writes nothing. The legacy SQLite, Markdown and any existing `edges.tsv` stay as they were.
+- A rerun with the authority record verifies it, finishes an interrupted removal and changes nothing else.
+- `--verify` checks the record, `edges.tsv` and, while it still exists, the SQLite hash. It writes nothing.
+- The record is tracked, so a teammate who pulls the switch is not blocked by the gate.
+- The protected backup is ignored by Git. No patch deletes it.
+
+On this repository the switch exported 267 authored edges and dropped 6 stale `mirrors` rows. The next `reindex` pruned `docs/index.md` and its 2 `references` edges, leaving 265 authored edges and 250 nodes.
 
 ## Compatibility rule
 

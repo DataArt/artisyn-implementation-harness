@@ -12,12 +12,13 @@ tags:
     implementation-harness launch,
     reindex-graph,
     scope guard,
+    ogignore,
     og.config.json,
     migrate,
     check,
   ]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: process:design-publish, at: 2026-12-02T21:13:28Z }
+updated: { by: process:dev-document, at: 2026-12-03T01:21:22Z }
 ---
 
 # Ops Model
@@ -46,7 +47,7 @@ flowchart TD
         PUB["📤 /dev document\n/design publish"]:::skill
     end
 
-    SCRIPT["📜 cli.mjs + satellites\nbuild · index · query · search · list\nmigrate · check"]:::tool
+    SCRIPT["📜 cli.mjs + satellites\nbuild · index · query · search · list\nmigrate · check · resolve-edges\nreindex · unedge"]:::tool
     TSV[("🗄️ docs/.og/edges.tsv\nauthored edges, tracked")]:::store
     CACHE[("🗄️ docs/.og/\nIgnored JSON cache")]:::store
     CFG["⚙️ docs/.og/og.config.json\nProduct folder"]:::cfg
@@ -138,7 +139,7 @@ Nine edge types exist in total, in three families, per `docs/.og/constants.mjs`:
 
 HLD version supersession is not modeled as a graph edge — the existing folder-per-version/README-router convention already covers it.
 
-The docs-site Graph Explorer groups these nine types into four visual/filter buckets: `keyword-match` (automatic, the largest group, with the most recessive styling), `references` (scan-authored content links), `graduation` (the five `EDGE_TYPES`), and `mirrors` (the `mirrors-*` pair). See `03 Visualization Model.md`.
+The docs-site Graph Explorer has three edge filter buckets. `keyword-match` is automatic, the largest group, with the most recessive styling. `references` holds scan-authored content links. `graduation` holds the five `EDGE_TYPES` types. The `mirrors-*` pair has no bucket, because it points at LLD-folder placeholders that the public projection leaves out. See `03 Visualization Model.md`.
 
 ## Graph type
 
@@ -178,17 +179,16 @@ flowchart LR
     W -->|"2 · register"| I
     I --> G
     G -->|"in scope"| GR
-    G -->|"index.md · log.md (except docs/index.md) · .og/ · outside docs/ · .ogignore"| X
+    G -->|"outside docs/ · .og/ · .ogignore match"| X
 ```
 
 A path is in scope only when it passes every rule. Rules run in order; the first failing rule wins.
 
-| Rule id             | A path passes when                                                                                                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `outside-docs`      | It is under `docs/`                                                                                                                                                |
-| `og-internal`       | It is not under `docs/.og/`                                                                                                                                        |
-| `reserved-basename` | It is not an `index.md` or `log.md` at any depth, compared case-insensitively. `docs/index.md` is the one exception. The rule does not depend on `og.config.json`. |
-| `ogignore`          | It matches no prefix in `docs/.ogignore`                                                                                                                           |
+| Rule id        | A path passes when                     |
+| -------------- | -------------------------------------- |
+| `outside-docs` | It is under `docs/`                    |
+| `og-internal`  | It is not under `docs/.og/`            |
+| `ogignore`     | It matches no line in `docs/.ogignore` |
 
 The error message is `Out of scope [RULE]: PATH`.
 
@@ -197,12 +197,28 @@ The error message is `Out of scope [RULE]: PATH`.
 | `index --doc`, `index --to` | Exits 1 and writes nothing          |
 | `reindex`, `build`          | Skips the file silently and exits 0 |
 
-- `scopeViolations` in the `reindex`/`build` JSON lists only out-of-scope files that still carry `id:`, plus documents pruned because their path is now out of scope.
-- Prune safety: the node of an out-of-scope `index.md` stays while that file still carries the node's `id:`. Once the `id:` is gone, every authored edge on the node is listed in `orphanedAuthored`, then removed from `edges.tsv` with the node.
+- `scopeViolations` in the `reindex`/`build` JSON lists files outside `docs/` or inside `docs/.og/` that still carry `id:`. Such a file stays a node until a writer removes its `id:`, so its authored edges are not lost silently.
+- A `.ogignore` match is never a scope violation. The file is skipped silently, even when it still carries `id:`.
+- A doc that newly matches `.ogignore` is pruned on the next `reindex`. Its authored edges are listed in `orphanedAuthored`, then removed from `edges.tsv`.
 - Only `migrate` may write an `index.md` other than `docs/index.md`.
 - Stray-id cleanup outside `docs/` is the one bounded exception to writing only under `docs/`. Only `migrate` does it, and only on git-tracked `.md` files whose sole frontmatter key is an OG-shaped `id` that no node owns.
 
 Retired: the `AppReadme` tier and the `impl-to-readme` edge type. Edge validation rejects `impl-to-readme`.
+
+### `.ogignore`
+
+`docs/.ogignore` is the one place that keeps docs under `docs/` out of the graph. It has one rule per line, and `#` starts a comment.
+
+| Line form   | Meaning                                                                                                            | Example               |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| Without `*` | A project-relative path prefix                                                                                     | `docs/vendor/`        |
+| With `*`    | A glob over the project-relative path. `**` matches any folders, none included. `*` stays within one path segment. | `docs/**/drafts/*.md` |
+
+- The package ships two defaults, `docs/**/index.md` and `docs/**/log.md`. Navigation pages and logs are not nodes, and the docs-site home `docs/index.md` is one of them.
+- No rule is built into the code. A project that removes a default line makes those files ordinary docs.
+- Matching is case-sensitive.
+- The project owns the file. Launch and `reindex-graph` create it from the package's `canonical/docs/ogignore` when it is absent. When it exists, they append only the default lines it lacks and keep every other line. `patch apply` follows the same rule.
+- `check` still reads every `index.md` as its folder's navigation page, by file name, whatever `.ogignore` says.
 
 ## Lifecycle wiring
 
@@ -280,7 +296,10 @@ flowchart LR
     CK["check<br/>conformance report"]:::og
     GR[("Graph<br/>edges.tsv · JSON cache")]:::store
 
+    MEG["migrate-edges<br/>(legacy SQLite only)"]:::flow
+
     PA -.->|"closing step:<br/>run next"| RG
+    PA -.->|"legacy: run first"| MEG -.-> RG
     LA --> CFG
     LA --> RG
     RG --> M --> BU --> CK
@@ -289,7 +308,7 @@ flowchart LR
     CFG -.->|"Product tier"| BU
 ```
 
-The script ships from the canonical shipping root `skills/implementation-harness/canonical/docs/.og/`. `/implementation-harness launch`'s Materialize stage deploys it into the project's `docs/.og/` and runs it proactively: it assigns deterministic, collision-safe frontmatter IDs to any doc missing one and builds the initial graph in the same pass, silently on success. The standalone `/implementation-harness reindex-graph` route deploys and runs the same script on demand, without a full launch. `/implementation-harness patch apply` deploys updated OG code into an installed project; it never runs the script.
+The script ships from the canonical shipping root `skills/implementation-harness/canonical/docs/.og/`. `/implementation-harness launch`'s Materialize stage deploys it into the project's `docs/.og/` and runs it proactively: it assigns deterministic, collision-safe frontmatter IDs to any doc missing one and builds the initial graph in the same pass, silently on success. The standalone `/implementation-harness reindex-graph` route deploys and runs the same script on demand, without a full launch. `/implementation-harness patch apply` deploys updated OG code into an installed project and runs no migration. On a legacy SQLite install it runs the installed `build` once before the 4.5.0 bundle.
 
 `/implementation-harness launch` invokes the same script to seed the graph for an existing doc tree:
 
@@ -319,14 +338,15 @@ sequenceDiagram
     Script-->>Boot: conformance report
 ```
 
-| Flow                                 | Behaviour                                                                                                                                                                                                                                             |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `launch`                             | Writes `docs/.og/og.config.json` from the launch Product-folder answer ("none" → `{}`). Creates the bundle root `index.md` files and the empty `edges.tsv` seed. Graph verify runs `migrate --check` and `check`.                                     |
-| `launch` into a pre-existing `docs/` | Shows `migrate --dry-run`, asks the developer to confirm, then runs `migrate --allow-dirty`.                                                                                                                                                          |
-| `reindex-graph`                      | Runs `migrate --check`. On `missingConfig` it asks for the Product folder and writes `og.config.json` before the dry-run. When pending, it shows `migrate --dry-run`, asks the developer to confirm, then runs `migrate`. Then `build`, then `check`. |
-| `reindex-graph`, `migrate` exits 1   | Stops, prints the reason and skips `build`.                                                                                                                                                                                                           |
-| `reindex-graph`, developer declines  | Skips `migrate`, still runs `build` and `check`, and reports "migration pending".                                                                                                                                                                     |
-| `patch apply`                        | Never runs a migration. When OG files changed, its closing step tells the developer to run `/implementation-harness reindex-graph`.                                                                                                                   |
+| Flow                                 | Behaviour                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `launch`                             | Writes `docs/.og/og.config.json` from the launch Product-folder answer ("none" → `{}`). Creates the bundle root `index.md` files and the empty `edges.tsv` seed. Graph verify runs `migrate --check` and `check`.                                                                                                                                                                      |
+| `launch` into a pre-existing `docs/` | Shows `migrate --dry-run`, asks the developer to confirm, then runs `migrate --allow-dirty`.                                                                                                                                                                                                                                                                                           |
+| `reindex-graph`                      | Runs `migrate --check`. On `missingConfig` it asks for the Product folder and writes `og.config.json` before the dry-run. When pending, it shows `migrate --dry-run`, asks the developer to confirm, then runs `migrate`. Then `build`, then `check`.                                                                                                                                  |
+| `reindex-graph`, `migrate` exits 1   | Stops, prints the reason and skips `build`.                                                                                                                                                                                                                                                                                                                                            |
+| `reindex-graph`, developer declines  | Skips `migrate`, still runs `build` and `check`, and reports "migration pending".                                                                                                                                                                                                                                                                                                      |
+| `patch apply`                        | Never runs a migration. When OG files changed, its closing step tells the developer to run `/implementation-harness reindex-graph`.                                                                                                                                                                                                                                                    |
+| Legacy SQLite, not migrated          | Before the 4.5.0 bundle, `patch apply` runs the installed `build` once. After it, graph commands refuse and name the package command `migrate-edges`. `reindex-graph` copies nothing and stops. `patch apply` ends by telling the developer to run `migrate-edges` first. See [Update → Updating to 4.5.0](<../09 Distribution/02 Update.md#updating-to-4-5-0-authored-edges-in-tsv>). |
 
 `reindex-graph` always prints the `check` report.
 
