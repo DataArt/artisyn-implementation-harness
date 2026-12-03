@@ -1,4 +1,5 @@
 ---
+id: f4f87b4e
 type: Implementation Plan
 title: GH-42 Operational Graph Storage for Team Collaboration — Plan
 description: How GH-42 moves authored edges to edges.tsv, replaces SQLite with a JSON cache, ships the 4.5.0 patches and feeds both sites JSON.

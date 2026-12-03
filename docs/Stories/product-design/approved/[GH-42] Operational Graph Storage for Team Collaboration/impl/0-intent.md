@@ -1,4 +1,5 @@
 ---
+id: 1318f808
 type: Dev Intent
 title: GH-42 Operational Graph Storage for Team Collaboration — Intent
 description: What GH-42 must achieve, for whom, and where its edges are, before any plan.
