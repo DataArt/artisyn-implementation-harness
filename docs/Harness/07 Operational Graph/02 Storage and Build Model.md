@@ -17,7 +17,7 @@ tags:
     migrate-edges,
   ]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
+updated: { by: process:dev-document, at: 2026-12-03T01:53:25Z }
 ---
 
 # Storage and Build Model
@@ -89,13 +89,13 @@ Two branches that add different edges in the same sorted gap conflict. `node doc
 
 Every write to `edges.tsv` takes one path. The writer takes the edge lock, rereads the file, changes it, validates it and replaces it atomically. These commands use it: `index --edge`, `unedge`, the authoring scan, the `reindex` prune and `resolve-edges`. Two concurrent writers keep both changes.
 
-| Lock rule      | Behavior                                                                                                                            |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Acquire        | The writer writes its PID to a private temp file, then hard-links it to `docs/.og/.edges.lock`. No reader sees a half-written lock. |
-| Wait           | A live holder is waited for, up to 10 seconds                                                                                       |
-| Unreadable PID | A young lock with no readable PID is treated as held, since its writer may still be filling it. An older one is stale.              |
-| Stale lock     | A lock whose process is dead is renamed to a unique tombstone, then removed. Only one process wins the rename.                      |
-| Release        | A writer removes the lock only while it is still its own file (same inode)                                                          |
+| Lock rule      | Behavior                                                                                                                                                                                                                         |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Acquire        | The writer writes its PID and a random token (`<pid>\n<token>\n`) to a private temp file, then hard-links it to `docs/.og/.edges.lock`. No reader sees a half-written lock. A PID-only lock from an older version is still read. |
+| Wait           | A live holder is waited for, up to 10 seconds                                                                                                                                                                                    |
+| Unreadable PID | A young lock with no readable PID is treated as held, since its writer may still be filling it. An older one is stale.                                                                                                           |
+| Stale lock     | A lock whose process is dead is renamed to a unique tombstone, then removed. Only one process wins the rename. A tombstone with another inode or other content is a newer lock, and it is linked back.                           |
+| Release        | A writer removes the lock only while it has the same inode and the same content. Linux can reuse a freed inode at once, so the inode alone does not prove ownership.                                                             |
 
 On Windows, the atomic rename retries when another reader holds the target.
 
@@ -103,17 +103,17 @@ On Windows, the atomic rename retries when another reader holds the target.
 
 The CLI keeps the calculated graph in an ignored JSON cache in `docs/.og/`. A read rebuilds the cache when it is missing, stale or corrupt.
 
-The fingerprint check reads file stats first. It hashes a Markdown file only when its mtime or size changed.
+The fingerprint check reads file stats first. `builtAtMs` records when the fingerprint was taken. A Markdown file is trusted by mtime and size only when its recorded mtime is at least 2 seconds older. Otherwise the file is racily clean, as in Git, and its content hash is compared. A file whose mtime or size changed is hashed too. A cache written before this rule (cache version 1) rebuilds once.
 
-| Fingerprint input                 | Compared by                                                                         |
-| --------------------------------- | ----------------------------------------------------------------------------------- |
-| Every Markdown path under `docs/` | Path, mtime and size; a content hash when mtime or size changed                     |
-| `edges.tsv`                       | Content hash                                                                        |
-| `og.config.json`                  | Content hash                                                                        |
-| `docs/.ogignore`                  | Content hash                                                                        |
-| LLD folder list                   | Hash of the top-level folder names (mirrors edges depend on them)                   |
-| Graph rules version               | Exact value                                                                         |
-| The tool's own modules            | Hash of every `docs/.og/*.mjs` except tests, so a refreshed tool rebuilds the cache |
+| Fingerprint input                 | Compared by                                                                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Every Markdown path under `docs/` | Path, mtime and size when the mtime is at least 2 s older than `builtAtMs`; a content hash otherwise or when mtime or size changed |
+| `edges.tsv`                       | Content hash                                                                                                                       |
+| `og.config.json`                  | Content hash                                                                                                                       |
+| `docs/.ogignore`                  | Content hash                                                                                                                       |
+| LLD folder list                   | Hash of the top-level folder names (mirrors edges depend on them)                                                                  |
+| Graph rules version               | Exact value                                                                                                                        |
+| The tool's own modules            | Hash of every `docs/.og/*.mjs` except tests, so a refreshed tool rebuilds the cache                                                |
 
 - The rebuild writes the cache atomically.
 - The rebuild rechecks the fingerprint before the atomic rename. It retries up to 3 times when inputs changed, then fails.
