@@ -1,12 +1,11 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { seriesDark } from '../../../../theme';
-import { LIFECYCLES, type Lifecycle } from './data';
-import { DataTable, Legend, minutes, pct } from './parts';
-
-const total = (l: Lifecycle, key: 'work' | 'wait') => l.stages.reduce((sum, s) => sum + s[key], 0);
-const allWait = LIFECYCLES.reduce((sum, l) => sum + total(l, 'wait'), 0);
+import { LIFECYCLES, TIME } from './data';
+import { DataTable, Legend, dollars, minutes, pct } from './parts';
+import { lifecycleCost } from './time';
 
 /**
  * The two lifecycles as tabs. The tab panel is the time chart: each row is a stage, and the
@@ -14,7 +13,7 @@ const allWait = LIFECYCLES.reduce((sum, l) => sum + total(l, 'wait'), 0);
  */
 export default function LifecycleExplorer() {
   const [active, setActive] = useState(0);
-  const [stageByLifecycle, setStageByLifecycle] = useState<number[]>(LIFECYCLES.map(() => 0));
+  const [stageByLifecycle, setStageByLifecycle] = useState<number[]>(LIFECYCLES.map(() => -1));
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const lifecycle = LIFECYCLES[active];
@@ -22,8 +21,11 @@ export default function LifecycleExplorer() {
   const [work, wait] = seriesDark;
   const longest = Math.max(...lifecycle.stages.map((s) => s.work + s.wait), 1);
 
-  const selectStage = (i: number) =>
-    setStageByLifecycle((prev) => prev.map((value, l) => (l === active ? i : value)));
+  /** Opens a stage, or closes it when it is already open; -1 means none is open. */
+  const toggleStage = (i: number) =>
+    setStageByLifecycle((prev) =>
+      prev.map((value, l) => (l === active ? (value === i ? -1 : i) : value))
+    );
 
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
@@ -36,12 +38,14 @@ export default function LifecycleExplorer() {
 
   return (
     <section className="mc-block" aria-labelledby="mc-lifecycle">
+      <span className="mc-kicker">
+        <b className="mc-kicker-num">05</b> Lifecycles
+      </span>
       <h2 id="mc-lifecycle">Two lifecycles, one record</h2>
       <p className="mc-lead">
         The design was settled and published to the architecture docs before any code was written.
         Delivery then followed it step by step, and every change of course was logged where the next
-        person will look. Across both, {minutes(allWait)} belonged to the developer: reading,
-        deciding and pushing. Pick a lifecycle, then a stage, to see what it produced and who
+        person will look. Pick a lifecycle, then open a stage to see what it produced and who
         decided.
       </p>
       <div className="mc-phases" role="tablist" aria-label="Lifecycles">
@@ -67,7 +71,16 @@ export default function LifecycleExplorer() {
             <span className="mc-stages">{l.stages.map((s) => s.name).join(' → ')}</span>
             <span className="mc-phase-summary">{l.summary}</span>
             <span className="mc-phase-time">
-              {minutes(total(l, 'work'))} agent work · {minutes(total(l, 'wait'))} waiting
+              <span>
+                <b className="is-agent">{minutes(TIME[l.id].agent)}</b> agent
+              </span>
+              <span>
+                <b className="is-developer">{minutes(TIME[l.id].developer + TIME[l.id].other)}</b>{' '}
+                developer &amp; CI
+              </span>
+              <span>
+                <b>{dollars(lifecycleCost(l.id))}</b> AI cost
+              </span>
             </span>
           </button>
         ))}
@@ -81,13 +94,12 @@ export default function LifecycleExplorer() {
       >
         <figure className="mc-chart mc-chart-flat">
           <figcaption>
-            {lifecycle.name}: tracked minutes per stage, agent work (the value on the right) and
-            time waiting on a person or CI
+            {lifecycle.name}: tracked minutes per stage, agent and developer or CI
           </figcaption>
           <Legend
             items={[
-              { label: 'Agent work', color: work },
-              { label: 'Waiting on the developer or CI', color: wait },
+              { label: 'Agent working', color: work },
+              { label: 'Developer deciding, or CI running', color: wait },
             ]}
           />
           <ul className="mc-rows" aria-label={`${lifecycle.name} stages`}>
@@ -101,7 +113,7 @@ export default function LifecycleExplorer() {
                     aria-expanded={open}
                     aria-controls={detailId}
                     className={open ? 'mc-row is-active' : 'mc-row'}
-                    onClick={() => selectStage(i)}
+                    onClick={() => toggleStage(i)}
                   >
                     <span className="mc-row-label">
                       <span className="mc-step-num">{i + 1}</span> {s.name}
@@ -123,8 +135,13 @@ export default function LifecycleExplorer() {
                       )}
                     </span>
                     <span className="mc-row-value">
-                      {minutes(s.work)}
-                      <span className="mc-sr-only"> agent work, {minutes(s.wait)} waiting</span>
+                      <span className="mc-sr-only">: </span>
+                      <span className="is-agent">{minutes(s.work)}</span>
+                      <span className="mc-sr-only"> agent,</span>
+                      <span aria-hidden="true"> · </span>
+                      <span className="is-developer">{minutes(s.wait)}</span>
+                      <span className="mc-sr-only"> developer or CI</span>
+                      <ChevronDown size={14} className="mc-chevron" aria-hidden="true" />
                     </span>
                   </button>
                   {open && (
@@ -133,7 +150,7 @@ export default function LifecycleExplorer() {
                         {lifecycle.name}: {s.name}
                       </h3>
                       <p className="mc-stage-time">
-                        {minutes(s.work)} agent work · {minutes(s.wait)} waiting on the developer
+                        {minutes(s.work)} agent · {minutes(s.wait)} developer or CI
                       </p>
                       <ul>
                         {s.produced.map((p) => (
@@ -151,7 +168,7 @@ export default function LifecycleExplorer() {
           </ul>
           <DataTable
             caption={`${lifecycle.name}: tracked minutes per stage`}
-            head={['Stage', 'Agent work', 'Waiting']}
+            head={['Stage', 'Agent', 'Developer or CI']}
             rows={lifecycle.stages.map((s) => [s.name, minutes(s.work), minutes(s.wait)])}
           />
         </figure>
