@@ -42,6 +42,11 @@ const CASE_STUDIES: Entry[] = [
     label: 'Migration',
     description: 'Vite to Next.js in a working day, measured',
   },
+  {
+    href: ROUTE_PATHS.adoption,
+    label: 'Adoption',
+    description: 'An enterprise team adopts the harness, from denial to advocacy',
+  },
 ];
 
 const ALL = [...RECIPES, ...CASE_STUDIES];

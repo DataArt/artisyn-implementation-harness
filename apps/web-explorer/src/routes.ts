@@ -233,6 +233,15 @@ export const routes: RouteEntry[] = [
     sources: ['src/views/cookbook/case/migration'],
   },
   {
+    path: ROUTE_PATHS.adoption,
+    title: 'Adoption case: an enterprise team, stage by stage',
+    description:
+      'How an enterprise delivery team adopted the harness across 14 repositories: six weeks of workshops from denial to advocacy, up to 40% lower running cost and about 30% shorter lead time.',
+    index: true,
+    keywords: ['case-study', 'ai-adoption', 'team-adoption', 'enterprise', 'claude-code'],
+    sources: ['src/views/cookbook/case/adoption'],
+  },
+  {
     path: '/comic/',
     title: 'The factory that remembers',
     description:

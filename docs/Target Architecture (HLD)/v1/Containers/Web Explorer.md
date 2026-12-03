@@ -6,12 +6,12 @@ description: 'Design intent for the Web Explorer container: the promotional mult
 tags:
   [web-explorer, nextjs, static-export, csp, seo, webmcp, llms-txt, agent-index, lighthouse, hld]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
+updated: { by: artisyn-harness/4.5, at: 2026-12-03T18:00:00Z }
 ---
 
 # Web Explorer Container
 
-Promotional multi-route site at `apps/web-explorer`: a Next.js 16.4 App Router app exported to static files, one `<route>/index.html` per route at a trailing-slash path URL. It has 19 routes — `/`, `/get-started/`, the Cookbook pages (`/cookbook/context-topology/`, `/cookbook/team-adoption-path/` plus 10 topic pages, `/cookbook/knowledge-flow/`, `/cookbook/agents/`, and the case studies `/cookbook/case/dogfood/` and `/cookbook/case/migration/`) and `/comic/` — and the root `404.html`. Route paths mirror the header's Cookbook menu. All 19 routes are indexable except `/comic/`; `404.html` is `noindex`. Each of the 15 pre-Cookbook paths (`/inside-the-loop/` and its 10 topics, `/docs-flow/`, `/agents/`, `/dogfood/`, `/migration-case/`) is a `noindex, follow` redirect page to its new path, so published links keep working. Implementation: [LLD Overview](<../../../System Architecture (LLD)/Web Explorer/00. Overview.md>).
+Promotional multi-route site at `apps/web-explorer`: a Next.js 16.4 App Router app exported to static files, one `<route>/index.html` per route at a trailing-slash path URL. It has 20 routes — `/`, `/get-started/`, the Cookbook pages (`/cookbook/context-topology/`, `/cookbook/team-adoption-path/` plus 10 topic pages, `/cookbook/knowledge-flow/`, `/cookbook/agents/`, and the case studies `/cookbook/case/dogfood/`, `/cookbook/case/migration/` and `/cookbook/case/adoption/`) and `/comic/` — and the root `404.html`. Route paths mirror the header's Cookbook menu. All 20 routes are indexable except `/comic/`; `404.html` is `noindex`. Each of the 15 pre-Cookbook paths (`/inside-the-loop/` and its 10 topics, `/docs-flow/`, `/agents/`, `/dogfood/`, `/migration-case/`) is a `noindex, follow` redirect page to its new path, so published links keep working. Implementation: [LLD Overview](<../../../System Architecture (LLD)/Web Explorer/00. Overview.md>).
 
 ```mermaid
 flowchart LR
@@ -43,6 +43,7 @@ Any gate failure stops `web-explorer:build`, so Web Portal never assembles or de
 - Register five WebMCP tools for browser agents and publish `agent-index.json`; document them on `/cookbook/agents/`.
 - Render the Dogfood page with a read-only view of this repo's operational graph.
 - Render the Migration case page: the measured record of the Vite → Next.js migration, server-rendered except for one client component, the lifecycle explorer.
+- Render the Adoption case page: an enterprise team's stage-by-stage adoption of the harness, from published results and team telemetry, fully server-rendered.
 - Keep the first-load JavaScript and CSS of `/` within a gzip budget (NFR-19).
 
 ## Agent interface

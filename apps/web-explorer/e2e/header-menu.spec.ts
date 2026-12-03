@@ -22,10 +22,17 @@ test('Cookbook opens its recipes and case studies, and Escape closes it', async 
   const cookbook = main.getByRole('button', { name: 'Cookbook' });
   await cookbook.click();
   await expect(cookbook).toHaveAttribute('aria-expanded', 'true');
-  for (const name of [/Team Adoption Path/, /Knowledge Flow/, /Agents/, /Dogfood/, /Migration/])
+  for (const name of [
+    /Team Adoption Path/,
+    /Knowledge Flow/,
+    /Agents/,
+    /Dogfood/,
+    /Migration/,
+    /^Adoption/,
+  ])
     await expect(main.getByRole('link', { name })).toBeVisible();
   const cases = main.getByRole('list', { name: 'Case studies' });
-  await expect(cases.getByRole('link')).toHaveCount(2);
+  await expect(cases.getByRole('link')).toHaveCount(3);
 
   await page.keyboard.press('Escape');
   await expect(cookbook).toHaveAttribute('aria-expanded', 'false');

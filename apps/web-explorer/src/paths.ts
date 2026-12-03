@@ -9,6 +9,7 @@ export const ROUTE_PATHS = {
   agents: '/cookbook/agents/',
   dogfood: '/cookbook/case/dogfood/',
   migration: '/cookbook/case/migration/',
+  adoption: '/cookbook/case/adoption/',
 } as const;
 
 /** A Team Adoption Path topic page, e.g. `/cookbook/team-adoption-path/context/`. */
