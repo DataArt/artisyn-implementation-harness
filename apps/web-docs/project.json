@@ -11,7 +11,8 @@
       "sharedGlobals",
       "{workspaceRoot}/.agents/skills/dev/scripts/plain-english.json",
       "{workspaceRoot}/.claude/skills/dev/scripts/plain-english.json",
-      "{workspaceRoot}/skills/implementation-harness/canonical/skills/dev/scripts/plain-english.json"
+      "{workspaceRoot}/skills/implementation-harness/canonical/skills/dev/scripts/plain-english.json",
+      "{workspaceRoot}/scripts/ci/graph-json*.mjs"
     ]
   },
   "targets": {
@@ -20,6 +21,13 @@
       "options": {
         "command": "tsc --noEmit -p tsconfig.json",
         "cwd": "{projectRoot}"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "inputs": ["default", "^default"],
+      "options": {
+        "command": "node --test scripts/ci/graph-json.test.mjs"
       }
     },
     "lint": {

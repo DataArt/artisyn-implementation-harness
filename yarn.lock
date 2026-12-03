@@ -259,7 +259,6 @@ __metadata:
     mmdc: "npm:^0.0.1"
     nx: "npm:23.3.1"
     prettier: "npm:^3.0.0"
-    sql.js: "npm:^1.11.0"
     tsx: "npm:^4.0.0"
     typescript: "npm:^5.7.0"
     typescript-eslint: "npm:^8.0.0"
@@ -276,7 +275,6 @@ __metadata:
     markdown-it-container: "npm:^4.0.0"
     mermaid: "npm:^11.16.1"
     parse5: "npm:^7.3.0"
-    sql.js: "npm:^1.11.0"
     vitepress: "npm:^1.6.0"
     vitepress-plugin-mermaid: "npm:^2.0.17"
   languageName: unknown
@@ -9880,13 +9878,6 @@ __metadata:
     image-ssim: "npm:^0.2.0"
     jpeg-js: "npm:^0.4.1"
   checksum: 10c0/4fa7bb838ddb83a0d9dbcbae79247b7357d7d00832541bbeca428a19a2530a91fb6487bd6bf67cd9b972156fafa3bd8ee7261092a9e8026695a7ab67e48fedff
-  languageName: node
-  linkType: hard
-
-"sql.js@npm:^1.11.0":
-  version: 1.15.2
-  resolution: "sql.js@npm:1.15.2"
-  checksum: 10c0/734faff4e430c4dbc0b347f03b55bb72a475395c6e0b51cd458fd53c47db89997c4c584e827cf869dab286f92f417a725f21024999ece3973d03969afc025437
   languageName: node
   linkType: hard
 

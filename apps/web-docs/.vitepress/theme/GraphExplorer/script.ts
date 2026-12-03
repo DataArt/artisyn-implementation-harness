@@ -18,11 +18,59 @@ import { docUrl } from './docUrl';
 
 const tiers = [...Object.keys(TIER_COLORS), UNTIERED_TIER];
 
-// A tier this build does not know (e.g. a retired one in an older DB) shows as untiered.
+// A tier this build does not know (e.g. a retired one in older graph data) shows as untiered.
 const tierOf = (doc: GraphDoc): string =>
   doc.tier && doc.tier in TIER_COLORS ? doc.tier : UNTIERED_TIER;
 const edgeGroups: EdgeGroup[] = ['keyword-match', 'references', 'graduation', 'mirrors'];
 const edgeGroupLabels = EDGE_GROUP_LABELS;
+
+const isNullableString = (value: unknown): value is string | null =>
+  value === null || typeof value === 'string';
+
+// Checks the fetched graph.json before the page uses it: schema version,
+// the revision embedded at build time, record shapes, unique doc ids, and
+// that every edge endpoint is a published doc. Throws on any mismatch.
+function validateLiveGraph(
+  raw: unknown,
+  expectedRevision: string
+): { docs: GraphDoc[]; edges: GraphEdge[] } {
+  if (!raw || typeof raw !== 'object') throw new Error('graph.json: not an object');
+  const graph = raw as Record<string, unknown>;
+  if (graph.schemaVersion !== 1) throw new Error('graph.json: unknown schema version');
+  if (graph.revision !== expectedRevision) throw new Error('graph.json: revision mismatch');
+  if (!Array.isArray(graph.docs) || !Array.isArray(graph.edges))
+    throw new Error('graph.json: docs and edges must be arrays');
+
+  const ids = new Set<string>();
+  const docs: GraphDoc[] = graph.docs.map((item: unknown) => {
+    const doc = (item ?? {}) as Record<string, unknown>;
+    if (
+      typeof doc.id !== 'string' ||
+      typeof doc.path !== 'string' ||
+      !isNullableString(doc.tier) ||
+      !isNullableString(doc.title)
+    )
+      throw new Error('graph.json: malformed doc');
+    if (ids.has(doc.id)) throw new Error(`graph.json: duplicate doc id ${doc.id}`);
+    ids.add(doc.id);
+    return { id: doc.id, tier: doc.tier, path: doc.path, title: doc.title };
+  });
+
+  const edges: GraphEdge[] = graph.edges.map((item: unknown) => {
+    const edge = (item ?? {}) as Record<string, unknown>;
+    if (
+      typeof edge.from_id !== 'string' ||
+      typeof edge.to_id !== 'string' ||
+      typeof edge.edge_type !== 'string'
+    )
+      throw new Error('graph.json: malformed edge');
+    if (!ids.has(edge.from_id) || !ids.has(edge.to_id))
+      throw new Error('graph.json: edge endpoint is not a published doc');
+    return { from_id: edge.from_id, to_id: edge.to_id, edge_type: edge.edge_type };
+  });
+
+  return { docs, edges };
+}
 
 export default {
   setup() {
@@ -33,10 +81,10 @@ export default {
     let cy: Core | null = null;
     const { isDark } = useData();
 
-    // Starts from the build-time static data and upgrades to a live
-    // client-side query on a successful fetch + sql.js init. Never blank: a
-    // failed fetch or WASM init just leaves the static data in place — both
-    // the table and the canvas read from the same `docs`/`edges` computeds.
+    // Starts from the build-time static data and switches to the fetched
+    // graph.json once it passes validation. Never blank: a failed fetch or a
+    // failed check just leaves the static data in place — both the table and
+    // the canvas read from the same `docs`/`edges` computeds.
     const docs = computed<GraphDoc[]>(() => liveDocs.value ?? data.docs);
     const edges = computed<GraphEdge[]>(() => liveEdges.value ?? data.edges);
 
@@ -164,39 +212,21 @@ export default {
       });
     }
 
+    // In a built site, fetches graph.json from this site's base and uses it
+    // only when it passes validation against the build-time revision. Any
+    // failure keeps the build-time data and shows the notice.
     async function loadLive() {
+      // The dev server serves no graph.json (buildEnd writes it); its loader data
+      // already tracks the graph inputs live, so there is nothing to fetch.
+      if (import.meta.env.DEV) return;
       try {
-        const [{ default: initSqlJs }, { default: wasmUrl }] = await Promise.all([
-          import('sql.js/dist/sql-wasm.js'),
-          import('sql.js/dist/sql-wasm.wasm?url'),
-        ]);
-        const SQL = await initSqlJs({ locateFile: () => wasmUrl });
-        const response = await fetch(`${import.meta.env.BASE_URL}docs-operational-graph.sqlite`);
+        const response = await fetch(`${import.meta.env.BASE_URL}graph.json`);
         if (!response.ok) throw new Error(`fetch failed: ${response.status}`);
-        const buffer = new Uint8Array(await response.arrayBuffer());
-        const db = new SQL.Database(buffer);
-        const [docsResult] = db.exec('SELECT id, tier, path, title FROM docs ORDER BY tier, title');
-        const [edgesResult] = db.exec('SELECT from_id, to_id, edge_type FROM edges');
-        db.close();
-        if (docsResult) {
-          liveDocs.value = docsResult.values.map((row) => {
-            const record = {} as GraphDoc;
-            docsResult.columns.forEach((col, i) => {
-              (record as unknown as Record<string, unknown>)[col] = row[i];
-            });
-            return record;
-          });
-        }
-        if (edgesResult) {
-          liveEdges.value = edgesResult.values.map((row) => {
-            const record = {} as GraphEdge;
-            edgesResult.columns.forEach((col, i) => {
-              (record as unknown as Record<string, unknown>)[col] = row[i];
-            });
-            return record;
-          });
-        }
-      } catch {
+        const live = validateLiveGraph(await response.json(), data.revision);
+        liveDocs.value = live.docs;
+        liveEdges.value = live.edges;
+      } catch (error) {
+        console.warn('Graph Explorer: interactive graph unavailable;', error);
         loadFailed.value = true;
       }
     }

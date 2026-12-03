@@ -1,8 +1,7 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DatabaseSync } from 'node:sqlite';
 import { defineLoader } from 'vitepress';
+import { buildProjection } from '../../../../../scripts/ci/graph-json.mjs';
 
 export interface GraphDoc {
   id: string;
@@ -18,44 +17,30 @@ export interface GraphEdge {
 }
 
 export interface GraphExplorerData {
+  schemaVersion: 1;
+  revision: string;
   docs: GraphDoc[];
   edges: GraphEdge[];
 }
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_FILE = path.resolve(dirname, '../../../../../docs/.og/docs-operational-graph.sqlite');
+const REPO_ROOT = path.resolve(dirname, '../../../../..');
 
-// Build-time query, read directly from the same sqlite `site-build.sh` keeps
-// current via `cli.mjs build` before this runs. This is the fallback render
-// GraphExplorer falls back to when the client-side live query (fetch +
-// sql.js) fails — never a blank or broken page. The db itself can be absent
-// (a fresh bootstrap before `/implementation-harness launch`/`reindex-graph` has
-// ever run) — that must not fail the whole VitePress build, only leave this
-// one loader's data empty; GraphExplorer's own live sql.js query is already
-// built to recover from an empty/failed fetch.
+// Build-time graph data. It comes from the shared read-only adapter
+// (scripts/ci/graph-json.mjs), which reads the docs Markdown, the tracked
+// edge file and the scope config. The same projection is written to
+// graph.json in config.ts `buildEnd`, so the page and the JSON file share
+// one revision. GraphExplorer renders the document list from this data and
+// keeps it when the live graph.json fetch fails. A broken graph input throws
+// here and fails the build on purpose.
 export default defineLoader({
-  watch: [DB_FILE],
+  watch: [
+    path.join(REPO_ROOT, 'docs/**/*.md'),
+    path.join(REPO_ROOT, 'docs/.og/edges.tsv'),
+    path.join(REPO_ROOT, 'docs/.og/og.config.json'),
+  ],
   load(): GraphExplorerData {
-    if (!fs.existsSync(DB_FILE)) return { docs: [], edges: [] };
-    let db: DatabaseSync;
-    try {
-      db = new DatabaseSync(DB_FILE, { readOnly: true });
-    } catch {
-      return { docs: [], edges: [] };
-    }
-    try {
-      const docs = db
-        .prepare('SELECT id, tier, path, title FROM docs ORDER BY tier, title')
-        .all() as unknown as GraphDoc[];
-      const edges = db
-        .prepare('SELECT from_id, to_id, edge_type FROM edges')
-        .all() as unknown as GraphEdge[];
-      return { docs, edges };
-    } catch {
-      return { docs: [], edges: [] };
-    } finally {
-      db.close();
-    }
+    return buildProjection('web-docs', { dir: REPO_ROOT });
   },
 });
 

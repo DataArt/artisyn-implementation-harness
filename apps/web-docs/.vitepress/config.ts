@@ -6,6 +6,7 @@ import { scanSection } from './utils/sidebar';
 import { HLD_VERSION } from './utils/constants';
 import { registerContainers } from './utils/markdown-containers';
 import { AGENT_INDEX_MAX_BYTES, buildAgentIndex } from './utils/agent-index';
+import { buildProjection } from '../../../scripts/ci/graph-json.mjs';
 
 // GitHub Pages project-site URL shape: https://dataart.github.io/artisyn-implementation-harness/docs/
 // Web Docs is served under the /docs/ subpath; web-portal composes it alongside
@@ -29,7 +30,7 @@ export default withMermaid(
         {
           'http-equiv': 'Content-Security-Policy',
           content:
-            "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https://giscus.app https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://giscus.app; frame-src https://giscus.app; object-src 'none'; base-uri 'self'",
+            "default-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https://giscus.app https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://giscus.app; frame-src https://giscus.app; object-src 'none'; base-uri 'self'",
         },
       ],
       [
@@ -56,18 +57,18 @@ export default withMermaid(
     srcDir: '../../docs',
     srcExclude: ['Stories/**'],
 
-    // The operational graph's sqlite lives at <srcDir>/.og/ (a dot-directory,
-    // excluded from VitePress's own page scan) — copy it into the build output
-    // here instead of via docs/public/, so the binary db never has to sit in
-    // source control as a generated, constantly-churning file. site-build.sh
-    // runs `cli.mjs build` before this build, so the file is current when read.
+    // Writes graph.json: the Web Docs graph projection from the shared
+    // read-only adapter (scripts/ci/graph-json.mjs). It is built from the docs
+    // Markdown, the tracked edge file and the scope config, so nothing
+    // generated sits in source control. The GraphExplorer data loader builds
+    // the same projection, so the page and this file share one revision. The
+    // adapter throws on a broken graph input, which fails the build.
     //
     // It also writes agent-index.json: a search index over the built pages that
     // Web Explorer's WebMCP search tool fetches from /docs/agent-index.json.
     async buildEnd(siteConfig) {
-      const graphDb = path.join(siteConfig.srcDir, '.og', 'docs-operational-graph.sqlite');
-      if (fs.existsSync(graphDb))
-        fs.copyFileSync(graphDb, path.join(siteConfig.outDir, 'docs-operational-graph.sqlite'));
+      const graph = buildProjection('web-docs', { dir: path.resolve(siteConfig.srcDir, '..') });
+      fs.writeFileSync(path.join(siteConfig.outDir, 'graph.json'), JSON.stringify(graph));
 
       // Publish the exact installed rules without exposing the provider directories.
       const rulesFile = [...installedRules, canonicalRules]
