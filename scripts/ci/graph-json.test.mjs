@@ -138,6 +138,7 @@ for (const [name, mutate, reason] of [
   ['an external path', (d) => (d.docs[0].path = 'https://example.com/x.md'), /path/],
   ['a traversing path', (d) => (d.docs[0].path = 'docs/../secret.md'), /path/],
   ['an extra field', (d) => (d.docs[0].description = 'x'), /field/],
+  ['a duplicate edge', (d) => d.edges.push({ ...d.edges[0] }), /duplicate edge/],
   ['a wrong schema version', (d) => (d.schemaVersion = 99), /schema/],
 ]) {
   test(`validation rejects ${name}`, () => {

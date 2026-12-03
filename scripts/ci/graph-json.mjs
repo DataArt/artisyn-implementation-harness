@@ -99,6 +99,7 @@ export function validateProjection(view, data) {
         fail(`${field} of ${node.id} must be text`);
   }
   const allowed = view === 'web-docs' ? ALL_EDGE_TYPES : AUTHORED_EDGE_TYPES;
+  const seenEdges = new Set();
   for (const edge of data.edges) {
     let from, to, type;
     if (view === 'web-docs') {
@@ -113,6 +114,9 @@ export function validateProjection(view, data) {
     }
     if (!allowed.includes(type)) fail(`unknown edge type ${type}`);
     if (!ids.has(from) || !ids.has(to)) fail(`edge ${from} → ${to} points at an unpublished node`);
+    const key = `${from}\t${to}\t${type}`;
+    if (seenEdges.has(key)) fail(`duplicate edge ${from} → ${to} (${type})`);
+    seenEdges.add(key);
   }
   const body =
     view === 'web-docs'
