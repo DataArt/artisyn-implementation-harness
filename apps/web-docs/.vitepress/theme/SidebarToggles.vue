@@ -49,10 +49,13 @@ function measure() {
     sidebarHandleLeft.value = sidebarCollapsed.value ? right + COLLAPSED_INSET : right;
   }
 
-  const hasAsideDoc = !!document.querySelector('.VPDoc.has-aside') && window.matchMedia(ASIDE_QUERY).matches;
+  const hasAsideDoc =
+    !!document.querySelector('.VPDoc.has-aside') && window.matchMedia(ASIDE_QUERY).matches;
   showAsideHandle.value = hasAsideDoc;
   if (hasAsideDoc) {
-    const contentEl = document.querySelector<HTMLElement>('.VPDoc.has-aside > .container > .content');
+    const contentEl = document.querySelector<HTMLElement>(
+      '.VPDoc.has-aside > .container > .content'
+    );
     if (asideCollapsed.value) {
       // Flush with the true viewport edge, same as the left handle — not
       // .content's own right edge, which still carries .VPDoc's ordinary
@@ -109,7 +112,6 @@ onBeforeUnmount(() => {
   ro?.disconnect();
   window.removeEventListener('resize', scheduleMeasure);
 });
-
 </script>
 
 <template>
@@ -124,7 +126,13 @@ onBeforeUnmount(() => {
     @click="toggleSidebar"
   >
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-      <path d="M6.5 1.5L3 5L6.5 8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path
+        d="M6.5 1.5L3 5L6.5 8.5"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </svg>
   </button>
   <button
@@ -138,7 +146,13 @@ onBeforeUnmount(() => {
     @click="toggleAside"
   >
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-      <path d="M3.5 1.5L7 5L3.5 8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path
+        d="M3.5 1.5L7 5L3.5 8.5"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </svg>
   </button>
 </template>
@@ -162,7 +176,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
   /* No transition on `left` — it should snap to the panel's new edge
      instantly, not visibly slide/lag behind the collapse. */
-  transition: color 0.2s, background-color 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
 }
 
 .edge-handle--right {
