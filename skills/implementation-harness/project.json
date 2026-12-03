@@ -17,7 +17,7 @@
     "og-test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --test canonical/docs/.og/cli.test.mjs",
+        "command": "node --test canonical/docs/.og/cli.test.mjs scripts/migrate-edges.test.mjs",
         "cwd": "{projectRoot}"
       }
     }

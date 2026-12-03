@@ -1,0 +1,144 @@
+diff --git a/canonical/docs/.og/utils.mjs b/canonical/docs/.og/utils.mjs
+index c87e1a5..03a445f 100644
+--- a/canonical/docs/.og/utils.mjs
++++ b/canonical/docs/.og/utils.mjs
+@@ -10,14 +10,38 @@ export function need(condition, message) {
+   return condition;
+ }
+ 
+-/** Write `content` to `file` via a same-directory temp file + rename (atomic on POSIX). */
+-export function atomicWrite(file, content) {
++/** Rename errors Windows raises while another process briefly holds the target open. */
++const TRANSIENT_RENAME = new Set(['EPERM', 'EBUSY', 'EACCES']);
++
++/**
++ * Write `content` to `file` via a same-directory temp file + rename (atomic on
++ * POSIX). On Windows the rename can fail for a moment while a reader or an
++ * antivirus scan holds the target, so it is retried a few times (about one
++ * second in total) before the error is raised and the temp file removed.
++ * `opts.rename` exists for tests.
++ */
++export function atomicWrite(
++  file,
++  content,
++  { rename = fs.renameSync, attempts = 10, delayMs = 100 } = {}
++) {
+   const tmp = path.join(
+     path.dirname(file),
+     `.${path.basename(file)}.${randomBytes(4).toString('hex')}.tmp`
+   );
+   fs.writeFileSync(tmp, content);
+-  fs.renameSync(tmp, file);
++  for (let attempt = 1; ; attempt++) {
++    try {
++      rename(tmp, file);
++      return;
++    } catch (error) {
++      if (!TRANSIENT_RENAME.has(error.code) || attempt >= attempts) {
++        fs.rmSync(tmp, { force: true });
++        throw error;
++      }
++      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, delayMs);
++    }
++  }
+ }
+ 
+ /** @returns {string} An 8-hex-char hash of `seed`, stable across runs. */
+@@ -328,11 +352,35 @@ export function firstHeading(body) {
+ }
+ 
+ /**
+- * Read `<docsRoot>/.ogignore`: one project-relative path prefix per line
+- * (`docs/vendor/`, `docs/agents/issue-tracker.md`), `#` comments allowed.
+- * Docs matching a prefix are never indexed and never receive a frontmatter `id`,
+- * for files under `docs/` that another tool owns. Empty when the file is absent.
+- * @returns {string[]} POSIX prefixes relative to the project root
++ * `**` matches any folders (none included), `*` stays within one path segment.
++ * Used by the type map and by `.ogignore` glob lines.
++ * @param {string} glob POSIX pattern.
++ * @returns {RegExp} Anchored at both ends.
++ */
++export function globToRegExp(glob) {
++  const escaped = glob
++    .split('**/')
++    .map((part) =>
++      part
++        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
++        .replace(/\*\*/g, '\uE000')
++        .replace(/\*/g, '[^/]*')
++        .replace(/\?/g, '[^/]')
++        .replace(/\uE000/g, '.*')
++    )
++    .join('(?:.*/)?');
++  return new RegExp(`^${escaped}$`);
++}
++
++/**
++ * Read `<docsRoot>/.ogignore`, `#` comments allowed. A line without `*` is a
++ * project-relative path prefix (`docs/vendor/`, `docs/agents/issue-tracker.md`).
++ * A line with `*` is a glob over the project-relative path: `**` matches any
++ * folders, `*` stays within one segment. Matching docs are never indexed and
++ * never receive a frontmatter `id`. The package ships the defaults (every
++ * `index.md` and `log.md` under `docs/`); the project owns the file. Empty when
++ * the file is absent.
++ * @returns {string[]} POSIX prefixes and globs relative to the project root
+  */
+ export function readIgnoreList(docsRoot) {
+   const file = path.join(docsRoot, '.ogignore');
+@@ -345,18 +393,23 @@ export function readIgnoreList(docsRoot) {
+     .map((line) => line.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, ''));
+ }
+ 
+-/** OKF reserves these basenames; OG never indexes or writes them (except `docs/index.md`). */
+-const RESERVED_BASENAMES = new Set(['index.md', 'log.md']);
++/** Compiled `.ogignore` glob lines, by line. */
++const IGNORE_GLOBS = new Map();
+ 
+-/** The VitePress home: the one `index.md` that is an ordinary in-scope doc. */
+-export const DOCS_HOME = 'docs/index.md';
++/** @returns {boolean} Whether `rel` matches one `.ogignore` line (glob or prefix). */
++function ignoredBy(rel, line) {
++  if (!line.includes('*')) return rel === line || rel.startsWith(line + '/');
++  if (!IGNORE_GLOBS.has(line)) IGNORE_GLOBS.set(line, globToRegExp(line));
++  return IGNORE_GLOBS.get(line).test(rel);
++}
+ 
+ /**
+  * The OG scope predicate, applied at every write path. Rules run in order and
+- * the first failing rule wins; they are built in and have no override. A pure
+- * string check, so it gives the same answer on every file system.
++ * the first failing rule wins: under `docs/`, outside the tool folder, not
++ * matched by `.ogignore`. A pure string check, so it gives the same answer on
++ * every file system.
+  * @param {string} relPath Project-relative path, POSIX separators.
+- * @param {string[]} ignore `.ogignore` prefixes (`readIgnoreList`).
++ * @param {string[]} ignore `.ogignore` lines (`readIgnoreList`).
+  * @returns {{ok: true}|{ok: false, rule: string, message: string}}
+  */
+ export function inScope(relPath, ignore = []) {
+@@ -369,10 +422,12 @@ export function inScope(relPath, ignore = []) {
+   if (!rel.startsWith('docs/') || rel.split('/').includes('..'))
+     return fail('outside-docs', 'is not under docs/');
+   if (rel.startsWith('docs/.og/')) return fail('og-internal', 'is inside the OG tool folder');
+-  if (RESERVED_BASENAMES.has(path.posix.basename(rel).toLowerCase()) && rel !== DOCS_HOME)
+-    return fail('reserved-basename', 'is an OKF-reserved file (index.md, log.md)');
+-  const prefix = ignore.find((p) => rel === p || rel.startsWith(p + '/'));
+-  if (prefix) return fail('ogignore', `matches .ogignore prefix ${prefix}`);
++  const line = ignore.find((entry) => ignoredBy(rel, entry));
++  if (line)
++    return fail(
++      'ogignore',
++      `matches .ogignore ${line.includes('*') ? 'pattern' : 'prefix'} ${line}`
++    );
+   return { ok: true };
+ }
+ 
+@@ -395,7 +450,7 @@ export function walkMarkdownFiles(root) {
+ }
+ 
+ /** Every in-scope `.md` file under `root` (the `docs/` folder), per `inScope`
+- * with `ignore` (project-relative POSIX prefixes, see `readIgnoreList`).
++ * with `ignore` (`.ogignore` lines, see `readIgnoreList`).
+  * Out-of-scope files are skipped silently. Empty if `root` is absent. */
+ export function listMarkdownFiles(root, ignore = []) {
+   const project = path.dirname(root);

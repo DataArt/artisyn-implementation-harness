@@ -58,7 +58,9 @@
     "target": "SKILL.md"
   },
   "deployRenames": {
-    "docs/.og/gitignore": "docs/.og/.gitignore"
+    "docs/.og/gitignore": "docs/.og/.gitignore",
+    "docs/.og/gitattributes": "docs/.og/.gitattributes",
+    "docs/ogignore": "docs/.ogignore"
   },
   "intentFilename": "INTENT.md"
 }

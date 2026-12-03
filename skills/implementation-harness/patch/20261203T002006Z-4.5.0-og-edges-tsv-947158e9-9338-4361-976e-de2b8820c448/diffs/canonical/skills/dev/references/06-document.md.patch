@@ -1,0 +1,16 @@
+diff --git a/canonical/skills/dev/references/06-document.md b/canonical/skills/dev/references/06-document.md
+index 224c018..950c30f 100644
+--- a/canonical/skills/dev/references/06-document.md
++++ b/canonical/skills/dev/references/06-document.md
+@@ -77,9 +77,8 @@ and the action:
+ Also query the graph for each doc actually touched by implementation, not just
+ the plan's original scope — implementation can diverge from the plan, and a
+ plan-only read misses impact the graph already knows about. Attempt `node
+-docs/.og/cli.mjs query --related-to <doc> --dir .` (or `search --term <text>`)
+-against `docs/.og/docs-operational-graph.sqlite` for each touched doc. Required
+-(not best-effort): when the graph is missing, stale (see `references/reindex-graph.md`'s Staleness check), or the call errors, fall
++docs/.og/cli.mjs query --related-to <doc> --dir .` (or `search --term <text>`) for each touched doc. Required
++(not best-effort): when the call errors (no `edges.tsv`, invalid graph inputs, or a legacy graph not yet migrated), fall
+ back to grep/glob over `docs/` for the same information. Either way, never let
+ this block the stage — fold anything it surfaces into the table below like any
+ other source.

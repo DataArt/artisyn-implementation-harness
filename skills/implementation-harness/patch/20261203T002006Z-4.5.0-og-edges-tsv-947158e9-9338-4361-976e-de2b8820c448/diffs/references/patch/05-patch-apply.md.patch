@@ -1,0 +1,56 @@
+diff --git a/references/patch/05-patch-apply.md b/references/patch/05-patch-apply.md
+index d17cd8a..e7de695 100644
+--- a/references/patch/05-patch-apply.md
++++ b/references/patch/05-patch-apply.md
+@@ -113,6 +113,32 @@ Install/update required companions with the affected components.
+ Do not automatically run a newly imported recipe in the middle of this operation;
+ finish with the contract loaded at its start, and use updated instructions next run.
+ 
++### Graph storage switch (4.5.0)
++
++One bundle moves a project's authored edges from the legacy SQLite graph to
++`docs/.og/edges.tsv`. It carries the new `docs/.og/` modules, the `docs/.ogignore`
++defaults and the canonical SQLite seed deletion. After it, one package command,
++`node <package>/scripts/migrate-edges.mjs --dir .`, moves the edges and removes the
++legacy files. These checks come from the project's state. Run them yourself; they
++are fixed recipe steps, not commands taken from a manifest.
++
++- **Before writing the bundle**, when `docs/.og/docs-operational-graph.sqlite`
++  exists and `docs/.og/edges-migration.json` does not: hash the installed
++  `docs/.og/cli.mjs` (SHA-256) and compare it with the bundle's `before_sha256`
++  for `canonical/docs/.og/cli.mjs`. When they match, the 4.4 tooling is still installed:
++  run `node docs/.og/cli.mjs build --dir .` once, so the legacy graph matches the
++  Markdown and holds this branch's edges. If it fails, stop before any write and
++  report it. When they differ (a retry after a partial apply), skip the build
++  and say so in the report. The new `cli.mjs` refuses graph commands until
++  `migrate-edges` runs, and `migrate-edges` prints its own steps to rebuild the legacy
++  graph when the nodes do not match.
++- **`docs/.ogignore`:** when the project has none, write the bundle's file there.
++  When one exists, the project owns it: never replace it. Append only the default
++  lines it lacks (`docs/**/index.md`, `docs/**/log.md`) and keep every other line.
++- **Legacy files:** never delete the project's SQLite or `graph.mmd` from the bundle.
++  They differ in every project, so no bundle entry can delete them by hash.
++  `migrate-edges` removes them itself, after it has verified and recorded the switch.
++
+ ## 3 — Verify and record
+ 
+ Verify every affected INTENT checklist, references, substitutions/conditionals,
+@@ -136,9 +162,14 @@ outputs when the manifest explicitly marks them canonical-only.
+ Report applied/skipped/unresolved items, manifest path, and verification results.
+ Apply the manifest's `deployRenames` when a bundle entry maps to one (e.g.
+ `canonical/docs/.og/gitignore` deploys as `docs/.og/.gitignore`); never leave the
+-undotted name in the project. When the bundle changed any `docs/.og/` file, end the
+-report with: "OG changed. Run `/implementation-harness reindex-graph` next. It checks
+-whether the docs need migrating and asks before changing them." Apply itself never runs
+-`migrate`.
++undotted name in the project. When `docs/.og/docs-operational-graph.sqlite` exists and
++`docs/.og/edges-migration.json` does not, end the report with: "Graph storage is
++switching to edges.tsv. Run `node <package>/scripts/migrate-edges.mjs --dir .` next,
++not `reindex-graph`. It moves the edges, then removes the legacy SQLite and
++`graph.mmd`. Commit its result, then run `/implementation-harness reindex-graph`."
++Name the real path of the installed package. Otherwise, when the bundle changed any
++`docs/.og/` file or `docs/.ogignore`, end the report with: "OG changed. Run
++`/implementation-harness reindex-graph` next. It checks whether the docs need migrating
++and asks before changing them." Apply itself never runs `migrate` or `migrate-edges`.
+ Suggest a Conventional Commit without staging or committing. An already matching
+ input is a verified no-op; do not manufacture a new change bundle for it.

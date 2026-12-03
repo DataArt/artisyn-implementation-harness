@@ -3,25 +3,34 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { DatabaseSync } from 'node:sqlite';
 import { build, index, reindex, query, search, list, unedge } from './cli.mjs';
 import * as og from './cli.mjs';
 import * as utils from './utils.mjs';
 import * as constants from './constants.mjs';
-import * as schema from './schema.mjs';
+import * as tsv from './tsv.mjs';
+import * as graph from './graph.mjs';
 import { DocsStore } from './docs.mjs';
-import { DB_FILE, EDGE_TYPES, SCAN_EDGE_TYPES } from './constants.mjs';
+import {
+  EDGES_FILE,
+  CACHE_FILE,
+  LEGACY_DB_FILE,
+  AUTHORITY_FILE,
+  EDGE_TYPES,
+  SCAN_EDGE_TYPES,
+} from './constants.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cliPath = path.join(here, 'cli.mjs');
-const BACKUP_FILE = 'docs/.og/docs-operational-graph.v0.bak.sqlite';
 
 /** @returns {string} A fresh scratch directory, removed by the caller via cleanup. */
 function scratchDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'docs-graph-test-'));
 }
+
+/** The exact header line of an empty `edges.tsv`. */
+const EDGES_HEADER = 'from_id\tto_id\tedge_type\n';
 
 /** Write `content` to `relPath` under `root`, creating parent directories. */
 function writeDoc(root, relPath, content) {
@@ -31,9 +40,38 @@ function writeDoc(root, relPath, content) {
   return full;
 }
 
-/** Run `fn` against a fresh scratch directory, always removing it afterwards. */
-async function withDir(fn) {
+/** The shipped scope defaults: `canonical/docs/ogignore`, deployed as `docs/.ogignore`. */
+const SHIPPED_OGIGNORE = path.join(here, '..', 'ogignore');
+
+/** The non-comment lines of the shipped `ogignore`. */
+function shippedIgnoreLines() {
+  return fs
+    .readFileSync(SHIPPED_OGIGNORE, 'utf8')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+}
+
+/** Write the shipped defaults to `docs/.ogignore`, as launch and patch apply do. */
+function seedIgnoreDefaults(dir) {
+  writeDoc(dir, 'docs/.ogignore', fs.readFileSync(SHIPPED_OGIGNORE, 'utf8'));
+}
+
+/** Append project lines to `docs/.ogignore`, after any defaults already there. */
+function addIgnore(dir, ...lines) {
+  const file = path.join(dir, 'docs/.ogignore');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const joined = current && !current.endsWith('\n') ? current + '\n' : current;
+  fs.writeFileSync(file, joined + lines.map((line) => line + '\n').join(''));
+}
+
+/** Run `fn` against a fresh scratch directory, always removing it afterwards.
+ * `seed` writes the header-only `edges.tsv`; `defaults` writes the shipped `.ogignore`. */
+async function withDir(fn, { seed = true, defaults = true } = {}) {
   const dir = scratchDir();
+  if (seed) writeDoc(dir, EDGES_FILE, EDGES_HEADER);
+  if (defaults) seedIgnoreDefaults(dir);
   try {
     return await fn(dir);
   } finally {
@@ -100,54 +138,16 @@ function fm(file) {
   return utils.parseFrontmatter(fs.readFileSync(file, 'utf8')).data;
 }
 
-/** Open the scratch project's graph DB directly (caller closes it). */
-function openDb(dir) {
-  return new DatabaseSync(path.join(dir, DB_FILE));
+/** Write `edges.tsv` with the given `[from, to, type]` records, canonical order. */
+function writeEdges(dir, records) {
+  const edges = records.map(([from_id, to_id, edge_type]) => ({ from_id, to_id, edge_type }));
+  writeDoc(dir, EDGES_FILE, tsv.serializeEdges(edges));
 }
 
-/** Count authored (derived=0) and derived (derived=1) edges in the scratch DB. */
-function edgeCounts(dir) {
-  const db = openDb(dir);
-  try {
-    const rows = db.prepare('SELECT derived, COUNT(*) AS n FROM edges GROUP BY derived').all();
-    const counts = { authored: 0, derived: 0 };
-    for (const row of rows) counts[row.derived ? 'derived' : 'authored'] = Number(row.n);
-    return counts;
-  } finally {
-    db.close();
-  }
-}
-
-/** The pre-change (v0) schema, as OG wrote it before schema versioning existed. */
-const V0_SCHEMA = `
-CREATE TABLE IF NOT EXISTS docs (
-  id TEXT PRIMARY KEY, tier TEXT, path TEXT UNIQUE NOT NULL, title TEXT,
-  purpose TEXT, keywords TEXT, updated_at TEXT
-);
-CREATE TABLE IF NOT EXISTS edges (
-  from_id TEXT NOT NULL, to_id TEXT NOT NULL, edge_type TEXT NOT NULL,
-  derived INTEGER NOT NULL, UNIQUE(from_id, to_id, edge_type)
-);`;
-
-/** Create a v0 DB at the scratch project's DB path with the given rows and edges. */
-function createV0Db(dir, rows, edges = [], extraDdl = '') {
-  const dbPath = path.join(dir, DB_FILE);
-  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
-  const db = new DatabaseSync(dbPath);
-  try {
-    db.exec(V0_SCHEMA + extraDdl);
-    const insert = db.prepare(
-      'INSERT INTO docs (id, tier, path, title, purpose, keywords, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
-    );
-    for (const row of rows)
-      insert.run(row.id, row.tier ?? null, row.path, row.title ?? null, null, null, '2026-01-01');
-    const edge = db.prepare(
-      'INSERT INTO edges (from_id, to_id, edge_type, derived) VALUES (?, ?, ?, ?)'
-    );
-    for (const [from, to, type, derived] of edges) edge.run(from, to, type, derived);
-  } finally {
-    db.close();
-  }
+/** The authored records in `edges.tsv`, as `[from, to, type]` triples. */
+function readEdges(dir) {
+  const text = fs.readFileSync(path.join(dir, EDGES_FILE), 'utf8');
+  return tsv.parseEdges(text).edges.map((e) => [e.from_id, e.to_id, e.edge_type]);
 }
 
 /** The project root of the repo this canonical copy lives in, or null in a consumer project. */
@@ -181,10 +181,11 @@ function graduationFixture(root) {
 
 // --- Existing behaviour, on the v1 contract --------------------------------
 
-test('build() creates the schema on an empty tree; a second doc cannot claim an ID already in use', async () => {
+test('build() writes the JSON cache on an empty tree; a second doc cannot claim an ID already in use', async () => {
   await withDir(async (dir) => {
     await build({ dir });
-    assert.ok(fs.existsSync(path.join(dir, DB_FILE)));
+    assert.ok(fs.existsSync(path.join(dir, CACHE_FILE)));
+    assert.equal(fs.existsSync(path.join(dir, LEGACY_DB_FILE)), false);
     const a = writeDoc(dir, 'docs/a.md', '# A\n');
     const b = writeDoc(dir, 'docs/b.md', '# B\n');
     await index({ dir, doc: a, id: 'dup-1' });
@@ -354,11 +355,7 @@ test('reindex() never indexes a path listed in docs/.ogignore, and prunes it if 
     writeDoc(dir, 'docs/vendor/README.md', '# Vendor\n');
     await build({ dir });
     assert.equal((await search({ dir, term: 'Foreign' })).length, 1, 'sanity: indexed before');
-    writeDoc(
-      dir,
-      'docs/.ogignore',
-      '# owned by other tooling\ndocs/agents/tracker.md\ndocs/vendor/\n'
-    );
+    addIgnore(dir, '# owned by other tooling', 'docs/agents/tracker.md', 'docs/vendor/');
     const result = await reindex({ dir });
     assert.equal(result.pruned.length, 2, 'both ignored docs leave the graph');
     assert.deepEqual(await search({ dir, term: 'Foreign' }), []);
@@ -414,52 +411,16 @@ test("reindex() updates a moved doc's path in place, preserving its id and edges
   });
 });
 
-test('sql.js opens and queries the exact .sqlite file node:sqlite wrote, with no conversion step', async () => {
-  await withDir(async (dir) => {
-    await build({ dir });
-    const bytes = fs.readFileSync(path.join(dir, DB_FILE));
-    const initSqlJs = (await import('sql.js')).default;
-    const SQL = await initSqlJs();
-    const sqlDb = new SQL.Database(bytes);
-    const result = sqlDb.exec("SELECT name FROM sqlite_master WHERE type='table'");
-    const tableNames = result[0]?.values.map((row) => row[0]) ?? [];
-    assert.ok(tableNames.includes('docs'));
-    assert.ok(tableNames.includes('edges'));
-    // Graph Explorer reads exactly these columns; schema v1 keeps their names.
-    assert.doesNotThrow(() => sqlDb.exec('SELECT id, tier, path, title FROM docs'));
-    sqlDb.close();
-  });
-});
-
-test('build() emits a tier-rooted Mermaid mindmap grouping docs by tier branch', async () => {
+test('build() writes no graph.mmd and no SQLite file', async () => {
   await withDir(async (dir) => {
     graduationFixture(dir);
     await build({ dir });
-    const artifact = fs.readFileSync(path.join(dir, 'docs/.og/graph.mmd'), 'utf8');
-    assert.match(artifact, /^mindmap/);
-    assert.match(artifact, /root\(\("Operational Graph"\)\)/);
-    assert.match(artifact, /^\s{4}HLD$/m, 'HLD tier branch should be its own mindmap line');
-    assert.match(artifact, /^\s{4}Story$/m, 'Story tier branch should be its own mindmap line');
-  });
-});
-
-test('the mindmap never emits classDef or inline :::class', async () => {
-  await withDir(async (dir) => {
-    graduationFixture(dir);
-    await build({ dir });
-    const artifact = fs.readFileSync(path.join(dir, 'docs/.og/graph.mmd'), 'utf8');
-    assert.doesNotMatch(artifact, /classDef/);
-    assert.doesNotMatch(artifact, /:::[A-Za-z]/);
-  });
-});
-
-test('the mindmap quotes node text so an embedded quote cannot break the diagram', async () => {
-  await withDir(async (dir) => {
-    writeDoc(dir, 'docs/Quoted.md', '# A "quoted" title\n');
-    await build({ dir });
-    const artifact = fs.readFileSync(path.join(dir, 'docs/.og/graph.mmd'), 'utf8');
-    assert.doesNotMatch(artifact, /A "quoted" title/);
-    assert.match(artifact, /#quot;quoted#quot;/);
+    assert.equal(fs.existsSync(path.join(dir, 'docs/.og/graph.mmd')), false);
+    const files = fs.readdirSync(path.join(dir, 'docs/.og'));
+    assert.deepEqual(
+      files.filter((f) => f.endsWith('.sqlite')),
+      []
+    );
   });
 });
 
@@ -547,6 +508,7 @@ for (const [name, args] of [
   ['check', ['check', '--dir', '.']],
   ['migrate', ['migrate', '--dir', '.', '--check']],
   ['migrate --dry-run --allow-dirty', ['migrate', '--dir', '.', '--dry-run', '--allow-dirty']],
+  ['resolve-edges', ['resolve-edges', '--dir', '.']],
 ]) {
   test(`CLI subcommand "${name}" parses its flags and dispatches`, () => {
     const dir = scratchDir();
@@ -573,32 +535,93 @@ test('CLI entry prints usage for --help or an unknown subcommand', () => {
 const OUT_OF_SCOPE = [
   ['apps/x/README.md', 'outside-docs'],
   ['docs/.og/x.md', 'og-internal'],
-  ['docs/Engineering Guide/index.md', 'reserved-basename'],
-  ['docs/Engineering Guide/a/log.md', 'reserved-basename'],
-  ['docs/Engineering Guide/a/Index.md', 'reserved-basename'],
-  ['docs/Engineering Guide/a/LOG.MD', 'reserved-basename'],
-  ['docs/misc/index.md', 'reserved-basename'],
-  ['docs/Harness/index.md', 'reserved-basename'],
+  ['docs/Engineering Guide/index.md', 'ogignore'],
+  ['docs/Engineering Guide/a/log.md', 'ogignore'],
+  ['docs/misc/index.md', 'ogignore'],
+  ['docs/Harness/index.md', 'ogignore'],
+  ['docs/index.md', 'ogignore'],
   ['docs/vendor/a.md', 'ogignore'],
 ];
 
-test('inScope() applies the four rules in order and accepts docs/index.md', () => {
+test('inScope() applies its rules in order; index.md and log.md leave scope only through .ogignore', () => {
+  const ignore = [...shippedIgnoreLines(), 'docs/vendor'];
   for (const [relPath, rule] of OUT_OF_SCOPE) {
-    const result = utils.inScope(relPath, ['docs/vendor']);
+    const result = utils.inScope(relPath, ignore);
     assert.equal(result.ok, false, relPath);
     assert.equal(result.rule, rule, relPath);
     assert.match(result.message, new RegExp(`^Out of scope \\[${rule}\\]: `));
   }
-  assert.deepEqual(utils.inScope('docs/index.md', []), { ok: true });
-  assert.deepEqual(utils.inScope('docs/Harness/07 Operational Graph/01 Ops Model.md', []), {
+  assert.deepEqual(utils.inScope('docs/Harness/07 Operational Graph/01 Ops Model.md', ignore), {
     ok: true,
   });
   assert.equal(utils.inScope('../x.md', []).rule, 'outside-docs');
+  // No built-in reserved names: without an ignore list every index.md and log.md is in scope.
+  for (const relPath of ['docs/index.md', 'docs/Harness/index.md', 'docs/a/log.md'])
+    assert.deepEqual(utils.inScope(relPath, []), { ok: true }, relPath);
+  assert.equal(utils.DOCS_HOME, undefined, 'no docs/index.md scope exception');
+  // Globs match the exact name, case-sensitively, like prefix lines.
+  assert.deepEqual(utils.inScope('docs/a/Index.md', ignore), { ok: true });
+  assert.deepEqual(utils.inScope('docs/a/myindex.md', ignore), { ok: true });
+});
+
+test('inScope() reads .ogignore lines with * as globs and lines without * as prefixes', () => {
+  const ignore = ['docs/**/drafts/*.md', 'docs/*/notes.md', 'docs/vendor', 'docs/old/a.md'];
+  const cases = [
+    ['docs/drafts/x.md', false],
+    ['docs/G/drafts/x.md', false],
+    ['docs/G/H/drafts/x.md', false],
+    ['docs/G/drafts/sub/x.md', true],
+    ['docs/G/drafts/x.txt.md', false],
+    ['docs/G/notes.md', false],
+    ['docs/notes.md', true],
+    ['docs/G/H/notes.md', true],
+    ['docs/vendor/a/b.md', false],
+    ['docs/vendor.md', true],
+    ['docs/vendorx/a.md', true],
+    ['docs/old/a.md', false],
+    ['docs/old/a.md.bak/x.md', true],
+  ];
+  for (const [relPath, ok] of cases) assert.equal(utils.inScope(relPath, ignore).ok, ok, relPath);
+  assert.match(
+    utils.inScope('docs/G/drafts/x.md', ignore).message,
+    /matches \.ogignore pattern docs\/\*\*\/drafts\/\*\.md$/
+  );
+  assert.match(
+    utils.inScope('docs/vendor/a/b.md', ignore).message,
+    /matches \.ogignore prefix docs\/vendor$/
+  );
+});
+
+test('readIgnoreList keeps glob lines and normalizes prefix lines', async () => {
+  await withDir(
+    async (dir) => {
+      writeDoc(
+        dir,
+        'docs/.ogignore',
+        '# comment\r\n./docs/vendor/\r\n  docs/**/index.md  \n\ndocs\\win\\x.md\n'
+      );
+      assert.deepEqual(utils.readIgnoreList(path.join(dir, 'docs')), [
+        'docs/vendor',
+        'docs/**/index.md',
+        'docs/win/x.md',
+      ]);
+    },
+    { defaults: false }
+  );
+});
+
+test('the shipped ogignore holds exactly the two defaults and deploys as docs/.ogignore', () => {
+  assert.deepEqual(shippedIgnoreLines(), ['docs/**/index.md', 'docs/**/log.md']);
+  assert.match(fs.readFileSync(SHIPPED_OGIGNORE, 'utf8'), /^# /, 'a short comment header');
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(here, '..', '..', 'manifest.json'), 'utf8')
+  );
+  assert.equal(manifest.deployRenames['docs/ogignore'], 'docs/.ogignore');
 });
 
 test('index --doc rejects every out-of-scope path, names the rule and leaves the file unchanged', async () => {
   await withDir(async (dir) => {
-    writeDoc(dir, 'docs/.ogignore', 'docs/vendor/\n');
+    addIgnore(dir, 'docs/vendor/');
     await build({ dir });
     for (const [relPath, rule] of OUT_OF_SCOPE) {
       const file = writeDoc(dir, relPath, '# Guarded\n');
@@ -612,18 +635,101 @@ test('index --doc rejects every out-of-scope path, names the rule and leaves the
     assert.equal(cli.status, 1);
     assert.match(
       cli.stderr,
-      /Out of scope \[reserved-basename\]: docs\/Engineering Guide\/index\.md/
+      /Out of scope \[ogignore\]: docs\/Engineering Guide\/index\.md matches \.ogignore pattern docs\/\*\*\/index\.md/
     );
   });
 });
 
-test('index --doc accepts the docs-root docs/index.md', async () => {
+test('without the shipped defaults an index.md or log.md is an ordinary doc, docs/index.md included', async () => {
+  await withDir(
+    async (dir) => {
+      const home = writeDoc(dir, 'docs/index.md', '# Home\n');
+      const section = writeDoc(dir, 'docs/Guide/index.md', '# Guide\n');
+      const log = writeDoc(dir, 'docs/Guide/log.md', '# Log\n');
+      const result = await reindex({ dir });
+      assert.deepEqual(result.scopeViolations, []);
+      const paths = (await list({ dir })).map((row) => row.path).sort();
+      assert.deepEqual(paths, ['docs/Guide/index.md', 'docs/Guide/log.md', 'docs/index.md']);
+      for (const file of [home, section, log]) assert.ok(fm(file).id, file);
+      const other = writeDoc(dir, 'docs/Other/index.md', '# Other\n');
+      const { id } = await index({ dir, doc: other });
+      assert.equal(fm(other).id, id);
+    },
+    { defaults: false }
+  );
+});
+
+test('with the shipped defaults no index.md or log.md is indexed, stamped or a node', async () => {
   await withDir(async (dir) => {
-    const home = writeDoc(dir, 'docs/index.md', '# Home\n');
-    await build({ dir });
-    const { id } = await index({ dir, doc: home });
-    assert.ok(id);
-    assert.equal(fm(home).id, id);
+    addIgnore(dir, 'docs/vendor/');
+    const plain = [
+      ...OUT_OF_SCOPE.filter(
+        ([relPath]) => relPath.startsWith('docs/') && !relPath.startsWith('docs/.og/')
+      ),
+      ['docs/Guide/a/b/index.md'],
+      ['docs/Guide/a/b/log.md'],
+    ].map(([relPath]) => relPath);
+    for (const relPath of plain) writeDoc(dir, relPath, '# Plain\n');
+    writeDoc(dir, 'docs/Engineering Guide/01 Valid.md', '# Valid\n');
+    const result = await reindex({ dir });
+    assert.deepEqual(result.scopeViolations, []);
+    const paths = (await list({ dir })).map((row) => row.path).sort();
+    assert.deepEqual(paths, ['docs/Engineering Guide/01 Valid.md']);
+    assert.deepEqual(
+      graph.calculateGraph(dir).docs.map((doc) => doc.path),
+      ['docs/Engineering Guide/01 Valid.md']
+    );
+    for (const relPath of plain)
+      assert.equal(fs.readFileSync(path.join(dir, relPath), 'utf8'), '# Plain\n', relPath);
+  });
+});
+
+test('glob and prefix lines exclude docs from index, reindex, the graph and check', async () => {
+  await withDir(async (dir) => {
+    addIgnore(dir, 'docs/vendor/', 'docs/**/drafts/*.md');
+    writeDoc(
+      dir,
+      'docs/Guide/index.md',
+      '# Guide\n\n- [A](01%20A.md) - First\n- [Gone](03%20Gone.md)\n'
+    );
+    writeDoc(
+      dir,
+      'docs/Guide/01 A.md',
+      '---\ntype: Guide\ndescription: A\ntags: [a]\n---\n\n# A\n'
+    );
+    writeDoc(
+      dir,
+      'docs/Guide/02 B.md',
+      '---\ntype: Guide\ndescription: B\ntags: [b]\n---\n\n# B\n'
+    );
+    const draft = writeDoc(dir, 'docs/Guide/drafts/wip.md', '# WIP\n');
+    const deep = writeDoc(dir, 'docs/Guide/x/drafts/deep.md', '---\nid: deep0001\n---\n\n# Deep\n');
+    const vendor = writeDoc(dir, 'docs/vendor/v.md', '# Vendor\n');
+    const bytes = [draft, deep, vendor].map((file) => fs.readFileSync(file, 'utf8'));
+    await reindex({ dir });
+    const paths = (await list({ dir })).map((row) => row.path).sort();
+    assert.deepEqual(paths, ['docs/Guide/01 A.md', 'docs/Guide/02 B.md']);
+    assert.deepEqual(
+      [draft, deep, vendor].map((file) => fs.readFileSync(file, 'utf8')),
+      bytes,
+      'ignored files are never stamped'
+    );
+    await assert.rejects(
+      () => index({ dir, doc: draft }),
+      /Out of scope \[ogignore\]: docs\/Guide\/drafts\/wip\.md matches \.ogignore pattern/
+    );
+    const report = await og.check({ dir });
+    const reported = JSON.stringify(report);
+    for (const relPath of ['drafts/wip.md', 'deep.md', 'vendor/v.md'])
+      assert.doesNotMatch(reported, new RegExp(relPath.replace(/[./]/g, '\\$&')));
+    // The ignored index.md is still checked as the folder's navigation page, by its name.
+    assert.deepEqual(report.brokenIndexEntries, [
+      { index: 'docs/Guide/index.md', target: '03 Gone.md' },
+    ]);
+    assert.deepEqual(report.unlistedConcepts, [
+      { path: 'docs/Guide/02 B.md', index: 'docs/Guide/index.md' },
+    ]);
+    assert.equal(report.counts.edgeErrors, 0);
   });
 });
 
@@ -634,7 +740,7 @@ test('index --to on an out-of-scope target fails before anything is written to -
     const before = fs.readFileSync(doc, 'utf8');
     await assert.rejects(
       () => index({ dir, doc, edge: 'references', to: 'docs/Engineering Guide/index.md' }),
-      /Out of scope \[reserved-basename\]/
+      /Out of scope \[ogignore\]/
     );
     assert.equal(fs.readFileSync(doc, 'utf8'), before, 'no id stamped on --doc');
   });
@@ -642,87 +748,66 @@ test('index --to on an out-of-scope target fails before anything is written to -
 
 test('DocsStore.assign throws the rule message and writes no row or frontmatter', async () => {
   await withDir(async (dir) => {
+    addIgnore(dir, 'docs/vendor/');
     await build({ dir });
-    const db = openDb(dir);
-    try {
-      const store = new DocsStore(db);
-      for (const [relPath, rule] of OUT_OF_SCOPE.filter(([, r]) => r !== 'ogignore')) {
-        const file = writeDoc(dir, relPath, '# Guarded\n');
-        assert.throws(() => store.assign(dir, file), new RegExp(`Out of scope \\[${rule}\\]`));
-        assert.equal(fs.readFileSync(file, 'utf8'), '# Guarded\n');
-      }
-      assert.equal(store.all().length, 0);
-    } finally {
-      db.close();
+    const { docs: store } = og.openStore(dir);
+    assert.ok(store instanceof DocsStore);
+    for (const [relPath, rule] of OUT_OF_SCOPE) {
+      const file = writeDoc(dir, relPath, '# Guarded\n');
+      assert.throws(() => store.assign(dir, file), new RegExp(`Out of scope \\[${rule}\\]`));
+      assert.equal(fs.readFileSync(file, 'utf8'), '# Guarded\n');
     }
-  });
-});
-
-test('reindex skips out-of-scope files silently, indexes docs/index.md, reports no violations', async () => {
-  await withDir(async (dir) => {
-    writeDoc(dir, 'docs/.ogignore', 'docs/vendor/\n');
-    for (const [relPath] of OUT_OF_SCOPE) writeDoc(dir, relPath, '# Plain\n');
-    writeDoc(dir, 'docs/index.md', '# Home\n');
-    writeDoc(dir, 'docs/Engineering Guide/01 Valid.md', '# Valid\n');
-    const result = await reindex({ dir });
-    assert.deepEqual(result.scopeViolations, []);
-    const paths = (await list({ dir })).map((row) => row.path).sort();
-    assert.deepEqual(paths, ['docs/Engineering Guide/01 Valid.md', 'docs/index.md']);
-    for (const [relPath] of OUT_OF_SCOPE)
-      assert.equal(fs.readFileSync(path.join(dir, relPath), 'utf8'), '# Plain\n');
+    assert.equal(store.all().length, 0);
   });
 });
 
 // --- AC-2 · Violations, prune safety, retirements ---------------------------
 
-test('scopeViolations lists an out-of-scope file that still carries an OG id', async () => {
+test('an ignored file that still carries an OG id is skipped silently: no node, no violation', async () => {
   await withDir(async (dir) => {
-    writeDoc(dir, 'docs/Engineering Guide/a/index.md', '---\nid: 9b41c7e0\n---\n\n# A\n');
-    const result = await reindex({ dir });
-    assert.deepEqual(result.scopeViolations, [
-      { path: 'docs/Engineering Guide/a/index.md', rule: 'reserved-basename' },
-    ]);
-  });
-});
-
-test('prune keeps a reserved index.md row while it carries the id, then lists its authored edges in orphanedAuthored', async () => {
-  await withDir(async (dir) => {
-    const indexFile = writeDoc(
+    const file = writeDoc(
       dir,
       'docs/Engineering Guide/a/index.md',
       '---\nid: 9b41c7e0\n---\n\n# A\n'
     );
+    const result = await reindex({ dir });
+    assert.deepEqual(result.scopeViolations, []);
+    assert.deepEqual(await list({ dir }), []);
+    assert.equal(fs.readFileSync(file, 'utf8'), '---\nid: 9b41c7e0\n---\n\n# A\n');
+  });
+});
+
+test('an authored edge to an ignored index.md is pruned and listed in orphanedAuthored, even while the file keeps its id', async () => {
+  await withDir(async (dir) => {
+    writeDoc(dir, 'docs/Engineering Guide/a/index.md', '---\nid: 9b41c7e0\n---\n\n# A\n');
     writeDoc(
       dir,
       'docs/Stories/[DEV-1] X/impl/0-intent.md',
       '---\nid: 5d2e8a13\n---\n\n# Intent\n'
     );
-    createV0Db(
-      dir,
-      [
-        { id: '9b41c7e0', path: 'docs/Engineering Guide/a/index.md', tier: 'EngineeringGuide' },
-        { id: '5d2e8a13', path: 'docs/Stories/[DEV-1] X/impl/0-intent.md', tier: 'Story' },
-      ],
-      [['5d2e8a13', '9b41c7e0', 'impl-to-engineering-guide', 0]]
-    );
-    const kept = await reindex({ dir });
-    assert.deepEqual(kept.pruned, []);
-    assert.deepEqual(kept.orphanedAuthored, []);
-    assert.equal(edgeCounts(dir).authored, 1, 'edge stays while the id is still in the file');
-
-    fs.writeFileSync(indexFile, '# A\n');
+    writeEdges(dir, [['5d2e8a13', '9b41c7e0', 'impl-to-engineering-guide']]);
     const pruned = await reindex({ dir });
     assert.deepEqual(pruned.pruned, ['9b41c7e0']);
-    assert.deepEqual(pruned.orphanedAuthored, [
-      {
-        edge: 'impl-to-engineering-guide',
-        fromId: '5d2e8a13',
-        fromPath: 'docs/Stories/[DEV-1] X/impl/0-intent.md',
-        toId: '9b41c7e0',
-        toPath: 'docs/Engineering Guide/a/index.md',
-        prunedId: '9b41c7e0',
-      },
-    ]);
+    assert.deepEqual(
+      pruned.orphanedAuthored.map(({ edge, fromId, fromPath, toId, prunedId }) => ({
+        edge,
+        fromId,
+        fromPath,
+        toId,
+        prunedId,
+      })),
+      [
+        {
+          edge: 'impl-to-engineering-guide',
+          fromId: '5d2e8a13',
+          fromPath: 'docs/Stories/[DEV-1] X/impl/0-intent.md',
+          toId: '9b41c7e0',
+          prunedId: '9b41c7e0',
+        },
+      ]
+    );
+    assert.deepEqual(readEdges(dir), [], 'the pruned authored edge leaves edges.tsv');
+    assert.equal((await og.check({ dir })).counts.edgeErrors, 0);
   });
 });
 
@@ -734,8 +819,7 @@ test('orphanedAuthored reports an authored edge whose doc became out of scope', 
     const { id: aId } = await index({ dir, doc: a });
     const { id: bId } = await index({ dir, doc: b });
     await index({ dir, doc: a, edge: 'references', to: b });
-    fs.rmSync(b);
-    writeDoc(dir, 'docs/Guide/index.md', '# B renamed to a reserved name\n');
+    fs.renameSync(b, path.join(dir, 'docs/Guide/index.md'));
     const result = await reindex({ dir });
     assert.deepEqual(result.pruned, [bId]);
     assert.equal(result.orphanedAuthored.length, 1);
@@ -813,7 +897,7 @@ for (const [name, yaml, line] of REJECTED_FORMS) {
 test('CRLF line endings and a UTF-8 BOM parse to the same values as LF without BOM', () => {
   const lf = '---\nid: abc12345\ntags:\n  [a,\n   b]\ndescription: x\n---\n\n# T\n';
   const crlf = lf.replace(/\n/g, '\r\n');
-  const bom = '﻿' + lf;
+  const bom = '\uFEFF' + lf;
   const expected = utils.parseFrontmatter(lf).data;
   assert.deepEqual(utils.parseFrontmatter(crlf).data, expected);
   assert.deepEqual(utils.parseFrontmatter(bom).data, expected);
@@ -1016,112 +1100,20 @@ test('read-compat window: an unmigrated doc builds with description/tags read fr
   });
 });
 
-// --- AC-5 · Schema v1 and on-open migration ---------------------------------
+// --- Canonical seed ----------------------------------------------------------
 
-test('a v0 DB migrates to v1 on open, keeps rows and edges, and leaves a v0 backup', async () => {
-  await withDir(async (dir) => {
-    writeDoc(dir, 'docs/A.md', '---\nid: aaaa0001\n---\n\n# A\n');
-    writeDoc(dir, 'docs/B.md', '---\nid: bbbb0001\n---\n\n# B\n');
-    createV0Db(
-      dir,
-      [
-        { id: 'aaaa0001', path: 'docs/A.md' },
-        { id: 'bbbb0001', path: 'docs/B.md' },
-      ],
-      [
-        ['aaaa0001', 'bbbb0001', 'references', 0],
-        ['aaaa0001', 'bbbb0001', 'keyword-match', 1],
-      ]
-    );
-    await list({ dir });
-    const db = openDb(dir);
-    try {
-      assert.equal(db.prepare('PRAGMA user_version').get().user_version, 1);
-      const columns = db
-        .prepare('PRAGMA table_info(docs)')
-        .all()
-        .map((c) => c.name);
-      for (const column of [
-        'type',
-        'description',
-        'tags',
-        'created_at',
-        'modified_at',
-        'indexed_at',
-      ])
-        assert.ok(columns.includes(column), column);
-      for (const column of ['purpose', 'keywords', 'updated_at'])
-        assert.ok(!columns.includes(column), column);
-      assert.equal(db.prepare('SELECT COUNT(*) AS n FROM docs').get().n, 2);
-      assert.equal(db.prepare('SELECT COUNT(*) AS n FROM edges').get().n, 2);
-    } finally {
-      db.close();
-    }
-    const backup = new DatabaseSync(path.join(dir, BACKUP_FILE));
-    try {
-      assert.equal(backup.prepare('PRAGMA user_version').get().user_version, 0);
-    } finally {
-      backup.close();
-    }
-  });
-});
-
-test('a greenfield build creates the DB at v1 with no backup', async () => {
-  await withDir(async (dir) => {
-    await build({ dir });
-    const db = openDb(dir);
-    try {
-      assert.equal(db.prepare('PRAGMA user_version').get().user_version, schema.SCHEMA_VERSION);
-      assert.equal(schema.SCHEMA_VERSION, 1);
-    } finally {
-      db.close();
-    }
-    assert.equal(fs.existsSync(path.join(dir, BACKUP_FILE)), false);
-  });
-});
-
-test('a DB newer than this OG makes every command exit 1 and stays untouched', async () => {
-  await withDir(async (dir) => {
-    await build({ dir });
-    const db = openDb(dir);
-    db.exec('PRAGMA user_version = 2');
-    db.close();
-    const before = fs.readFileSync(path.join(dir, DB_FILE));
-    await assert.rejects(() => build({ dir }), /database newer than this OG/);
-    const cli = runCli(dir, ['list', '--dir', '.']);
-    assert.equal(cli.status, 1);
-    assert.match(cli.stderr, /database newer than this OG/);
-    assert.deepEqual(fs.readFileSync(path.join(dir, DB_FILE)), before);
-  });
-});
-
-test('a failed v0→v1 migration rolls back, stays v0 and names the failing statement', async () => {
-  await withDir(async (dir) => {
-    createV0Db(dir, [], [], '\nALTER TABLE docs ADD COLUMN description TEXT;');
-    await assert.rejects(() => build({ dir }), /RENAME COLUMN purpose TO description/);
-    const db = openDb(dir);
-    try {
-      assert.equal(db.prepare('PRAGMA user_version').get().user_version, 0);
-      const columns = db
-        .prepare('PRAGMA table_info(docs)')
-        .all()
-        .map((c) => c.name);
-      assert.ok(columns.includes('purpose') && columns.includes('keywords'));
-    } finally {
-      db.close();
-    }
-  });
-});
-
-test('the canonical seed DB is at v1 and the backup is git-ignored by the shipped gitignore', () => {
-  const seed = new DatabaseSync(path.join(here, 'docs-operational-graph.sqlite'));
-  try {
-    assert.equal(seed.prepare('PRAGMA user_version').get().user_version, 1);
-  } finally {
-    seed.close();
-  }
+test('the canonical seed is a header-only edges.tsv; the shipped gitignore and gitattributes cover the new files', () => {
+  assert.equal(fs.readFileSync(path.join(here, 'edges.tsv'), 'utf8'), EDGES_HEADER);
   const ignore = fs.readFileSync(path.join(here, 'gitignore'), 'utf8');
-  assert.match(ignore, /^docs-operational-graph\.v0\.bak\.sqlite$/m);
+  for (const entry of [
+    'graph-cache.json',
+    '.edges.lock',
+    'docs-operational-graph.pre-tsv.bak.sqlite',
+  ])
+    assert.match(ignore, new RegExp(`^${entry.replace(/\./g, '\\.')}$`, 'm'), entry);
+  const attributes = fs.readFileSync(path.join(here, 'gitattributes'), 'utf8');
+  assert.match(attributes, /^edges\.tsv text eol=lf merge=text$/m);
+  assert.doesNotMatch(attributes, /merge=union/);
 });
 
 // --- AC-6 · og.config.json and CLI renames ----------------------------------
@@ -1169,7 +1161,7 @@ for (const [productDir, reason] of [
 
 // --- AC-7 · migrate -----------------------------------------------------------
 
-/** An older-harness project: v0 DB, OG-era frontmatter, content-bearing index pages,
+/** An older-harness project: OG-era frontmatter (authored edges already in edges.tsv), content-bearing index pages,
  * an impl-to-readme/references duplicate pair, a stray id outside docs/, and a
  * stored Q10c answer that names the Product folder. */
 function olderHarnessFixture(dir) {
@@ -1246,35 +1238,12 @@ function olderHarnessFixture(dir) {
   );
   writeDoc(dir, 'apps/web-explorer/README.md', '---\nid: ffe6a029\n---\n\n# Web Explorer\n');
   writeDoc(dir, 'apps/other/README.md', '---\nid: abcdef12\ntitle: Keep me\n---\n\n# Other\n');
-  createV0Db(
-    dir,
-    [
-      { id: 'home0001', path: 'docs/index.md' },
-      { id: 'readme01', path: 'docs/README.md' },
-      { id: 'harn0001', path: 'docs/Harness/index.md', tier: 'Product' },
-      { id: 'conc0001', path: 'docs/Harness/01 Concept.md', tier: 'Product' },
-      { id: 'prin0001', path: 'docs/Harness/05 Principles/index.md', tier: 'Product' },
-      { id: 'hldi0001', path: 'docs/Target Architecture (HLD)/index.md', tier: 'HLD' },
-      { id: 'hldr0001', path: 'docs/Target Architecture (HLD)/README.md', tier: 'HLD' },
-      { id: 'web00001', path: 'docs/Target Architecture (HLD)/v1/Containers/Web.md', tier: 'HLD' },
-      { id: 'egi00001', path: 'docs/Engineering Guide/index.md', tier: 'EngineeringGuide' },
-      {
-        id: 'conv0001',
-        path: 'docs/Engineering Guide/01 Conventions.md',
-        tier: 'EngineeringGuide',
-      },
-      { id: 'lldr0001', path: 'docs/System Architecture (LLD)/README.md', tier: 'LLD' },
-      { id: 'stor0001', path: 'docs/Stories/[DEV-1] Ex/impl/0-intent.md', tier: 'Story' },
-    ],
-    [
-      ['stor0001', 'hldi0001', 'story-to-hld', 0],
-      ['stor0001', 'harn0001', 'story-to-product', 0],
-      ['stor0001', 'readme01', 'impl-to-readme', 0],
-      ['stor0001', 'readme01', 'references', 0],
-      ['web00001', 'home0001', 'references', 0],
-      ['conc0001', 'conv0001', 'keyword-match', 1],
-    ]
-  );
+  writeEdges(dir, [
+    ['stor0001', 'hldi0001', 'story-to-hld'],
+    ['stor0001', 'harn0001', 'story-to-product'],
+    ['stor0001', 'readme01', 'references'],
+    ['web00001', 'home0001', 'references'],
+  ]);
   commitAll(dir);
   return { home };
 }
@@ -1282,15 +1251,28 @@ function olderHarnessFixture(dir) {
 test('migrate takes an older-harness project to the target state and preserves authored edges', async () => {
   await withDir(async (dir) => {
     const { home } = olderHarnessFixture(dir);
-    const before = edgeCounts(dir);
+    const edgesBefore = readEdges(dir);
     const result = await og.migrate({ dir });
 
-    assert.equal(result.mergedEdges, 1);
-    assert.deepEqual(result.orphanedAuthored, []);
+    assert.equal(result.mergedEdges, undefined, 'OKF migrate no longer touches authored edges');
+    // The shipped defaults take docs/index.md out of the graph, so the closing reindex
+    // prunes the one authored edge that points at it and lists it.
+    assert.deepEqual(
+      result.orphanedAuthored.map(({ edge, fromId, toId, prunedId }) => ({
+        edge,
+        fromId,
+        toId,
+        prunedId,
+      })),
+      [{ edge: 'references', fromId: 'web00001', toId: 'home0001', prunedId: 'home0001' }]
+    );
     assert.deepEqual(result.overviewConflicts, []);
     assert.equal(result.missingConfig, false);
     assert.equal(result.invalidConfig, null);
-    assert.equal(edgeCounts(dir).authored, before.authored - result.mergedEdges);
+    assert.deepEqual(
+      readEdges(dir),
+      edgesBefore.filter(([, to]) => to !== 'home0001')
+    );
     assert.ok(result.filesChanged > 0);
     assert.equal(result.pending, false);
 
@@ -1349,17 +1331,11 @@ test('migrate takes an older-harness project to the target state and preserves a
     for (const root of ['docs/Stories/index.md', 'docs/System Architecture (LLD)/index.md'])
       assert.deepEqual({ ...fm(path.join(dir, root)) }, { okf_version: '0.2' }, root);
 
-    // docs/index.md is byte-identical and keeps its authored edge.
+    // docs/index.md is byte-identical and, under the shipped defaults, not a node.
     assert.equal(fs.readFileSync(path.join(dir, 'docs/index.md'), 'utf8'), home);
     assert.equal(
-      (
-        await query({
-          dir,
-          relatedTo: 'docs/Target Architecture (HLD)/v1/Containers/Web.md',
-          edge: 'references',
-        })
-      )[0].to_id,
-      'home0001'
+      (await list({ dir })).some((row) => row.path === 'docs/index.md'),
+      false
     );
 
     // B+ rewrite with git-seeded UTC times.
@@ -1400,7 +1376,7 @@ test('migrate takes an older-harness project to the target state and preserves a
     assert.match(fs.readFileSync(path.join(dir, 'apps/other/README.md'), 'utf8'), /id: abcdef12/);
     assert.ok(result.needsWriter.some((n) => n.path === 'apps/other/README.md'));
 
-    // impl-to-readme re-typed and merged into the existing references edge.
+    // The references edge to the root router survives unchanged.
     const toReadme = (
       await query({ dir, relatedTo: 'docs/Stories/[DEV-1] Ex/impl/0-intent.md' })
     ).filter((e) => e.to_id === 'readme01');
@@ -1449,6 +1425,32 @@ test('migrate is idempotent: a second run on a committed tree changes nothing', 
   });
 });
 
+test('without the defaults migrate keeps an in-scope index.md a doc: its id moves with the prose, and a rerun changes nothing', async () => {
+  await withDir(
+    async (dir) => {
+      olderHarnessFixture(dir);
+      const first = await og.migrate({ dir });
+      assert.deepEqual(first.orphanedAuthored, [], 'docs/index.md stays a node');
+      // The prose and its id moved to 00 Overview.md; the index page got a new id of its own.
+      assert.equal(fm(path.join(dir, 'docs/Harness/00 Overview.md')).id, 'harn0001');
+      const harnessIndex = fm(path.join(dir, 'docs/Harness/index.md'));
+      assert.ok(harnessIndex.id && harnessIndex.id !== 'harn0001', 'no duplicate id');
+      assert.equal(harnessIndex.purpose, undefined);
+      // A nav-only index keeps its id but loses the OG-era keys.
+      const guideIndex = fm(path.join(dir, 'docs/Engineering Guide/index.md'));
+      assert.equal(guideIndex.id, 'egi00001');
+      assert.equal(guideIndex.purpose, undefined);
+      assert.equal(guideIndex.okf_version, '0.2');
+      assert.equal((await og.check({ dir })).counts.edgeErrors, 0);
+      commitAll(dir, 'migrated');
+      const again = await og.migrate({ dir });
+      assert.equal(again.filesChanged, 0);
+      assert.equal(git(dir, ['status', '--porcelain', '--', '*.md']), '');
+    },
+    { defaults: false }
+  );
+});
+
 test('migrate --check and --dry-run write no doc file; --dry-run matches the real run', async () => {
   await withDir(async (dir) => {
     olderHarnessFixture(dir);
@@ -1466,7 +1468,6 @@ test('migrate --check and --dry-run write no doc file; --dry-run matches the rea
     );
     const real = await og.migrate({ dir });
     assert.equal(dry.filesChanged, real.filesChanged);
-    assert.equal(dry.mergedEdges, real.mergedEdges);
   });
 });
 
@@ -1520,7 +1521,7 @@ test('migrate seeds updated.at from the last commit date, converted to UTC', asy
   });
 });
 
-test('an existing 00 Overview.md is an overviewConflict: index.md unchanged, edges kept, --check pending', async () => {
+test('an existing 00 Overview.md is an overviewConflict: index.md unchanged, --check pending', async () => {
   await withDir(async (dir) => {
     olderHarnessFixture(dir);
     writeDoc(
@@ -1541,9 +1542,10 @@ test('an existing 00 Overview.md is an overviewConflict: index.md unchanged, edg
       fs.readFileSync(path.join(dir, 'docs/Harness/05 Principles/index.md'), 'utf8'),
       before
     );
-    assert.ok(
+    assert.equal(
       (await list({ dir })).some((r) => r.id === 'prin0001'),
-      'row kept while id remains'
+      false,
+      'an ignored index.md is no node, even while it keeps its id'
     );
     assert.equal(result.pending, true);
     commitAll(dir, 'after');
@@ -1676,6 +1678,7 @@ test('check reports every conformance category as JSON and exits 0', async () =>
       [{ path: 'docs/Stories/[DEV-1] X/design/Bad.md', line: 5 }]
     );
     assert.deepEqual(report.counts, {
+      edgeErrors: 0,
       missingFields: 1,
       brokenIndexEntries: 1,
       unlistedConcepts: 1,
@@ -1708,6 +1711,7 @@ test('check accepts single and double quotes and both bullet styles, and never r
     );
     const report = await og.check({ dir });
     assert.deepEqual(report.counts, {
+      edgeErrors: 0,
       missingFields: 0,
       brokenIndexEntries: 0,
       unlistedConcepts: 0,
@@ -1715,6 +1719,40 @@ test('check accepts single and double quotes and both bullet styles, and never r
       frontmatterErrors: 0,
     });
   });
+});
+
+test('without the defaults check still never reports docs/index.md and checks each index.md as a navigation page', async () => {
+  await withDir(
+    async (dir) => {
+      writeDoc(dir, 'docs/index.md', '# Home with no frontmatter at all\n');
+      writeDoc(
+        dir,
+        'docs/Engineering Guide/index.md',
+        "---\ntype: Guide\ndescription: Guide\ntags: [g]\nokf_version: '0.2'\n---\n\n# Guide\n\n- [A](A.md) - A doc\n- [Gone](Gone.md)\n"
+      );
+      writeDoc(
+        dir,
+        'docs/Engineering Guide/A.md',
+        '---\ntype: Guide\ndescription: A\ntags: [a]\n---\n\n# A\n'
+      );
+      writeDoc(
+        dir,
+        'docs/Engineering Guide/B.md',
+        '---\ntype: Guide\ndescription: B\ntags: [b]\n---\n\n# B\n'
+      );
+      await reindex({ dir });
+      const report = await og.check({ dir });
+      assert.doesNotMatch(JSON.stringify(report), /"docs\/index\.md"/);
+      assert.deepEqual(report.brokenIndexEntries, [
+        { index: 'docs/Engineering Guide/index.md', target: 'Gone.md' },
+      ]);
+      assert.deepEqual(report.unlistedConcepts, [
+        { path: 'docs/Engineering Guide/B.md', index: 'docs/Engineering Guide/index.md' },
+      ]);
+      assert.deepEqual(report.missingFields, []);
+    },
+    { defaults: false }
+  );
 });
 
 test('check never writes a file', async () => {
@@ -1782,6 +1820,7 @@ for (const productDir of [null, 'docs/Product Context']) {
       await build({ dir });
       const report = await og.check({ dir });
       assert.deepEqual(report.counts, {
+        edgeErrors: 0,
         missingFields: 0,
         brokenIndexEntries: 0,
         unlistedConcepts: 0,
@@ -1893,5 +1932,599 @@ test('check ignores bullets inside fenced code in an index', async () => {
     );
     const result = await og.check({ dir });
     assert.deepEqual(result.brokenIndexEntries, []);
+  });
+});
+
+// --- GH-42 · edges.tsv format ------------------------------------------------
+
+/** IDs that legacy SQLite could hold: backslashes, control characters, non-ASCII. */
+const AWKWARD_IDS = ['a\\b', 'tab\there', 'line\nfeed', 'cr\rhere', 'é-accent', 'Zeta', 'alpha'];
+
+test('edges.tsv round-trips awkward legacy IDs exactly and sorts in UTF-8 byte order', () => {
+  const edges = AWKWARD_IDS.map((id, i) => ({
+    from_id: id,
+    to_id: AWKWARD_IDS[(i + 1) % AWKWARD_IDS.length],
+    edge_type: 'references',
+  }));
+  const text = tsv.serializeEdges(edges);
+  assert.ok(text.startsWith(EDGES_HEADER));
+  assert.ok(text.endsWith('\n'));
+  assert.doesNotMatch(text, /\r/);
+  assert.match(text, /a\\\\b/, 'backslash escaped as \\\\');
+  assert.match(text, /tab\\there/, 'tab escaped as \\t');
+  const parsed = tsv.parseEdges(text);
+  assert.deepEqual(parsed.errors, []);
+  const key = (e) => [e.from_id, e.to_id, e.edge_type].join('\u0000');
+  assert.deepEqual(parsed.edges.map(key).sort(), edges.map(key).sort());
+  const order = parsed.edges.map((e) => e.from_id);
+  const bytes = [...order].sort((x, y) => Buffer.compare(Buffer.from(x), Buffer.from(y)));
+  assert.deepEqual(order, bytes, 'rows sorted by UTF-8 bytes, not locale');
+  assert.equal(tsv.serializeEdges([...edges, ...edges]), text, 'duplicates written once');
+});
+
+test('a header-only edges.tsv holds no edges', () => {
+  assert.deepEqual(tsv.parseEdges(EDGES_HEADER), { edges: [], errors: [] });
+  assert.equal(tsv.serializeEdges([]), EDGES_HEADER);
+});
+
+for (const [name, text, reason] of [
+  ['a BOM', '\uFEFF' + EDGES_HEADER, /BOM/],
+  ['a wrong header', 'from_id\tedge_type\tto_id\n', /header/],
+  ['a raw CR', EDGES_HEADER + 'a\tb\treferences\r\n', /CR/],
+  ['an extra field', EDGES_HEADER + 'a\tb\treferences\tx\n', /field/],
+  ['a missing field', EDGES_HEADER + 'a\tb\n', /field/],
+  ['an empty field', EDGES_HEADER + '\tb\treferences\n', /empty/],
+  ['an unknown escape', EDGES_HEADER + 'a\\x\tb\treferences\n', /escape/],
+  ['an incomplete escape', EDGES_HEADER + 'a\\\tb\treferences\n', /escape/],
+  ['a duplicate record', EDGES_HEADER + 'a\tb\treferences\na\tb\treferences\n', /duplicate/],
+  ['noncanonical order', EDGES_HEADER + 'b\ta\treferences\na\tb\treferences\n', /order/],
+  ['an unknown type', EDGES_HEADER + 'a\tb\tlinks-to\n', /type/],
+  ['a derived type', EDGES_HEADER + 'a\tb\tkeyword-match\n', /type/],
+  ['the retired type', EDGES_HEADER + 'a\tb\timpl-to-readme\n', /type/],
+  ['a missing final LF', EDGES_HEADER + 'a\tb\treferences', /LF/],
+]) {
+  test(`edges.tsv validation rejects ${name} with a line number`, () => {
+    const { errors } = tsv.parseEdges(text);
+    assert.ok(errors.length >= 1, `expected an error for ${name}`);
+    assert.match(errors[0].reason, reason);
+    assert.equal(typeof errors[0].line, 'number');
+  });
+}
+
+test('a missing edges.tsv is an error; no command but launch creates it', async () => {
+  await withDir(
+    async (dir) => {
+      writeDoc(dir, 'docs/A.md', '# A\n');
+      await assert.rejects(() => build({ dir }), /edges\.tsv/);
+      const cli = runCli(dir, ['list', '--dir', '.']);
+      assert.equal(cli.status, 1);
+      assert.match(cli.stderr, /edges\.tsv/);
+      assert.equal(fs.existsSync(path.join(dir, EDGES_FILE)), false);
+    },
+    { seed: false }
+  );
+});
+
+// --- GH-42 · authoring writes ------------------------------------------------
+
+test('index --edge and unedge rewrite edges.tsv canonically and touch nothing else', async () => {
+  await withDir(async (dir) => {
+    const a = writeDoc(dir, 'docs/A.md', '---\nid: aaaa0001\ntype: Guide\n---\n\n# A\n');
+    const b = writeDoc(dir, 'docs/B.md', '---\nid: bbbb0001\ntype: Guide\n---\n\n# B\n');
+    const c = writeDoc(dir, 'docs/C.md', '---\nid: cccc0001\ntype: Guide\n---\n\n# C\n');
+    await build({ dir });
+    const docsBefore = snapshotMd(dir);
+    await index({ dir, doc: c, edge: 'references', to: a });
+    await index({ dir, doc: a, edge: 'references', to: b });
+    await index({ dir, doc: a, edge: 'references', to: b });
+    assert.deepEqual(readEdges(dir), [
+      ['aaaa0001', 'bbbb0001', 'references'],
+      ['cccc0001', 'aaaa0001', 'references'],
+    ]);
+    await unedge({ dir, doc: c, edge: 'references', to: a });
+    assert.deepEqual(readEdges(dir), [['aaaa0001', 'bbbb0001', 'references']]);
+    assert.deepEqual(snapshotMd(dir), docsBefore, 'edge writes never touch Markdown');
+    assert.equal(fs.existsSync(path.join(dir, 'docs/.og/.edges.lock')), false, 'lock released');
+  });
+});
+
+/** Run the CLI asynchronously, so two writers can overlap. */
+function runCliAsync(dir, args) {
+  return new Promise((resolve) => {
+    const child = spawn('node', [cliPath, ...args], { cwd: dir });
+    let stderr = '';
+    child.stderr.on('data', (chunk) => (stderr += chunk));
+    child.on('close', (status) => resolve({ status, stderr }));
+  });
+}
+
+test('concurrent authoring writers serialize and both edges survive', async () => {
+  await withDir(async (dir) => {
+    const ids = ['aaaa0001', 'bbbb0001', 'cccc0001', 'dddd0001', 'eeee0001'];
+    for (const id of ids) writeDoc(dir, `docs/${id}.md`, `---\nid: ${id}\n---\n\n# ${id}\n`);
+    await build({ dir });
+    const writers = ids
+      .slice(1)
+      .map((id) =>
+        runCliAsync(dir, [
+          'index',
+          '--dir',
+          '.',
+          '--doc',
+          'docs/aaaa0001.md',
+          '--edge',
+          'references',
+          '--to',
+          `docs/${id}.md`,
+        ])
+      );
+    for (const result of await Promise.all(writers)) assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(
+      readEdges(dir),
+      ids.slice(1).map((id) => ['aaaa0001', id, 'references'])
+    );
+  });
+});
+
+test('a stale lock left by a dead process is recovered; a failed write keeps the previous file', async () => {
+  await withDir(async (dir) => {
+    const a = writeDoc(dir, 'docs/A.md', '---\nid: aaaa0001\n---\n\n# A\n');
+    const b = writeDoc(dir, 'docs/B.md', '---\nid: bbbb0001\n---\n\n# B\n');
+    await build({ dir });
+    fs.writeFileSync(path.join(dir, 'docs/.og/.edges.lock'), '999999999\n');
+    await index({ dir, doc: a, edge: 'references', to: b });
+    assert.deepEqual(readEdges(dir), [['aaaa0001', 'bbbb0001', 'references']]);
+    const before = fs.readFileSync(path.join(dir, EDGES_FILE), 'utf8');
+    await assert.rejects(() => index({ dir, doc: a, edge: 'not-a-type', to: b }));
+    assert.equal(fs.readFileSync(path.join(dir, EDGES_FILE), 'utf8'), before);
+  });
+});
+
+// --- GH-42 · reads, cache and validation ------------------------------------
+
+test('a missing, stale or corrupt JSON cache is rebuilt on read; inputs keep their bytes', async () => {
+  await withDir(async (dir) => {
+    const a = writeDoc(dir, 'docs/A.md', '---\nid: aaaa0001\ntags: [marine]\n---\n\n# A\n');
+    writeDoc(dir, 'docs/B.md', '---\nid: bbbb0001\ntags: [marine]\n---\n\n# B\n');
+    writeEdges(dir, [['aaaa0001', 'bbbb0001', 'references']]);
+    const cache = path.join(dir, CACHE_FILE);
+    const inputs = () => [snapshotMd(dir), fs.readFileSync(path.join(dir, EDGES_FILE), 'utf8')];
+    const before = inputs();
+
+    assert.equal(fs.existsSync(cache), false);
+    assert.equal((await query({ dir, relatedTo: a })).length, 2, 'missing: rebuilt');
+    assert.ok(fs.existsSync(cache));
+    assert.ok(JSON.parse(fs.readFileSync(cache, 'utf8')).fingerprint);
+
+    fs.writeFileSync(a, fs.readFileSync(a, 'utf8').replace('marine', 'desert'));
+    const stale = await query({ dir, relatedTo: a });
+    assert.deepEqual(
+      stale.map((e) => e.edge_type),
+      ['references'],
+      'stale: keyword-match gone'
+    );
+
+    fs.writeFileSync(cache, '{ not json');
+    assert.equal((await list({ dir })).length, 2, 'corrupt: rebuilt');
+    JSON.parse(fs.readFileSync(cache, 'utf8'));
+
+    fs.writeFileSync(cache, JSON.stringify({ version: 1 }));
+    assert.equal((await search({ dir, term: 'B' })).length >= 1, true, 'schema-invalid: rebuilt');
+
+    const after = inputs();
+    assert.notDeepEqual(after[0], before[0], 'sanity: this test edited A.md itself');
+    assert.equal(after[1], before[1], 'edges.tsv bytes unchanged by reads');
+    assert.deepEqual(
+      fs.readdirSync(path.join(dir, 'docs/.og')).filter((f) => f.endsWith('.tmp')),
+      [],
+      'no temp files left behind'
+    );
+  });
+});
+
+test('reads never write Markdown: a doc without an id is reported, not stamped', async () => {
+  await withDir(async (dir) => {
+    const bare = writeDoc(dir, 'docs/Bare.md', '# Bare\n');
+    const rows = await list({ dir });
+    assert.deepEqual(rows, []);
+    assert.equal(fs.readFileSync(bare, 'utf8'), '# Bare\n');
+  });
+});
+
+test('check validates edges.tsv and endpoints, and writes no cache', async () => {
+  await withDir(async (dir) => {
+    writeDoc(
+      dir,
+      'docs/A.md',
+      '---\nid: aaaa0001\ndescription: a\ntags: [a]\ntype: Guide\n---\n\n# A\n'
+    );
+    writeEdges(dir, [['aaaa0001', 'gone0001', 'references']]);
+    const report = await og.check({ dir });
+    assert.equal(report.counts.edgeErrors, 1);
+    assert.match(report.edgeErrors[0].reason, /unresolved/);
+    assert.equal(report.edgeErrors[0].line, 2);
+    assert.equal(fs.existsSync(path.join(dir, CACHE_FILE)), false);
+    fs.writeFileSync(
+      path.join(dir, EDGES_FILE),
+      EDGES_HEADER + 'b\ta\treferences\na\tb\treferences\n'
+    );
+    const bad = await og.check({ dir });
+    assert.ok(bad.edgeErrors.some((e) => /order/.test(e.reason)));
+  });
+});
+
+test('an unresolved endpoint fails a read with a clear error and keeps the usable cache', async () => {
+  await withDir(async (dir) => {
+    writeDoc(dir, 'docs/A.md', '---\nid: aaaa0001\n---\n\n# A\n');
+    writeDoc(dir, 'docs/B.md', '---\nid: bbbb0001\n---\n\n# B\n');
+    writeEdges(dir, [['aaaa0001', 'bbbb0001', 'references']]);
+    await list({ dir });
+    const cache = fs.readFileSync(path.join(dir, CACHE_FILE), 'utf8');
+    writeEdges(dir, [['aaaa0001', 'zzzz0001', 'references']]);
+    await assert.rejects(() => list({ dir }), /unresolved.*zzzz0001/s);
+    assert.equal(fs.readFileSync(path.join(dir, CACHE_FILE), 'utf8'), cache);
+  });
+});
+
+test('a duplicate frontmatter id is an ambiguous endpoint and is rejected', async () => {
+  await withDir(async (dir) => {
+    writeDoc(dir, 'docs/A.md', '---\nid: same0001\n---\n\n# A\n');
+    writeDoc(dir, 'docs/B.md', '---\nid: same0001\n---\n\n# B\n');
+    await assert.rejects(() => list({ dir }), /duplicate id.*same0001/is);
+    const report = await og.check({ dir });
+    assert.ok(report.edgeErrors.some((e) => /duplicate id/i.test(e.reason)));
+  });
+});
+
+test('a moved doc with the same id keeps its edges on the next read, with no reindex', async () => {
+  await withDir(async (dir) => {
+    const a = writeDoc(dir, 'docs/A.md', '---\nid: aaaa0001\n---\n\n# A\n');
+    writeDoc(dir, 'docs/B.md', '---\nid: bbbb0001\n---\n\n# B\n');
+    writeEdges(dir, [['aaaa0001', 'bbbb0001', 'references']]);
+    assert.equal((await query({ dir, relatedTo: 'aaaa0001' })).length, 1);
+    const moved = path.join(dir, 'docs/Archive/A.md');
+    fs.mkdirSync(path.dirname(moved), { recursive: true });
+    fs.renameSync(a, moved);
+    assert.equal((await query({ dir, relatedTo: 'docs/Archive/A.md' })).length, 1);
+    assert.deepEqual(readEdges(dir), [['aaaa0001', 'bbbb0001', 'references']]);
+  });
+});
+
+// --- GH-42 · legacy gate -----------------------------------------------------
+
+test('legacy SQLite without an authority record blocks every graph command and writes nothing', async () => {
+  await withDir(async (dir) => {
+    writeDoc(dir, 'docs/A.md', '---\nid: aaaa0001\n---\n\n# A\n');
+    writeDoc(dir, LEGACY_DB_FILE, 'legacy bytes');
+    const before = [snapshotMd(dir), fs.readFileSync(path.join(dir, EDGES_FILE), 'utf8')];
+    for (const args of [
+      ['build', '--dir', '.'],
+      ['reindex', '--dir', '.'],
+      ['list', '--dir', '.'],
+      ['search', '--dir', '.', '--term', 'A'],
+      ['query', '--dir', '.', '--related-to', 'aaaa0001'],
+      ['check', '--dir', '.'],
+      ['index', '--dir', '.', '--doc', 'docs/A.md'],
+      ['migrate', '--dir', '.', '--check'],
+      ['resolve-edges', '--dir', '.'],
+    ]) {
+      const cli = runCli(dir, args);
+      assert.equal(cli.status, 1, args[0]);
+      assert.match(
+        cli.stderr,
+        /Run: node <implementation-harness package>\/scripts\/migrate-edges\.mjs --dir \./,
+        args[0]
+      );
+    }
+    assert.deepEqual(
+      [snapshotMd(dir), fs.readFileSync(path.join(dir, EDGES_FILE), 'utf8')],
+      before
+    );
+    assert.equal(fs.existsSync(path.join(dir, CACHE_FILE)), false);
+    writeDoc(dir, AUTHORITY_FILE, '{}\n');
+    assert.equal(runCli(dir, ['list', '--dir', '.']).status, 0, 'authority lifts the gate');
+  });
+});
+
+test('no deployed graph module imports node:sqlite; migrate-edges lives in the package', () => {
+  for (const file of fs.readdirSync(here)) {
+    if (!file.endsWith('.mjs') || file.endsWith('.test.mjs')) continue;
+    assert.doesNotMatch(fs.readFileSync(path.join(here, file), 'utf8'), /node:sqlite/, file);
+  }
+  assert.equal(fs.existsSync(path.join(here, 'migrate-edges.mjs')), false);
+  assert.ok(fs.existsSync(path.join(here, '..', '..', '..', 'scripts', 'migrate-edges.mjs')));
+});
+
+// --- GH-42 · real Git merges -------------------------------------------------
+
+/** A Git repo with ten docs, the shipped edge attributes and a sorted base edge list. */
+function mergeFixture(dir) {
+  const ids = Array.from({ length: 12 }, (_, i) => `id${String(i).padStart(2, '0')}0000`);
+  for (const id of ids) writeDoc(dir, `docs/${id}.md`, `---\nid: ${id}\n---\n\n# ${id}\n`);
+  fs.copyFileSync(path.join(here, 'gitattributes'), path.join(dir, 'docs/.og/.gitattributes'));
+  const base = [];
+  for (let i = 0; i < 10; i++) base.push([ids[i], ids[i + 1], 'references']);
+  writeEdges(dir, base);
+  commitAll(dir, 'base');
+  git(dir, ['branch', '-M', 'main']);
+  return { ids, base };
+}
+
+/** Commit `records` as the branch's edges.tsv. */
+function commitEdges(dir, branch, records, from = 'main') {
+  git(dir, ['checkout', '-q', '-B', branch, from]);
+  writeEdges(dir, records);
+  commitAll(dir, branch);
+}
+
+/** Merge `branch` into main; returns the git exit status. */
+function mergeInto(dir, branch) {
+  git(dir, ['checkout', '-q', 'main']);
+  return spawnSync('git', ['merge', '--no-edit', '-q', branch], { cwd: dir, encoding: 'utf8' })
+    .status;
+}
+
+test('git merges edges added on two branches in different places without a conflict', async () => {
+  await withDir(async (dir) => {
+    const { ids, base } = mergeFixture(dir);
+    commitEdges(dir, 'x', [[ids[0], ids[5], 'references'], ...base]);
+    commitEdges(dir, 'y', [...base, [ids[9], ids[0], 'references']]);
+    assert.equal(mergeInto(dir, 'x'), 0);
+    assert.equal(mergeInto(dir, 'y'), 0);
+    const merged = readEdges(dir);
+    assert.equal(merged.length, base.length + 2);
+    assert.equal((await og.check({ dir })).counts.edgeErrors, 0);
+  });
+});
+
+test('an edge deleted on one branch stays deleted after the merge', async () => {
+  await withDir(async (dir) => {
+    const { ids, base } = mergeFixture(dir);
+    commitEdges(dir, 'x', base.slice(1));
+    commitEdges(dir, 'y', [...base, [ids[9], ids[0], 'references']]);
+    assert.equal(mergeInto(dir, 'x'), 0);
+    assert.equal(mergeInto(dir, 'y'), 0);
+    const merged = readEdges(dir);
+    assert.ok(!merged.some(([f, t]) => f === base[0][0] && t === base[0][1]), 'deletion kept');
+    assert.ok(
+      merged.some(([f, t]) => f === ids[9] && t === ids[0]),
+      'addition kept'
+    );
+  });
+});
+
+test('same-gap additions conflict, and resolve-edges merges them by edge identity', async () => {
+  await withDir(async (dir) => {
+    const { ids, base } = mergeFixture(dir);
+    commitEdges(dir, 'x', [...base, [ids[4], ids[0], 'references']]);
+    commitEdges(dir, 'y', [...base, [ids[4], ids[1], 'references']]);
+    assert.equal(mergeInto(dir, 'x'), 0);
+    assert.notEqual(mergeInto(dir, 'y'), 0, 'git keeps the overlap as a conflict');
+    const resolved = runCli(dir, ['resolve-edges', '--dir', '.']);
+    assert.equal(resolved.status, 0, resolved.stderr);
+    const merged = readEdges(dir);
+    assert.equal(merged.length, base.length + 2);
+    assert.deepEqual(
+      tsv.parseEdges(fs.readFileSync(path.join(dir, EDGES_FILE), 'utf8')).errors,
+      []
+    );
+  });
+});
+
+test('resolve-edges keeps a deletion when the other side left that edge untouched', async () => {
+  await withDir(async (dir) => {
+    const { ids, base } = mergeFixture(dir);
+    commitEdges(dir, 'x', [...base.filter((_, i) => i !== 4), [ids[4], ids[0], 'references']]);
+    commitEdges(dir, 'y', [...base, [ids[4], ids[2], 'references']]);
+    assert.equal(mergeInto(dir, 'x'), 0);
+    if (mergeInto(dir, 'y') !== 0)
+      assert.equal(runCli(dir, ['resolve-edges', '--dir', '.']).status, 0);
+    const merged = readEdges(dir);
+    assert.ok(!merged.some(([f, t]) => f === base[4][0] && t === base[4][1]), 'deletion kept');
+    assert.ok(merged.some(([f, t]) => f === ids[4] && t === ids[0]));
+    assert.ok(merged.some(([f, t]) => f === ids[4] && t === ids[2]));
+  });
+});
+
+test('an edge added to a doc deleted on the other branch fails validation after the merge', async () => {
+  await withDir(async (dir) => {
+    const { ids, base } = mergeFixture(dir);
+    git(dir, ['checkout', '-q', '-B', 'x', 'main']);
+    fs.rmSync(path.join(dir, `docs/${ids[11]}.md`));
+    commitAll(dir, 'drop doc');
+    commitEdges(dir, 'y', [...base, [ids[0], ids[11], 'references']]);
+    assert.equal(mergeInto(dir, 'x'), 0);
+    if (mergeInto(dir, 'y') !== 0) runCli(dir, ['resolve-edges', '--dir', '.']);
+    const report = await og.check({ dir });
+    assert.ok(
+      report.edgeErrors.some((e) => /unresolved/.test(e.reason) && e.reason.includes(ids[11]))
+    );
+  });
+});
+
+test('resolve-edges works when the project root is a subfolder of the Git repository', async () => {
+  await withDir(
+    async (top) => {
+      git(top, ['init', '-q']);
+      const dir = path.join(top, 'project');
+      writeDoc(dir, EDGES_FILE, EDGES_HEADER);
+      const ids = Array.from({ length: 6 }, (_, i) => `sub${i}0000`);
+      for (const id of ids) writeDoc(dir, `docs/${id}.md`, `---\nid: ${id}\n---\n\n# ${id}\n`);
+      fs.copyFileSync(path.join(here, 'gitattributes'), path.join(dir, 'docs/.og/.gitattributes'));
+      const base = [
+        [ids[0], ids[1], 'references'],
+        [ids[2], ids[3], 'references'],
+      ];
+      const commit = (message) => {
+        git(top, ['add', '-A']);
+        git(top, ['commit', '-q', '-m', message]);
+      };
+      writeEdges(dir, base);
+      commit('base');
+      git(top, ['branch', '-M', 'main']);
+      for (const [branch, extra] of [
+        ['x', [ids[1], ids[4], 'references']],
+        ['y', [ids[1], ids[5], 'references']],
+      ]) {
+        git(top, ['checkout', '-q', '-B', branch, 'main']);
+        writeEdges(dir, [...base, extra]);
+        commit(branch);
+      }
+      git(top, ['checkout', '-q', 'main']);
+      assert.equal(spawnSync('git', ['merge', '-q', 'x'], { cwd: top }).status, 0);
+      assert.notEqual(spawnSync('git', ['merge', '--no-edit', '-q', 'y'], { cwd: top }).status, 0);
+      const resolved = runCli(dir, ['resolve-edges', '--dir', '.']);
+      assert.equal(resolved.status, 0, resolved.stderr);
+      assert.deepEqual(readEdges(dir), [
+        [ids[0], ids[1], 'references'],
+        [ids[1], ids[4], 'references'],
+        [ids[1], ids[5], 'references'],
+        [ids[2], ids[3], 'references'],
+      ]);
+    },
+    { seed: false }
+  );
+});
+
+test('atomicWrite retries a rename that fails for a moment with EPERM/EBUSY/EACCES', () => {
+  const dir = scratchDir();
+  try {
+    const file = path.join(dir, 'out.json');
+    let calls = 0;
+    const flaky = (from, to) => {
+      calls += 1;
+      if (calls < 3)
+        throw Object.assign(new Error('busy'), { code: calls === 1 ? 'EPERM' : 'EBUSY' });
+      fs.renameSync(from, to);
+    };
+    utils.atomicWrite(file, 'one\n', { rename: flaky, delayMs: 1 });
+    assert.equal(calls, 3);
+    assert.equal(fs.readFileSync(file, 'utf8'), 'one\n');
+
+    const stuck = () => {
+      throw Object.assign(new Error('denied'), { code: 'EACCES' });
+    };
+    assert.throws(
+      () => utils.atomicWrite(file, 'two\n', { rename: stuck, attempts: 3, delayMs: 1 }),
+      /denied/
+    );
+    assert.equal(fs.readFileSync(file, 'utf8'), 'one\n', 'target unchanged after giving up');
+
+    const other = () => {
+      throw Object.assign(new Error('gone'), { code: 'ENOENT' });
+    };
+    assert.throws(() => utils.atomicWrite(file, 'three\n', { rename: other, delayMs: 1 }), /gone/);
+    assert.deepEqual(
+      fs.readdirSync(dir).filter((f) => f.endsWith('.tmp')),
+      [],
+      'temp files removed on failure'
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('an empty or unparsable young lock counts as held; once old it is removed as stale', () => {
+  const dir = scratchDir();
+  try {
+    const lock = path.join(dir, constants.LOCK_FILE);
+    fs.mkdirSync(path.dirname(lock), { recursive: true });
+    fs.writeFileSync(lock, '');
+    let ran = false;
+    assert.throws(
+      () => tsv.withEdgeLock(dir, () => (ran = true), { timeoutMs: 200 }),
+      /being taken by another process/
+    );
+    assert.equal(ran, false, 'an empty young lock is not taken over');
+    assert.equal(fs.readFileSync(lock, 'utf8'), '', 'the young lock is left in place');
+
+    const old = new Date(Date.now() - 10_000);
+    fs.utimesSync(lock, old, old);
+    assert.equal(
+      tsv.withEdgeLock(dir, () => fs.readFileSync(lock, 'utf8')),
+      `${process.pid}\n`
+    );
+    assert.equal(fs.existsSync(lock), false, 'released');
+    assert.deepEqual(
+      fs.readdirSync(path.dirname(lock)).filter((f) => f.endsWith('.tmp')),
+      [],
+      'no temp or tombstone files left'
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('releasing the lock never deletes a lock file that another process now owns', () => {
+  const dir = scratchDir();
+  try {
+    const lock = path.join(dir, constants.LOCK_FILE);
+    tsv.withEdgeLock(dir, () => {
+      fs.rmSync(lock);
+      fs.writeFileSync(lock, '1\n'); // Another holder's lock (PID 1 is always alive).
+    });
+    assert.equal(fs.readFileSync(lock, 'utf8'), '1\n');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('writers racing to clear the same stale lock still serialize; every edge survives', async () => {
+  await withDir(async (dir) => {
+    const ids = Array.from({ length: 7 }, (_, i) => `race${i}000`);
+    for (const id of ids) writeDoc(dir, `docs/${id}.md`, `---\nid: ${id}\n---\n\n# ${id}\n`);
+    await build({ dir });
+    fs.writeFileSync(path.join(dir, constants.LOCK_FILE), '999999999\n');
+    const writers = ids
+      .slice(1)
+      .map((id) =>
+        runCliAsync(dir, [
+          'index',
+          '--dir',
+          '.',
+          '--doc',
+          `docs/${ids[0]}.md`,
+          '--edge',
+          'references',
+          '--to',
+          `docs/${id}.md`,
+        ])
+      );
+    for (const result of await Promise.all(writers)) assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(
+      readEdges(dir),
+      ids.slice(1).map((id) => [ids[0], id, 'references'])
+    );
+    assert.equal(fs.existsSync(path.join(dir, constants.LOCK_FILE)), false);
+  });
+});
+
+test('a changed tool module makes the next read rebuild the cache', async () => {
+  await withDir(async (dir) => {
+    const og = path.join(dir, 'docs/.og');
+    for (const file of fs.readdirSync(here))
+      if (file.endsWith('.mjs') && !file.endsWith('.test.mjs'))
+        fs.copyFileSync(path.join(here, file), path.join(og, file));
+    writeDoc(dir, 'docs/A.md', '---\nid: aaaa0001\n---\n\n# A\n');
+    const read = () =>
+      spawnSync('node', ['docs/.og/cli.mjs', 'list', '--dir', '.'], { cwd: dir, encoding: 'utf8' });
+    const cache = path.join(dir, CACHE_FILE);
+    const fingerprint = () => JSON.parse(fs.readFileSync(cache, 'utf8')).fingerprint.tool;
+
+    assert.equal(read().status, 0);
+    const first = fingerprint();
+    assert.match(first, /^[0-9a-f]{64}$/);
+    const stamp = fs.statSync(cache).mtimeMs;
+    assert.equal(read().status, 0);
+    assert.equal(fs.statSync(cache).mtimeMs, stamp, 'unchanged tool: cache reused');
+
+    fs.appendFileSync(path.join(og, 'edges.mjs'), '\n// patched rule\n');
+    assert.equal(read().status, 0);
+    assert.notEqual(fingerprint(), first, 'patched module: cache rebuilt with a new tool hash');
+
+    const second = fingerprint();
+    fs.writeFileSync(path.join(og, 'extra.test.mjs'), '// a test file is not tool code\n');
+    assert.equal(read().status, 0);
+    assert.equal(fingerprint(), second, 'test files do not count');
   });
 });

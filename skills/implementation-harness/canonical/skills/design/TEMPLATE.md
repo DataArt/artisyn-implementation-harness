@@ -1,7 +1,7 @@
 ---
 name: design
 metadata:
-  version: 7.1.0
+  version: 7.1.1
 description: >
   Full design lifecycle ({{provider:invoke:design}} {ticket}): Context Gathering → Ceremony → Frame
   → Research → Evaluate → Solution → Review Gate → Address Feedback → Publish → Completion, or a

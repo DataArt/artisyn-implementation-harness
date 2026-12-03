@@ -1,0 +1,15 @@
+diff --git a/canonical/manifest.json b/canonical/manifest.json
+index 84b4fb1..9316905 100644
+--- a/canonical/manifest.json
++++ b/canonical/manifest.json
+@@ -58,7 +58,9 @@
+     "target": "SKILL.md"
+   },
+   "deployRenames": {
+-    "docs/.og/gitignore": "docs/.og/.gitignore"
++    "docs/.og/gitignore": "docs/.og/.gitignore",
++    "docs/.og/gitattributes": "docs/.og/.gitattributes",
++    "docs/ogignore": "docs/.ogignore"
+   },
+   "intentFilename": "INTENT.md"
+ }

@@ -1,0 +1,412 @@
+{
+  "schema_version": 2,
+  "id": "947158e9-9338-4361-976e-de2b8820c448",
+  "created_at": "2026-12-03T00:20:06.112964Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "Release 4.5.0 (GH-42), one bundle: OG authored edges move to docs/.og/edges.tsv with Git text merge; an ignored JSON cache replaces SQLite in graph commands (graph.mjs, tsv.mjs, resolve-edges); schema.mjs deleted; gitattributes deploy rename. Shipped docs/.ogignore defaults (docs/**/index.md, docs/**/log.md) with glob lines replace the built-in reserved-basename rule, so docs/index.md leaves the graph. The legacy gate names the package command scripts/migrate-edges.mjs, which verifies parity, records edges-migration.json, then untracks and deletes the legacy SQLite and graph.mmd; the canonical SQLite seed is deleted. Patch-apply storage-switch and .ogignore add-or-append rules; reindex-graph .ogignore section; dev 4.0.1, design 7.1.1. Includes the review fixes RF-25 to RF-30.",
+  "package_version": "4.4.0",
+  "base_release": "4.4.0",
+  "requires": [
+    "237ddaf6-30f8-46c6-ba61-d90642c90daf",
+    "6546e9dd-b450-408a-9da1-8bb60a684981",
+    "679f598f-34a7-4642-895a-b1c0cfe7770c",
+    "6ceda622-d5e0-4df0-bc91-395f67ead813",
+    "e8639697-9ceb-46be-affc-f48809e59f8d"
+  ],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/cli.mjs",
+      "old_path": null,
+      "before_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
+      "after_sha256": "0489ad46014e9d29d19c9c235004f1f78fe4873bb4c6aa2fdd9a94b8eba2ec9f",
+      "payload": "diffs/canonical/docs/.og/cli.mjs.patch",
+      "payload_sha256": "6ee2ce02d44fe45b61b79dd920164e926c0b68def37eb3d47546705035a6a23c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/cli.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/constants.mjs",
+      "old_path": null,
+      "before_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
+      "after_sha256": "c9fea61b2a8df7ef47a72beae87da5af41612c17385e223f3945efc95ecfaee8",
+      "payload": "diffs/canonical/docs/.og/constants.mjs.patch",
+      "payload_sha256": "161df312e129511806d9ca3ba027b75935994197ef1aa143de7760d853c54819",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/constants.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/docs.mjs",
+      "old_path": null,
+      "before_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
+      "after_sha256": "10b54c7d4e61a3a035446f73fcf7e0e77cd58904e369cdcf243b1eb5190d40b9",
+      "payload": "diffs/canonical/docs/.og/docs.mjs.patch",
+      "payload_sha256": "177326b6bfa00e9b7d5fca6e1cf0a3874a4796f8db5d7675e17f4f33f034b541",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/docs.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/edges.mjs",
+      "old_path": null,
+      "before_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
+      "after_sha256": "450e305cc3f2668e2218074a78817a50aa0808fd637ab631c9a7086ca963c3d9",
+      "payload": "diffs/canonical/docs/.og/edges.mjs.patch",
+      "payload_sha256": "ebfbc19a1ab82dafb6121ef3aad9d095089ef17f37407e2d1a56ad30cf0e7ab7",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/edges.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/utils.mjs",
+      "old_path": null,
+      "before_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
+      "after_sha256": "ed1fda4150c93d498d85a9bf54348ee200e7ea24f3eb22fd352092c5de5c1051",
+      "payload": "diffs/canonical/docs/.og/utils.mjs.patch",
+      "payload_sha256": "8e20a0b65bd47f9a3f637e4b3acf10803cc44189f536152bfb5844a60d40d7fe",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/utils.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/gitignore",
+      "old_path": null,
+      "before_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
+      "after_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
+      "payload": "diffs/canonical/docs/.og/gitignore.patch",
+      "payload_sha256": "3a5584fa46a0cd5baae4d30c5b05fbdcada627ed24d7257a02967702554b5600",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/.gitignore (canonical/manifest.json deployRenames)",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/.og/graph.mjs",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "payload": "files/canonical/docs/.og/graph.mjs",
+      "payload_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/graph.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/.og/tsv.mjs",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "payload": "files/canonical/docs/.og/tsv.mjs",
+      "payload_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/tsv.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/.og/gitattributes",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "4d2ec9597460578e5c65d01b59ee4cb85e02be95c9591173863c9fe3bb8ca03c",
+      "payload": "files/canonical/docs/.og/gitattributes",
+      "payload_sha256": "4d2ec9597460578e5c65d01b59ee4cb85e02be95c9591173863c9fe3bb8ca03c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/.gitattributes (canonical/manifest.json deployRenames)",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/ogignore",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "df62ea1d3774883df45bfedaf9b59c8feee14b0f6533343f45b544471a192fb2",
+      "payload": "files/canonical/docs/ogignore",
+      "payload_sha256": "df62ea1d3774883df45bfedaf9b59c8feee14b0f6533343f45b544471a192fb2",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.ogignore (canonical/manifest.json deployRenames)",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "delete",
+      "path": "canonical/docs/.og/schema.mjs",
+      "old_path": null,
+      "before_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
+      "after_sha256": null,
+      "payload": null,
+      "payload_sha256": null,
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/schema.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "delete",
+      "path": "canonical/docs/.og/docs-operational-graph.sqlite",
+      "old_path": null,
+      "before_sha256": "55fd5e9a2c161423e5ecdfc45ec172160762bcb9a3fe461bd72898f546352356",
+      "after_sha256": null,
+      "payload": null,
+      "payload_sha256": null,
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/.og/edges.tsv",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "b5a81ab8684eeb1a33865aa8c90e053234940dbe5f49eea0409a5e44a16deff8",
+      "payload": "files/canonical/docs/.og/edges.tsv",
+      "payload_sha256": "b5a81ab8684eeb1a33865aa8c90e053234940dbe5f49eea0409a5e44a16deff8",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/cli.test.mjs",
+      "old_path": null,
+      "before_sha256": "7ca3af8a1c1e1c4f611f48f71e424dc10439e0e176e180ce6b366fd327b85f2d",
+      "after_sha256": "f74b6098998fdc291e23b57d21e2e7e046cebb8144f9c22d9325f976f80cb824",
+      "payload": "diffs/canonical/docs/.og/cli.test.mjs.patch",
+      "payload_sha256": "cf81ac3ea5f29a343ef4dc2ba6653c2b08f9f758696d6953a57e491c4f99d6c6",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/manifest.json",
+      "old_path": null,
+      "before_sha256": "6ec1922a44da37c3b4a2394776641faff0e40986f0a5927bd151c4c675f3d659",
+      "after_sha256": "d3dcbe9aadcf9491aadb6243f04ed169dcf628861a86abc0e20c8e9e79b22c12",
+      "payload": "diffs/canonical/manifest.json.patch",
+      "payload_sha256": "286f8a37a34e514debc7bdeb059d821c13c192e7136c247710a77a0f7bd6b4ab",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "c4cb425e09ae6188924c06dcfbe0e87cdb9a45b468f31b20f0ed291029f831c2",
+      "after_sha256": "0dc3ae83cc13a7b674eae6cba163ce078c26fc0d3d61e68859fe7a0916a95e72",
+      "payload": "diffs/canonical/skills/dev/TEMPLATE.md.patch",
+      "payload_sha256": "72d19c1b963461ecb768b60cd85cd4f3caa19864f9b6f4bbf8b44937a2e5f86a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/01-context-gathering.md",
+      "old_path": null,
+      "before_sha256": "dbbddd439fc8baadbd09bb4ac09ef01067473222fecf52c1c6d783efbb1aae61",
+      "after_sha256": "c6191e87e120d169a8fac623910f19469c27c38fcbeef3ec7cfd193ca2fb5535",
+      "payload": "diffs/canonical/skills/dev/references/01-context-gathering.md.patch",
+      "payload_sha256": "48a0ff4e9be64eec25669de493f7303ea10e4d0bac39402006b0e1a4f0483106",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/01-context-gathering.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/03-plan.md",
+      "old_path": null,
+      "before_sha256": "443bae8b5efe2332468651957e16d6e0bddc14948b1c9a617124ab09c599ec2c",
+      "after_sha256": "943c39f7f7bfe7d2e90fdd94b84c0ee95340dbb68160ba06cebfb284effdb89a",
+      "payload": "diffs/canonical/skills/dev/references/03-plan.md.patch",
+      "payload_sha256": "5b8a4c74cd88c13d03f41f674612e84572837abc9ca0292333f4e2a28d5a9c8c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/03-plan.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/06-document.md",
+      "old_path": null,
+      "before_sha256": "c473b957d8ea02db9e9b4400fa3112b55535f2b125af30811f5c2544d722d758",
+      "after_sha256": "12ba50eb7ddcf9ce99dfe8cd9873bebff2622efa6cc19b127ab82b61b3d1d692",
+      "payload": "diffs/canonical/skills/dev/references/06-document.md.patch",
+      "payload_sha256": "2a3755b9bf2b44c371fed8f4c5194ef58e78e6868d9beab5bec6b9c3dd4ceaca",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/06-document.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "4dba63da59aa62322fb012c6614a34ad8308287d51d6a9ad5e232052571a52d6",
+      "after_sha256": "d1818764ee3834402f6dad51cd68d70469ee6b738b211b99a78d009967d101d7",
+      "payload": "diffs/canonical/skills/design/TEMPLATE.md.patch",
+      "payload_sha256": "6a07776e8bb589dce4763531fa4ced4fb1c9c3adaa7a7d89157f97825463fe89",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/01-context-gathering.md",
+      "old_path": null,
+      "before_sha256": "b0c00a3dec75252680325d6e6368046d423bbe678572a5593c85865aa3c44e8b",
+      "after_sha256": "1dca84188c130f65a66122e1bcdd6a8144d3a51ae40894fc2e639aa27d3d028c",
+      "payload": "diffs/canonical/skills/design/references/01-context-gathering.md.patch",
+      "payload_sha256": "32f4868d4ffbd1a96dab2646245dc43f297a0f0563d7f65b0bae470cee749c8b",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/01-context-gathering.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/04-research.md",
+      "old_path": null,
+      "before_sha256": "c3a699525ae5239e139e39d19c6d2bae25e07568f87b6c7a9770347e5c3069c5",
+      "after_sha256": "6bc7fe95fcfd3a47b9065cb079c4042432b32bb635c0f343ce8f60a22208d3bf",
+      "payload": "diffs/canonical/skills/design/references/04-research.md.patch",
+      "payload_sha256": "66ba30398cb9394282d0b529c32073121d9e42517b166693aaa3a546867dd679",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/04-research.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/09-publish.md",
+      "old_path": null,
+      "before_sha256": "1544b3a0cd5acd49b50bb442b85897dd7cd1bdfbe61bcc8430f86e6e0a8a1b5d",
+      "after_sha256": "0be56b43e93f9ecb79885aa6fb500e12849e9e965bdc03db47d8aa785831e5f0",
+      "payload": "diffs/canonical/skills/design/references/09-publish.md.patch",
+      "payload_sha256": "8af857219ebc0a182fd18ff93d73191b77e3ec3762cf96ae3a44129d93169a9a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/09-publish.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "references/reindex-graph.md",
+      "old_path": null,
+      "before_sha256": "82ac41b9ece0e95398ec703b044260bbdc79898dfcb91ea72de8c09516cd2395",
+      "after_sha256": "a8b566142faa6910ecce25cb5895ebade5681f82d968d85edf893d583aea907c",
+      "payload": "diffs/references/reindex-graph.md.patch",
+      "payload_sha256": "36b2dea6ea0b34c8cffd418d8d7eb1e840285a04860ada583fff48fa51b06b09",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/05-patch-apply.md",
+      "old_path": null,
+      "before_sha256": "cb5be4b4ad0e76f64ccdcd44b4a288eebb5484713d1ad38b68a77353314078c7",
+      "after_sha256": "3bc8d47424c871f5ff53aaa06d3b2f7b86615059342fdae14f528da8a59b50f0",
+      "payload": "diffs/references/patch/05-patch-apply.md.patch",
+      "payload_sha256": "ad94ce83a66b3d8adfa50bb8e01813eb0baa7b74aa2798a9aaf04cf26f5f8573",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "scripts/migrate-edges.mjs",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "a90b3b63b3254bc92c65908feda56f549137b3ba16c4b0c0ae4937df89f7a750",
+      "payload": "files/scripts/migrate-edges.mjs",
+      "payload_sha256": "a90b3b63b3254bc92c65908feda56f549137b3ba16c4b0c0ae4937df89f7a750",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "scripts/migrate-edges.test.mjs",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "a95ad6e62903ac5fb1554019b592f7202f756b7c0667687f26f2b933bd765683",
+      "payload": "files/scripts/migrate-edges.test.mjs",
+      "payload_sha256": "a95ad6e62903ac5fb1554019b592f7202f756b7c0667687f26f2b933bd765683",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}
