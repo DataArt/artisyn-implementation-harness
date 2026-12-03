@@ -12,7 +12,7 @@ updated: { by: process:dev-context, at: 2026-12-02T22:07:38Z }
 
 Ticket: [GH-42](https://github.com/DataArt/artisyn-implementation-harness/issues/42) · Written 2026-12-02 · Sources: [2-report.md → Context Sources](2-report.md#context-sources)
 
-**The approved design is the spec.** [solution/Architecture.md](../solution/Architecture.md) and its five companions win over the ticket text where they differ. The differences are listed under "Constraints".
+**The approved design is the spec.** [solution/Architecture.md](<../../../product-design/approved/[GH-42] Operational Graph Storage for Team Collaboration/solution/Architecture.md>) and its five companions win over the ticket text where they differ. The differences are listed under "Constraints".
 
 ## Problem
 
