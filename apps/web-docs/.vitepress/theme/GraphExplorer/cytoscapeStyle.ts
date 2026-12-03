@@ -35,28 +35,41 @@ export function tierRing(tier: string): number {
 }
 
 /**
- * The six graduation edge types (docs/.og/constants.mjs's `EDGE_TYPES`) plus
- * the scan-authored `references` type, the derived `mirrors-*` pair, and the
- * fully-automatic `keyword-match` type — grouped into four visual/filter
- * buckets so the UI doesn't need seven separate checkboxes. `keyword-match`
- * alone outnumbers every other type combined (503 of ~660 edges on this
- * repo's own graph), so it gets the lightest, most recessive style —
- * otherwise it visually drowns the hand-curated edges.
+ * The graduation edge types (docs/.og/constants.mjs's `EDGE_TYPES`) plus the
+ * scan-authored `references` type and the fully-automatic `keyword-match`
+ * type — grouped into three visual/filter buckets so the UI doesn't need one
+ * checkbox per type. The derived `mirrors-*` edges point at LLD-folder
+ * placeholders, which are never published docs, so they never reach the
+ * public projection and get no group here. `keyword-match` alone outnumbers
+ * every other type combined (503 of ~660 edges on this repo's own graph), so
+ * it gets the lightest, most recessive style — otherwise it visually drowns
+ * the hand-curated edges.
  */
-export type EdgeGroup = 'keyword-match' | 'references' | 'graduation' | 'mirrors';
+export type EdgeGroup = 'keyword-match' | 'references' | 'graduation';
 
-export function edgeGroup(edgeType: string): EdgeGroup {
+// Duplicated from docs/.og/constants.mjs's `EDGE_TYPES`, for the same reason
+// as TIER_COLORS above. A type missing here makes the live graph fail
+// validation, so the page shows its notice instead of a wrong graph.
+const GRADUATION_EDGE_TYPES: readonly string[] = [
+  'story-to-product',
+  'story-to-hld',
+  'impl-to-hld',
+  'impl-to-lld',
+  'impl-to-engineering-guide',
+];
+
+/** The filter group of an edge type, or null for a type the page does not know. */
+export function edgeGroup(edgeType: string): EdgeGroup | null {
   if (edgeType === 'keyword-match') return 'keyword-match';
   if (edgeType === 'references') return 'references';
-  if (edgeType.startsWith('mirrors-')) return 'mirrors';
-  return 'graduation';
+  if (GRADUATION_EDGE_TYPES.includes(edgeType)) return 'graduation';
+  return null;
 }
 
 export const EDGE_GROUP_LABELS: Record<EdgeGroup, string> = {
   'keyword-match': 'Keyword match (automatic)',
   references: 'References (content links)',
   graduation: 'Graduation (Story/Design → HLD/LLD/Guide)',
-  mirrors: 'Mirrors (HLD ↔ LLD)',
 };
 
 /**
@@ -138,13 +151,6 @@ edge[group = "graduation"] {
   opacity: 0.9;
   width: 2;
   line-style: solid;
-}
-
-edge[group = "mirrors"] {
-  line-color: #b45309;
-  opacity: 0.7;
-  width: 1.5;
-  line-style: dashed;
 }
 `;
 }

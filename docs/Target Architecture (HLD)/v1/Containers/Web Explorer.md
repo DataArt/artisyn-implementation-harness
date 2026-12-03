@@ -6,7 +6,7 @@ description: 'Design intent for the Web Explorer container: the promotional mult
 tags:
   [web-explorer, nextjs, static-export, csp, seo, webmcp, llms-txt, agent-index, lighthouse, hld]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: process:dev-document, at: 2026-11-23T00:30:00Z }
+updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
 ---
 
 # Web Explorer Container
@@ -61,14 +61,15 @@ Browser agents call five WebMCP tools — `search_documentation`, `get_page`, `g
 
 ## Boundary contracts
 
-| Kind      | Contract                                                                                                                                                                                                                 |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Input     | App source, route registry, vendored fonts, the committed docs-graph snapshot, the harness version from `skills/implementation-harness/package.json`                                                                     |
-| Input     | Build variables `NEXT_PUBLIC_REPO_URL`, `NEXT_PUBLIC_DOCS_URL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `WEBMCP_ORIGIN_TRIAL_TOKEN`; each invalidates the Nx cache                                                       |
-| Input     | At runtime, Web Docs's `/docs/agent-index.json` (optional)                                                                                                                                                               |
-| Output    | `out/` for Web Portal: pages, `404.html`, `sitemap.xml`, `llms.txt`, `agent-index.json` (entries `{ path, url, title, description, headings, text }`, shared with Web Docs), `.nojekyll`, `_next/`                       |
-| Guarantee | No raw `<script>` or `dangerouslySetInnerHTML` in source (NFR-7); `build` fails on any metadata, security-policy, structured-data, agent-index or budget gate                                                            |
-| Guarantee | `e2e` fails the PR on CSP violations, hydration errors, broken routing, WebMCP regressions and WCAG regressions beyond the baseline (NFR-A17); `lighthouse` fails it below SEO 100 or on a failed agentic-browsing audit |
+| Kind      | Contract                                                                                                                                                                                                                                                                                                                |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input     | App source, route registry, vendored fonts, the harness version from `skills/implementation-harness/package.json`                                                                                                                                                                                                       |
+| Input     | Dogfood graph data, generated at build time by the cached `graph-data` target through the shared adapter `scripts/ci/graph-json.mjs` from `docs/` Markdown, `docs/.og/edges.tsv`, `docs/.ogignore` and `og.config.json`; never committed. An implicit dependency on `docs` makes a docs-only change affect Web Explorer |
+| Input     | Build variables `NEXT_PUBLIC_REPO_URL`, `NEXT_PUBLIC_DOCS_URL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `WEBMCP_ORIGIN_TRIAL_TOKEN`; each invalidates the Nx cache                                                                                                                                                      |
+| Input     | At runtime, Web Docs's `/docs/agent-index.json` (optional)                                                                                                                                                                                                                                                              |
+| Output    | `out/` for Web Portal: pages, `404.html`, `sitemap.xml`, `llms.txt`, `agent-index.json` (entries `{ path, url, title, description, headings, text }`, shared with Web Docs), `.nojekyll`, `_next/`                                                                                                                      |
+| Guarantee | No raw `<script>` or `dangerouslySetInnerHTML` in source (NFR-7); `build` fails on any metadata, security-policy, structured-data, agent-index or budget gate                                                                                                                                                           |
+| Guarantee | `e2e` fails the PR on CSP violations, hydration errors, broken routing, WebMCP regressions and WCAG regressions beyond the baseline (NFR-A17); `lighthouse` fails it below SEO 100 or on a failed agentic-browsing audit                                                                                                |
 
 ## Constraints
 

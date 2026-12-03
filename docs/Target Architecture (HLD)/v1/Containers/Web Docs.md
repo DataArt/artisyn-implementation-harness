@@ -5,7 +5,7 @@ title: Web Docs Container
 description: Design intent for the Web Docs container — the VitePress static documentation site, served under the /docs/ subpath, which also publishes an agent index
 tags: [web-docs, vitepress, agent-index, hld]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:37Z }
-updated: { by: process:dev-document, at: 2026-12-01T21:57:51Z }
+updated: { by: process:dev-document, at: 2026-12-03T00:58:32Z }
 ---
 
 # Web Docs Container
@@ -21,11 +21,12 @@ flowchart LR
         CONTENT["📝 Markdown content\ndocs/ (srcDir)"]:::content
         RULES["Plain English rules JSON\nDev skill"]:::content
         THEME["🎨 Theme & components\n.vitepress/theme/"]:::theme
+        GRAPH["🕸️ Graph inputs\ndocs/.og/edges.tsv · docs/.ogignore"]:::content
     end
 
     BUILD["🔨 Vite build\nyarn nx run web-docs:build"]:::build
 
-    DIST["📦 Static output\n.vitepress/dist/\nagent-index.json · plain-english.json"]:::dist
+    DIST["📦 Static output\n.vitepress/dist/\nagent-index.json · plain-english.json · graph.json"]:::dist
 
     DIST_PORTAL["📥 input to Web Portal\n(apps/web-portal/dist/docs/)"]:::portal
 
@@ -33,6 +34,7 @@ flowchart LR
     CONTENT --> BUILD
     RULES --> BUILD
     THEME --> BUILD
+    GRAPH --> BUILD
     BUILD --> DIST --> DIST_PORTAL
 
     classDef config  fill:#8E44AD,stroke:#6C3483,color:#fff
@@ -71,11 +73,11 @@ A section `index.md` is navigation; the section's prose lives in its `00 Overvie
 
 ## Boundary contracts
 
-- Input: Markdown content under `docs/` (`srcDir`), VitePress config (`.vitepress/config.ts`), theme components (`.vitepress/theme/`), and `docs/.og/cli.mjs build` — runs before `vitepress build` to keep the operational graph database current
+- Input: Markdown content under `docs/` (`srcDir`), VitePress config (`.vitepress/config.ts`), theme components (`.vitepress/theme/`), and the operational graph inputs (`docs/.og/edges.tsv`, `og.config.json`, `docs/.ogignore`). `docs/.og/cli.mjs check` runs before `vitepress build`. Any `edgeErrors` fail the build, so CI validates every merged `edges.tsv`
 - The build takes the Dev skill's Plain English rules JSON as a static input. Web Portal includes it in the deploy artifact. GitHub Pages serves it at `/<repo>/docs/plain-english.json`. Documentation Principles links to that URL.
-- Output: static HTML/CSS/JS in `apps/web-docs/.vitepress/dist/` — copied into `apps/web-portal/dist/docs/` by Web Portal's composition step, which is what `actions/upload-pages-artifact` and `actions/deploy-pages` actually publish. `docs-operational-graph.sqlite` is copied into `dist/` by `config.ts`'s `buildEnd` hook as an additional static output
+- Output: static HTML/CSS/JS in `apps/web-docs/.vitepress/dist/` — copied into `apps/web-portal/dist/docs/` by Web Portal's composition step, which is what `actions/upload-pages-artifact` and `actions/deploy-pages` actually publish. `config.ts`'s `buildEnd` hook writes `graph.json` into `dist/`. It is the versioned graph projection from the shared adapter `scripts/ci/graph-json.mjs`. The page carries only the document list and the projection's revision
 - Output: the agent index `agent-index.json`, written into `dist/` by the same `buildEnd` hook, one entry per built page, at most 5 MB; `web-docs:build` fails when it is empty, has an entry without a title or text, or is too large. Web Explorer's WebMCP tools fetch it from `/<repo>/docs/agent-index.json`; the entry shape is the contract both containers share, asserted by Web Portal. Detail: [Web Docs LLD](<../../../System Architecture (LLD)/Web Docs/00. Overview.md>)
-- Runtime dependencies: `cytoscape` and `sql.js` render and live-query the operational graph on the Graph Explorer page; the WASM database fetch path is base-aware, resolved via `import.meta.env.BASE_URL`, so it resolves correctly under the `/<repo>/docs/` prefix
+- Runtime dependencies: `cytoscape` renders the operational graph on the Graph Explorer page from `graph.json`, fetched same-origin via `import.meta.env.BASE_URL` with a `?rev=<revision>` query and validated before display. No `sql.js` and no WASM; the page CSP has no `'wasm-unsafe-eval'`. [Graph Explorer](<../../../Harness/07 Operational Graph/04 Graph Explorer.md>)
 - Guarantee: `web-docs:build` fails the build on any dead internal link, since `ignoreDeadLinks` is not set in `config.ts` (NFR-5)
 - Build-time config values (`VITE_GITHUB_ORG`, `VITE_GITHUB_REPO`, giscus repo/category IDs) are resolved at build time from `.env.dev` locally or the variables of the `web` GitHub Actions environment in CI — never read at request time, since the served artifact has no server runtime
 
@@ -91,10 +93,11 @@ A section `index.md` is navigation; the section's prose lives in its `00 Overvie
 
 ## Key paths
 
-| Path                                            | Purpose                                                           |
-| ----------------------------------------------- | ----------------------------------------------------------------- |
-| `apps/web-docs/`                                | VitePress config and theme                                        |
-| `docs/`                                         | Markdown content (srcDir)                                         |
-| `apps/web-docs/.vitepress/dist/`                | Static build output (input to Web Portal's composition step)      |
-| `docs/.og/cli.mjs`                              | Operational graph build-time CLI, run before `vitepress build`    |
-| `apps/web-docs/.vitepress/utils/agent-index.ts` | Builds `agent-index.json` from the built pages, run by `buildEnd` |
+| Path                                            | Purpose                                                            |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| `apps/web-docs/`                                | VitePress config and theme                                         |
+| `docs/`                                         | Markdown content (srcDir)                                          |
+| `apps/web-docs/.vitepress/dist/`                | Static build output (input to Web Portal's composition step)       |
+| `docs/.og/cli.mjs`                              | Operational graph CLI; its `check` runs before `vitepress build`   |
+| `scripts/ci/graph-json.mjs`                     | Shared read-only graph adapter; builds the `graph.json` projection |
+| `apps/web-docs/.vitepress/utils/agent-index.ts` | Builds `agent-index.json` from the built pages, run by `buildEnd`  |

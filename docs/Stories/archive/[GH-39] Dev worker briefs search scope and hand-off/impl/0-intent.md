@@ -1,4 +1,5 @@
 ---
+id: 2a663e74
 type: Dev Intent
 title: 'GH-39: Dev worker briefs name search scope and hand off findings — Intent'
 description: What GH-39 asks for, who it affects, its edges and what is still open

@@ -1,16 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { withMermaid } from 'vitepress-plugin-mermaid';
 import { defineConfig } from 'vitepress';
 import { scanSection } from './utils/sidebar';
 import { HLD_VERSION } from './utils/constants';
 import { registerContainers } from './utils/markdown-containers';
 import { AGENT_INDEX_MAX_BYTES, buildAgentIndex } from './utils/agent-index';
+import { buildProjection, type WebDocsGraph } from '../../../scripts/ci/graph-json.mjs';
 
 // GitHub Pages project-site URL shape: https://dataart.github.io/artisyn-implementation-harness/docs/
 // Web Docs is served under the /docs/ subpath; web-portal composes it alongside
 // Web Explorer (served at the project-site root) into one deploy artifact.
 const base = '/artisyn-implementation-harness/docs/';
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const graphFile = 'graph.json';
+// The GraphExplorer data loader stores its build-time projection here
+// (graphExplorer.data.ts), so buildEnd writes the same object the page embeds.
+const GRAPH_KEY = Symbol.for('web-docs:graph');
 const plainEnglishAsset = 'plain-english.json';
 const installedRules = ['.agents/skills/dev/scripts', '.claude/skills/dev/scripts'].map(
   (directory) => `${directory}/${plainEnglishAsset}`
@@ -29,7 +36,7 @@ export default withMermaid(
         {
           'http-equiv': 'Content-Security-Policy',
           content:
-            "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https://giscus.app https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://giscus.app; frame-src https://giscus.app; object-src 'none'; base-uri 'self'",
+            "default-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https://giscus.app https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://giscus.app; frame-src https://giscus.app; object-src 'none'; base-uri 'self'",
         },
       ],
       [
@@ -56,18 +63,26 @@ export default withMermaid(
     srcDir: '../../docs',
     srcExclude: ['Stories/**'],
 
-    // The operational graph's sqlite lives at <srcDir>/.og/ (a dot-directory,
-    // excluded from VitePress's own page scan) — copy it into the build output
-    // here instead of via docs/public/, so the binary db never has to sit in
-    // source control as a generated, constantly-churning file. site-build.sh
-    // runs `cli.mjs build` before this build, so the file is current when read.
+    // Writes graph.json: the Web Docs graph projection from the shared
+    // read-only adapter (scripts/ci/graph-json.mjs). It is built from the docs
+    // Markdown, the tracked edge file and the scope config, so nothing
+    // generated sits in source control. It writes the projection the
+    // GraphExplorer data loader stored, so the page and this file share one
+    // revision; if the graph inputs changed during the build, the revisions
+    // differ and the build fails. The adapter throws on a broken graph input,
+    // which also fails the build.
     //
     // It also writes agent-index.json: a search index over the built pages that
     // Web Explorer's WebMCP search tool fetches from /docs/agent-index.json.
     async buildEnd(siteConfig) {
-      const graphDb = path.join(siteConfig.srcDir, '.og', 'docs-operational-graph.sqlite');
-      if (fs.existsSync(graphDb))
-        fs.copyFileSync(graphDb, path.join(siteConfig.outDir, 'docs-operational-graph.sqlite'));
+      const loaded = (globalThis as unknown as Record<symbol, WebDocsGraph | undefined>)[GRAPH_KEY];
+      const current = buildProjection('web-docs', { dir: repoRoot });
+      if (loaded && loaded.revision !== current.revision)
+        throw new Error(
+          `graph.json: the page was built with graph revision ${loaded.revision}, but the graph inputs now give ${current.revision}; rebuild`
+        );
+      const graph = loaded ?? current;
+      fs.writeFileSync(path.join(siteConfig.outDir, graphFile), JSON.stringify(graph));
 
       // Publish the exact installed rules without exposing the provider directories.
       const rulesFile = [...installedRules, canonicalRules]
@@ -184,6 +199,35 @@ export default withMermaid(
     },
 
     vite: {
+      plugins: [
+        {
+          // The dev server serves graph.json the way the built site does, built
+          // fresh from the graph inputs on each request, so the Graph Explorer
+          // runs the same fetch-and-validate path in dev as in production.
+          name: 'web-docs:dev-graph-json',
+          apply: 'serve',
+          configureServer(server) {
+            server.middlewares.use((req, res, next) => {
+              const pathname = (req.url ?? '').split('?')[0];
+              if (pathname !== `${base}${graphFile}`) return next();
+              try {
+                const graph = buildProjection('web-docs', { dir: repoRoot });
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                res.setHeader('Cache-Control', 'no-store');
+                res.end(JSON.stringify(graph));
+              } catch (error) {
+                server.config.logger.error(
+                  `graph.json: ${error instanceof Error ? error.message : String(error)}`
+                );
+                res.statusCode = 500;
+                res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+                res.end('graph.json: the graph inputs are invalid; see the dev server log.');
+              }
+            });
+          },
+        },
+      ],
       optimizeDeps: {
         // mermaid 11.x uses fastdom for DOM measurement batching; it's a UMD/CJS
         // module Vite's dependency scanner doesn't discover on its own (only

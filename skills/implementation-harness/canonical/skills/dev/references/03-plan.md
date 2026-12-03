@@ -48,9 +48,9 @@ proposing anything.
 **Always read architecture docs before proposing any plan:**
 
 Before reading by hand, attempt `node docs/.og/cli.mjs query --related-to <doc>`
-(or `search --term <text>`) against `docs/.og/docs-operational-graph.sqlite` to
+(or `search --term <text>`) to
 surface docs already related to this ticket's intent. Required (not
-best-effort): when the graph is missing, stale (see `references/reindex-graph.md`'s Staleness check), or the call errors, fall back
+best-effort): when the call errors (no `edges.tsv`, invalid graph inputs, or a legacy graph not yet migrated), fall back
 to grep/glob over `docs/` for the same information. Either way, never let this
 block planning — fold anything it surfaces into the reads below.
 

@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "bundle_id": "e8639697-9ceb-46be-affc-f48809e59f8d",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-02T21:47:46.202315Z",
+  "files": [
+    {
+      "path": "canonical/skills/design/references/10-completion.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "9f1d3d3cb0e20fe2a34d3fdb28b5857c497d01f1d89a350299b4cb7c5fd32c91",
+      "canonical_post_sha256": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
+      "verification": "diff reconstructs after_sha256 from HEAD base"
+    },
+    {
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "39f700ca09f5b8d73b037ef37877c01544a2b2c036d67d7e95bf9346d0a04525",
+      "canonical_post_sha256": "4dba63da59aa62322fb012c6614a34ad8308287d51d6a9ad5e232052571a52d6",
+      "verification": "diff reconstructs after_sha256 from HEAD base"
+    }
+  ],
+  "decisions": [
+    "From evolve candidate 20261202T213500Z-design-completion-tracker-sign-off (validated: pass 7/7, unit 342/342). Design template bumped 7.0.0 -> 7.1.0 (minor: compatible new behavior). Drift in CHANGELOG.md, SKILL.md (release pipeline), registry.md and the binary seed DB excluded, as in earlier bundles."
+  ],
+  "unresolved": []
+}

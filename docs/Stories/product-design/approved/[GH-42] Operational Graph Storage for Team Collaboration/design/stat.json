@@ -1,0 +1,1086 @@
+{
+  "schema_version": 2,
+  "lifecycle": "design",
+  "design_revision": 6,
+  "ticket": "GH-42",
+  "tracking_started_at": "2026-12-02T01:34:02.073Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-02T01:34:02.132Z",
+  "completed_at": "2026-12-02T21:30:13.608Z",
+  "coverage": "from_tracking_start",
+  "stages": [
+    {
+      "id": "context-gathering",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+          "started_at": "2026-12-02T01:34:02.132Z",
+          "ended_at": "2026-12-02T01:36:03.365Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "ceremony",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+          "started_at": "2026-12-02T01:36:03.449Z",
+          "ended_at": "2026-12-02T01:38:54.848Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+          "started_at": "2026-12-02T01:38:54.897Z",
+          "ended_at": "2026-12-02T12:46:20.170Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "310b6197-85c2-4d47-807e-801e7465e503",
+          "started_at": "2026-12-02T12:46:20.232Z",
+          "ended_at": "2026-12-02T14:05:40.246Z",
+          "trigger": "initial",
+          "outcome": "superseded"
+        },
+        {
+          "id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+          "started_at": "2026-12-02T14:05:40.246Z",
+          "ended_at": "2026-12-02T14:15:01.147Z",
+          "trigger": "review_feedback",
+          "outcome": "superseded"
+        },
+        {
+          "id": "e911f072-1cf7-4fab-8b82-cac96693966e",
+          "started_at": "2026-12-02T14:15:01.147Z",
+          "ended_at": "2026-12-02T14:53:26.871Z",
+          "trigger": "review_feedback",
+          "outcome": "superseded"
+        },
+        {
+          "id": "08cde2c1-0137-43c8-94ee-a0bf63df4e1c",
+          "started_at": "2026-12-02T14:53:26.871Z",
+          "ended_at": "2026-12-02T19:51:12.257Z",
+          "trigger": "scope_change",
+          "outcome": "superseded"
+        },
+        {
+          "id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+          "started_at": "2026-12-02T19:51:12.257Z",
+          "ended_at": "2026-12-02T19:59:52.121Z",
+          "trigger": "review_feedback",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+          "started_at": "2026-12-02T19:59:52.168Z",
+          "ended_at": "2026-12-02T20:18:24.791Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "919215e2-bcdb-4999-9dcc-9f068108a227",
+          "started_at": "2026-12-02T20:18:24.844Z",
+          "ended_at": "2026-12-02T20:30:23.429Z",
+          "trigger": "initial",
+          "outcome": "superseded"
+        },
+        {
+          "id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+          "started_at": "2026-12-02T20:30:23.429Z",
+          "ended_at": "2026-12-02T20:37:03.339Z",
+          "trigger": "review_feedback",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "review-gate",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "02fe164e-9d8c-4ce7-8d20-b606547eff24",
+          "started_at": "2026-12-02T20:37:03.394Z",
+          "ended_at": "2026-12-02T20:37:03.541Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "address-feedback",
+      "status": "skipped",
+      "attempts": [],
+      "skip_reason": "no_concerns",
+      "evidence_ref": "Developer self-approved and skipped feedback.",
+      "skipped_at": "2026-12-02T20:37:03.496Z"
+    },
+    {
+      "id": "publish",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
+          "started_at": "2026-12-02T20:37:03.595Z",
+          "ended_at": "2026-12-02T20:59:02.513Z",
+          "trigger": "initial",
+          "outcome": "superseded"
+        },
+        {
+          "id": "ff90195b-d94c-4083-9509-cf63aa351541",
+          "started_at": "2026-12-02T20:59:02.513Z",
+          "ended_at": "2026-12-02T21:19:17.617Z",
+          "trigger": "scope_change",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "completion",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+          "started_at": "2026-12-02T21:19:17.685Z",
+          "ended_at": "2026-12-02T21:30:13.542Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    }
+  ],
+  "steps": [],
+  "intervals": [
+    {
+      "id": "3c908ffc-882c-44ab-813c-e6791ebb3ae2",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T01:34:02.132Z",
+      "ended_at": "2026-12-02T01:34:02.271Z",
+      "last_observed_at": "2026-12-02T01:34:02.271Z"
+    },
+    {
+      "id": "e092f295-90b8-455d-926a-3acdbec9a89a",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context-gathering sign-off",
+      "started_at": "2026-12-02T01:34:02.271Z",
+      "ended_at": "2026-12-02T01:36:03.230Z",
+      "last_observed_at": "2026-12-02T01:36:03.230Z"
+    },
+    {
+      "id": "d167a51e-10a4-474e-99ee-6c96f182f0db",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:36:03.230Z",
+      "ended_at": "2026-12-02T01:36:03.365Z",
+      "last_observed_at": "2026-12-02T01:36:03.365Z"
+    },
+    {
+      "id": "c02fec1e-3a38-4849-9930-2c6603b09436",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-02T01:36:03.449Z",
+      "ended_at": "2026-12-02T01:37:29.357Z",
+      "last_observed_at": "2026-12-02T01:37:29.357Z"
+    },
+    {
+      "id": "857b02aa-bf3d-4a83-ad87-2063fa77056e",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting feature branch checkout and Ceremony sign-off",
+      "started_at": "2026-12-02T01:37:29.357Z",
+      "ended_at": "2026-12-02T01:38:18.488Z",
+      "last_observed_at": "2026-12-02T01:38:18.488Z"
+    },
+    {
+      "id": "8fd81460-9cfc-40f7-9254-353d8c36726f",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:38:18.488Z",
+      "ended_at": "2026-12-02T01:38:54.848Z",
+      "last_observed_at": "2026-12-02T01:38:54.848Z"
+    },
+    {
+      "id": "78ea4cf9-5c5a-4d8b-a227-1b9a014f55c4",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-02T01:38:54.897Z",
+      "ended_at": "2026-12-02T01:40:33.734Z",
+      "last_observed_at": "2026-12-02T01:40:33.734Z"
+    },
+    {
+      "id": "a30c5159-b455-4822-a176-436f390e7220",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting frame sign-off",
+      "started_at": "2026-12-02T01:40:33.734Z",
+      "ended_at": "2026-12-02T01:46:20.165Z",
+      "last_observed_at": "2026-12-02T01:46:20.165Z"
+    },
+    {
+      "id": "29fc33c7-8edb-4e84-8b4c-3dcebbad6cc7",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:46:20.165Z",
+      "ended_at": "2026-12-02T01:47:11.475Z",
+      "last_observed_at": "2026-12-02T01:47:11.475Z"
+    },
+    {
+      "id": "312ea3ea-94f3-4df7-a0fc-00a057afe410",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting decisions sign-off",
+      "started_at": "2026-12-02T01:47:11.475Z",
+      "ended_at": "2026-12-02T01:48:39.995Z",
+      "last_observed_at": "2026-12-02T01:48:39.995Z"
+    },
+    {
+      "id": "64fe5ebc-e6a6-43bb-8918-febba06bf360",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:48:39.995Z",
+      "ended_at": "2026-12-02T01:48:47.131Z",
+      "last_observed_at": "2026-12-02T01:48:47.131Z"
+    },
+    {
+      "id": "ff0d1190-1251-40d8-83a7-c3efc0a40fb5",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting frame sign-off",
+      "started_at": "2026-12-02T01:48:47.131Z",
+      "ended_at": "2026-12-02T01:57:43.474Z",
+      "last_observed_at": "2026-12-02T01:57:43.474Z"
+    },
+    {
+      "id": "433682bf-12de-432b-a50d-4fc34d42cebc",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T01:57:43.474Z",
+      "ended_at": "2026-12-02T01:57:43.474Z",
+      "last_observed_at": "2026-12-02T01:57:43.474Z"
+    },
+    {
+      "id": "93bbe187-806c-4e20-a613-9f95090bc703",
+      "stage_id": "research",
+      "stage_attempt_id": "310b6197-85c2-4d47-807e-801e7465e503",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T12:46:20.232Z",
+      "ended_at": "2026-12-02T12:57:43.755Z",
+      "last_observed_at": "2026-12-02T12:57:43.755Z"
+    },
+    {
+      "id": "4dff83dd-adbb-4b3d-99ec-ddfa4e669992",
+      "stage_id": "research",
+      "stage_attempt_id": "310b6197-85c2-4d47-807e-801e7465e503",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting research sign-off",
+      "started_at": "2026-12-02T12:57:43.755Z",
+      "ended_at": "2026-12-02T14:05:40.198Z",
+      "last_observed_at": "2026-12-02T14:05:40.198Z"
+    },
+    {
+      "id": "f955698c-88de-4cce-bd0b-8509f2009ef7",
+      "stage_id": "research",
+      "stage_attempt_id": "310b6197-85c2-4d47-807e-801e7465e503",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:05:40.198Z",
+      "ended_at": "2026-12-02T14:05:40.246Z",
+      "last_observed_at": "2026-12-02T14:05:40.246Z"
+    },
+    {
+      "id": "9cfec8d5-250a-499b-ae7a-815e46e5b657",
+      "stage_id": "research",
+      "stage_attempt_id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:05:40.246Z",
+      "ended_at": "2026-12-02T14:09:39.519Z",
+      "last_observed_at": "2026-12-02T14:09:39.519Z"
+    },
+    {
+      "id": "06fd85f4-46f9-4021-a52b-1729297a9df7",
+      "stage_id": "research",
+      "stage_attempt_id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting revised research sign-off",
+      "started_at": "2026-12-02T14:09:39.519Z",
+      "ended_at": "2026-12-02T14:15:01.076Z",
+      "last_observed_at": "2026-12-02T14:15:01.076Z"
+    },
+    {
+      "id": "1cf42d9b-2f69-42c4-9f71-e56183a56d4d",
+      "stage_id": "research",
+      "stage_attempt_id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:15:01.076Z",
+      "ended_at": "2026-12-02T14:15:01.147Z",
+      "last_observed_at": "2026-12-02T14:15:01.147Z"
+    },
+    {
+      "id": "ea694695-d162-4566-96ba-7fae8e134024",
+      "stage_id": "research",
+      "stage_attempt_id": "e911f072-1cf7-4fab-8b82-cac96693966e",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:15:01.147Z",
+      "ended_at": "2026-12-02T14:18:08.185Z",
+      "last_observed_at": "2026-12-02T14:18:08.185Z"
+    },
+    {
+      "id": "8fdd5257-1e87-4552-9970-1cab30fff6a1",
+      "stage_id": "research",
+      "stage_attempt_id": "e911f072-1cf7-4fab-8b82-cac96693966e",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting revised research sign-off",
+      "started_at": "2026-12-02T14:18:08.185Z",
+      "ended_at": "2026-12-02T14:53:26.821Z",
+      "last_observed_at": "2026-12-02T14:53:26.821Z"
+    },
+    {
+      "id": "0934e35c-b2fc-4418-84f0-a44883be200b",
+      "stage_id": "research",
+      "stage_attempt_id": "e911f072-1cf7-4fab-8b82-cac96693966e",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:53:26.821Z",
+      "ended_at": "2026-12-02T14:53:26.871Z",
+      "last_observed_at": "2026-12-02T14:53:26.871Z"
+    },
+    {
+      "id": "6339cfd5-875e-40d6-8f82-c531b1ed09ab",
+      "stage_id": "research",
+      "stage_attempt_id": "08cde2c1-0137-43c8-94ee-a0bf63df4e1c",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T14:53:26.871Z",
+      "ended_at": "2026-12-02T14:56:30.602Z",
+      "last_observed_at": "2026-12-02T14:56:30.602Z"
+    },
+    {
+      "id": "d28ca5f4-d9e9-4df5-84c2-8a0465abbafe",
+      "stage_id": "research",
+      "stage_attempt_id": "08cde2c1-0137-43c8-94ee-a0bf63df4e1c",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting sign-off on browser scope and research",
+      "started_at": "2026-12-02T14:56:30.602Z",
+      "ended_at": "2026-12-02T19:51:12.205Z",
+      "last_observed_at": "2026-12-02T19:51:12.205Z"
+    },
+    {
+      "id": "7abfce7d-2977-4699-a9d4-b54956974b8f",
+      "stage_id": "research",
+      "stage_attempt_id": "08cde2c1-0137-43c8-94ee-a0bf63df4e1c",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T19:51:12.205Z",
+      "ended_at": "2026-12-02T19:51:12.257Z",
+      "last_observed_at": "2026-12-02T19:51:12.257Z"
+    },
+    {
+      "id": "e1f81e1b-f433-4487-8431-45495a463085",
+      "stage_id": "research",
+      "stage_attempt_id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-02T19:51:12.257Z",
+      "ended_at": "2026-12-02T19:54:14.326Z",
+      "last_observed_at": "2026-12-02T19:54:14.326Z"
+    },
+    {
+      "id": "4d96d50e-8d64-41e7-a8b8-e1172c0fb26e",
+      "stage_id": "research",
+      "stage_attempt_id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting sign-off on dogfood delivery research",
+      "started_at": "2026-12-02T19:54:14.326Z",
+      "ended_at": "2026-12-02T19:55:34.584Z",
+      "last_observed_at": "2026-12-02T19:55:34.584Z"
+    },
+    {
+      "id": "c50c67e6-6b71-4ec9-bd00-596e07aa88d2",
+      "stage_id": "research",
+      "stage_attempt_id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T19:55:34.584Z",
+      "ended_at": "2026-12-02T19:59:52.121Z",
+      "last_observed_at": "2026-12-02T19:59:52.121Z"
+    },
+    {
+      "id": "bdac79dd-8c18-4802-a593-51935a2e5f1b",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T19:59:52.168Z",
+      "ended_at": "2026-12-02T20:00:01.004Z",
+      "last_observed_at": "2026-12-02T20:00:01.004Z"
+    },
+    {
+      "id": "4a1baf03-51fe-47b5-95a2-dffa2d56bc66",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting Evaluate viability decisions on hosted merge behavior, the pre-4.2 upgrade path, and conditional direct browser rendering",
+      "started_at": "2026-12-02T20:00:01.004Z",
+      "ended_at": "2026-12-02T20:02:47.701Z",
+      "last_observed_at": "2026-12-02T20:02:47.701Z"
+    },
+    {
+      "id": "2bf0333d-f125-4142-9f20-17a9527a01a4",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T20:02:47.701Z",
+      "ended_at": "2026-12-02T20:07:03.332Z",
+      "last_observed_at": "2026-12-02T20:07:03.332Z"
+    },
+    {
+      "id": "5b3e8bdb-4216-430e-bcdd-5f7d443edab9",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting Evaluate sign-off",
+      "started_at": "2026-12-02T20:07:03.332Z",
+      "ended_at": "2026-12-02T20:15:26.672Z",
+      "last_observed_at": "2026-12-02T20:15:26.672Z"
+    },
+    {
+      "id": "65718a2d-b9b3-4b85-9982-668ec49d3cd8",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T20:15:26.672Z",
+      "ended_at": "2026-12-02T20:18:24.791Z",
+      "last_observed_at": "2026-12-02T20:18:24.791Z"
+    },
+    {
+      "id": "b86d3565-2375-4948-bb58-6c2bdf19a38d",
+      "stage_id": "solution",
+      "stage_attempt_id": "919215e2-bcdb-4999-9dcc-9f068108a227",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:18:24.844Z",
+      "ended_at": "2026-12-02T20:18:24.844Z",
+      "last_observed_at": "2026-12-02T20:18:24.844Z"
+    },
+    {
+      "id": "7b8ee645-5aba-47d2-aaf6-ddebb55834a3",
+      "stage_id": "solution",
+      "stage_attempt_id": "919215e2-bcdb-4999-9dcc-9f068108a227",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:30:23.376Z",
+      "ended_at": "2026-12-02T20:30:23.429Z",
+      "last_observed_at": "2026-12-02T20:30:23.429Z"
+    },
+    {
+      "id": "3533460a-706c-4748-8d93-fd93402ce3c2",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:30:23.429Z",
+      "ended_at": "2026-12-02T20:33:38.528Z",
+      "last_observed_at": "2026-12-02T20:33:38.528Z"
+    },
+    {
+      "id": "349df523-ad65-4692-aea3-f1c0188a2921",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting Solution sign-off and seven effort estimates",
+      "started_at": "2026-12-02T20:33:38.528Z",
+      "ended_at": "2026-12-02T20:35:09.985Z",
+      "last_observed_at": "2026-12-02T20:35:09.985Z"
+    },
+    {
+      "id": "20234ba6-11bb-46bb-902d-0fc150e2cc7f",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:35:09.985Z",
+      "ended_at": "2026-12-02T20:35:10.057Z",
+      "last_observed_at": "2026-12-02T20:35:10.057Z"
+    },
+    {
+      "id": "d17adc37-cb35-4876-bd92-b085dfd2486b",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Solution approved. Awaiting seven developer estimates.",
+      "started_at": "2026-12-02T20:35:10.057Z",
+      "ended_at": "2026-12-02T20:37:03.234Z",
+      "last_observed_at": "2026-12-02T20:37:03.234Z"
+    },
+    {
+      "id": "72e7ce83-f62f-4ff7-891c-40fd4679463b",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:37:03.234Z",
+      "ended_at": "2026-12-02T20:37:03.339Z",
+      "last_observed_at": "2026-12-02T20:37:03.339Z"
+    },
+    {
+      "id": "a1153d58-c3e4-4647-a317-efed57b371d7",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "02fe164e-9d8c-4ce7-8d20-b606547eff24",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-02T20:37:03.394Z",
+      "ended_at": "2026-12-02T20:37:03.541Z",
+      "last_observed_at": "2026-12-02T20:37:03.541Z"
+    },
+    {
+      "id": "5425fe08-985f-4e38-b83b-c877ab9d17f3",
+      "stage_id": "publish",
+      "stage_attempt_id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:37:03.595Z",
+      "ended_at": "2026-12-02T20:37:03.595Z",
+      "last_observed_at": "2026-12-02T20:37:03.595Z"
+    },
+    {
+      "id": "8ff19f05-e917-406e-87ac-00b184abc930",
+      "stage_id": "publish",
+      "stage_attempt_id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:44:08.644Z",
+      "ended_at": "2026-12-02T20:48:40.410Z",
+      "last_observed_at": "2026-12-02T20:48:40.410Z"
+    },
+    {
+      "id": "3cb249b7-85be-423d-92dc-ed81059cb3b6",
+      "stage_id": "publish",
+      "stage_attempt_id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting publish sign-off",
+      "started_at": "2026-12-02T20:48:40.410Z",
+      "ended_at": "2026-12-02T20:55:56.923Z",
+      "last_observed_at": "2026-12-02T20:55:56.923Z"
+    },
+    {
+      "id": "e1e16ea8-1465-4948-b6d7-9e51a8bbd925",
+      "stage_id": "publish",
+      "stage_attempt_id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:55:56.923Z",
+      "ended_at": "2026-12-02T20:56:42.100Z",
+      "last_observed_at": "2026-12-02T20:56:42.100Z"
+    },
+    {
+      "id": "e7648606-d120-4168-ab49-02de630967fd",
+      "stage_id": "publish",
+      "stage_attempt_id": "69ba6129-e37f-4e07-b58c-71c60e0bb43c",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting publish sign-off",
+      "started_at": "2026-12-02T20:56:42.100Z",
+      "ended_at": "2026-12-02T20:59:02.513Z",
+      "last_observed_at": "2026-12-02T20:59:02.513Z"
+    },
+    {
+      "id": "94fbfd33-e17d-4c67-a74c-29df4adfd04d",
+      "stage_id": "publish",
+      "stage_attempt_id": "ff90195b-d94c-4083-9509-cf63aa351541",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T20:59:02.513Z",
+      "ended_at": "2026-12-02T21:00:01.826Z",
+      "last_observed_at": "2026-12-02T21:00:01.826Z"
+    },
+    {
+      "id": "de3984a2-dfb4-4606-a3ee-569fab77d792",
+      "stage_id": "publish",
+      "stage_attempt_id": "ff90195b-d94c-4083-9509-cf63aa351541",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting frame correction sign-off",
+      "started_at": "2026-12-02T21:00:01.826Z",
+      "ended_at": "2026-12-02T21:01:54.125Z",
+      "last_observed_at": "2026-12-02T21:01:54.125Z"
+    },
+    {
+      "id": "a1eb663d-8529-4475-92c5-5789acb082c1",
+      "stage_id": "publish",
+      "stage_attempt_id": "ff90195b-d94c-4083-9509-cf63aa351541",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T21:01:54.125Z",
+      "ended_at": "2026-12-02T21:14:44.607Z",
+      "last_observed_at": "2026-12-02T21:14:44.607Z"
+    },
+    {
+      "id": "03c74471-ae53-4d7c-afa6-ca948317f640",
+      "stage_id": "publish",
+      "stage_attempt_id": "ff90195b-d94c-4083-9509-cf63aa351541",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting combined frame/evaluate/solution/publish sign-off",
+      "started_at": "2026-12-02T21:14:44.607Z",
+      "ended_at": "2026-12-02T21:18:23.009Z",
+      "last_observed_at": "2026-12-02T21:18:23.009Z"
+    },
+    {
+      "id": "f3e183e4-35b7-45e7-947c-e17471ad50bc",
+      "stage_id": "publish",
+      "stage_attempt_id": "ff90195b-d94c-4083-9509-cf63aa351541",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T21:18:23.009Z",
+      "ended_at": "2026-12-02T21:19:17.617Z",
+      "last_observed_at": "2026-12-02T21:19:17.617Z"
+    },
+    {
+      "id": "69eddad0-4b78-4328-bea0-c5dd8d42d10c",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T21:19:17.685Z",
+      "ended_at": "2026-12-02T21:19:17.685Z",
+      "last_observed_at": "2026-12-02T21:19:17.685Z"
+    },
+    {
+      "id": "59b28dfb-0bc9-4654-8087-53a8e52b7587",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T21:27:06.378Z",
+      "ended_at": "2026-12-02T21:29:14.001Z",
+      "last_observed_at": "2026-12-02T21:29:14.001Z"
+    },
+    {
+      "id": "310cf82d-d202-4817-b04d-751795836cde",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-12-02T21:29:14.001Z",
+      "ended_at": "2026-12-02T21:30:12.577Z",
+      "last_observed_at": "2026-12-02T21:30:12.577Z"
+    },
+    {
+      "id": "ecf01083-dfe1-40bc-a0c9-3447115b08bb",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T21:30:12.577Z",
+      "ended_at": "2026-12-02T21:30:13.542Z",
+      "last_observed_at": "2026-12-02T21:30:13.542Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-gathering-signoff-01",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "d55cd532-bef0-4c13-a050-c06df2439a2b",
+      "step": null,
+      "design_revision": 0,
+      "name": "Context Gathering sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T01:36:03.298Z",
+      "ended_at": "2026-12-02T01:36:03.298Z",
+      "result": "passed",
+      "evidence_ref": "continue",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "832d7f4d-3fb7-4da5-83e1-813c4fcdfa17",
+      "step": null,
+      "design_revision": 0,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T01:38:18.541Z",
+      "ended_at": "2026-12-02T01:38:18.541Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied 'on it'; verified docs/gh-42-operational-graph-storage in Git.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "frame-decisions-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame decisions sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T01:48:40.037Z",
+      "ended_at": "2026-12-02T01:48:40.037Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied \"ok, makes sense\" to the three-way split.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "frame-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "de7f45b6-2ba3-45e7-8742-87bb82f3d4f5",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T01:57:43.519Z",
+      "ended_at": "2026-12-02T01:57:43.519Z",
+      "result": "passed",
+      "evidence_ref": "Selected Yes, commit it in the GH-42 Frame choice bar.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "research-okf-fixture-01",
+      "stage_id": "research",
+      "stage_attempt_id": "924feb18-2257-422c-9fbe-d7a0b69d30c5",
+      "step": null,
+      "design_revision": 1,
+      "name": "Tagged 4.2 OKF migration fixture",
+      "kind": "test",
+      "started_at": "2026-12-02T14:09:39.335Z",
+      "ended_at": "2026-12-02T14:09:39.335Z",
+      "result": "passed",
+      "evidence_ref": "Observed schema v1 with OKF pending, expected edge retyping on migrate, and a pending false result after reintroducing a retired edge.",
+      "source": "disposable fixture with v4.1.0 schema and v4.2.0 CLI",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "research-signoff-01",
+      "stage_id": "research",
+      "stage_attempt_id": "ffc18682-0d18-4bda-a68a-29d7335b77a2",
+      "step": null,
+      "design_revision": 4,
+      "name": "Research sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T19:55:34.658Z",
+      "ended_at": "2026-12-02T19:55:34.658Z",
+      "result": "passed",
+      "evidence_ref": "Selected Yes, commit it for the revised GH-42 research, including the Frame and project Plain English rule.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "evaluate-git-tree-01",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "design_revision": 4,
+      "name": "TSV repository merge fixtures",
+      "kind": "test",
+      "started_at": "2026-12-02T20:05:23.325Z",
+      "ended_at": "2026-12-02T20:05:23.325Z",
+      "result": "passed",
+      "evidence_ref": "Default text merged two separated cases and explicitly conflicted on overlapping inserts and adjacent delete-and-add.",
+      "source": "Temporary Git 2.39.3 repository",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "evaluate-signoff-01",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "557581bb-b349-49e7-b01d-be290a0d9d03",
+      "step": null,
+      "design_revision": 4,
+      "name": "Evaluate sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:15:26.721Z",
+      "ended_at": "2026-12-02T20:15:26.721Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied ok, makes sense and specified a simple TSV-to-JSON web build adapter replacing SQLite bundling.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "solution-architecture-review-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "919215e2-bcdb-4999-9dcc-9f068108a227",
+      "step": null,
+      "design_revision": 4,
+      "name": "Independent architecture review",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:22:58.949Z",
+      "ended_at": "2026-12-02T20:22:58.949Z",
+      "result": "passed",
+      "evidence_ref": "Verified ID write boundary, public JSON validation, and durable staged cutover. Indexed-endpoint precision carried forward as a mechanical clarification.",
+      "source": "@product-architect",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "solution-architecture-review-02",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "design_revision": 5,
+      "name": "Independent architecture review",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:32:27.050Z",
+      "ended_at": "2026-12-02T20:32:27.050Z",
+      "result": "passed",
+      "evidence_ref": "Verified existing ID reuse, unchanged CI and per-target Nx adapter, and the guarded dependent cleanup patch. No P1 findings.",
+      "source": "@product-architect",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "solution-quality-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "design_revision": 5,
+      "name": "Solution design quality gate",
+      "kind": "test",
+      "started_at": "2026-12-02T20:33:38.397Z",
+      "ended_at": "2026-12-02T20:33:38.397Z",
+      "result": "passed",
+      "evidence_ref": "Six artifacts, EC1–EC13 coverage, 60 local links, seven Mermaid syntax checks, formatting and Plain English. Render CLI unavailable; syntax fallback recorded.",
+      "source": "Artifact checks and independent architecture review",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "solution-signoff-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "8a6b23f0-2ade-4b75-ae6e-ca7a3016770e",
+      "step": null,
+      "design_revision": 5,
+      "name": "Solution sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:37:03.285Z",
+      "ended_at": "2026-12-02T20:37:03.285Z",
+      "result": "passed",
+      "evidence_ref": "Approved Solution, requested skipping estimates and review, and self-approved design.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "gate-round-01",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "02fe164e-9d8c-4ce7-8d20-b606547eff24",
+      "step": null,
+      "design_revision": 5,
+      "name": "Design approval",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T20:37:03.442Z",
+      "ended_at": "2026-12-02T20:37:03.442Z",
+      "result": "passed",
+      "evidence_ref": "Developer self-approved design and explicitly skipped review and feedback.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "publish-signoff-01",
+      "stage_id": "publish",
+      "stage_attempt_id": "ff90195b-d94c-4083-9509-cf63aa351541",
+      "step": null,
+      "design_revision": 6,
+      "name": "Publish sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T21:18:23.056Z",
+      "ended_at": "2026-12-02T21:18:23.056Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it' for the combined Frame/Evaluate/Solution rework (SQLite retired, JSON cache, migrate-edges) and permanent-doc publish, 2026-12-02",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "gate-round-02",
+      "stage_id": "publish",
+      "stage_attempt_id": "ff90195b-d94c-4083-9509-cf63aa351541",
+      "step": null,
+      "design_revision": 6,
+      "name": "Design approval",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T21:19:17.541Z",
+      "ended_at": "2026-12-02T21:19:17.541Z",
+      "result": "passed",
+      "evidence_ref": "Developer answered 'Yes, commit it' to 'Approve the rework and make the three commits (Frame; Evaluate + Solution; Publish)', approving the SQLite-retirement rework of Frame, Evaluate and Solution, 2026-12-02",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "9e4efec0-b3fa-44ae-bde4-337cb93c46f9",
+      "step": null,
+      "design_revision": 6,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T21:30:12.620Z",
+      "ended_at": "2026-12-02T21:30:12.620Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it' at Completion sign-off (tickets skipped, archive, worklog 1h 5m, GH-42 design->development kept open), 2026-12-02",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-02T21:30:18.501Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": 71771.476,
+    "observed_work_seconds": 3981.2130000000006,
+    "observed_wait_seconds": 27260.754999999997,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0,
+    "wait_seconds_to_date": 27260.754999999997,
+    "unclassified_seconds": 40529.567,
+    "rework_seconds": 2129.5,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 26980.880999999998,
+    "failed_checks": 0,
+    "first_pass_verification_rate": 1,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  }
+}

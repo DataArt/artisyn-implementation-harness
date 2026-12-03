@@ -1,6 +1,7 @@
-// Docs-table store: the only file that touches the `docs` table's SQL. cli.mjs
-// operates on a `DocsStore` instance, never on raw queries of its own. Tier and
-// `type` resolution live here too, since both are derived from a doc's path.
+// Docs store: the in-memory node list of the calculated graph, plus the one
+// write path that stamps a frontmatter `id`. cli.mjs operates on a `DocsStore`
+// instance, never on the node list directly. Tier and `type` resolution live
+// here too, since both are derived from a doc's path.
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -15,6 +16,7 @@ import {
   toPosixRelative,
   inScope,
   readIgnoreList,
+  globToRegExp,
 } from './utils.mjs';
 import { TIER_ROOTS, TYPE_MAP, TYPE_FALLBACK, UNTIERED_TYPE, CONFIG_FILE } from './constants.mjs';
 
@@ -29,7 +31,6 @@ import { TIER_ROOTS, TYPE_MAP, TYPE_FALLBACK, UNTIERED_TYPE, CONFIG_FILE } from 
  * @property {string|null} tags Flow-list text, e.g. `[a, b]`.
  * @property {string|null} created_at From frontmatter `generated.at`.
  * @property {string|null} modified_at From frontmatter `updated.at`.
- * @property {string} indexed_at OG index time.
  */
 
 /**
@@ -108,20 +109,6 @@ export function tierOf(relPath, config) {
   return null;
 }
 
-/** `**` matches any folders, `*` stays within one path segment. */
-function globToRegExp(glob) {
-  const escaped = glob
-    .split('**/')
-    .map((part) =>
-      part
-        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-        .replace(/\*/g, '[^/]*')
-        .replace(/\?/g, '[^/]')
-    )
-    .join('(?:.*/)?');
-  return new RegExp(`^${escaped}$`);
-}
-
 /** @returns {string} The canonical `type` for a doc path (type map, then fallback). */
 export function typeFor(relPath, config) {
   const located = tierOf(relPath, config);
@@ -154,36 +141,32 @@ export function rowValues(data, body) {
  */
 export class DocsStore {
   /**
-   * @param {import('node:sqlite').DatabaseSync} db
+   * @param {DocRow[]} [rows] The calculated graph's nodes.
    * @param {ProjectConfig} [config]
    */
-  constructor(db, config = null) {
-    this.db = db;
+  constructor(rows = [], config = null) {
+    this.rows = rows.map((row) => ({ ...row }));
     this.config = config;
   }
 
   /** @returns {DocRow|undefined} */
   findByPath(relPath) {
-    return /** @type {DocRow|undefined} */ (
-      this.db.prepare('SELECT * FROM docs WHERE path = ?').get(relPath)
-    );
+    return this.rows.find((row) => row.path === relPath);
   }
 
   /** @returns {DocRow|undefined} */
   findById(id) {
-    return /** @type {DocRow|undefined} */ (
-      this.db.prepare('SELECT * FROM docs WHERE id = ?').get(id)
-    );
+    return this.rows.find((row) => row.id === id);
   }
 
   /** @returns {DocRow[]} */
   all() {
-    return /** @type {DocRow[]} */ (this.db.prepare('SELECT * FROM docs').all());
+    return [...this.rows];
   }
 
-  /** @returns {string[]} Every assigned doc ID currently in the database. */
+  /** @returns {string[]} Every assigned doc ID in the graph. */
   usedIds() {
-    return this.all().map((row) => row.id);
+    return this.rows.map((row) => row.id);
   }
 
   /**
@@ -195,32 +178,11 @@ export class DocsStore {
    * @returns {DocRow[]}
    */
   missing(fields) {
-    const clause = fields.map((field) => `${field} IS NULL`).join(' OR ');
-    return /** @type {DocRow[]} */ (this.db.prepare(`SELECT * FROM docs WHERE ${clause}`).all());
+    return this.rows.filter((row) => fields.some((field) => row[field] === null));
   }
 
   /**
-   * Every row whose path is not in `keptPaths` — a doc whose file was deleted,
-   * moved out of scope or retired. A pure query; `remove` deletes them.
-   * @param {Set<string>} keptPaths
-   * @returns {DocRow[]}
-   */
-  staleExcept(keptPaths) {
-    return this.all().filter((row) => !keptPaths.has(row.path));
-  }
-
-  /** Delete the rows with these IDs. The caller reports and cascades edge removal. */
-  remove(ids) {
-    for (const id of ids) this.db.prepare('DELETE FROM docs WHERE id = ?').run(id);
-  }
-
-  /** Point an existing row at a new path (the `migrate` id move to `00 Overview.md`). */
-  movePath(id, relPath) {
-    this.db.prepare('UPDATE docs SET path = ? WHERE id = ?').run(relPath, id);
-  }
-
-  /**
-   * Assign/confirm a doc's ID and upsert its row. Additive-only frontmatter
+   * Assign/confirm a doc's ID and upsert its node. Additive-only frontmatter
    * write, idempotent (a doc with an existing ID is never reassigned), and
    * collision-checked via an explicit override or a content hash.
    *
@@ -240,10 +202,9 @@ export class DocsStore {
     const { data, body, raw, errors } = parseFrontmatter(fs.readFileSync(absPath, 'utf8'));
     if (stampType && errors.length)
       need(false, `${relPath}: unsupported YAML at line ${errors[0].line} (${errors[0].reason})`);
-    const existing = this.findByPath(relPath);
-    let docId = data.id ?? existing?.id;
-    if (!data.id) {
-      docId = docId ?? explicitId ?? collisionSafeId(relPath, new Set(this.usedIds()));
+    let docId = data.id === undefined ? undefined : String(data.id);
+    if (!docId) {
+      docId = explicitId ?? collisionSafeId(relPath, new Set(this.usedIds()));
       const collision = this.findById(docId);
       need(
         !collision || collision.path === relPath,
@@ -256,44 +217,21 @@ export class DocsStore {
       data.type = next.type;
     } else if (!data.id) writeAdditiveId(absPath, docId);
     const values = rowValues(data, body);
-    const tier = tierOf(relPath, this.config)?.tier ?? null;
-    const now = new Date().toISOString();
-    // A doc that moved keeps its frontmatter `id:` but has a new path — the
-    // row for that id still exists at the old path. INSERT...ON
-    // CONFLICT(path) only catches a same-path update; it would try to
-    // insert a second row with this id and hit the `id` UNIQUE constraint.
-    // Update that row's path in place instead, preserving the id and every
-    // edge referencing it (edges key on id, never path).
-    const byId = this.findById(docId);
-    const params = [
-      tier,
-      values.type,
-      values.title,
-      values.description,
-      values.tags,
-      values.created_at,
-      values.modified_at,
-      now,
-    ];
-    if (byId && byId.path !== relPath) {
-      this.db
-        .prepare(
-          `UPDATE docs SET path = ?, tier = ?, type = ?, title = ?, description = ?, tags = ?,
-             created_at = ?, modified_at = ?, indexed_at = ? WHERE id = ?`
-        )
-        .run(relPath, ...params, docId);
-      return { id: docId, path: relPath, errors };
-    }
-    this.db
-      .prepare(
-        `INSERT INTO docs (id, path, tier, type, title, description, tags, created_at, modified_at, indexed_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(path) DO UPDATE SET id = excluded.id, tier = excluded.tier,
-           type = excluded.type, title = excluded.title, description = excluded.description,
-           tags = excluded.tags, created_at = excluded.created_at,
-           modified_at = excluded.modified_at, indexed_at = excluded.indexed_at`
-      )
-      .run(docId, relPath, ...params);
+    const row = {
+      id: docId,
+      tier: tierOf(relPath, this.config)?.tier ?? null,
+      type: values.type,
+      path: relPath,
+      title: values.title,
+      description: values.description,
+      tags: values.tags,
+      created_at: values.created_at,
+      modified_at: values.modified_at,
+    };
+    // A moved doc keeps its frontmatter `id:` but has a new path: replace the
+    // node for that id (or that path) in place, so edges keyed on the id hold.
+    this.rows = this.rows.filter((r) => r.id !== docId && r.path !== relPath);
+    this.rows.push(row);
     return { id: docId, path: relPath, errors };
   }
 }

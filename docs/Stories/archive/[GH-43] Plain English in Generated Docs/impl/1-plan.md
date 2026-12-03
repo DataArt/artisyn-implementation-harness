@@ -1,4 +1,5 @@
 ---
+id: 825f247c
 type: Implementation Plan
 title: GH-43 Plain English in Generated Docs Implementation Plan
 description: Add and verify Plain English guidance and Markdown lint.

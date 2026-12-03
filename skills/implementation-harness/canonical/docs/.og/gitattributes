@@ -1,0 +1,4 @@
+# Deployed as docs/.og/.gitattributes. The authored edge file merges as text,
+# with LF endings on every platform. Never use the union driver here: it
+# brings back an edge that one branch deleted.
+edges.tsv text eol=lf merge=text

@@ -43,14 +43,12 @@ After fixing an accessibility violation, shrink `e2e/wcag-baseline.json` and com
 cd apps/web-explorer && WCAG_BASELINE=update yarn playwright test agent-accessibility
 ```
 
-## Refresh the Dogfood graph snapshot
+## Dogfood graph data
 
-```bash
-node docs/.og/cli.mjs build --dir .                 # from the repo root
-node apps/web-explorer/scripts/export-dogfood-graph.mjs
-```
-
-Commit the updated `src/views/cookbook/case/dogfood/graph.json`.
+The Dogfood graph is generated at build time, never committed. The `graph-data` target
+runs `scripts/ci/graph-json.mjs --view dogfood` over the docs and `docs/.og/edges.tsv`
+and writes `.generated/dogfood-graph.json` (git-ignored). `build`, `typecheck`, `lint`,
+`test`, `serve` and `dev` depend on it, so there is nothing to refresh by hand.
 
 ## Links
 

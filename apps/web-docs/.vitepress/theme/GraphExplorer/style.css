@@ -3,6 +3,11 @@
   font-size: 0.9em;
 }
 
+/* The status region stays in the DOM; hide it while it has no text. */
+.graph-explorer-note:empty {
+  display: none;
+}
+
 .graph-explorer-filters {
   display: flex;
   flex-wrap: wrap;

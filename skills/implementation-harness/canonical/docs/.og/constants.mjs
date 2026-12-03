@@ -1,11 +1,11 @@
 // Shared constants for the operational-graph tool (docs/.og/). No other file in
 // this folder depends on another's internals except through these names.
 
-/** SQLite file, relative to the project root this tool is invoked against. */
-export const DB_FILE = 'docs/.og/docs-operational-graph.sqlite';
+/** The tracked authored-edge file, relative to the project root. Only launch creates it. */
+export const EDGES_FILE = 'docs/.og/edges.tsv';
 
-/** Generated Mermaid artifact, emitted by build(), relative to the project root. */
-export const MERMAID_FILE = 'docs/.og/graph.mmd';
+/** Exclusive lock file held while `edges.tsv` is rewritten. Ignored by Git. */
+export const LOCK_FILE = 'docs/.og/.edges.lock';
 
 /** The five authored (derived=0) graduation edges, per Documents Flow's
  * `/dev document` / `/design publish` outputs — written by index()'s --edge flag. */
@@ -17,7 +17,7 @@ export const EDGE_TYPES = Object.freeze([
   'impl-to-engineering-guide',
 ]);
 
-/** Retired graduation type: `migrate` re-types any remaining edge of it to `references`. */
+/** Retired graduation type. `edges.tsv` rejects it; the package's `migrate-edges` refuses a legacy graph that still has it. */
 export const RETIRED_EDGE_TYPE = 'impl-to-readme';
 
 /** A doc pair sharing at least this many normalized `keywords:` tokens gets a
@@ -67,8 +67,17 @@ export const TIER_ROOTS = Object.freeze({
 /** Project-owned config naming the Product folder: `{"productDir": "docs/<folder>"}`. */
 export const CONFIG_FILE = 'docs/.og/og.config.json';
 
-/** Copy of a v0 DB taken before the on-open v0 → v1 migration. */
-export const BACKUP_FILE = 'docs/.og/docs-operational-graph.v0.bak.sqlite';
+/** The ignored JSON cache of the calculated graph. Rebuilt by a read when missing, stale or corrupt. */
+export const CACHE_FILE = 'docs/.og/graph-cache.json';
+
+/** The legacy (4.4 and earlier) SQLite graph. Read, then removed, only by the package's `scripts/migrate-edges.mjs`. */
+export const LEGACY_DB_FILE = 'docs/.og/docs-operational-graph.sqlite';
+
+/** Tracked record that the package's `migrate-edges.mjs` verified the export; lifts the legacy gate. */
+export const AUTHORITY_FILE = 'docs/.og/edges-migration.json';
+
+/** Protected copy of the legacy SQLite taken before the export. Ignored by Git; no patch deletes it. */
+export const PRE_TSV_BACKUP_FILE = 'docs/.og/docs-operational-graph.pre-tsv.bak.sqlite';
 
 /** The canonical type map: per tier, path patterns relative to the bundle root
  * (`**` any folders, `*` within one segment); the first match wins. */

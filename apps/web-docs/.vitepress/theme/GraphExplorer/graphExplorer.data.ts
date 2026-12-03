@@ -1,61 +1,52 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DatabaseSync } from 'node:sqlite';
 import { defineLoader } from 'vitepress';
+import {
+  buildProjection,
+  type WebDocsGraph,
+  type WebDocsGraphDoc,
+  type WebDocsGraphEdge,
+} from '../../../../../scripts/ci/graph-json.mjs';
 
-export interface GraphDoc {
-  id: string;
-  tier: string | null;
-  path: string;
-  title: string | null;
-}
+// The public shapes come from the adapter's own types (graph-json.d.mts).
+export type GraphDoc = WebDocsGraphDoc;
+export type GraphEdge = WebDocsGraphEdge;
 
-export interface GraphEdge {
-  from_id: string;
-  to_id: string;
-  edge_type: string;
-}
+// The page gets no edges at build time: the canvas draws only from the live
+// graph.json once it passes validation.
+export type GraphExplorerData = Omit<WebDocsGraph, 'edges'>;
 
-export interface GraphExplorerData {
-  docs: GraphDoc[];
-  edges: GraphEdge[];
-}
+// In a build, config.ts `buildEnd` reads the projection under this registry
+// key, so graph.json and the page come from one computation. Not exported:
+// VitePress replaces this module's exports with `data` on the client.
+const GRAPH_KEY = Symbol.for('web-docs:graph');
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_FILE = path.resolve(dirname, '../../../../../docs/.og/docs-operational-graph.sqlite');
+const REPO_ROOT = path.resolve(dirname, '../../../../..');
+// Watch globs must use forward slashes on every platform.
+const REPO_ROOT_POSIX = REPO_ROOT.split(path.sep).join('/');
+const repoGlob = (relative: string) => path.posix.join(REPO_ROOT_POSIX, relative);
 
-// Build-time query, read directly from the same sqlite `site-build.sh` keeps
-// current via `cli.mjs build` before this runs. This is the fallback render
-// GraphExplorer falls back to when the client-side live query (fetch +
-// sql.js) fails — never a blank or broken page. The db itself can be absent
-// (a fresh bootstrap before `/implementation-harness launch`/`reindex-graph` has
-// ever run) — that must not fail the whole VitePress build, only leave this
-// one loader's data empty; GraphExplorer's own live sql.js query is already
-// built to recover from an empty/failed fetch.
+// Build-time graph data from the shared read-only adapter
+// (scripts/ci/graph-json.mjs). It reads the docs Markdown, the tracked edge
+// file and the scope config. The page renders its document list from these
+// docs and embeds the revision, which the live graph.json must match. A
+// broken graph input throws here and fails the build on purpose.
 export default defineLoader({
-  watch: [DB_FILE],
+  watch: [
+    repoGlob('docs/**/*.md'),
+    repoGlob('docs/.og/edges.tsv'),
+    repoGlob('docs/.og/og.config.json'),
+    repoGlob('docs/.ogignore'),
+    repoGlob('docs/.og/*.mjs'),
+    repoGlob('scripts/ci/graph-json*.mjs'),
+  ],
   load(): GraphExplorerData {
-    if (!fs.existsSync(DB_FILE)) return { docs: [], edges: [] };
-    let db: DatabaseSync;
-    try {
-      db = new DatabaseSync(DB_FILE, { readOnly: true });
-    } catch {
-      return { docs: [], edges: [] };
+    const graph = buildProjection('web-docs', { dir: REPO_ROOT });
+    if (process.env.NODE_ENV === 'production') {
+      (globalThis as unknown as Record<symbol, WebDocsGraph | undefined>)[GRAPH_KEY] = graph;
     }
-    try {
-      const docs = db
-        .prepare('SELECT id, tier, path, title FROM docs ORDER BY tier, title')
-        .all() as unknown as GraphDoc[];
-      const edges = db
-        .prepare('SELECT from_id, to_id, edge_type FROM edges')
-        .all() as unknown as GraphEdge[];
-      return { docs, edges };
-    } catch {
-      return { docs: [], edges: [] };
-    } finally {
-      db.close();
-    }
+    return { schemaVersion: graph.schemaVersion, revision: graph.revision, docs: graph.docs };
   },
 });
 

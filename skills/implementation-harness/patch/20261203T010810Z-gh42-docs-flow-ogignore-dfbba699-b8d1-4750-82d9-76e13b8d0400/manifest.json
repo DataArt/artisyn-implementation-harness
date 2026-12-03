@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "dfbba699-b8d1-4750-82d9-76e13b8d0400",
+  "created_at": "2026-12-03T01:08:10.000000Z",
+  "origin": "artisyn-harness",
+  "operation": "harvest",
+  "summary": "GH-42 Document-stage harvest: the Documents Flow guide's Navigation rule now says the shipped docs/.ogignore defaults (docs/**/index.md, docs/**/log.md) keep every index.md and log.md out of the operational graph, docs/index.md included; the old text kept docs/index.md as an indexed exception, which 4.5.0 made false. The Terminology harvest is a no-op for canonical: its edits are this project's registry rows, and the canonical registry ships empty so launch can seed it. 1 file updated (1 mapped).",
+  "package_version": "4.5.0",
+  "base_release": "4.4.0",
+  "requires": ["6e3afd49-822a-4e04-9392-ad0a7bbdfb53", "947158e9-9338-4361-976e-de2b8820c448"],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "old_path": null,
+      "before_sha256": "d21593c1a790ce8238cfc6ab760fa393890688bb076a5c26394d81685fa3f40e",
+      "after_sha256": "e932576eb8f73907ce21bc8a27b409a3ff70f8dc0598d4ceeb5c375c3ead2c4c",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md.patch",
+      "payload_sha256": "81714660f66c4f65718ac1d9f3d2245301b04e7fea4b0cfdbed485da3986ac9f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+        "compare": "content"
+      }
+    }
+  ]
+}

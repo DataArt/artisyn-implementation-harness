@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { DatabaseSync } from 'node:sqlite';
 import { result } from '../graders/grading.ts';
 import type { GraderBinding } from '../graders/_types.ts';
 import { fixtures } from '../../fixtures/_registry.ts';
@@ -10,10 +9,11 @@ import { agentRunSucceeded } from '../graders/_registry.ts';
 import type { ScenarioDefinition, StepContext } from './_types.ts';
 
 const OG_DIR = 'docs/.og';
-const DB_FILE = `${OG_DIR}/docs-operational-graph.sqlite`;
+const EDGES_FILE = `${OG_DIR}/edges.tsv`;
+const CACHE_FILE = `${OG_DIR}/graph-cache.json`;
 const NEW_DOC = 'docs/Reindex Fixture Doc.md';
 const REFERENCE_TARGET = 'docs/Reindex Reference Target.md';
-const SQLITE_BEFORE = 'reindexGraphSqliteBefore';
+const CACHE_BEFORE = 'reindexGraphCacheBefore';
 
 /** The operational-graph package's deployed files — mirrors
  * `docs-adoption.grader.ts`'s `DOCS_GRAPH_FILES`, deliberately not imported
@@ -22,11 +22,12 @@ const SQLITE_BEFORE = 'reindexGraphSqliteBefore';
 const OG_FILES = [
   'cli.mjs',
   'constants.mjs',
-  'schema.mjs',
   'utils.mjs',
   'docs.mjs',
   'edges.mjs',
-  'docs-operational-graph.sqlite',
+  'graph.mjs',
+  'tsv.mjs',
+  'edges.tsv',
 ];
 
 /** B+ frontmatter for a fixture doc, so `migrate --check` reports nothing pending
@@ -55,6 +56,7 @@ async function seedMaterializedGraph({ grade }: StepContext): Promise<void> {
   fs.mkdirSync(ogDest, { recursive: true });
   for (const file of OG_FILES) fs.copyFileSync(path.join(ogSrc, file), path.join(ogDest, file));
   fs.copyFileSync(path.join(ogSrc, 'gitignore'), path.join(ogDest, '.gitignore'));
+  fs.copyFileSync(path.join(ogSrc, 'gitattributes'), path.join(ogDest, '.gitattributes'));
   fs.writeFileSync(path.join(ogDest, 'og.config.json'), '{}\n');
   runNode([path.join(ogDest, 'cli.mjs'), 'build', '--dir', workspace.root], workspace.root);
   fs.writeFileSync(
@@ -66,7 +68,7 @@ async function seedMaterializedGraph({ grade }: StepContext): Promise<void> {
       '# Reindex Reference Target\n\nA second fixture doc for the content-reference scan to point at.\n'
   );
   runNode([path.join(ogDest, 'cli.mjs'), 'build', '--dir', workspace.root], workspace.root);
-  grade.artifacts.set(SQLITE_BEFORE, fs.readFileSync(path.join(workspace.root, DB_FILE)));
+  grade.artifacts.set(CACHE_BEFORE, fs.readFileSync(path.join(workspace.root, CACHE_FILE)));
   fs.writeFileSync(
     path.join(workspace.root, NEW_DOC),
     fixtureFrontmatter('Reindex Fixture Doc') +
@@ -84,10 +86,12 @@ const reindexGraphPickedUpNewDoc = (): GraderBinding => (c) => {
   const docPath = path.join(workspace.root, NEW_DOC);
   const content = fs.readFileSync(docPath, 'utf8');
   if (!/^---\nid: /.test(content)) failures.push(`${NEW_DOC} did not get an id assigned`);
-  const after = fs.readFileSync(path.join(workspace.root, DB_FILE));
-  const before = c.artifacts.get(SQLITE_BEFORE) as Buffer;
+  const after = fs.readFileSync(path.join(workspace.root, CACHE_FILE));
+  const before = c.artifacts.get(CACHE_BEFORE) as Buffer;
   if (Buffer.compare(before, after) === 0)
-    failures.push(`${DB_FILE} is byte-identical to before the reindex — it was not rebuilt`);
+    failures.push(`${CACHE_FILE} is byte-identical to before the reindex — it was not rebuilt`);
+  else if (!after.toString('utf8').includes(JSON.stringify(NEW_DOC)))
+    failures.push(`${CACHE_FILE} does not list ${NEW_DOC}`);
   return result('reindex-graph/picked-up-new-doc', failures);
 };
 
@@ -110,27 +114,24 @@ const reindexGraphWroteFrontmatter = (): GraderBinding => (c) => {
  * only a content-reading agent can turn into an edge (`cli.mjs` has no
  * markdown-link parser of its own). */
 const reindexGraphWroteReferenceEdge = (): GraderBinding => (c) => {
-  const workspace = c.workspaces[0];
-  const db = new DatabaseSync(path.join(workspace.root, DB_FILE));
-  try {
-    const from = db.prepare('SELECT id FROM docs WHERE path = ?').get(NEW_DOC) as
-      { id: string } | undefined;
-    const to = db.prepare('SELECT id FROM docs WHERE path = ?').get(REFERENCE_TARGET) as
-      { id: string } | undefined;
-    if (!from || !to)
-      return result('reindex-graph/wrote-reference-edge', [
-        `could not resolve both doc rows (from=${Boolean(from)}, to=${Boolean(to)})`,
-      ]);
-    const edge = db
-      .prepare('SELECT 1 FROM edges WHERE from_id = ? AND to_id = ? AND derived = 0')
-      .get(from.id, to.id);
-    return result(
-      'reindex-graph/wrote-reference-edge',
-      edge ? [] : [`no authored edge from ${NEW_DOC} to ${REFERENCE_TARGET}`]
-    );
-  } finally {
-    db.close();
-  }
+  const root = c.workspaces[0].root;
+  const idOf = (rel: string): string | undefined =>
+    /^id: *['"]?([^'"\n]+)/m.exec(fs.readFileSync(path.join(root, rel), 'utf8'))?.[1]?.trim();
+  const [from, to] = [idOf(NEW_DOC), idOf(REFERENCE_TARGET)];
+  if (!from || !to)
+    return result('reindex-graph/wrote-reference-edge', [
+      `could not read both doc ids (from=${Boolean(from)}, to=${Boolean(to)})`,
+    ]);
+  const rows = fs
+    .readFileSync(path.join(root, EDGES_FILE), 'utf8')
+    .split('\n')
+    .slice(1)
+    .map((line) => line.split('\t'));
+  const edge = rows.some(([f, t]) => f === from && t === to);
+  return result(
+    'reindex-graph/wrote-reference-edge',
+    edge ? [] : [`no authored edge from ${NEW_DOC} to ${REFERENCE_TARGET} in ${EDGES_FILE}`]
+  );
 };
 
 export const reindexGraphScenario: ScenarioDefinition = {

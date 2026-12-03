@@ -1,0 +1,6 @@
+# Docs the operational graph never indexes or stamps with an id. Deployed as docs/.ogignore.
+# One line per rule. A line without * is a project-relative path prefix (docs/vendor/).
+# A line with * is a glob over the project-relative path: ** matches any folders (none
+# included), * stays within one path segment. The project owns this file after launch.
+docs/**/index.md
+docs/**/log.md

@@ -21,7 +21,7 @@ tags:
     implementation-harness,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-11-22T16:05:10Z }
+updated: { by: process:dev-document, at: 2026-12-03T00:58:32Z }
 ---
 
 # Versioning and Releases
@@ -116,8 +116,8 @@ Each channel has its own integrity check.
 
 Rollback moves npm and the marketplace back to the previous good version.
 
-| Channel     | Rollback                                                                                                                                                                        |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm         | The bad version is deprecated and the `latest` dist-tag moves back.                                                                                                             |
-| Marketplace | A patch release re-pins the entries to the previous tag.                                                                                                                        |
-| Consumers   | Stay on their pinned tag until they choose to move. Rolling back across an OG schema change restores the pre-migration DB (the v0 backup or git) together with the old OG code. |
+| Channel     | Rollback                                                                                                                                                                                                               |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| npm         | The bad version is deprecated and the `latest` dist-tag moves back.                                                                                                                                                    |
+| Marketplace | A patch release re-pins the entries to the previous tag.                                                                                                                                                               |
+| Consumers   | Stay on their pinned tag until they choose to move. For the 4.2.0 schema change, restore the pre-migration DB with the old OG code. For 4.5.0, follow [Recovery after cutover](<02 Update.md#recovery-after-cutover>). |

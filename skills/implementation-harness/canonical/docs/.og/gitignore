@@ -1,2 +1,11 @@
 # Copy of a v0 graph taken before the v0 -> v1 schema migration; safe to delete once migrated docs are committed.
 docs-operational-graph.v0.bak.sqlite
+# The calculated graph. Rebuilt by any graph read when missing, stale or corrupt.
+graph-cache.json
+# Held while edges.tsv is rewritten.
+.edges.lock
+*.tmp
+# Protected copy of the legacy SQLite graph from the package's migrate-edges; safe to delete once the migration commit is merged.
+docs-operational-graph.pre-tsv.bak.sqlite
+# The legacy SQLite graph, removed by the package's migrate-edges. Never track it again.
+docs-operational-graph.sqlite

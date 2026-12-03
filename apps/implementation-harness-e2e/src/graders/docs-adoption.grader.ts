@@ -18,17 +18,28 @@ const DOCS_INDEX = 'docs-adoption/docs-index';
 const CONTAINER_AGENTS = 'docs-adoption/container-agents';
 const DOCS_GRAPH = 'docs-adoption/docs-graph';
 
-/** The operational-graph package's deployed files, per
- * `01d-launch-graph-verify.md`'s operational-graph stage copy — everything but the canonical-only
- * test file. */
+/** The operational-graph package's deployed files, per `reindex-graph.md` Step 0's first
+ * install — the seven modules and the header-only `edges.tsv` seed, never the canonical-only
+ * test files. */
 const DOCS_GRAPH_FILES = [
   'cli.mjs',
   'constants.mjs',
-  'schema.mjs',
   'utils.mjs',
   'docs.mjs',
   'edges.mjs',
+  'graph.mjs',
+  'tsv.mjs',
+  'edges.tsv',
+];
+
+/** Files a new install never gets: tests, the package-only upgrade command, the legacy
+ * SQLite graph and its Mermaid mindmap. */
+const DOCS_GRAPH_FORBIDDEN = [
+  'cli.test.mjs',
+  'migrate-edges.mjs',
+  'migrate-edges.test.mjs',
   'docs-operational-graph.sqlite',
+  'graph.mmd',
 ];
 
 /** references/launch/01d-launch-graph-verify.md: "Trim the root README to the
@@ -119,24 +130,44 @@ export function gradeContainerAgentsDeployed(
   return result(CONTAINER_AGENTS, failures);
 }
 
+/** The shipped `.ogignore` defaults (`canonical/docs/ogignore`). */
+const OGIGNORE_DEFAULTS = ['docs/**/index.md', 'docs/**/log.md'];
+
 /** `01d-launch-graph-verify.md`'s operational-graph stage: every operational-graph script
- * and the seed database land in `docs/.og/`, verbatim — but its canonical-only
- * test file (`cli.test.mjs`) never does, since it is tooling, not payload. The
- * package's `gitignore` deploys as `.gitignore` (manifest `deployRenames`).
+ * and the `edges.tsv` seed land in `docs/.og/`, verbatim — but the canonical-only test
+ * files never do, and neither does SQLite or `graph.mmd`. The package's `gitignore` and
+ * `gitattributes` deploy as `.gitignore` and `.gitattributes`, and `docs/ogignore` as
+ * `docs/.ogignore` with its default lines (manifest `deployRenames`).
  */
 export function gradeDocsGraphAdopted(root: string): GradeResult {
   const ogDir = path.join(root, 'docs/.og');
   const failures = DOCS_GRAPH_FILES.filter((file) => !fs.existsSync(path.join(ogDir, file))).map(
     (file) => `docs/.og/${file} is missing`
   );
-  if (fs.existsSync(path.join(ogDir, 'cli.test.mjs')))
-    failures.push('docs/.og/cli.test.mjs should not be deployed — it is canonical-only tooling');
-  if (!fs.existsSync(path.join(ogDir, '.gitignore')))
-    failures.push(
-      'docs/.og/.gitignore is missing — deploy the package gitignore under its dotted name'
-    );
-  if (fs.existsSync(path.join(ogDir, 'gitignore')))
-    failures.push('docs/.og/gitignore should be deployed as docs/.og/.gitignore');
+  for (const file of DOCS_GRAPH_FORBIDDEN)
+    if (fs.existsSync(path.join(ogDir, file)))
+      failures.push(`docs/.og/${file} should not be deployed by a new install`);
+  for (const name of ['gitignore', 'gitattributes']) {
+    if (!fs.existsSync(path.join(ogDir, `.${name}`)))
+      failures.push(
+        `docs/.og/.${name} is missing — deploy the package ${name} under its dotted name`
+      );
+    if (fs.existsSync(path.join(ogDir, name)))
+      failures.push(`docs/.og/${name} should be deployed as docs/.og/.${name}`);
+  }
+  const ignoreFile = path.join(root, 'docs/.ogignore');
+  if (!fs.existsSync(ignoreFile))
+    failures.push('docs/.ogignore is missing — deploy the package ogignore under its dotted name');
+  else {
+    const lines = fs
+      .readFileSync(ignoreFile, 'utf8')
+      .split(/\r?\n/)
+      .map((line) => line.trim());
+    for (const line of OGIGNORE_DEFAULTS)
+      if (!lines.includes(line)) failures.push(`docs/.ogignore lacks the default line ${line}`);
+  }
+  if (fs.existsSync(path.join(root, 'docs/ogignore')))
+    failures.push('docs/ogignore should be deployed as docs/.ogignore');
   return result(DOCS_GRAPH, failures);
 }
 

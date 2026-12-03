@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "bundle_id": "3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-03T01:40:28.560177Z",
+  "files": [
+    {
+      "path": "canonical/docs/.og/graph.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "canonical_post_sha256": "0afe7ac907563b61df2090169cbe924ffc62172b63e204b05adbd3d1765988d9",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/docs/.og/tsv.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "canonical_post_sha256": "823cecc07e63534e7210fc53a463fa1c0ab9f2bb4982f8baa391e15627569ddd",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/docs/.og/cli.test.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f74b6098998fdc291e23b57d21e2e7e046cebb8144f9c22d9325f976f80cb824",
+      "canonical_post_sha256": "c5a87f5faa6dbb1381064efb650f9e10b2f18374f777fea19dfeb519cbe4f5e6",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    }
+  ],
+  "decisions": [
+    "Fixes og-test on Linux CI (ubuntu harness-unit job), which passed on macOS. Three causes, all fixed here.",
+    "tsv.mjs: the lock file now holds <pid>\\n<random token>\\n. Release, and removeStaleLock's tombstone check, delete only when both the inode and the content still match ours (sameLock). Linux file systems reuse a freed inode at once, so an inode-only check could delete a lock another process took after ours was removed. lockHolder reads the PID from the first line, so an old PID-only lock is still honoured; a lock without a readable PID keeps the young-lock rule.",
+    "graph.mjs: Git's racily-clean rule for the JSON cache. statInputs records builtAtMs (Date.now() before any input is read); fresh() trusts a Markdown file by mtime and size only when its recorded mtime is strictly less than builtAtMs - 2000 ms, and otherwise compares its content hash. Linux sets mtime from a coarse kernel clock (194 of 200 back-to-back rewrites kept the same mtime in node:24), so a same-size edit was missed. The small inputs (config, .ogignore, edges.tsv, tool modules, LLD folder list) were already content hashes and are unchanged. CACHE_VERSION 1 -> 2 and readCache requires a numeric builtAtMs, so existing caches rebuild once. Only racy files are hashed on a read.",
+    "cli.test.mjs: gitEnv() carries the fixture identity and dates; git(), mergeInto() and the subfolder resolve-edges test's raw merges use it (a runner without a global Git identity made each merge exit 128). The expected conflict merge now asserts exit 1. New tests: a newer lock on our reused inode is kept on release; an old PID-only lock is honoured while alive and cleared once dead; a same-size edit with the mtime restored to the cached value is seen while the mtime is racy; a settled mtime is trusted without hashing; a version-1 cache rebuilds.",
+    "Rebuilt in place before commit (same UUID and folder) to add graph.mjs; the earlier two-file build was never committed.",
+    "Every base is HEAD, which equals 947158e9's after_sha256 for all three paths; requires lists that bundle only (the last real bundle per path). Diffs use package-relative headers (git diff --relative=skills/implementation-harness). Payload hashes validated; a replay of a fresh HEAD archive plus this bundle equals the working tree for canonical/docs/.og.",
+    "cli.test.mjs is canonical-only, as in 947158e9; graph.mjs and tsv.mjs are mapped to docs/.og/.",
+    "No TEMPLATE.md changed, so no template version bump. Package version not hand-edited; the branch runs yarn harness:version before the PR."
+  ],
+  "unresolved": [],
+  "verification": {
+    "payload_sha256_verified": true,
+    "replay_equals_working_tree": true,
+    "bundle": "patch/20261203T014028Z-og-lock-ownership-ci-3eadd281-93a9-4f3f-9176-06b9cd25cd29"
+  }
+}

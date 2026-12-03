@@ -1,13 +1,21 @@
 <div class="graph-explorer">
-  <p v-if="loadFailed" class="graph-explorer-note">
-    Live query unavailable — showing the graph as of the last site build.
+  <!-- Always present so screen readers announce the text when it appears.
+       Keep the tags on one line with no whitespace inside, so `:empty` hides it. -->
+  <p class="graph-explorer-note" role="status" aria-live="polite">
+    <template v-if="loadFailed"
+      >The interactive graph is unavailable; the document list below is from the last site
+      build.</template
+    >
   </p>
 
   <fieldset class="graph-explorer-filters">
     <legend>Tiers</legend>
     <label v-for="tier in tiers" :key="tier" class="graph-explorer-filter">
       <input type="checkbox" v-model="tierEnabled[tier]" />
-      <span class="graph-explorer-filter-swatch" :style="{ backgroundColor: tierColor(tier) }"></span>
+      <span
+        class="graph-explorer-filter-swatch"
+        :style="{ backgroundColor: tierColor(tier) }"
+      ></span>
       {{ tier }}
     </label>
   </fieldset>
@@ -20,10 +28,18 @@
     </label>
   </fieldset>
 
-  <div ref="canvasEl" class="graph-explorer-canvas" role="img" aria-label="Docs knowledge graph — see the table below for an accessible listing of the same data"></div>
+  <div
+    v-show="canRender"
+    ref="canvasEl"
+    class="graph-explorer-canvas"
+    role="img"
+    aria-label="Docs knowledge graph — see the table below for an accessible listing of the same data"
+  ></div>
 
   <table v-for="[tier, rows] in grouped" :key="tier" class="graph-explorer-table">
-    <caption :style="{ color: tierColor(tier) }">{{ tier }}</caption>
+    <caption :style="{ color: tierColor(tier) }">
+      {{ tier }}
+    </caption>
     <thead>
       <tr>
         <th>Title</th>
@@ -33,7 +49,9 @@
     <tbody>
       <tr v-for="doc in rows" :key="doc.id">
         <td>
-          <a v-if="docUrl(doc.path)" :href="docUrl(doc.path)" target="_blank" rel="noopener">{{ doc.title ?? doc.path }}</a>
+          <a v-if="docUrl(doc.path)" :href="docUrl(doc.path)" target="_blank" rel="noopener"
+            >{{ doc.title ?? doc.path }}</a
+          >
           <template v-else>{{ doc.title ?? doc.path }}</template>
         </td>
         <td><code>{{ doc.path }}</code></td>

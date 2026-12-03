@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "bundle_id": "3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+  "mode": "apply",
+  "status": "applied",
+  "providers": ["claude"],
+  "execution_host": "claude",
+  "created_at": "2026-12-03T01:48:37Z",
+  "files": [
+    {
+      "path": "docs/.og/graph.mjs",
+      "provider": "claude",
+      "canonical_source": "canonical/docs/.og/graph.mjs",
+      "result": "applied",
+      "permanent_pre_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "permanent_post_sha256": "0afe7ac907563b61df2090169cbe924ffc62172b63e204b05adbd3d1765988d9",
+      "verification": "pre-write hash equals the recorded deployed baseline (no local drift); copied verbatim; post hash equals after_sha256"
+    },
+    {
+      "path": "docs/.og/tsv.mjs",
+      "provider": "claude",
+      "canonical_source": "canonical/docs/.og/tsv.mjs",
+      "result": "applied",
+      "permanent_pre_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "permanent_post_sha256": "823cecc07e63534e7210fc53a463fa1c0ab9f2bb4982f8baa391e15627569ddd",
+      "verification": "pre-write hash equals the recorded deployed baseline (no local drift); copied verbatim; post hash equals after_sha256"
+    },
+    {
+      "path": "canonical/docs/.og/cli.test.mjs",
+      "provider": null,
+      "result": "skipped",
+      "permanent_pre_sha256": null,
+      "permanent_post_sha256": null,
+      "verification": "canonical-only; never deployed"
+    }
+  ],
+  "decisions": [
+    "Same-session apply of the prepared bundle in the source repo: canonical already holds the result, so only docs/.og/graph.mjs and docs/.og/tsv.mjs are redeployed. Provider scope follows the recorded docs/.og mappings (claude).",
+    "Re-recorded for the rebuilt bundle (now with graph.mjs). The first record of this apply covered tsv.mjs only; its pre hash is the HEAD baseline. The next graph read rebuilds the cache once (cache version 2)."
+  ],
+  "unresolved": []
+}

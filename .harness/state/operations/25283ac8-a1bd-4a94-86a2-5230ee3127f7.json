@@ -1,0 +1,212 @@
+{
+  "schema_version": 2,
+  "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+  "mode": "apply",
+  "status": "applied",
+  "providers": ["claude", "codex"],
+  "execution_host": "claude",
+  "created_at": "2026-12-03T00:20:06Z",
+  "files": [
+    {
+      "path": "docs/.og/cli.mjs",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
+      "permanent_post_sha256": "0489ad46014e9d29d19c9c235004f1f78fe4873bb4c6aa2fdd9a94b8eba2ec9f"
+    },
+    {
+      "path": "docs/.og/constants.mjs",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
+      "permanent_post_sha256": "c9fea61b2a8df7ef47a72beae87da5af41612c17385e223f3945efc95ecfaee8"
+    },
+    {
+      "path": "docs/.og/docs.mjs",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
+      "permanent_post_sha256": "10b54c7d4e61a3a035446f73fcf7e0e77cd58904e369cdcf243b1eb5190d40b9"
+    },
+    {
+      "path": "docs/.og/edges.mjs",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
+      "permanent_post_sha256": "450e305cc3f2668e2218074a78817a50aa0808fd637ab631c9a7086ca963c3d9"
+    },
+    {
+      "path": "docs/.og/graph.mjs",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": null,
+      "permanent_post_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26"
+    },
+    {
+      "path": "docs/.og/tsv.mjs",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": null,
+      "permanent_post_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623"
+    },
+    {
+      "path": "docs/.og/utils.mjs",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
+      "permanent_post_sha256": "ed1fda4150c93d498d85a9bf54348ee200e7ea24f3eb22fd352092c5de5c1051"
+    },
+    {
+      "path": "docs/.og/.gitignore",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
+      "permanent_post_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177"
+    },
+    {
+      "path": "docs/.og/.gitattributes",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": null,
+      "permanent_post_sha256": "4d2ec9597460578e5c65d01b59ee4cb85e02be95c9591173863c9fe3bb8ca03c"
+    },
+    {
+      "path": "docs/.og/schema.mjs",
+      "provider": "claude",
+      "result": "deleted",
+      "permanent_pre_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
+      "permanent_post_sha256": null
+    },
+    {
+      "path": ".claude/skills/dev/references/01-context-gathering.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "72d8605123dc1a1124011af3a6a9fca04b9eefd0779c66ec54a7f62fd2d74468",
+      "permanent_post_sha256": "059a027a1aadd2f5fb133dda3a421e7d7ee761900005a5ad3051d13ecd9488e0"
+    },
+    {
+      "path": ".claude/skills/dev/references/03-plan.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "72fb658deddacfe4a863656ed93b90230b1af01a3d6a13196849d9fc48ef4eb8",
+      "permanent_post_sha256": "6775a047016739e8e91b9205269be865b0e2e00834031b3122274dc6c18bfff7"
+    },
+    {
+      "path": ".claude/skills/dev/references/06-document.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "c5f728d0fe1a036439301162dc285dee8387714cf795e4d9e76cc7d7fce6dee3",
+      "permanent_post_sha256": "cae1e54979ffc15014f9436018192a1b7e9311d09dc7837bf159e22ec693540a"
+    },
+    {
+      "path": ".claude/skills/design/references/01-context-gathering.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "636500aa534de281aee9ba3d3e32b4f1d902478bfda1416a66afaa12624b4f25",
+      "permanent_post_sha256": "bfc5030b102742ff959612b545425dcb215850c1431f9c74cb26336ddc59e353"
+    },
+    {
+      "path": ".claude/skills/design/references/04-research.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "7e96d3665143f0ebadc12f2c11e4bc24de6b7c187dce1180b3ec10751b44f748",
+      "permanent_post_sha256": "bdc12781f42f4bd63cda61e4cd4565d08a1ce7859e5a4231cfee4f5476ca8f9a"
+    },
+    {
+      "path": ".claude/skills/design/references/09-publish.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "695d8a24c9144876bdb80d3e590acb0a1c16352ac28f4b4cd8e654c2d47a0e76",
+      "permanent_post_sha256": "d864ca82dcf852da3fbe46e79f93e657a5e4b228d565218d68af1e7b289285b9"
+    },
+    {
+      "path": ".agents/skills/dev/references/01-context-gathering.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "af536264a701365588c433df5bfae0f7a407a29f505dada43fe7250ca0d7c8d1",
+      "permanent_post_sha256": "115ddf8c8590d4a6374c147a62d28ceaef4f5795415d5746230a8c31c712271b"
+    },
+    {
+      "path": ".agents/skills/dev/references/03-plan.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "484ffee482f419a2575eb0c4590a4ae9d180f3c0f4ceb68de1f8e125f36d69cb",
+      "permanent_post_sha256": "66f99fb1be7d60a1017f497875d7ffa9ac7e522fbf5ef4a9720ccc5a292f77ed"
+    },
+    {
+      "path": ".agents/skills/dev/references/06-document.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "5e1f13415cf1bdd83e7bb5c13bcf08861c8bd1f0a1d236ea81596c0ea718281d",
+      "permanent_post_sha256": "3cabe5ee579f034dce4073424ca2b9454ec491df31b9b941b6d3febfcbd1bf4b"
+    },
+    {
+      "path": ".agents/skills/design/references/01-context-gathering.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "64679106bd30a9a9eb65f66c89f85447aa209b8d332589b60c9899d28edcc140",
+      "permanent_post_sha256": "478be4c1fdeddd44a5aaf829ab29ff7d6dfcec86410cab8b7dd51016cc1deb6e"
+    },
+    {
+      "path": ".agents/skills/design/references/04-research.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "ed04948e8a5476b535bca39f25db2cc82f612ffc94e3ab9d0ee278f0b3b76693",
+      "permanent_post_sha256": "e1185925fa69d70a6609a6d95a2df6f3fbe8cf477eefcb191be04272ebbadeec"
+    },
+    {
+      "path": ".agents/skills/design/references/09-publish.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "c75fc9827ecf6bf0525ce6f1c4d84657512d92096bbe4782ed03fbf4faa65740",
+      "permanent_post_sha256": "91ff383640325dd9c32079e58f3e1216d6bd7d8f32d6c8c0f26424a5b248a8bb"
+    },
+    {
+      "path": "docs/.ogignore",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": null,
+      "permanent_post_sha256": "df62ea1d3774883df45bfedaf9b59c8feee14b0f6533343f45b544471a192fb2"
+    },
+    {
+      "path": "docs/.og/migrate-edges.mjs",
+      "provider": "claude",
+      "result": "not in this bundle: deployed (8ec2ad73) and removed again by the earlier two-bundle flow",
+      "permanent_pre_sha256": null,
+      "permanent_post_sha256": null
+    },
+    {
+      "path": "docs/.og/docs-operational-graph.sqlite",
+      "provider": "claude",
+      "result": "removed (git rm --cached, then deleted); in the one-bundle flow scripts/migrate-edges.mjs does this",
+      "permanent_pre_sha256": null,
+      "permanent_post_sha256": null
+    },
+    {
+      "path": "docs/.og/graph.mmd",
+      "provider": "claude",
+      "result": "removed (git rm --cached, then deleted); in the one-bundle flow scripts/migrate-edges.mjs does this",
+      "permanent_pre_sha256": null,
+      "permanent_post_sha256": null
+    }
+  ],
+  "decisions": [
+    "Pre-step: installed (4.4) build refreshed the legacy graph before the tooling bundle; it stamped missing ids into six story docs (normal build behavior).",
+    "docs/.og modules copied verbatim (clean against baselines); schema.mjs deleted; gitignore and gitattributes deployed under dotted names; edges.tsv seed not deployed (canonical-only).",
+    "Deployed dev/design references: their recorded hashes were stale from earlier applies, so the canonical text change was replayed on each deployed copy (6 references x claude, codex); everything else in them kept.",
+    "Deployed SKILL.md version lines left as they were (3.1.0 / 6.0.0): pre-existing drift, logged as tech debt.",
+    "migrate-edges ran next: 267 authored, 250 nodes, 2974 derived at parity; 6 stale legacy mirrors rows dropped by developer decision.",
+    "Pre-build gate (RF-27): the installed docs/.og/cli.mjs was 6dd745d1, equal to this bundle's before_sha256, so the pre-build was due and ran.",
+    "Project legacy files untracked and deleted by the storage-switch recipe; a second pass changed nothing.",
+    "Kept byte-identical: graph-cache.json, edges.tsv, edges-migration.json, docs-operational-graph.pre-tsv.bak.sqlite.",
+    "Root .gitattributes SQLite binary lines removed (this repo only; not a payload).",
+    "Review-fix modules (RF-25 to RF-30) were redeployed verbatim earlier: docs/.og/cli.mjs, graph.mjs, tsv.mjs and utils.mjs.",
+    "Re-recorded 2026-12-03 against the single 4.5.0 bundle 947158e9-9338-4361-976e-de2b8820c448 (GH-42 addendum 01, RF-34). It replaces the unshipped bundles b535ccff (tooling) and 8ca3e004 (cleanup) and their apply records 21fed37a and c96202d3. This repo ran the earlier two-bundle flow; its state already matches the one-bundle end state, and nothing was rerun.",
+    "Legacy files: this repo untracked and deleted docs/.og/docs-operational-graph.sqlite and graph.mmd by the earlier cleanup recipe, after migrate-edges --verify passed. In the one-bundle flow, scripts/migrate-edges.mjs removes them itself after recording authority. graph-cache.json, edges.tsv, edges-migration.json and the pre-tsv backup were kept byte-identical.",
+    "docs/.og/migrate-edges.mjs: this repo deployed the earlier canonical build (8ec2ad73), ran it, then removed it by the cleanup bundle. This bundle never deploys it; the package command replaces it.",
+    "Pending GH-42 Step 19: redeploy docs/.og/cli.mjs, constants.mjs, docs.mjs, graph.mjs, utils.mjs and .gitignore from this bundle (.ogignore scope, glob lines, package command in the gate message, comments); create docs/.ogignore from canonical/docs/ogignore; then reindex. Until then the mappings for these outputs keep their currently deployed hashes. Mark this operation applied once Step 19 has deployed and verified them.",
+    "Step 19: deployed cli, constants, docs, graph, utils and .gitignore; created docs/.ogignore with the shipped defaults; reindex pruned docs/index.md and its two authored references edges (orphanedAuthored); check edgeErrors 0; both site builds pass.",
+    "Re-recorded 2026-12-03 against the rebuilt bundle 947158e9-9338-4361-976e-de2b8820c448. It replaces d8c917d5 and apply record c473d729 after ESLint fixes in canonical: tsv.mjs and cli.test.mjs use the \\uFEFF escape instead of a literal BOM, utils.mjs uses an escaped glob placeholder, cli.mjs drops the unused readFrontmatter import and cli.test.mjs the unused edgeCounts helper. The developer redeployed docs/.og/cli.mjs, tsv.mjs and utils.mjs verbatim; every docs/.og output and docs/.ogignore matches its mapping."
+  ],
+  "unresolved": []
+}

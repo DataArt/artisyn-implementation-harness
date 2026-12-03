@@ -1,3 +1,18 @@
+## [4.5.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.4.0...v4.5.0) (2026-12-03)
+
+### Features
+
+- **harness:** require explicit sign-off for design Completion tracker writes ([f09ea3a](https://github.com/DataArt/artisyn-implementation-harness/commit/f09ea3a18e93828edc3f3fd21d09f68fa0b84441))
+- **harness:** store operational graph edges in edges.tsv with a json cache and one 4.5.0 bundle ([8720523](https://github.com/DataArt/artisyn-implementation-harness/commit/872052362f482739a7f65a32f87671ce0bce0cd7))
+
+### Upgrade notes
+
+- **Operational graph storage.** Authored edges move from the tracked SQLite graph to `docs/.og/edges.tsv`, which Git merges as text. The calculated graph lives in an ignored JSON cache, `docs/.og/graph-cache.json`; no graph command uses SQLite or writes `graph.mmd`. A new `resolve-edges` command settles an `edges.tsv` merge conflict by edge.
+- **Upgrade in one bundle and one command.** Projects on 4.2 or later: `patch apply` runs the installed `build` once, applies the 4.5.0 bundle, then you run `node <implementation-harness package>/scripts/migrate-edges.mjs --dir .`. It checks the 4.2 knowledge-base migration is complete, verifies the export edge for edge, records `docs/.og/edges-migration.json`, then untracks and deletes the legacy SQLite and `graph.mmd`. Until it runs, graph commands refuse. Commit `edges.tsv` and `edges-migration.json`. Projects before 4.2 apply the 4.2 bundles and run the 4.2 migration first.
+- **Branches created before the switch** keep their own authored edges only if they migrate first. On the branch, apply the 4.5.0 bundle and run `migrate-edges` there, then commit. Then merge `main`: settle the add/add conflict on `docs/.og/edges.tsv` with `node docs/.og/cli.mjs resolve-edges --dir .` (it keeps the edges of both sides), keep `main`'s `docs/.og/edges-migration.json`, and run `node docs/.og/cli.mjs check --dir .`. Merging `main` before migrating the branch loses the branch's edges, because `migrate-edges` then sees `main`'s authority record and never reads the branch's SQLite.
+- **Backup.** `docs/.og/docs-operational-graph.pre-tsv.bak.sqlite` is ignored by Git and no patch deletes it; delete it once the migration commit is merged.
+- **Shipped `docs/.ogignore`.** `.ogignore` now also takes globs (`**`, `*`). The package ships `docs/**/index.md` and `docs/**/log.md` as defaults, replacing the built-in reserved-file rule, so `docs/index.md` leaves the graph too. An existing `.ogignore` keeps its lines and gains the missing defaults. Authored edges to an `index.md` that leaves the graph are pruned by the next reindex and listed in `orphanedAuthored`.
+
 ## [4.4.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.3.0...v4.4.0) (2026-12-02)
 
 ### Features

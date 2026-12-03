@@ -29,10 +29,34 @@ function toggleFocus() {
     @click="toggleFocus"
   >
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M1.5 5.5V2.5C1.5 1.94772 1.94772 1.5 2.5 1.5H5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M10.5 1.5H13.5C14.0523 1.5 14.5 1.94772 14.5 2.5V5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M14.5 10.5V13.5C14.5 14.0523 14.0523 14.5 13.5 14.5H10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M5.5 14.5H2.5C1.94772 14.5 1.5 14.0523 1.5 13.5V10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path
+        d="M1.5 5.5V2.5C1.5 1.94772 1.94772 1.5 2.5 1.5H5.5"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M10.5 1.5H13.5C14.0523 1.5 14.5 1.94772 14.5 2.5V5.5"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M14.5 10.5V13.5C14.5 14.0523 14.0523 14.5 13.5 14.5H10.5"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M5.5 14.5H2.5C1.94772 14.5 1.5 14.0523 1.5 13.5V10.5"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </svg>
   </button>
 </template>
@@ -51,7 +75,9 @@ function toggleFocus() {
   background: transparent;
   color: var(--vp-c-text-2);
   cursor: pointer;
-  transition: color 0.25s, background-color 0.25s;
+  transition:
+    color 0.25s,
+    background-color 0.25s;
 }
 
 @media (min-width: 960px) {

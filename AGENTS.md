@@ -77,14 +77,15 @@ Code often lands in plain chat with no lifecycle run active (no `$dev` story, no
 
 Use the installed roles under `.codex/agents/` through the available delegation mechanism. Follow `.codex/harness-runtime/delegation.md` for review handoffs.
 
-| Agent                | Layer                                                 | Tools                                              |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------- |
-| `@onboarding`        | All (read-only guide)                                 | Read-only                                          |
-| `@web`               | Web Docs (`apps/web-docs/`, `docs/`)                  | Workspace write                                    |
-| `@architect`         | All (reviewer + doc author)                           | Workspace write                                    |
-| `@docs-writer`       | `docs/` (content authoring)                           | Workspace write                                    |
-| `@product-architect` | `docs/Harness/` (product-track governance, read-only) | Read-only                                          |
-| `@scrum-master`      | GitHub Issues only (issue reads/writes/status)        | Shell (`gh issue`, `gh label`, `gh search issues`) |
+| Agent                     | Layer                                                                                                             | Tools                                              |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `@onboarding`             | All (read-only guide)                                                                                             | Read-only                                          |
+| `@web`                    | Web Docs (`apps/web-docs/`, `docs/`)                                                                              | Workspace write                                    |
+| `@architect`              | All (reviewer + doc author)                                                                                       | Workspace write                                    |
+| `@docs-writer`            | `docs/` (content authoring)                                                                                       | Workspace write                                    |
+| `@product-architect`      | `docs/Harness/` (product-track governance, read-only)                                                             | Read-only                                          |
+| `@implementation-harness` | Harness package (`skills/implementation-harness/`, `apps/implementation-harness-e2e/`); repo-local, never shipped | Workspace write                                    |
+| `@scrum-master`           | GitHub Issues only (issue reads/writes/status)                                                                    | Shell (`gh issue`, `gh label`, `gh search issues`) |
 
 ### Issue tracker
 

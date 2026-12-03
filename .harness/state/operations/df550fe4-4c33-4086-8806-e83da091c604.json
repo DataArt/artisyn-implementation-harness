@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "bundle_id": "e8639697-9ceb-46be-affc-f48809e59f8d",
+  "operation_id": "df550fe4-4c33-4086-8806-e83da091c604",
+  "mode": "apply",
+  "status": "partial",
+  "providers": ["claude", "codex"],
+  "execution_host": "claude",
+  "created_at": "2026-12-02T21:48:49.893407Z",
+  "files": [
+    {
+      "path": ".claude/skills/design/references/10-completion.md",
+      "provider": "claude",
+      "result": "applied",
+      "recorded_pre_sha256": "91daca4b2110f9700a74133af7cd3b611925566ae23a554f48838ab2dae81237",
+      "post_sha256": "16ae7f21c62e111f1b94c31fa1bf0922189404d7dbfb6691666637d41ea25504",
+      "verification": "only bundle hunks changed; canonical-vs-installed substitution set unchanged; no unresolved placeholders"
+    },
+    {
+      "path": ".agents/skills/design/references/10-completion.md",
+      "provider": "codex",
+      "result": "applied",
+      "recorded_pre_sha256": "013f1c35088faa1a040ac5ba200c3364c60cbfa7564a5dadacfd72ab4cf4858e",
+      "post_sha256": "75d721afc2ebd0aec7c163068bd18527c7216dd834fb3ab0b5013d84fe6599e4",
+      "verification": "only bundle hunks changed; canonical-vs-installed substitution set unchanged; no unresolved placeholders"
+    },
+    {
+      "path": ".claude/skills/design/SKILL.md",
+      "provider": "claude",
+      "result": "unresolved",
+      "verification": "not deployed: installed SKILL.md already drifted from its recorded baseline (shows version 6.0.0 vs canonical 7.0.0 before this bundle); a version-only bump would misstate the installed content. Needs a full SKILL.md reconcile."
+    },
+    {
+      "path": ".agents/skills/design/SKILL.md",
+      "provider": "codex",
+      "result": "unresolved",
+      "verification": "not deployed: installed SKILL.md already drifted from its recorded baseline (shows version 6.0.0 vs canonical 7.0.0 before this bundle); a version-only bump would misstate the installed content. Needs a full SKILL.md reconcile."
+    }
+  ],
+  "decisions": [
+    "Scoped to bundle e8639697 only. Installed 10-completion.md copies had drifted from recorded baselines (earlier bundles were installed by evolve adopt copies); applied only this bundle's rendered hunks and advanced those two baselines."
+  ],
+  "unresolved": [".claude/skills/design/SKILL.md", ".agents/skills/design/SKILL.md"]
+}

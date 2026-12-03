@@ -64,9 +64,8 @@ to paste the summary/description/ECs manually if nothing else is available.
 Apply `.agents/skills/design/patterns/context-resolution.md` — resolve which track this is (Product or Project), then which subfolder within it, and write the resolved Track, Source docs, Dest docs, Stories root, Subfolder, Architect agent, and Implementation note into the `## Context` section of `design/Report.md` (created in this same step, at the resolved Stories root). The pattern also reads the resolved Source docs path and records into Evidence — see its own final paragraph.
 
 Before reading sources by hand, attempt `node docs/.og/cli.mjs search --term
-<text>` (or `query --related-to <doc>`) against `docs/.og/docs-operational-graph.sqlite` to
-surface docs already related to this ticket. Required (not best-effort): when
-the graph is missing, stale (see `references/reindex-graph.md`'s Staleness check), or the call errors, fall back to grep/glob over
+<text>` (or `query --related-to <doc>`) to
+surface docs already related to this ticket. Required (not best-effort): when the call errors (no `edges.tsv`, invalid graph inputs, or a legacy graph not yet migrated), fall back to grep/glob over
 `docs/` for the same information. Either way, never let this block the stage —
 and fold anything the graph (or its fallback) surfaces into Step 4's Evidence
 table like any other source.

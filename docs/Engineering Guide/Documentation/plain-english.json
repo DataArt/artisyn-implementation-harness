@@ -1,4 +1,12 @@
 {
-  "add": [],
+  "add": [
+    {
+      "id": "jargon.tuple",
+      "category": "jargon",
+      "phrases": ["tuple", "tuples"],
+      "suggest": "use edge record for graph data, or name the fields",
+      "severity": "warn"
+    }
+  ],
   "disable": []
 }

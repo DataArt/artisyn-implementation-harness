@@ -42,9 +42,8 @@ re-ask here.
 ## Step 2 — Delegate to `{resolved architect agent}` for options research
 
 Before delegating, attempt yourself, from the project root: `node docs/.og/cli.mjs
-search --dir . --term <text>` (or `query --dir . --related-to <doc>`) against
-`docs/.og/docs-operational-graph.sqlite` to surface related docs. Required
-(not best-effort): when the graph is missing, stale (see `references/reindex-graph.md`'s Staleness check), or the call errors, fall
+search --dir . --term <text>` (or `query --dir . --related-to <doc>`) to surface related docs. Required
+(not best-effort): when the call errors (no `edges.tsv`, invalid graph inputs, or a legacy graph not yet migrated), fall
 back to grep/glob over `{source docs}` for the same information — either
 way, never let this block research. This runs here, not inside the
 delegation below: `{resolved architect agent}` can resolve to a read-only

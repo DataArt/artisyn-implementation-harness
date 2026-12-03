@@ -150,14 +150,20 @@ describe('gradeDocsGraphAdopted', () => {
     for (const file of [
       'cli.mjs',
       'constants.mjs',
-      'schema.mjs',
       'utils.mjs',
       'docs.mjs',
       'edges.mjs',
-      'docs-operational-graph.sqlite',
+      'graph.mjs',
+      'tsv.mjs',
+      'edges.tsv',
       '.gitignore',
+      '.gitattributes',
     ])
       fs.writeFileSync(path.join(ogDir, file), '');
+    fs.writeFileSync(
+      path.join(root, 'docs/.ogignore'),
+      '# shipped defaults\ndocs/**/index.md\ndocs/**/log.md\n'
+    );
   }
 
   it('passes when every deployed file exists and the test file does not', () => {
@@ -182,6 +188,57 @@ describe('gradeDocsGraphAdopted', () => {
     const result = gradeDocsGraphAdopted(root);
     expect(result.pass).toBe(false);
     expect(result.failures[0]).toMatch(/should not be deployed/);
+  });
+
+  it('fails when a new install still carries the legacy SQLite graph or graph.mmd', () => {
+    const root = tmpRoot();
+    writeOgPackage(root);
+    fs.writeFileSync(path.join(root, 'docs/.og/docs-operational-graph.sqlite'), '');
+    fs.writeFileSync(path.join(root, 'docs/.og/graph.mmd'), '');
+    const result = gradeDocsGraphAdopted(root);
+    expect(result.pass).toBe(false);
+    expect(result.failures).toEqual([
+      expect.stringMatching(/docs-operational-graph\.sqlite should not be deployed/),
+      expect.stringMatching(/graph\.mmd should not be deployed/),
+    ]);
+  });
+
+  it('fails when the package-only migrate-edges command was deployed', () => {
+    const root = tmpRoot();
+    writeOgPackage(root);
+    fs.writeFileSync(path.join(root, 'docs/.og/migrate-edges.mjs'), '');
+    const result = gradeDocsGraphAdopted(root);
+    expect(result.pass).toBe(false);
+    expect(result.failures).toEqual([
+      expect.stringMatching(/migrate-edges\.mjs should not be deployed/),
+    ]);
+  });
+
+  it('fails when docs/.ogignore is missing, lacks a default line or kept its undotted name', () => {
+    const root = tmpRoot();
+    writeOgPackage(root);
+    fs.rmSync(path.join(root, 'docs/.ogignore'));
+    expect(gradeDocsGraphAdopted(root).failures).toEqual([
+      expect.stringMatching(/docs\/\.ogignore is missing/),
+    ]);
+    fs.writeFileSync(path.join(root, 'docs/.ogignore'), 'docs/**/index.md\ndocs/vendor/\n');
+    expect(gradeDocsGraphAdopted(root).failures).toEqual([
+      expect.stringMatching(/lacks the default line docs\/\*\*\/log\.md/),
+    ]);
+    fs.writeFileSync(path.join(root, 'docs/.ogignore'), 'docs/**/index.md\ndocs/**/log.md\n');
+    fs.writeFileSync(path.join(root, 'docs/ogignore'), '');
+    expect(gradeDocsGraphAdopted(root).failures).toEqual([
+      expect.stringMatching(/docs\/ogignore should be deployed as docs\/\.ogignore/),
+    ]);
+  });
+
+  it('fails when the package gitattributes is missing', () => {
+    const root = tmpRoot();
+    writeOgPackage(root);
+    fs.rmSync(path.join(root, 'docs/.og/.gitattributes'));
+    const result = gradeDocsGraphAdopted(root);
+    expect(result.pass).toBe(false);
+    expect(result.failures).toEqual([expect.stringMatching(/\.gitattributes is missing/)]);
   });
 
   it('fails when the package gitignore kept its undotted name', () => {

@@ -83,7 +83,7 @@ flowchart LR
 
 **Archival** — `{{SKILL_PREFIX}}dev complete` archives a story after doc consistency review, evidence-backed terminal resolutions in the single Review Findings ledger, and passing required acceptance/checks. The archived folder keeps its original ASCII name (`[TICKET] name`); done status lives in the report, not the folder name. Routine LLD lag is a doc-update task; deviation auditing compares implementation to HLD only. Archived stories are read-only references. One exception: an OG frontmatter migration (`docs/.og/cli.mjs migrate`, or a writer filling `description`/`tags` it reported) may edit the frontmatter of approved and archived Story files. It never changes their body.
 
-**Navigation** — `index.md` files are navigation, not docs. A bundle root's `index.md` carries only `okf_version: '0.2'`; every other `index.md` has no frontmatter. Writers keep their bullets current whenever they add, rename, move or remove a doc. Overview prose lives in `00 Overview.md`. The operational graph never indexes or writes an `index.md` or `log.md`, except the docs-site home `docs/index.md`.
+**Navigation** — `index.md` files are navigation, not docs. A bundle root's `index.md` carries only `okf_version: '0.2'`; every other `index.md` has no frontmatter. Writers keep their bullets current whenever they add, rename, move or remove a doc. Overview prose lives in `00 Overview.md`. The shipped `docs/.ogignore` defaults (`docs/**/index.md`, `docs/**/log.md`) keep every `index.md` and `log.md` out of the operational graph, the docs-site home `docs/index.md` included.
 
 ---
 

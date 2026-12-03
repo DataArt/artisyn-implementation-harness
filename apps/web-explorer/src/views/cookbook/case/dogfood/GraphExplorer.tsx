@@ -3,14 +3,14 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { docsUrl } from '../../../../env';
-import graph from './graph.json';
+import graph from '../../../../../.generated/dogfood-graph.json';
 
 /**
  * A self-contained view of this repo's operational graph: one dot per doc,
  * ringed by tier (Product at the centre), with the authored edges between them.
- * `graph.json` is a snapshot of `docs/.og/docs-operational-graph.sqlite` taken
- * after the 4.2.0 migration; regenerate it with
- * `node apps/web-explorer/scripts/export-dogfood-graph.mjs`.
+ * The data is generated at build time from the docs and `docs/.og/edges.tsv`
+ * by the `graph-data` Nx target (`scripts/ci/graph-json.mjs --view dogfood`),
+ * which every build, typecheck, test and dev target depends on.
  */
 
 type Node = { id: string; tier: string; title: string; path: string };
@@ -24,6 +24,10 @@ export const tiers = [
   { name: 'Story', label: 'Stories', color: '#D97706' },
   { name: 'Other', label: 'Other', color: '#6B7280' },
 ];
+
+// The adapter already validated the projection; refuse a file from another schema.
+if (graph.schemaVersion !== 1 || !Array.isArray(graph.nodes) || !Array.isArray(graph.edges))
+  throw new Error('Dogfood graph data has an unexpected shape; rerun the graph-data target');
 
 const knownTiers = new Set(tiers.map((t) => t.name));
 const nodes = (graph.nodes as Node[]).map((n) =>
