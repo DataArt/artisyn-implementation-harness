@@ -1,4 +1,5 @@
 ---
+id: 95ffb8c6
 type: Implementation Plan
 title: 'GH-39: Dev worker briefs name search scope and hand off findings — Plan'
 description: How GH-39 adds search scope and hand-off rules to worker briefs and component agents

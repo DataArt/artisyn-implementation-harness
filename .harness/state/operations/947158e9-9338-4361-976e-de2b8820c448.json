@@ -1,0 +1,239 @@
+{
+  "schema_version": 2,
+  "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-03T00:20:06.112964Z",
+  "files": [
+    {
+      "path": "canonical/docs/.og/cli.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
+      "canonical_post_sha256": "0489ad46014e9d29d19c9c235004f1f78fe4873bb4c6aa2fdd9a94b8eba2ec9f",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/docs/.og/constants.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
+      "canonical_post_sha256": "c9fea61b2a8df7ef47a72beae87da5af41612c17385e223f3945efc95ecfaee8",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/docs/.og/docs.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
+      "canonical_post_sha256": "10b54c7d4e61a3a035446f73fcf7e0e77cd58904e369cdcf243b1eb5190d40b9",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/docs/.og/edges.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
+      "canonical_post_sha256": "450e305cc3f2668e2218074a78817a50aa0808fd637ab631c9a7086ca963c3d9",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/docs/.og/utils.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
+      "canonical_post_sha256": "ed1fda4150c93d498d85a9bf54348ee200e7ea24f3eb22fd352092c5de5c1051",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/docs/.og/gitignore",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
+      "canonical_post_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/docs/.og/graph.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "verification": "payload sha256 equals the working-tree file"
+    },
+    {
+      "path": "canonical/docs/.og/tsv.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "verification": "payload sha256 equals the working-tree file"
+    },
+    {
+      "path": "canonical/docs/.og/gitattributes",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "4d2ec9597460578e5c65d01b59ee4cb85e02be95c9591173863c9fe3bb8ca03c",
+      "verification": "payload sha256 equals the working-tree file"
+    },
+    {
+      "path": "canonical/docs/ogignore",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "df62ea1d3774883df45bfedaf9b59c8feee14b0f6533343f45b544471a192fb2",
+      "verification": "payload sha256 equals the working-tree file"
+    },
+    {
+      "path": "canonical/docs/.og/schema.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
+      "canonical_post_sha256": null,
+      "verification": "before_sha256 equals the HEAD file; file absent after"
+    },
+    {
+      "path": "canonical/docs/.og/docs-operational-graph.sqlite",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "55fd5e9a2c161423e5ecdfc45ec172160762bcb9a3fe461bd72898f546352356",
+      "canonical_post_sha256": null,
+      "verification": "before_sha256 equals the HEAD file; file absent after"
+    },
+    {
+      "path": "canonical/docs/.og/edges.tsv",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "b5a81ab8684eeb1a33865aa8c90e053234940dbe5f49eea0409a5e44a16deff8",
+      "verification": "payload sha256 equals the working-tree file"
+    },
+    {
+      "path": "canonical/docs/.og/cli.test.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "7ca3af8a1c1e1c4f611f48f71e424dc10439e0e176e180ce6b366fd327b85f2d",
+      "canonical_post_sha256": "f74b6098998fdc291e23b57d21e2e7e046cebb8144f9c22d9325f976f80cb824",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/manifest.json",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "6ec1922a44da37c3b4a2394776641faff0e40986f0a5927bd151c4c675f3d659",
+      "canonical_post_sha256": "d3dcbe9aadcf9491aadb6243f04ed169dcf628861a86abc0e20c8e9e79b22c12",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/skills/dev/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "c4cb425e09ae6188924c06dcfbe0e87cdb9a45b468f31b20f0ed291029f831c2",
+      "canonical_post_sha256": "0dc3ae83cc13a7b674eae6cba163ce078c26fc0d3d61e68859fe7a0916a95e72",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/skills/dev/references/01-context-gathering.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "dbbddd439fc8baadbd09bb4ac09ef01067473222fecf52c1c6d783efbb1aae61",
+      "canonical_post_sha256": "c6191e87e120d169a8fac623910f19469c27c38fcbeef3ec7cfd193ca2fb5535",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/skills/dev/references/03-plan.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "443bae8b5efe2332468651957e16d6e0bddc14948b1c9a617124ab09c599ec2c",
+      "canonical_post_sha256": "943c39f7f7bfe7d2e90fdd94b84c0ee95340dbb68160ba06cebfb284effdb89a",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/skills/dev/references/06-document.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "c473b957d8ea02db9e9b4400fa3112b55535f2b125af30811f5c2544d722d758",
+      "canonical_post_sha256": "12ba50eb7ddcf9ce99dfe8cd9873bebff2622efa6cc19b127ab82b61b3d1d692",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "4dba63da59aa62322fb012c6614a34ad8308287d51d6a9ad5e232052571a52d6",
+      "canonical_post_sha256": "d1818764ee3834402f6dad51cd68d70469ee6b738b211b99a78d009967d101d7",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/skills/design/references/01-context-gathering.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "b0c00a3dec75252680325d6e6368046d423bbe678572a5593c85865aa3c44e8b",
+      "canonical_post_sha256": "1dca84188c130f65a66122e1bcdd6a8144d3a51ae40894fc2e639aa27d3d028c",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/skills/design/references/04-research.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "c3a699525ae5239e139e39d19c6d2bae25e07568f87b6c7a9770347e5c3069c5",
+      "canonical_post_sha256": "6bc7fe95fcfd3a47b9065cb079c4042432b32bb635c0f343ce8f60a22208d3bf",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "canonical/skills/design/references/09-publish.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "1544b3a0cd5acd49b50bb442b85897dd7cd1bdfbe61bcc8430f86e6e0a8a1b5d",
+      "canonical_post_sha256": "0be56b43e93f9ecb79885aa6fb500e12849e9e965bdc03db47d8aa785831e5f0",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "references/reindex-graph.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "82ac41b9ece0e95398ec703b044260bbdc79898dfcb91ea72de8c09516cd2395",
+      "canonical_post_sha256": "a8b566142faa6910ecce25cb5895ebade5681f82d968d85edf893d583aea907c",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "references/patch/05-patch-apply.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "cb5be4b4ad0e76f64ccdcd44b4a288eebb5484713d1ad38b68a77353314078c7",
+      "canonical_post_sha256": "3bc8d47424c871f5ff53aaa06d3b2f7b86615059342fdae14f528da8a59b50f0",
+      "verification": "package-relative diff reconstructs after_sha256 from the HEAD base with git apply"
+    },
+    {
+      "path": "scripts/migrate-edges.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "a90b3b63b3254bc92c65908feda56f549137b3ba16c4b0c0ae4937df89f7a750",
+      "verification": "payload sha256 equals the working-tree file"
+    },
+    {
+      "path": "scripts/migrate-edges.test.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "a95ad6e62903ac5fb1554019b592f7202f756b7c0667687f26f2b933bd765683",
+      "verification": "payload sha256 equals the working-tree file"
+    }
+  ],
+  "decisions": [
+    "GH-42 plan addendum 01, Step 18 (RF-34): one 4.5.0 bundle replaces the unshipped tooling bundle b535ccff and cleanup bundle 8ca3e004. There is no cleanup bundle: the package command scripts/migrate-edges.mjs verifies, records authority, then untracks and deletes the legacy SQLite and graph.mmd.",
+    "Every base is HEAD. Diffs use package-relative headers (git diff --relative=skills/implementation-harness). Each diff reconstructs after_sha256 from its HEAD base with git apply; payload hashes re-validated; an independent replay of a fresh HEAD archive plus this bundle equals the working tree for canonical/, references/ and scripts/migrate-edges*.mjs.",
+    "Canonical SQLite seed delete: before_sha256 is the real HEAD bytes 55fd5e9a. Its index checkpoint (beacdb32, snapshot bundle:4e3713c7, an operation record rather than a bundle) predates the 4.2.0 v1 seed, which was committed without a checkpoint because binaries were excluded from earlier text bundles. A delete needs no payload. Canonical-only, so apply never deletes a project file by this hash.",
+    "canonical/docs/ogignore (new, RF-33) is mapped to docs/.ogignore through canonical/manifest.json deployRenames. The project owns that file: apply adds it when absent and otherwise appends only the missing default lines (05-patch-apply.md).",
+    "The edges.tsv seed is canonical-only, so apply never adds it to an installed project; only launch creates edges.tsv.",
+    "scripts/migrate-edges.mjs and its test are canonical-only package files, following the precedent of earlier bundles that carried scripts/*.mjs (6630df3d, e2e05348, 6ceda622, 6e3afd49, 6546e9dd). They are never deployed into docs/.og/.",
+    "Excluded as package build config: project.json (og-test now runs cli.test.mjs and scripts/migrate-edges.test.mjs). scripts/test-tooling-bundle.mjs was never committed and is removed.",
+    "requires lists only UUIDs with a bundle folder and a REGISTRY.md row (RF-32): the last real bundle per touched path.",
+    "Rebuilt after ESLint fixes in canonical (tsv.mjs and cli.test.mjs use the \\uFEFF escape instead of a literal BOM; utils.mjs glob placeholder escape; unused readFrontmatter import and edgeCounts helper removed). Replaces the unshipped d8c917d5 and its apply record c473d729. No payload holds a literal U+FEFF or a control character other than tab and newline."
+  ],
+  "unresolved": []
+}

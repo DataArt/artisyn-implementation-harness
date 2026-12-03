@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "migratedAt": "2026-12-02T22:54:16Z",
+  "source": {
+    "path": "docs/.og/docs-operational-graph.sqlite",
+    "sha256": "3d2464aabf90367ee38e0dd51a582375d9fca3d8a52a7d3bf966c4c321c05bc6",
+    "schemaVersion": 1
+  },
+  "backup": {
+    "path": "docs/.og/docs-operational-graph.pre-tsv.bak.sqlite"
+  },
+  "export": {
+    "path": "docs/.og/edges.tsv",
+    "sha256": "130c9273404a7f5ff9e22156b157a22d785186c4bfb299c54caad8a5cd743530",
+    "authored": 267
+  },
+  "parity": {
+    "nodes": 250,
+    "derived": 2974,
+    "droppedStaleMirrors": [
+      "2f617a4e lld-folder:Web Docs mirrors-gap",
+      "2f617a4e lld-folder:Web mirrors-consistent",
+      "3a7c9e1d lld-folder:Web Explorer mirrors-gap",
+      "6b2f1e4a lld-folder:Web Portal mirrors-gap",
+      "c85bfe3f lld-folder:Log Hub mirrors-gap",
+      "ca3a865c lld-folder:Harness Bootstrap E2E mirrors-consistent"
+    ]
+  }
+}

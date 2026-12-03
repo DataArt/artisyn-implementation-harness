@@ -238,10 +238,10 @@
       "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/manifest.json": {
-      "recorded_sha256": "6ec1922a44da37c3b4a2394776641faff0e40986f0a5927bd151c4c675f3d659",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "d3dcbe9aadcf9491aadb6243f04ed169dcf628861a86abc0e20c8e9e79b22c12",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/mcp.json": {
       "recorded_sha256": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
@@ -260,10 +260,10 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/skills/design/TEMPLATE.md": {
-      "recorded_sha256": "4dba63da59aa62322fb012c6614a34ad8308287d51d6a9ad5e232052571a52d6",
-      "snapshot": "bundle:e8639697-9ceb-46be-affc-f48809e59f8d",
-      "bundle_id": "e8639697-9ceb-46be-affc-f48809e59f8d",
-      "note": "prepare: design Completion tracker sign-off"
+      "recorded_sha256": "d1818764ee3834402f6dad51cd68d70469ee6b738b211b99a78d009967d101d7",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/design/interfaces/architecture.md": {
       "recorded_sha256": "9cf39916c24401ca61d5f64193e79c5dc9b26c3a2065845139a8221bb7ffbb1e",
@@ -418,10 +418,10 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/skills/dev/TEMPLATE.md": {
-      "recorded_sha256": "c4cb425e09ae6188924c06dcfbe0e87cdb9a45b468f31b20f0ed291029f831c2",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "0dc3ae83cc13a7b674eae6cba163ce078c26fc0d3d61e68859fe7a0916a95e72",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/dev/interfaces/intent.md": {
       "recorded_sha256": "40f70d18d19c97ea5f0d2f806613b4bd9d01376726524c74d0dff0a6f681b7de",
@@ -488,10 +488,10 @@
       "snapshot": "bundle:fe0b575a-b784-4792-9cbb-d39b3cc902d4"
     },
     "canonical/skills/dev/references/01-context-gathering.md": {
-      "recorded_sha256": "dbbddd439fc8baadbd09bb4ac09ef01067473222fecf52c1c6d783efbb1aae61",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "c6191e87e120d169a8fac623910f19469c27c38fcbeef3ec7cfd193ca2fb5535",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/dev/references/02-ceremony.md": {
       "recorded_sha256": "163318dc2917184d5a81cadf9d5a1487de98891af9277d581fe0adab363c8e20",
@@ -500,10 +500,10 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/skills/dev/references/03-plan.md": {
-      "recorded_sha256": "443bae8b5efe2332468651957e16d6e0bddc14948b1c9a617124ab09c599ec2c",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "943c39f7f7bfe7d2e90fdd94b84c0ee95340dbb68160ba06cebfb284effdb89a",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/dev/references/04-implement.md": {
       "recorded_sha256": "aef783b6797bf34c885a1f33e8908c23960a08231cfb66760b0f5a77fe9c310e",
@@ -518,10 +518,10 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/skills/dev/references/06-document.md": {
-      "recorded_sha256": "c473b957d8ea02db9e9b4400fa3112b55535f2b125af30811f5c2544d722d758",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "12ba50eb7ddcf9ce99dfe8cd9873bebff2622efa6cc19b127ab82b61b3d1d692",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/dev/references/07-completion.md": {
       "recorded_sha256": "ef5291f83b76abeaeed81526979829dd23f46390f6ede0d126565918d1da784a",
@@ -753,10 +753,10 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "references/patch/05-patch-apply.md": {
-      "recorded_sha256": "cb5be4b4ad0e76f64ccdcd44b4a288eebb5484713d1ad38b68a77353314078c7",
-      "snapshot": "bundle:679f598f-34a7-4642-895a-b1c0cfe7770c",
-      "bundle_id": "679f598f-34a7-4642-895a-b1c0cfe7770c",
-      "note": "prepare GH-39: worker briefs and component search scope"
+      "recorded_sha256": "3bc8d47424c871f5ff53aaa06d3b2f7b86615059342fdae14f528da8a59b50f0",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "references/patch/06-patch-state.md": {
       "recorded_sha256": "88fa0991438450259b0faf7a5b830d160bdef89383a3e532321079d94094dde4",
@@ -792,10 +792,10 @@
       "snapshot": "bundle:991523ee-2a51-4f30-90f4-678ab0e95243"
     },
     "canonical/skills/design/references/01-context-gathering.md": {
-      "recorded_sha256": "b0c00a3dec75252680325d6e6368046d423bbe678572a5593c85865aa3c44e8b",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "1dca84188c130f65a66122e1bcdd6a8144d3a51ae40894fc2e639aa27d3d028c",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/design/references/02-ceremony.md": {
       "recorded_sha256": "a5679f9d079656ffa770ae090fc0fe80757dbf2ad3193b2606df516c4b63b3e3",
@@ -810,10 +810,10 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/skills/design/references/04-research.md": {
-      "recorded_sha256": "c3a699525ae5239e139e39d19c6d2bae25e07568f87b6c7a9770347e5c3069c5",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "6bc7fe95fcfd3a47b9065cb079c4042432b32bb635c0f343ce8f60a22208d3bf",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/design/references/05-evaluate.md": {
       "recorded_sha256": "8294fcb34ce1ca0ea618c6af1a338db56c89317c13169d4aef102e8a78d4f464",
@@ -840,10 +840,10 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/skills/design/references/09-publish.md": {
-      "recorded_sha256": "1544b3a0cd5acd49b50bb442b85897dd7cd1bdfbe61bcc8430f86e6e0a8a1b5d",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "0be56b43e93f9ecb79885aa6fb500e12849e9e965bdc03db47d8aa785831e5f0",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/design/references/10-completion.md": {
       "recorded_sha256": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
@@ -858,56 +858,58 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "references/reindex-graph.md": {
-      "recorded_sha256": "82ac41b9ece0e95398ec703b044260bbdc79898dfcb91ea72de8c09516cd2395",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "a8b566142faa6910ecce25cb5895ebade5681f82d968d85edf893d583aea907c",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/docs/.og/cli.mjs": {
-      "recorded_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
-      "snapshot": "bundle:237ddaf6-30f8-46c6-ba61-d90642c90daf",
-      "bundle_id": "237ddaf6-30f8-46c6-ba61-d90642c90daf",
-      "note": "prepare 4.2.0 fix: OG review fixes"
+      "recorded_sha256": "0489ad46014e9d29d19c9c235004f1f78fe4873bb4c6aa2fdd9a94b8eba2ec9f",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/docs/.og/cli.test.mjs": {
-      "recorded_sha256": "7ca3af8a1c1e1c4f611f48f71e424dc10439e0e176e180ce6b366fd327b85f2d",
-      "snapshot": "bundle:237ddaf6-30f8-46c6-ba61-d90642c90daf",
-      "bundle_id": "237ddaf6-30f8-46c6-ba61-d90642c90daf",
-      "note": "prepare 4.2.0 fix: OG review fixes"
+      "recorded_sha256": "f74b6098998fdc291e23b57d21e2e7e046cebb8144f9c22d9325f976f80cb824",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/docs/.og/constants.mjs": {
-      "recorded_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "c9fea61b2a8df7ef47a72beae87da5af41612c17385e223f3945efc95ecfaee8",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/docs/.og/docs-operational-graph.sqlite": {
-      "recorded_sha256": "beacdb32a3498541ebf541c507b1364131c68814bf92ffa201313cb7d43756bc",
-      "snapshot": "bundle:4e3713c7-c1f6-4530-909c-71f087d16c43"
+      "recorded_sha256": null,
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (deleted)"
     },
     "canonical/docs/.og/docs.mjs": {
-      "recorded_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "10b54c7d4e61a3a035446f73fcf7e0e77cd58904e369cdcf243b1eb5190d40b9",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/docs/.og/edges.mjs": {
-      "recorded_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "450e305cc3f2668e2218074a78817a50aa0808fd637ab631c9a7086ca963c3d9",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/docs/.og/schema.mjs": {
-      "recorded_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": null,
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (deleted)"
     },
     "canonical/docs/.og/utils.mjs": {
-      "recorded_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
-      "snapshot": "bundle:237ddaf6-30f8-46c6-ba61-d90642c90daf",
-      "bundle_id": "237ddaf6-30f8-46c6-ba61-d90642c90daf",
-      "note": "prepare 4.2.0 fix: OG review fixes"
+      "recorded_sha256": "ed1fda4150c93d498d85a9bf54348ee200e7ea24f3eb22fd352092c5de5c1051",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/adaptors/copilot/browser.md": {
       "recorded_sha256": "8c64e40642c003123d4ae6fc6c18813d81904fa9992f038caa01cc9d27d82347",
@@ -1036,10 +1038,10 @@
       "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "canonical/docs/.og/gitignore": {
-      "recorded_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base (added)"
+      "recorded_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/dev/scripts/check-plain-english.mjs": {
       "recorded_sha256": "0bdfc7be07f1445eab4cd574b8d83307e026dea2b2936895d19710121dc388ba",
@@ -1055,6 +1057,48 @@
       "recorded_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
       "snapshot": "state/objects/e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
       "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
+    },
+    "canonical/docs/.og/graph.mjs": {
+      "recorded_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+    },
+    "canonical/docs/.og/tsv.mjs": {
+      "recorded_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+    },
+    "canonical/docs/.og/gitattributes": {
+      "recorded_sha256": "4d2ec9597460578e5c65d01b59ee4cb85e02be95c9591173863c9fe3bb8ca03c",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+    },
+    "canonical/docs/ogignore": {
+      "recorded_sha256": "df62ea1d3774883df45bfedaf9b59c8feee14b0f6533343f45b544471a192fb2",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+    },
+    "canonical/docs/.og/edges.tsv": {
+      "recorded_sha256": "b5a81ab8684eeb1a33865aa8c90e053234940dbe5f49eea0409a5e44a16deff8",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+    },
+    "scripts/migrate-edges.mjs": {
+      "recorded_sha256": "a90b3b63b3254bc92c65908feda56f549137b3ba16c4b0c0ae4937df89f7a750",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+    },
+    "scripts/migrate-edges.test.mjs": {
+      "recorded_sha256": "a95ad6e62903ac5fb1554019b592f7202f756b7c0667687f26f2b933bd765683",
+      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
+      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
+      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
     }
   },
   "mappings": {
@@ -1596,10 +1640,10 @@
     },
     ".claude/skills/dev/references/01-context-gathering.md": {
       "canonical_source": "canonical/skills/dev/references/01-context-gathering.md",
-      "canonical_sha256": "62565c40c1616bb25cec11abf497eb8bbadb12c1f4f42ad6d63872c2d1acc55d",
-      "deployed_sha256": "72d8605123dc1a1124011af3a6a9fca04b9eefd0779c66ec54a7f62fd2d74468",
+      "canonical_sha256": "c6191e87e120d169a8fac623910f19469c27c38fcbeef3ec7cfd193ca2fb5535",
+      "deployed_sha256": "059a027a1aadd2f5fb133dda3a421e7d7ee761900005a5ad3051d13ecd9488e0",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "a811497fbdfb0d7789007b3db65a07763da72194130b15e11b7217ec3a8766a4",
@@ -1626,10 +1670,10 @@
     },
     ".claude/skills/dev/references/03-plan.md": {
       "canonical_source": "canonical/skills/dev/references/03-plan.md",
-      "canonical_sha256": "b7d734c35274293a5cba4570ce45ea83817aaf1f712cbf4cb04cb8f8001d50cd",
-      "deployed_sha256": "72fb658deddacfe4a863656ed93b90230b1af01a3d6a13196849d9fc48ef4eb8",
+      "canonical_sha256": "943c39f7f7bfe7d2e90fdd94b84c0ee95340dbb68160ba06cebfb284effdb89a",
+      "deployed_sha256": "6775a047016739e8e91b9205269be865b0e2e00834031b3122274dc6c18bfff7",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "6479508402f0ee55dc45b7c97f41f4a259d5474d58d42502066d83c3d01fb646",
@@ -1671,10 +1715,10 @@
     },
     ".claude/skills/dev/references/06-document.md": {
       "canonical_source": "canonical/skills/dev/references/06-document.md",
-      "canonical_sha256": "d1685676367e2f372cb9224a86e3388fd783d0e77c69aa0cb90136d8f6afd907",
-      "deployed_sha256": "c5f728d0fe1a036439301162dc285dee8387714cf795e4d9e76cc7d7fce6dee3",
+      "canonical_sha256": "12ba50eb7ddcf9ce99dfe8cd9873bebff2622efa6cc19b127ab82b61b3d1d692",
+      "deployed_sha256": "cae1e54979ffc15014f9436018192a1b7e9311d09dc7837bf159e22ec693540a",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0); Document stage: removed leftover purpose/keywords paragraph kept by the 3-way merge (canonical had dropped it)",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "a2bbe94c072d722aba48058d3262bb5a2205ec4440b483f4cc8e6371762b1e44",
@@ -2419,10 +2463,10 @@
     },
     ".claude/skills/design/references/01-context-gathering.md": {
       "canonical_source": "canonical/skills/design/references/01-context-gathering.md",
-      "canonical_sha256": "b0c00a3dec75252680325d6e6368046d423bbe678572a5593c85865aa3c44e8b",
-      "deployed_sha256": "636500aa534de281aee9ba3d3e32b4f1d902478bfda1416a66afaa12624b4f25",
+      "canonical_sha256": "1dca84188c130f65a66122e1bcdd6a8144d3a51ae40894fc2e639aa27d3d028c",
+      "deployed_sha256": "bfc5030b102742ff959612b545425dcb215850c1431f9c74cb26336ddc59e353",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "6a6a1b8b22e303e9863517aa59e786f6f2a226938fe69db79e64c97d4422bc1f",
@@ -2457,10 +2501,10 @@
     },
     ".claude/skills/design/references/04-research.md": {
       "canonical_source": "canonical/skills/design/references/04-research.md",
-      "canonical_sha256": "d25b633154267f3d6acd55eb02186d241552d9757ad79f9423596c3dc1a355b1",
-      "deployed_sha256": "7e96d3665143f0ebadc12f2c11e4bc24de6b7c187dce1180b3ec10751b44f748",
+      "canonical_sha256": "6bc7fe95fcfd3a47b9065cb079c4042432b32bb635c0f343ce8f60a22208d3bf",
+      "deployed_sha256": "bdc12781f42f4bd63cda61e4cd4565d08a1ce7859e5a4231cfee4f5476ca8f9a",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "9c7697803b0c3b22d3fb3299bc3cc2ad4a6bcc8425bc4bde5e5ac6bd2707f036",
@@ -2504,10 +2548,10 @@
     },
     ".claude/skills/design/references/09-publish.md": {
       "canonical_source": "canonical/skills/design/references/09-publish.md",
-      "canonical_sha256": "dae78bcd08c9c57756e455cfb04529342919d17cdd279c5fb1f6b55dd741a590",
-      "deployed_sha256": "695d8a24c9144876bdb80d3e590acb0a1c16352ac28f4b4cd8e654c2d47a0e76",
+      "canonical_sha256": "0be56b43e93f9ecb79885aa6fb500e12849e9e965bdc03db47d8aa785831e5f0",
+      "deployed_sha256": "d864ca82dcf852da3fbe46e79f93e657a5e4b228d565218d68af1e7b289285b9",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
       "provider": "claude"
     },
     ".claude/skills/design/references/10-completion.md": {
@@ -2527,59 +2571,51 @@
     },
     "docs/.og/cli.mjs": {
       "canonical_source": "canonical/docs/.og/cli.mjs",
-      "canonical_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
-      "deployed_sha256": "6dd745d1b84c076a0b539c51047a513f2cf10adb44fd5703ac97e7f2ec1b6b30",
+      "canonical_sha256": "0489ad46014e9d29d19c9c235004f1f78fe4873bb4c6aa2fdd9a94b8eba2ec9f",
+      "deployed_sha256": "0489ad46014e9d29d19c9c235004f1f78fe4873bb4c6aa2fdd9a94b8eba2ec9f",
       "rendered_base": "5c89dbff514b09cb912d10e80d3533bbfdd8ed0de6aac6caf531fd465736fd7d",
-      "note": "apply 237ddaf6 (4.2.0 review fixes)",
+      "note": "apply 947158e9 (4.5.0, GH-42); redeploy (deployed in GH-42 Step 19)",
       "provider": "claude"
     },
     "docs/.og/constants.mjs": {
       "canonical_source": "canonical/docs/.og/constants.mjs",
-      "canonical_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
-      "deployed_sha256": "32e9a30cb34ae3bbb27ca86610205d5bf9471272af7c0fab734c3e6dd27ff37b",
+      "canonical_sha256": "c9fea61b2a8df7ef47a72beae87da5af41612c17385e223f3945efc95ecfaee8",
+      "deployed_sha256": "c9fea61b2a8df7ef47a72beae87da5af41612c17385e223f3945efc95ecfaee8",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42); redeploy (deployed in GH-42 Step 19)",
       "provider": "claude"
     },
     "docs/.og/docs.mjs": {
       "canonical_source": "canonical/docs/.og/docs.mjs",
-      "canonical_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
-      "deployed_sha256": "f47f68c2cfff537daafcfb2903f9c3b4dc1f8e455bdec0b58432f537b019bd7c",
+      "canonical_sha256": "10b54c7d4e61a3a035446f73fcf7e0e77cd58904e369cdcf243b1eb5190d40b9",
+      "deployed_sha256": "10b54c7d4e61a3a035446f73fcf7e0e77cd58904e369cdcf243b1eb5190d40b9",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42); redeploy (deployed in GH-42 Step 19)",
       "provider": "claude"
     },
     "docs/.og/edges.mjs": {
       "canonical_source": "canonical/docs/.og/edges.mjs",
-      "canonical_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
-      "deployed_sha256": "59f8838d725c3a5e74938370224590b71c3202b4b456605ba3fdf05990db69dd",
+      "canonical_sha256": "450e305cc3f2668e2218074a78817a50aa0808fd637ab631c9a7086ca963c3d9",
+      "deployed_sha256": "450e305cc3f2668e2218074a78817a50aa0808fd637ab631c9a7086ca963c3d9",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
-      "provider": "claude"
-    },
-    "docs/.og/schema.mjs": {
-      "canonical_source": "canonical/docs/.og/schema.mjs",
-      "canonical_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
-      "deployed_sha256": "0fa389296d06030e72c8e05952118299a628c7410e43d238697bddffd79752b7",
-      "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
       "provider": "claude"
     },
     "docs/.og/utils.mjs": {
       "canonical_source": "canonical/docs/.og/utils.mjs",
-      "canonical_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
-      "deployed_sha256": "72cdfb0d23facec8e14054055d1486b1fde9a0aee8d9a47702abdc3193380ef4",
+      "canonical_sha256": "ed1fda4150c93d498d85a9bf54348ee200e7ea24f3eb22fd352092c5de5c1051",
+      "deployed_sha256": "ed1fda4150c93d498d85a9bf54348ee200e7ea24f3eb22fd352092c5de5c1051",
       "rendered_base": "ecc165fea9916f2045f061c93150b35f102022d08ec5591703fed1d5910fef56",
-      "note": "apply 237ddaf6 (4.2.0 review fixes)",
+      "note": "apply 947158e9 (4.5.0, GH-42); redeploy (deployed in GH-42 Step 19)",
       "provider": "claude"
     },
     "docs/.og/.gitignore": {
       "canonical_source": "canonical/docs/.og/gitignore",
       "provider": "claude",
-      "canonical_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
-      "deployed_sha256": "4ce3f82f21a56e80622bacfac01e8863c35982174f9e583e9954101eb05d1da4",
+      "canonical_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
+      "deployed_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
       "rendered_base": null,
-      "note": "apply 6ceda622 (4.2.0)",
+      "note": "apply 947158e9 (4.5.0, GH-42); redeploy (deployed in GH-42 Step 19)",
       "deploy_rename": "canonical/docs/.og/gitignore"
     },
     ".agents/skills/dev/interfaces/intent.md": {
@@ -2689,10 +2725,10 @@
     ".agents/skills/dev/references/01-context-gathering.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/dev/references/01-context-gathering.md",
-      "canonical_sha256": "62565c40c1616bb25cec11abf497eb8bbadb12c1f4f42ad6d63872c2d1acc55d",
+      "canonical_sha256": "c6191e87e120d169a8fac623910f19469c27c38fcbeef3ec7cfd193ca2fb5535",
       "rendered_base": "af536264a701365588c433df5bfae0f7a407a29f505dada43fe7250ca0d7c8d1",
-      "deployed_sha256": "af536264a701365588c433df5bfae0f7a407a29f505dada43fe7250ca0d7c8d1",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "deployed_sha256": "115ddf8c8590d4a6374c147a62d28ceaef4f5795415d5746230a8c31c712271b",
+      "note": "apply 947158e9 (4.5.0, GH-42)"
     },
     ".agents/skills/dev/references/02-ceremony.md": {
       "provider": "codex",
@@ -2705,10 +2741,10 @@
     ".agents/skills/dev/references/03-plan.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/dev/references/03-plan.md",
-      "canonical_sha256": "b7d734c35274293a5cba4570ce45ea83817aaf1f712cbf4cb04cb8f8001d50cd",
+      "canonical_sha256": "943c39f7f7bfe7d2e90fdd94b84c0ee95340dbb68160ba06cebfb284effdb89a",
       "rendered_base": "484ffee482f419a2575eb0c4590a4ae9d180f3c0f4ceb68de1f8e125f36d69cb",
-      "deployed_sha256": "484ffee482f419a2575eb0c4590a4ae9d180f3c0f4ceb68de1f8e125f36d69cb",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "deployed_sha256": "66f99fb1be7d60a1017f497875d7ffa9ac7e522fbf5ef4a9720ccc5a292f77ed",
+      "note": "apply 947158e9 (4.5.0, GH-42)"
     },
     ".agents/skills/dev/references/04-implement.md": {
       "provider": "codex",
@@ -2729,10 +2765,10 @@
     ".agents/skills/dev/references/06-document.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/dev/references/06-document.md",
-      "canonical_sha256": "d1685676367e2f372cb9224a86e3388fd783d0e77c69aa0cb90136d8f6afd907",
+      "canonical_sha256": "12ba50eb7ddcf9ce99dfe8cd9873bebff2622efa6cc19b127ab82b61b3d1d692",
       "rendered_base": "5e1f13415cf1bdd83e7bb5c13bcf08861c8bd1f0a1d236ea81596c0ea718281d",
-      "deployed_sha256": "5e1f13415cf1bdd83e7bb5c13bcf08861c8bd1f0a1d236ea81596c0ea718281d",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "deployed_sha256": "3cabe5ee579f034dce4073424ca2b9454ec491df31b9b941b6d3febfcbd1bf4b",
+      "note": "apply 947158e9 (4.5.0, GH-42)"
     },
     ".agents/skills/dev/references/07-completion.md": {
       "provider": "codex",
@@ -3089,10 +3125,10 @@
     ".agents/skills/design/references/01-context-gathering.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/design/references/01-context-gathering.md",
-      "canonical_sha256": "b0c00a3dec75252680325d6e6368046d423bbe678572a5593c85865aa3c44e8b",
+      "canonical_sha256": "1dca84188c130f65a66122e1bcdd6a8144d3a51ae40894fc2e639aa27d3d028c",
       "rendered_base": "64679106bd30a9a9eb65f66c89f85447aa209b8d332589b60c9899d28edcc140",
-      "deployed_sha256": "64679106bd30a9a9eb65f66c89f85447aa209b8d332589b60c9899d28edcc140",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "deployed_sha256": "478be4c1fdeddd44a5aaf829ab29ff7d6dfcec86410cab8b7dd51016cc1deb6e",
+      "note": "apply 947158e9 (4.5.0, GH-42)"
     },
     ".agents/skills/design/references/02-ceremony.md": {
       "provider": "codex",
@@ -3113,10 +3149,10 @@
     ".agents/skills/design/references/04-research.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/design/references/04-research.md",
-      "canonical_sha256": "d25b633154267f3d6acd55eb02186d241552d9757ad79f9423596c3dc1a355b1",
+      "canonical_sha256": "6bc7fe95fcfd3a47b9065cb079c4042432b32bb635c0f343ce8f60a22208d3bf",
       "rendered_base": "ed04948e8a5476b535bca39f25db2cc82f612ffc94e3ab9d0ee278f0b3b76693",
-      "deployed_sha256": "ed04948e8a5476b535bca39f25db2cc82f612ffc94e3ab9d0ee278f0b3b76693",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "deployed_sha256": "e1185925fa69d70a6609a6d95a2df6f3fbe8cf477eefcb191be04272ebbadeec",
+      "note": "apply 947158e9 (4.5.0, GH-42)"
     },
     ".agents/skills/design/references/05-evaluate.md": {
       "provider": "codex",
@@ -3153,10 +3189,10 @@
     ".agents/skills/design/references/09-publish.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/design/references/09-publish.md",
-      "canonical_sha256": "dae78bcd08c9c57756e455cfb04529342919d17cdd279c5fb1f6b55dd741a590",
+      "canonical_sha256": "0be56b43e93f9ecb79885aa6fb500e12849e9e965bdc03db47d8aa785831e5f0",
       "rendered_base": "c75fc9827ecf6bf0525ce6f1c4d84657512d92096bbe4782ed03fbf4faa65740",
-      "deployed_sha256": "c75fc9827ecf6bf0525ce6f1c4d84657512d92096bbe4782ed03fbf4faa65740",
-      "note": "Codex launch 20261201T192115Z-launch; project-adapted baseline"
+      "deployed_sha256": "91ff383640325dd9c32079e58f3e1216d6bd7d8f32d6c8c0f26424a5b248a8bb",
+      "note": "apply 947158e9 (4.5.0, GH-42)"
     },
     ".agents/skills/design/references/10-completion.md": {
       "provider": "codex",
@@ -3862,6 +3898,39 @@
       "rendered_base": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
       "deployed_sha256": "646d48f1c590fe2c6e6e514f18a89773535cb4ade71801964232ef5a5be8a72c",
       "note": "Verified consolidated GH-43 patch 6e3afd49-822a-4e04-9392-ad0a7bbdfb53."
+    },
+    "docs/.og/graph.mjs": {
+      "canonical_source": "canonical/docs/.og/graph.mjs",
+      "canonical_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "deployed_sha256": "8a4e2c0a39525c8a3fd9b80c7c8d8a5266bc47cf05fe04a6f8134daa81891e26",
+      "note": "apply 947158e9 (4.5.0, GH-42); redeploy (deployed in GH-42 Step 19)",
+      "provider": "claude",
+      "rendered_base": null
+    },
+    "docs/.og/.gitattributes": {
+      "canonical_source": "canonical/docs/.og/gitattributes",
+      "canonical_sha256": "4d2ec9597460578e5c65d01b59ee4cb85e02be95c9591173863c9fe3bb8ca03c",
+      "deployed_sha256": "4d2ec9597460578e5c65d01b59ee4cb85e02be95c9591173863c9fe3bb8ca03c",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
+      "provider": "claude",
+      "rendered_base": null
+    },
+    "docs/.og/tsv.mjs": {
+      "canonical_source": "canonical/docs/.og/tsv.mjs",
+      "canonical_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "deployed_sha256": "4d2da899181c51f760ca9411f48bea2885dc0b6da8a05fe84c239e445f667623",
+      "note": "apply 947158e9 (4.5.0, GH-42)",
+      "provider": "claude",
+      "rendered_base": null
+    },
+    "docs/.ogignore": {
+      "canonical_source": "canonical/docs/ogignore",
+      "provider": "claude",
+      "canonical_sha256": "df62ea1d3774883df45bfedaf9b59c8feee14b0f6533343f45b544471a192fb2",
+      "deployed_sha256": "df62ea1d3774883df45bfedaf9b59c8feee14b0f6533343f45b544471a192fb2",
+      "rendered_base": null,
+      "deploy_rename": "canonical/docs/ogignore",
+      "note": "apply 947158e9 (4.5.0, GH-42): created from canonical/docs/ogignore (deployed in GH-42 Step 19)"
     }
   }
 }

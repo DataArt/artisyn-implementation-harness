@@ -1,4 +1,5 @@
 ---
+id: 37acf156
 type: Dev Intent
 title: Plain English in Generated Docs
 description: Help the harness write clearer documentation and measure the change across Claude and Codex.
