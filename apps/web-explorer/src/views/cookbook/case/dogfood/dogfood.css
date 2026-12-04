@@ -382,3 +382,51 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Simulation: the landing page's terminal widget replaying an og CLI session. */
+.df-sim {
+  margin-top: 56px;
+}
+.df-sim .df-graph-head {
+  margin-bottom: 20px;
+}
+.df-sim .df-graph-head code {
+  font-size: 0.9em;
+  color: var(--ink);
+}
+.df-try {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 24px 28px;
+}
+.df-try h3 {
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+.df-try > p {
+  color: var(--muted);
+  margin: 0;
+}
+.df-try ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.df-try li {
+  margin-top: 16px;
+}
+.df-try li > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.df-try .start-panel {
+  margin-top: 6px;
+  max-width: none;
+}
+@media (max-width: 600px) {
+  .df-try {
+    padding: 20px 18px;
+  }
+}

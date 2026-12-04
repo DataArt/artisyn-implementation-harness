@@ -12,21 +12,58 @@ import {
   RotateCcw,
   User,
 } from 'lucide-react';
-import { scenarios, type ScenarioId, type ScenarioLine } from './scenarios';
+import { scenarios as lifecycleScenarios, type Scenario, type ScenarioLine } from './scenarios';
 
 const LINE_DELAY_MS = 550;
 const HITL_PAUSE_MS = 1600;
+const RESULT_LINE_DELAY_MS = 70;
 const STAGE_GAP_MS = 900;
-const SCENARIO_IDS: ScenarioId[] = ['bootstrap', 'design', 'dev'];
 
-/** Waiting on a human reads slower than the agent's own output — that pause is the point. */
+/**
+ * Waiting on a human reads slower than the agent's own output — that pause is the point.
+ * A command's output lines stream in quickly after the first one, like a real shell.
+ */
 function delayFor(line: ScenarioLine, prevLine: ScenarioLine | undefined): number {
   if (prevLine?.kind === 'wait' && line.kind === 'input') return HITL_PAUSE_MS;
+  if (prevLine?.kind === 'result' && line.kind === 'result') return RESULT_LINE_DELAY_MS;
   return LINE_DELAY_MS;
 }
 
-export default function TerminalScenarios() {
-  const [scenarioId, setScenarioId] = useState<ScenarioId>('design');
+function lineClass(kind: ScenarioLine['kind']): string {
+  if (kind === 'wait') return 'terminal-wait';
+  if (kind === 'input') return 'terminal-input';
+  if (kind === 'command') return 'terminal-command';
+  if (kind === 'result') return 'terminal-result';
+  return '';
+}
+
+function LineGlyph({ kind }: { kind: ScenarioLine['kind'] }) {
+  if (kind === 'output') return <span className="terminal-check">✓</span>;
+  if (kind === 'input') return <User size={12} className="terminal-user-icon" aria-hidden="true" />;
+  if (kind === 'command') return <span className="term-prompt">$</span>;
+  if (kind === 'result') return null;
+  return <span className="terminal-chevron">›</span>;
+}
+
+type Props = {
+  scenarios?: Record<string, Scenario<string>>;
+  /** Selector order; also the scenarios shown. */
+  order?: string[];
+  initial?: string;
+  /** Left part of the window title, before ` / <scenario label>`. */
+  product?: string;
+  ariaLabel?: string;
+};
+
+/** Defaults to the landing page's lifecycle flows; other pages pass their own scenarios. */
+export default function TerminalScenarios({
+  scenarios = lifecycleScenarios,
+  order = ['bootstrap', 'design', 'dev'],
+  initial = 'design',
+  product = 'implementation-harness',
+  ariaLabel = 'Interactive simulated lifecycle example',
+}: Props) {
+  const [scenarioId, setScenarioId] = useState(initial);
   const [stageIndex, setStageIndex] = useState(0);
   const [lineCount, setLineCount] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -41,7 +78,7 @@ export default function TerminalScenarios() {
   const isLast = isLastStage && stageDone;
   const reducedMotion = usePrefersReducedMotion();
 
-  const selectScenario = (next: ScenarioId) => {
+  const selectScenario = (next: string) => {
     setScenarioId(next);
     setStageIndex(0);
     setLineCount(0);
@@ -121,14 +158,16 @@ export default function TerminalScenarios() {
   const visibleStages = stages.slice(0, stageIndex + 1);
 
   return (
-    <div className="demo-frame" aria-label="Interactive simulated lifecycle example">
+    <div className="demo-frame" aria-label={ariaLabel}>
       <div className="demo-topline">
         <div className="demo-traffic" aria-hidden="true">
           <span />
           <span />
           <span />
         </div>
-        <span className="mono text-soft">implementation-harness / {scenario.label}</span>
+        <span className="mono text-soft">
+          {product} / {scenario.label}
+        </span>
         <span className="demo-mode-tag">SIMULATED RUN</span>
       </div>
       <div className="demo-body scenario-body">
@@ -153,23 +192,10 @@ export default function TerminalScenarios() {
                   {shownLines.map((line, li) => (
                     <div
                       key={li}
-                      className={
-                        'terminal-entry terminal-line-in ' +
-                        (line.kind === 'wait'
-                          ? 'terminal-wait'
-                          : line.kind === 'input'
-                            ? 'terminal-input'
-                            : '')
-                      }
+                      className={'terminal-entry terminal-line-in ' + lineClass(line.kind)}
                     >
-                      {line.kind === 'output' ? (
-                        <span className="terminal-check">✓</span>
-                      ) : line.kind === 'input' ? (
-                        <User size={12} className="terminal-user-icon" aria-hidden="true" />
-                      ) : (
-                        <span className="terminal-chevron">›</span>
-                      )}{' '}
-                      {line.text.replace(/^✓\s*/, '')}
+                      <LineGlyph kind={line.kind} />
+                      {line.kind === 'result' ? line.text : ' ' + line.text.replace(/^✓\s*/, '')}
                     </div>
                   ))}
                   {isActiveStage && waitingOnHuman && (
@@ -194,7 +220,7 @@ export default function TerminalScenarios() {
         <div className="demo-side scenario-side">
           <div className="eyebrow">SELECT FLOW</div>
           <div className="mode-control" role="group" aria-label="Choose scenario">
-            {SCENARIO_IDS.map((value) => (
+            {order.map((value) => (
               <button
                 key={value}
                 type="button"
@@ -202,7 +228,7 @@ export default function TerminalScenarios() {
                 onClick={() => selectScenario(value)}
                 aria-pressed={scenarioId === value}
               >
-                /{value}
+                {scenarios[value].tab ?? `/${value}`}
               </button>
             ))}
           </div>

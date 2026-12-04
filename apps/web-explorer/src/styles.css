@@ -75,6 +75,7 @@ h2{font-size:clamp(32px,4.1vw,52px);line-height:1.15;letter-spacing:-.02em;margi
 .scenario-terminal::-webkit-scrollbar-thumb,.scenario-side .step-list::-webkit-scrollbar-thumb,.scenario-explain p::-webkit-scrollbar-thumb{background:#2F3B4A;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
 .scenario-terminal::-webkit-scrollbar-thumb:hover,.scenario-side .step-list::-webkit-scrollbar-thumb:hover,.scenario-explain p::-webkit-scrollbar-thumb:hover{background:var(--accent);border:2px solid transparent;background-clip:padding-box}
 .scenario-stage-block{margin-top:16px}.scenario-stage-block.is-first{margin-top:14px}.terminal-stage-marker{color:var(--accent2);font-weight:700;margin-bottom:3px}.terminal-wait{color:#EBBE6E}.terminal-input{color:var(--accent);font-weight:600}
+.terminal-command{color:#F2F7F5;font-weight:600}.terminal-command .term-prompt{margin-right:2px}.terminal-result{color:#90A1B4;white-space:pre-wrap}
 .terminal-cursor{display:inline-block;width:7px;height:13px;background:var(--accent);margin-left:2px;vertical-align:middle;animation:scenario-blink 1s steps(1) infinite}
 @keyframes scenario-blink{50%{opacity:0}}
 .terminal-line-in{animation:scenario-line-in .22s ease both}

@@ -3,7 +3,13 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
-export default function CopyCommand({ command }: { command: string }) {
+export default function CopyCommand({
+  command,
+  label = 'Copy bootstrap command',
+}: {
+  command: string;
+  label?: string;
+}) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const copy = async () => {
@@ -23,12 +29,7 @@ export default function CopyCommand({ command }: { command: string }) {
         <div className="mono command-line">
           <span>$</span> {command}
         </div>
-        <button
-          type="button"
-          className="copy-btn"
-          onClick={copy}
-          aria-label="Copy bootstrap command"
-        >
+        <button type="button" className="copy-btn" onClick={copy} aria-label={label}>
           {copied ? <Check size={17} /> : <Copy size={17} />} {copied ? 'Copied' : 'Copy'}
         </button>
       </div>

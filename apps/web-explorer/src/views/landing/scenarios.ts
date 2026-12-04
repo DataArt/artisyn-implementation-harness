@@ -30,7 +30,10 @@ export type ScenarioLine =
   | { kind: 'activity'; text: string }
   | { kind: 'output'; text: string }
   | { kind: 'wait'; text: string }
-  | { kind: 'input'; text: string };
+  | { kind: 'input'; text: string }
+  /** A shell command typed at the prompt, and its raw output lines (used by CLI walkthroughs). */
+  | { kind: 'command'; text: string }
+  | { kind: 'result'; text: string };
 
 export type ScenarioStage = {
   title: string;
@@ -40,9 +43,11 @@ export type ScenarioStage = {
 
 export type ScenarioId = 'bootstrap' | 'design' | 'dev';
 
-export type Scenario = {
-  id: ScenarioId;
+export type Scenario<Id extends string = ScenarioId> = {
+  id: Id;
   label: string;
+  /** Text on the scenario's selector button; defaults to `/<id>`. */
+  tab?: string;
   command: string;
   storyUrl?: string;
   storyLabel?: string;

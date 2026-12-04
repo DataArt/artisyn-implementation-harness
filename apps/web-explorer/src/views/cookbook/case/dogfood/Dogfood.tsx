@@ -1,6 +1,9 @@
 import { ArrowRight, FileDiff, GitBranch, Network, PackageCheck } from 'lucide-react';
 import Footer from '../../../../components/Footer';
+import TerminalScenarios from '../../../landing/TerminalScenarios';
+import CopyCommand from '../../../landing/CopyCommand';
 import GraphExplorer from './GraphExplorer';
+import { ogScenarios, tryCommands } from './og-scenarios';
 import './dogfood.css';
 
 /**
@@ -113,6 +116,41 @@ export default function Dogfood() {
             </p>
           </div>
           <GraphExplorer />
+        </section>
+
+        <section className="df-sim" aria-labelledby="df-sim-title">
+          <div className="df-graph-head">
+            <p className="eyebrow">SIMULATION</p>
+            <h2 id="df-sim-title">Ask the graph from a terminal</h2>
+            <p>
+              Agents read the graph through a small Node CLI that ships with the harness,{' '}
+              <code>docs/.og/cli.mjs</code>. It has no database: it reads the docs&apos; frontmatter
+              and the authored edges in <code>docs/.og/edges.tsv</code>, works out the rest, and
+              prints JSON. This replays a real session on this repo.
+            </p>
+          </div>
+          <TerminalScenarios
+            scenarios={ogScenarios}
+            order={['check', 'search', 'query']}
+            initial="check"
+            product="operational-graph"
+            ariaLabel="Simulated operational graph CLI session"
+          />
+          <div className="df-try">
+            <h3>Try it yourself</h3>
+            <p>
+              Clone the repo and run these from its root. They only read the graph; none of them
+              changes a tracked file.
+            </p>
+            <ul>
+              {tryCommands.map((c) => (
+                <li key={c.command}>
+                  <span>{c.text}</span>
+                  <CopyCommand command={c.command} label={`Copy: ${c.command}`} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       </main>
       <Footer />
