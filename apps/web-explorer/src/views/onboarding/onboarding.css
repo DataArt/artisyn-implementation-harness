@@ -193,3 +193,37 @@
     grid-column: auto;
   }
 }
+
+/* What to expect: the adoption journey, shared with the Adoption case. */
+.ob-journey {
+  margin-top: 72px;
+}
+
+.ob-journey h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.02em;
+  margin: 12px 0 10px;
+}
+
+.ob-journey-lead {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 720px;
+  margin: 0 0 20px;
+}
+
+.ob-journey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #a99ff7;
+}
+
+.ob-journey-link:focus-visible {
+  outline: 2px solid #a99ff7;
+  outline-offset: 2px;
+}

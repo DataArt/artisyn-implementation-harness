@@ -5,7 +5,7 @@ title: Visualization Model
 description: Describe how this repository's two sites build versioned JSON graph projections, what each projection holds, and how the browser reads them.
 tags: [knowledge graph, visualization, graph page, JSON projection, data-access pattern]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
+updated: { by: artisyn-harness/4.5, at: 2026-12-04T16:00:00Z }
 ---
 
 # Visualization Model
@@ -31,7 +31,7 @@ Web Docs and Web Explorer are the two dogfood graph views. Both call one repo-lo
 | Site         | Who calls the adapter                                                                                                            | Output                                                                                            |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Web Docs     | The VitePress data loader, in-process. `buildEnd` writes the same projection and fails if the revision changed during the build. | `graph.json` in the site output. The page itself carries only the document list and the revision. |
-| Web Explorer | The cached `web-explorer:graph-data` target, which `build`, `serve`, `dev`, `typecheck`, `lint` and `test` depend on             | `.generated/dogfood-graph.json`, ignored by Git and imported by the Dogfood page                  |
+| Web Explorer | The cached `web-explorer:graph-data` target, which `build`, `serve`, `dev`, `typecheck`, `lint` and `test` depend on             | `.generated/dogfood-graph.json`, ignored by Git and imported by the Operational Graph page        |
 
 - The adapter calculates the graph from the same Markdown, `edges.tsv`, `.ogignore` and graph rules as the CLI. It reads without the JSON cache and writes nothing to the inputs.
 - A failed input or projection check stops the site build before publication.
@@ -44,7 +44,7 @@ Web Docs and Web Explorer are the two dogfood graph views. Both call one repo-lo
 
 Each projection publishes only its allowlisted fields. Node IDs are unique, edge types are known, and every edge has both endpoints published.
 
-| Field    | Web Docs                                                                                                   | Web Explorer Dogfood                                                                                       |
+| Field    | Web Docs                                                                                                   | Web Explorer (`dogfood` view)                                                                              |
 | -------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Envelope | `schemaVersion` identifies the public schema. `revision` identifies the projection of this build.          | The page checks the envelope (`schemaVersion` 1, array `nodes`/`edges`) and uses only `nodes` and `edges`. |
 | Nodes    | `docs` entries with `id`, `tier`, `path` and `title`, for published docs                                   | `nodes` with `id`, `tier`, `title` and `path`, for indexed docs                                            |

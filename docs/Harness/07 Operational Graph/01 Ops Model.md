@@ -18,7 +18,7 @@ tags:
     check,
   ]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: process:dev-document, at: 2026-12-03T01:21:22Z }
+updated: { by: artisyn-harness/4.5, at: 2026-12-04T16:00:00Z }
 ---
 
 # Ops Model
@@ -63,7 +63,7 @@ flowchart TD
 
     CI["⚙️ Site builds (this repository)\nweb-docs:build · web-explorer:build"]:::infra
     ADAPTER["📜 Shared JSON adapter"]:::tool
-    WEB["🌐 Graph pages\nWeb Docs · Dogfood"]:::web
+    WEB["🌐 Graph pages\nWeb Docs · Operational Graph"]:::web
 
     DEV --> BOOT & CTX & PUB
     BOOT --> SCRIPT
@@ -352,4 +352,4 @@ sequenceDiagram
 
 ## Visualization surface
 
-Web Docs and the Web Explorer Dogfood page show the graph from versioned JSON. Each site's existing build generates its own JSON through the shared adapter. This delivery belongs to this repository, not the portable harness. [Visualization Model](<03 Visualization Model.md>)
+Web Docs and the Web Explorer Operational Graph page show the graph from versioned JSON. Each site's existing build generates its own JSON through the shared adapter. This delivery belongs to this repository, not the portable harness. [Visualization Model](<03 Visualization Model.md>)

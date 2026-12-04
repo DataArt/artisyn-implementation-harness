@@ -7,11 +7,13 @@ export const ROUTE_PATHS = {
   teamAdoptionPath: '/cookbook/team-adoption-path/',
   knowledgeFlow: '/cookbook/knowledge-flow/',
   agents: '/cookbook/agents/',
+  operationalGraph: '/cookbook/operational-graph/',
   dogfood: '/cookbook/case/dogfood/',
   migration: '/cookbook/case/migration/',
   adoption: '/cookbook/case/adoption/',
   onboarding: '/onboarding/',
   harness: '/harness/',
+  agenticStack: '/harness/stack/',
 } as const;
 
 export type OnboardingStep = {
@@ -21,6 +23,8 @@ export type OnboardingStep = {
   summary: string;
   /** The harness command the step teaches, when there is one. */
   command?: string;
+  /** Set once the step's guide is written: the hub shows it and the page is indexed. */
+  readingTime?: string;
 };
 
 /** The onboarding steps, in the order a team takes them. */
@@ -47,6 +51,7 @@ export const ONBOARDING_STEPS = [
     title: 'The Solution Design Protocol',
     summary: 'Framing, researching and publishing a large change',
     command: '/design',
+    readingTime: '5 min read',
   },
   {
     slug: 'documentation-flow',
@@ -63,7 +68,7 @@ export const ONBOARDING_STEPS = [
 
 export type OnboardingSlug = (typeof ONBOARDING_STEPS)[number]['slug'];
 
-/** Tools the Harness section compares the harness with under "vs", closest first. */
+/** Engineering harnesses the Harness section compares the harness with under "vs", closest first. */
 export const ALTERNATIVES = [
   {
     slug: 'superpowers',
@@ -95,17 +100,13 @@ export const ALTERNATIVES = [
     name: 'Kiro',
     summary: 'An AWS IDE with spec-driven development built in',
   },
-  {
-    slug: 'pi',
-    name: 'Pi',
-    summary: 'A minimal, extensible agent harness for coding work',
-  },
-  {
-    slug: 'glean',
-    name: 'Glean',
-    summary: 'An enterprise AI platform for search, assistant and agents over company data',
-  },
 ] as const;
+
+/**
+ * Tools dropped from the comparisons because they sit on another shelf of the agentic stack
+ * (Pi is a coding agent, Glean a context platform). Their published stub pages redirect there.
+ */
+export const RETIRED_ALTERNATIVES = ['pi', 'glean'] as const;
 
 export type AlternativeSlug = (typeof ALTERNATIVES)[number]['slug'];
 

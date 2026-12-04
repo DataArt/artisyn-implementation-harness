@@ -8,14 +8,14 @@
   "/cookbook/agents/": {
     "color-contrast": 4
   },
-  "/cookbook/case/dogfood/": {
-    "color-contrast": 5
-  },
   "/cookbook/knowledge-flow/": {
     "color-contrast": 4,
     "label-content-name-mismatch": 7,
     "nested-interactive": 4,
     "target-size": 17
+  },
+  "/cookbook/operational-graph/": {
+    "color-contrast": 10
   },
   "/cookbook/team-adoption-path/": {
     "color-contrast": 10

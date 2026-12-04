@@ -1,4 +1,4 @@
-import type { Scenario } from '../../../landing/scenarios';
+import type { Scenario } from '../../landing/scenarios';
 
 /**
  * A simulated terminal session against this repo's operational graph CLI
@@ -23,7 +23,7 @@ export const ogScenarios: Record<OgScenarioId, Scenario<OgScenarioId>> = {
       {
         title: 'Validate the graph',
         explanation:
-          'check loads every doc and every authored edge and reports what does not hold: edges that point at a missing doc, required frontmatter fields, index entries and knowledge-base bundles. An empty report is the bar for every doc change.',
+          'check loads every doc and authored edge and reports broken edges, missing frontmatter and bad index entries. Empty means healthy.',
         lines: [
           { kind: 'command', text: `${CLI} check --dir .` },
           { kind: 'result', text: '{' },
@@ -41,7 +41,7 @@ export const ogScenarios: Record<OgScenarioId, Scenario<OgScenarioId>> = {
       {
         title: 'Find docs with gaps',
         explanation:
-          'Every doc carries a description and tags in its frontmatter, so an agent can pick the right doc without opening it. --missing lists the docs that lack either one.',
+          'Every doc needs a description and tags, so an agent can pick it without opening it. --missing lists the docs that lack one.',
         lines: [
           { kind: 'command', text: `${CLI} list --dir . --missing description,tags` },
           { kind: 'result', text: '[]' },
@@ -83,7 +83,7 @@ export const ogScenarios: Record<OgScenarioId, Scenario<OgScenarioId>> = {
       {
         title: 'Search by term',
         explanation:
-          'search matches a term in the text of every doc in the graph and returns the id, path and title of each hit. One word is enough to see every tier that mentions a topic.',
+          'search matches a term in every doc and returns the id, path and title of each hit. One word shows every tier that mentions a topic.',
         lines: [
           { kind: 'command', text: `${CLI} search --dir . --term giscus` },
           { kind: 'result', text: '[' },
@@ -146,7 +146,7 @@ export const ogScenarios: Record<OgScenarioId, Scenario<OgScenarioId>> = {
       {
         title: 'Follow a story’s edges',
         explanation:
-          'A finished story records the docs it changed as authored edges in docs/.og/edges.tsv. query returns them (derived: 0) together with the edges the CLI works out from shared keywords (derived: 1). It takes a path or an id.',
+          'A finished story records the docs it changed as authored edges (derived: 0). query adds the edges the CLI works out (derived: 1).',
         lines: [
           { kind: 'command', text: `${CLI} query --dir . --related-to "${REPORT}"` },
           { kind: 'result', text: '[' },
@@ -201,7 +201,7 @@ export const ogScenarios: Record<OgScenarioId, Scenario<OgScenarioId>> = {
       {
         title: 'Query an HLD container',
         explanation:
-          'query follows the edges that leave a doc. Stories point at the Web Docs container, not the other way round, so asking about the container by id returns only derived edges, including mirrors-consistent to its LLD folder.',
+          'query follows edges that leave a doc. Stories point at this HLD container, not back, so only derived edges come back.',
         lines: [
           { kind: 'command', text: `${CLI} query --dir . --related-to 2f617a4e` },
           { kind: 'result', text: '[' },

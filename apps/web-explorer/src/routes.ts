@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import {
   ALTERNATIVES,
   ONBOARDING_STEPS,
+  RETIRED_ALTERNATIVES,
   ROUTE_PATHS,
   vsPath,
   onboardingPath,
@@ -77,7 +78,15 @@ export const TEAM_ADOPTION_PATH_SLUGS = [
 
 export type TeamAdoptionPathSlug = (typeof TEAM_ADOPTION_PATH_SLUGS)[number];
 
-export { ALTERNATIVES, ONBOARDING_STEPS, ROUTE_PATHS, vsPath, onboardingPath, topicPath };
+export {
+  ALTERNATIVES,
+  ONBOARDING_STEPS,
+  RETIRED_ALTERNATIVES,
+  ROUTE_PATHS,
+  vsPath,
+  onboardingPath,
+  topicPath,
+};
 
 /**
  * Paths published before the Cookbook restructure. Each stays as a noindex redirect page to its
@@ -92,6 +101,9 @@ export const MOVED: Record<string, string> = {
   '/agents/': ROUTE_PATHS.agents,
   '/dogfood/': ROUTE_PATHS.dogfood,
   '/migration-case/': ROUTE_PATHS.migration,
+  ...Object.fromEntries(
+    RETIRED_ALTERNATIVES.map((slug) => [vsPath(slug), ROUTE_PATHS.agenticStack])
+  ),
 };
 
 const teamAdoptionPathFiles: Record<TeamAdoptionPathSlug, string> = {
@@ -194,7 +206,7 @@ export const routes: RouteEntry[] = [
     keywords: ['team-adoption-path', slug],
     sources: [`src/views/cookbook/team-adoption-path/${teamAdoptionPathFiles[slug]}`],
   })),
-  // Onboarding pages are stubs for now; they stay out of search until their guides are written.
+  // Onboarding pages stay out of search until their guides are written.
   {
     path: ROUTE_PATHS.onboarding,
     title: 'Onboarding',
@@ -202,13 +214,13 @@ export const routes: RouteEntry[] = [
       'Six steps that bring a team onto the Artisyn Implementation Harness, from the kick-off to the Well-Architected Review.',
     index: false,
     keywords: ['onboarding'],
-    sources: ['src/views/onboarding'],
+    sources: ['src/views/onboarding', 'src/views/cookbook/case/adoption/AdoptionJourney.tsx'],
   },
   ...ONBOARDING_STEPS.map((step, i): RouteEntry => ({
     path: onboardingPath(step.slug),
     title: `${step.title} · Onboarding`,
     description: `Onboarding step ${i + 1} of ${ONBOARDING_STEPS.length}: ${step.summary.toLowerCase()}.`,
-    index: false,
+    index: 'readingTime' in step,
     keywords: ['onboarding', step.slug],
     sources: ['src/views/onboarding'],
   })),
@@ -216,7 +228,7 @@ export const routes: RouteEntry[] = [
     path: ROUTE_PATHS.harness,
     title: 'The Implementation Harness, feature by feature',
     description:
-      'What the Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec, Kiro, Pi and Glean.',
+      'What the Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec and Kiro.',
     index: true,
     keywords: [
       'features',
@@ -226,6 +238,15 @@ export const routes: RouteEntry[] = [
       'claude-code-skills',
     ],
     sources: ['src/views/alternatives'],
+  },
+  {
+    path: ROUTE_PATHS.agenticStack,
+    title: 'The agentic stack: harness, agent, model',
+    description:
+      'Engineering harnesses, coding agents, model access and models as four shelves, with IDEs and context platforms as side rails. Where Superpowers, Spec Kit, BMAD, AI-DLC, OpenSpec, Kiro, Pi and Glean sit.',
+    index: true,
+    keywords: ['agentic-stack', 'agent-harness', 'coding-agents', 'llm', 'comparison'],
+    sources: ['src/views/alternatives/stack'],
   },
   // Comparison pages are stubs until each one is researched; they stay out of search till then.
   ...ALTERNATIVES.map((alt): RouteEntry => ({
@@ -253,6 +274,15 @@ export const routes: RouteEntry[] = [
     index: true,
     keywords: ['documentation-lifecycle', 'docs-as-code'],
     sources: ['src/views/cookbook/knowledge-flow'],
+  },
+  {
+    path: ROUTE_PATHS.operationalGraph,
+    title: 'Operational Graph',
+    description:
+      "How the implementation harness connects its docs into a graph: authored and derived edges, this repo's graph to explore, and a replay of the CLI agents use to query it.",
+    index: true,
+    keywords: ['operational-graph', 'knowledge-graph', 'docs-as-code', 'cli'],
+    sources: ['src/views/cookbook/operational-graph'],
   },
   {
     path: ROUTE_PATHS.dogfood,

@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { docsUrl } from '../../../../env';
-import graph from '../../../../../.generated/dogfood-graph.json';
+import { docsUrl } from '../../../env';
+import graph from '../../../../.generated/dogfood-graph.json';
 
 /**
  * A self-contained view of this repo's operational graph: one dot per doc,
@@ -118,8 +118,8 @@ export default function GraphExplorer() {
   const tierLabel = (name: string) => tiers.find((t) => t.name === name)?.label ?? name;
 
   return (
-    <div className="df-gx">
-      <div className="df-gx-canvas">
+    <div className="og-gx">
+      <div className="og-gx-canvas">
         <svg
           viewBox={`0 0 ${SIZE} ${SIZE}`}
           role="img"
@@ -127,7 +127,7 @@ export default function GraphExplorer() {
           onPointerLeave={() => setHover(null)}
         >
           {RADII.map((r) => (
-            <circle key={r} cx={C} cy={C} r={r} className="df-gx-ring" />
+            <circle key={r} cx={C} cy={C} r={r} className="og-gx-ring" />
           ))}
           {edges.map(([f, t], i) => {
             if (!visible(f) || !visible(t)) return null;
@@ -141,7 +141,7 @@ export default function GraphExplorer() {
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                className={on ? 'df-gx-edge is-on' : active ? 'df-gx-edge is-dim' : 'df-gx-edge'}
+                className={on ? 'og-gx-edge is-on' : active ? 'og-gx-edge is-dim' : 'og-gx-edge'}
               />
             );
           })}
@@ -157,7 +157,7 @@ export default function GraphExplorer() {
                   cy={p.y}
                   r={n.id === active ? p.r + 2.5 : p.r}
                   fill={p.color}
-                  className={dim ? 'df-gx-node is-dim' : 'df-gx-node'}
+                  className={dim ? 'og-gx-node is-dim' : 'og-gx-node'}
                   onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(n.id)}
                   onClick={() => setPinned((cur) => (cur === n.id ? null : n.id))}
                 >
@@ -169,8 +169,8 @@ export default function GraphExplorer() {
         </svg>
       </div>
 
-      <aside className="df-gx-side">
-        <ul className="df-gx-legend" aria-label="Tiers">
+      <aside className="og-gx-side">
+        <ul className="og-gx-legend" aria-label="Tiers">
           {tiers.map((t) => (
             <li key={t.name}>
               <button
@@ -179,18 +179,18 @@ export default function GraphExplorer() {
                 className={hidden.has(t.name) ? 'is-off' : ''}
                 onClick={() => toggleTier(t.name)}
               >
-                <span className="df-gx-swatch" style={{ background: t.color }} />
-                <span className="df-gx-label">{t.label}</span>
+                <span className="og-gx-swatch" style={{ background: t.color }} />
+                <span className="og-gx-label">{t.label}</span>
                 <em>{hidden.has(t.name) ? 'hidden' : (counts.get(t.name) ?? 0)}</em>
               </button>
             </li>
           ))}
         </ul>
 
-        <div className="df-gx-detail" aria-live="polite">
+        <div className="og-gx-detail" aria-live="polite">
           {activeNode ? (
             <>
-              <span className="df-gx-tier">{tierLabel(activeNode.tier)}</span>
+              <span className="og-gx-tier">{tierLabel(activeNode.tier)}</span>
               <strong>{activeNode.title}</strong>
               <code>{activeNode.path}</code>
               <p>
@@ -199,7 +199,7 @@ export default function GraphExplorer() {
                   `: ${[...new Set(activeEdges.map((e) => e[2]))].join(', ')}`}
               </p>
               {neighbours.length > 0 && (
-                <ul className="df-gx-neighbours" aria-label="Linked docs">
+                <ul className="og-gx-neighbours" aria-label="Linked docs">
                   {neighbours.map((n) => (
                     <li key={n.id}>
                       <button type="button" onClick={() => setPinned(n.id)}>
@@ -214,18 +214,18 @@ export default function GraphExplorer() {
                   Open doc <ArrowUpRight size={13} />
                 </a>
               ) : (
-                <p className="df-gx-hint">Stories are not published on the docs site.</p>
+                <p className="og-gx-hint">Stories are not published on the docs site.</p>
               )}
             </>
           ) : (
-            <p className="df-gx-hint">
+            <p className="og-gx-hint">
               Hover a dot to see a doc and its links. Click or tap to pin it. Click a tier to hide
               it. Keyboard users can pick a doc from the list below.
             </p>
           )}
         </div>
 
-        <details className="df-gx-list">
+        <details className="og-gx-list">
           <summary>All docs as a list</summary>
           {tiers
             .filter((t) => !hidden.has(t.name))

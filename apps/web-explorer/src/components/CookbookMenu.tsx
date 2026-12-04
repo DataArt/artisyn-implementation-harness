@@ -8,14 +8,14 @@ const RECIPES: NavEntry[] = [
     description: 'Shape your repositories and context before you launch the harness',
   },
   {
-    href: ROUTE_PATHS.teamAdoptionPath,
-    label: 'Team Adoption Path',
-    description: 'Ten steps a team takes with the harness, each one opening the next',
-  },
-  {
     href: ROUTE_PATHS.knowledgeFlow,
     label: 'Knowledge Flow',
     description: 'How docs are born with the work and graduate to permanent architecture docs',
+  },
+  {
+    href: ROUTE_PATHS.operationalGraph,
+    label: 'Operational Graph',
+    description: 'Every doc a node: explore the graph and query it from a terminal',
   },
   {
     href: ROUTE_PATHS.agents,
@@ -36,8 +36,13 @@ const CASE_STUDIES: NavEntry[] = [
     description: 'Vite to Next.js in a working day, measured',
   },
   {
+    href: ROUTE_PATHS.teamAdoptionPath,
+    label: 'Adoption (Greenfield)',
+    description: 'Ten steps a team takes with the harness, each one opening the next',
+  },
+  {
     href: ROUTE_PATHS.adoption,
-    label: 'Adoption',
+    label: 'Adoption (Brownfield)',
     description: 'An enterprise team adopts the harness, from denial to advocacy',
   },
 ];

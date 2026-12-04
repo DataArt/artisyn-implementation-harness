@@ -1,0 +1,302 @@
+/* Adoption journey — the curve, the four stages and the workshop loop. Shared by the
+   Adoption case and the Onboarding overview, so it carries its own colours instead of
+   relying on the case page's mc- variables. */
+
+.ad-journey {
+  --mc-card: #111821;
+  --mc-line: #293541;
+  --ad-denial: #8c9dad;
+  --ad-resistance: #f09a72;
+  --ad-acceptance: #7db2f0;
+  --ad-advocacy: #5fd0a6;
+}
+
+/* ---------- 01 Adoption curve ---------- */
+
+.ad-curve {
+  position: relative;
+  height: 220px;
+  margin: 8px 0 0;
+  border: 1px solid var(--mc-line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--mc-card);
+  overflow: hidden;
+}
+
+.ad-curve-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ad-curve-drop {
+  stroke: var(--mc-line);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.ad-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  border: 3px solid var(--mc-card);
+  box-shadow: 0 0 0 2px currentColor;
+  background: currentColor;
+}
+
+.ad-dot.is-denial {
+  color: var(--ad-denial);
+}
+
+.ad-dot.is-resistance {
+  color: var(--ad-resistance);
+}
+
+.ad-dot.is-acceptance {
+  color: var(--ad-acceptance);
+}
+
+.ad-dot.is-advocacy {
+  color: var(--ad-advocacy);
+}
+
+.ad-axis {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 14px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ad-stages {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--mc-line);
+  border-radius: 0 0 12px 12px;
+  background: var(--mc-card);
+  overflow: hidden;
+}
+
+.ad-stages > li {
+  --ad-tone: var(--ad-denial);
+  padding: 20px 22px 22px;
+  border-top: 3px solid var(--ad-tone);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ad-stages > li + li {
+  border-left: 1px solid #1e2835;
+}
+
+.ad-stages > li.is-resistance {
+  --ad-tone: var(--ad-resistance);
+}
+
+.ad-stages > li.is-acceptance {
+  --ad-tone: var(--ad-acceptance);
+}
+
+.ad-stages > li.is-advocacy {
+  --ad-tone: var(--ad-advocacy);
+}
+
+.ad-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ad-stage-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ad-tone);
+  color: #090d12;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ad-stage-when {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-stages h3 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--ad-tone);
+}
+
+.ad-mood {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--ad-tone);
+  color: var(--ink);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.ad-stages dl {
+  margin: 4px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ad-stages dt {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.ad-stages dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ad-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ad-loop {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: center;
+  padding: 24px 26px;
+  border: 1px solid var(--mc-line);
+  border-radius: 12px;
+  background:
+    radial-gradient(90% 140% at 0% 50%, rgba(95, 208, 166, 0.12), transparent 60%), var(--mc-card);
+}
+
+.ad-loop-head h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.ad-loop-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.ad-loop-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ad-loop-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--mc-line);
+  border-radius: 10px;
+  background: #0f151d;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* The last step loops back to the first. */
+.ad-loop-steps li:not(:last-child)::after,
+.ad-loop-steps li:last-child::after {
+  position: absolute;
+  top: 50%;
+  right: -9px;
+  transform: translateY(-50%);
+  color: var(--ad-advocacy);
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.ad-loop-steps li:not(:last-child)::after {
+  content: '›';
+}
+
+.ad-loop-steps li:last-child::after {
+  content: '↺';
+  right: 10px;
+  top: 16px;
+  transform: none;
+}
+
+.ad-loop-steps strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.ad-loop-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ad-advocacy);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 1080px) {
+  .ad-loop {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .ad-stages,
+  .ad-loop-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ad-stages > li + li {
+    border-left: 0;
+  }
+  .ad-loop-steps li::after {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .ad-curve {
+    height: 160px;
+  }
+  .ad-stages,
+  .ad-loop-steps {
+    grid-template-columns: 1fr;
+  }
+}

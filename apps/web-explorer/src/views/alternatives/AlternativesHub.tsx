@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Footer from '../../components/Footer';
-import { ALTERNATIVES, vsPath } from '../../paths';
+import { ALTERNATIVES, ROUTE_PATHS, vsPath } from '../../paths';
 import { FEATURE_GROUPS, STATS } from './data';
 import { VISUALS } from './visuals';
 import Concepts from './Concepts';
@@ -68,7 +68,9 @@ export default function AlternativesHub() {
           <h2 id="al-compare">How it compares</h2>
           <p className="mc-lead">
             Each comparison is checked against the other tool&apos;s own docs, cites them, and
-            carries the date it was checked. They are being written now.
+            carries the date it was checked. They are being written now. Only engineering harnesses
+            are compared here; coding agents such as Pi and platforms such as Glean sit on other
+            shelves of the <Link href={ROUTE_PATHS.agenticStack}>agentic stack</Link>.
           </p>
           <ul className="al-alts">
             {ALTERNATIVES.map((alt) => (

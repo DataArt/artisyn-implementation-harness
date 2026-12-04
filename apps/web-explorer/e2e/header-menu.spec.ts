@@ -13,18 +13,20 @@ test('the main navigation has seven entries with three disclosures', async ({ pa
   await expect(main.getByRole('link', { name: /Docs/ })).toBeVisible();
   const cookbook = main.getByRole('button', { name: 'Cookbook' });
   await expect(cookbook).toHaveAttribute('aria-expanded', 'false');
-  await expect(main.getByRole('link', { name: /Team Adoption Path/ })).toBeHidden();
+  await expect(main.getByRole('link', { name: /Adoption \(Greenfield\)/ })).toBeHidden();
   for (const name of ['Onboarding', 'Harness'])
     await expect(main.getByRole('button', { name })).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Harness lists the feature overview and eight comparisons under vs', async ({ page }) => {
+test('Harness lists the feature overview, the agentic stack and six comparisons under vs', async ({
+  page,
+}) => {
   await page.goto(url('/'));
   const alternatives = nav(page).getByRole('button', { name: 'Harness' });
   await alternatives.click();
   const panel = page.locator(`#${await alternatives.getAttribute('aria-controls')}`);
-  await expect(panel.getByRole('link')).toHaveCount(9);
-  await expect(panel.getByRole('list', { name: 'vs' }).getByRole('link')).toHaveCount(8);
+  await expect(panel.getByRole('link')).toHaveCount(8);
+  await expect(panel.getByRole('list', { name: 'vs' }).getByRole('link')).toHaveCount(6);
   await panel.getByRole('link', { name: /^Feature overview/ }).click();
   await expect(page).toHaveURL(url('/harness/'));
 });
@@ -59,16 +61,17 @@ test('Cookbook opens its recipes and case studies, and Escape closes it', async 
   await cookbook.click();
   await expect(cookbook).toHaveAttribute('aria-expanded', 'true');
   for (const name of [
-    /Team Adoption Path/,
     /Knowledge Flow/,
+    /Operational Graph/,
     /Agents/,
     /Dogfood/,
     /Migration/,
-    /^Adoption/,
+    /Adoption \(Greenfield\)/,
+    /Adoption \(Brownfield\)/,
   ])
     await expect(main.getByRole('link', { name })).toBeVisible();
   const cases = main.getByRole('list', { name: 'Case studies' });
-  await expect(cases.getByRole('link')).toHaveCount(3);
+  await expect(cases.getByRole('link')).toHaveCount(4);
 
   await page.keyboard.press('Escape');
   await expect(cookbook).toHaveAttribute('aria-expanded', 'false');

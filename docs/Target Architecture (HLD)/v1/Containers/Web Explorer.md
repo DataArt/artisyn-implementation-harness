@@ -6,20 +6,20 @@ description: 'Design intent for the Web Explorer container: the promotional mult
 tags:
   [web-explorer, nextjs, static-export, csp, seo, webmcp, llms-txt, agent-index, lighthouse, hld]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: artisyn-harness/4.5, at: 2026-12-03T22:53:22Z }
+updated: { by: artisyn-harness/4.5, at: 2026-12-04T22:00:00Z }
 ---
 
 # Web Explorer Container
 
 Promotional multi-route site at `apps/web-explorer`: a Next.js 16.4 App Router app exported to static files, one `<route>/index.html` per route at a trailing-slash path URL. It has 36 routes and the root `404.html`. The routes are `/`, `/get-started/`, `/comic/` and three sections:
 
-| Section    | Routes                                                                                                                                                                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Onboarding | `/onboarding/` plus 6 step pages                                                                                                                                                                                                                 |
-| Harness    | `/harness/` plus 8 comparison pages                                                                                                                                                                                                              |
-| Cookbook   | `/cookbook/context-topology/`, `/cookbook/team-adoption-path/` plus 10 topic pages, `/cookbook/knowledge-flow/`, `/cookbook/agents/`, and the case studies `/cookbook/case/dogfood/`, `/cookbook/case/migration/` and `/cookbook/case/adoption/` |
+| Section    | Routes                                                                                                                                                                                                                                                                           |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Onboarding | `/onboarding/` plus 6 step pages                                                                                                                                                                                                                                                 |
+| Harness    | `/harness/`, the agentic stack `/harness/stack/` plus 6 comparison pages                                                                                                                                                                                                         |
+| Cookbook   | `/cookbook/context-topology/`, `/cookbook/team-adoption-path/` plus 10 topic pages, `/cookbook/knowledge-flow/`, `/cookbook/operational-graph/`, `/cookbook/agents/`, and the case studies `/cookbook/case/dogfood/`, `/cookbook/case/migration/` and `/cookbook/case/adoption/` |
 
-Route paths mirror the header's Onboarding, Cookbook and Harness menus. All routes are indexable except `/comic/`, the 7 Onboarding routes and the 8 comparison pages. The Onboarding step pages and the comparison pages are stubs. `404.html` is `noindex`. Each of the 15 pre-Cookbook paths (`/inside-the-loop/` and its 10 topics, `/docs-flow/`, `/agents/`, `/dogfood/`, `/migration-case/`) is a `noindex, follow` redirect page to its new path, so published links keep working. Implementation: [LLD Overview](<../../../System Architecture (LLD)/Web Explorer/00. Overview.md>).
+Route paths mirror the header's Onboarding, Cookbook and Harness menus. All routes are indexable except `/comic/`, the Onboarding hub, the Onboarding steps without a written guide and the 6 comparison pages. One Onboarding step, the Solution Design Protocol, has a written guide; the other five and the comparison pages are stubs. `404.html` is `noindex`. Each of the 15 pre-Cookbook paths (`/inside-the-loop/` and its 10 topics, `/docs-flow/`, `/agents/`, `/dogfood/`, `/migration-case/`) is a `noindex, follow` redirect page to its new path, so published links keep working. The retired comparison paths `/harness/vs/pi/` and `/harness/vs/glean/` redirect the same way to `/harness/stack/`. Implementation: [LLD Overview](<../../../System Architecture (LLD)/Web Explorer/00. Overview.md>).
 
 ```mermaid
 flowchart LR
@@ -49,10 +49,11 @@ Any gate failure stops `web-explorer:build`, so Web Portal never assembles or de
 - Generate per-page metadata, `sitemap.xml` (git `lastmod`), `llms.txt` and schema.org JSON-LD from the route registry (NFR-18).
 - Give every exported page its own hashed meta Content Security Policy (NFR-16).
 - Register five WebMCP tools for browser agents and publish `agent-index.json`; document them on `/cookbook/agents/`.
-- Render the Dogfood page with a read-only view of this repo's operational graph.
+- Render the Operational Graph page with a read-only view of this repo's operational graph and a replay of its CLI.
+- Render the Dogfood page: the delivery loop, a worked release, the 4.x release log and repo counts, fully server-rendered.
 - Render the Migration case page: the measured record of the Vite → Next.js migration, server-rendered except for one client component, the lifecycle explorer.
-- Render the Onboarding section: a hub and six ordered step pages, `noindex` while the step guides are stubs.
-- Render the Harness section: its concepts and a visual feature overview of the harness in ten feature groups, each with its own diagram, and one comparison page per tool. A comparison page stays `noindex` while it is a stub. A comparison cites the other tool's own docs and the date it was checked.
+- Render the Onboarding section: a hub and six ordered step pages. A step page stays `noindex` until its guide is written.
+- Render the Harness section: its concepts and a visual feature overview of the harness in ten feature groups, each with its own diagram, and one comparison page per engineering harness. Its agentic stack page places each compared tool on one of four shelves: engineering harness, coding agent, model access, model. A comparison page stays `noindex` while it is a stub. A comparison cites the other tool's own docs and the date it was checked.
 - Render the Adoption case page: an enterprise team's stage-by-stage adoption of the harness, from published results and team telemetry, fully server-rendered.
 - Keep the first-load JavaScript and CSS of `/` within a gzip budget (NFR-19).
 
@@ -72,15 +73,15 @@ Browser agents call five WebMCP tools — `search_documentation`, `get_page`, `g
 
 ## Boundary contracts
 
-| Kind      | Contract                                                                                                                                                                                                                                                                                                                |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Input     | App source, route registry, vendored fonts, the harness version from `skills/implementation-harness/package.json`                                                                                                                                                                                                       |
-| Input     | Dogfood graph data, generated at build time by the cached `graph-data` target through the shared adapter `scripts/ci/graph-json.mjs` from `docs/` Markdown, `docs/.og/edges.tsv`, `docs/.ogignore` and `og.config.json`; never committed. An implicit dependency on `docs` makes a docs-only change affect Web Explorer |
-| Input     | Build variables `NEXT_PUBLIC_REPO_URL`, `NEXT_PUBLIC_DOCS_URL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `WEBMCP_ORIGIN_TRIAL_TOKEN`; each invalidates the Nx cache                                                                                                                                                      |
-| Input     | At runtime, Web Docs's `/docs/agent-index.json` (optional)                                                                                                                                                                                                                                                              |
-| Output    | `out/` for Web Portal: pages, `404.html`, `sitemap.xml`, `llms.txt`, `agent-index.json` (entries `{ path, url, title, description, headings, text }`, shared with Web Docs), `.nojekyll`, `_next/`                                                                                                                      |
-| Guarantee | No raw `<script>` or `dangerouslySetInnerHTML` in source (NFR-7); `build` fails on any metadata, security-policy, structured-data, agent-index or budget gate                                                                                                                                                           |
-| Guarantee | `e2e` fails the PR on CSP violations, hydration errors, broken routing, WebMCP regressions and WCAG regressions beyond the baseline (NFR-A17); `lighthouse` fails it below SEO 100 or on a failed agentic-browsing audit                                                                                                |
+| Kind      | Contract                                                                                                                                                                                                                                                                                                                                                   |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input     | App source, route registry, vendored fonts, the harness version from `skills/implementation-harness/package.json`                                                                                                                                                                                                                                          |
+| Input     | Operational graph data for the Operational Graph page, generated at build time by the cached `graph-data` target through the shared adapter `scripts/ci/graph-json.mjs` from `docs/` Markdown, `docs/.og/edges.tsv`, `docs/.ogignore` and `og.config.json`; never committed. An implicit dependency on `docs` makes a docs-only change affect Web Explorer |
+| Input     | Build variables `NEXT_PUBLIC_REPO_URL`, `NEXT_PUBLIC_DOCS_URL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `WEBMCP_ORIGIN_TRIAL_TOKEN`; each invalidates the Nx cache                                                                                                                                                                                         |
+| Input     | At runtime, Web Docs's `/docs/agent-index.json` (optional)                                                                                                                                                                                                                                                                                                 |
+| Output    | `out/` for Web Portal: pages, `404.html`, `sitemap.xml`, `llms.txt`, `agent-index.json` (entries `{ path, url, title, description, headings, text }`, shared with Web Docs), `.nojekyll`, `_next/`                                                                                                                                                         |
+| Guarantee | No raw `<script>` or `dangerouslySetInnerHTML` in source (NFR-7); `build` fails on any metadata, security-policy, structured-data, agent-index or budget gate                                                                                                                                                                                              |
+| Guarantee | `e2e` fails the PR on CSP violations, hydration errors, broken routing, WebMCP regressions and WCAG regressions beyond the baseline (NFR-A17); `lighthouse` fails it below SEO 100 or on a failed agentic-browsing audit                                                                                                                                   |
 
 ## Constraints
 

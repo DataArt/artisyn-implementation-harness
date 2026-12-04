@@ -25,6 +25,7 @@ import {
 } from './data';
 import '../migration/migration-case.css';
 import './adoption-case.css';
+import AdoptionJourney from './AdoptionJourney';
 
 const PILLAR_ICONS: Record<string, LucideIcon> = {
   Build: Hammer,
@@ -34,75 +35,6 @@ const PILLAR_ICONS: Record<string, LucideIcon> = {
   Measurement: Gauge,
   Release: Rocket,
 };
-
-/** The curve's points, one per stage, on a 1000 × 220 grid: low is doubt, high is buy-in. */
-const POINTS = [
-  [125, 120],
-  [375, 176],
-  [625, 92],
-  [875, 36],
-];
-const CURVE =
-  'M0,112 C60,112 90,120 125,120 S300,178 375,176 S560,94 625,92 S820,37 875,36 S960,30 1000,28';
-
-/** The adoption curve: a drawn line with one dot per stage, and the stages as cards under it. */
-function AdoptionCurve() {
-  return (
-    <div className="ad-curve">
-      <svg
-        className="ad-curve-svg"
-        viewBox="0 0 1000 220"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <defs>
-          <linearGradient id="ad-line" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#8c9dad" />
-            <stop offset="0.38" stopColor="#f09a72" />
-            <stop offset="0.62" stopColor="#7db2f0" />
-            <stop offset="1" stopColor="#5fd0a6" />
-          </linearGradient>
-          <linearGradient id="ad-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#7c6cf0" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#7c6cf0" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d={`${CURVE} L1000,220 L0,220 Z`} fill="url(#ad-fill)" />
-        <path
-          d={CURVE}
-          fill="none"
-          stroke="url(#ad-line)"
-          strokeWidth="4"
-          vectorEffect="non-scaling-stroke"
-        />
-        {POINTS.map(([x, y], i) => (
-          <line
-            key={STAGES[i].id}
-            x1={x}
-            x2={x}
-            y1={y}
-            y2={220}
-            className="ad-curve-drop"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
-      {POINTS.map(([x, y], i) => (
-        <span
-          key={STAGES[i].id}
-          className={`ad-dot is-${STAGES[i].id}`}
-          style={{ left: pct(x, 1000), top: pct(y, 220) }}
-          aria-hidden="true"
-        />
-      ))}
-      <span className="ad-axis" aria-hidden="true">
-        <span>doubt</span>
-        <span>buy-in</span>
-      </span>
-    </div>
-  );
-}
 
 /** Planned against actual on one shared scale, for one delivery. */
 function DeliveryCard({ d }: { d: Delivery }) {
@@ -177,52 +109,13 @@ export default function AdoptionCase() {
             workshops were hard: every two weeks at first, then weekly. What moved the team on each
             time was evidence, not persuasion.
           </p>
-          <AdoptionCurve />
-          <ol className="ad-stages">
-            {STAGES.map((s, i) => (
-              <li key={s.id} className={`is-${s.id}`}>
-                <span className="ad-stage-head">
-                  <span className="ad-stage-num">{i + 1}</span>
-                  <span className="ad-stage-when">{s.when}</span>
-                </span>
-                <h3>{s.name}</h3>
-                <p className="ad-mood">{s.mood}</p>
-                <dl>
-                  <div>
-                    <dt>What happened</dt>
-                    <dd>{s.happened}</dd>
-                  </div>
-                  <div>
-                    <dt>What moved it</dt>
-                    <dd>{s.moved}</dd>
-                  </div>
-                </dl>
-              </li>
-            ))}
-          </ol>
-          <p className="ad-note">
-            The curve shows how the room felt, as the workshop leads saw it. The numbers on this
-            page are measured.
-          </p>
-
-          <div className="ad-loop">
-            <div className="ad-loop-head">
-              <h3>After the curve: the workshops never stopped</h3>
-              <p>
-                Advocacy is not the finish line. The weekly workshops keep the team in touch, catch
-                feedback early and turn it into steady improvements to the harness.
-              </p>
-            </div>
-            <ol className="ad-loop-steps">
-              {LOOP.map((step, i) => (
-                <li key={step.title}>
-                  <span className="ad-loop-num">{i + 1}</span>
-                  <strong>{step.title}</strong>
-                  <span>{step.body}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <AdoptionJourney
+            stages={STAGES}
+            note="The curve shows how the room felt, as the workshop leads saw it. The numbers on this page are measured."
+            loopTitle="After the curve: the workshops never stopped"
+            loopText="Advocacy is not the finish line. The weekly workshops keep the team in touch, catch feedback early and turn it into steady improvements to the harness."
+            loop={LOOP}
+          />
         </section>
 
         <section className="mc-block" aria-labelledby="ad-pods">

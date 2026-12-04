@@ -1,6 +1,6 @@
 # web-explorer
 
-Promotional site for the Artisyn Implementation Harness: a Next.js 16 App Router app exported to static HTML, one pre-rendered page per route. Its pages are the landing page, Get started, the comic, and the Onboarding and Harness sections. The Cookbook pages sit under `/cookbook/`: Context Topology, Team Adoption Path, Knowledge Flow, Agents, and the Dogfood, Migration and Adoption case studies. The Onboarding section is `/onboarding/` and six stub step pages, all `noindex`. The Harness section is a visual feature overview at `/harness/` and eight stub comparison pages, `/harness/vs/<slug>/`, all `noindex`. Old paths such as `/inside-the-loop/` are redirect pages. Served at the GitHub Pages project-site root and composed with Web Docs by Web Portal. Browser agents get WebMCP tools; see `/cookbook/agents/`.
+Promotional site for the Artisyn Implementation Harness: a Next.js 16 App Router app exported to static HTML, one pre-rendered page per route. Its pages are the landing page, Get started, the comic, and the Onboarding and Harness sections. The Cookbook pages sit under `/cookbook/`. The recipes are Context Topology, Knowledge Flow, Operational Graph and Agents. The case studies are Dogfood, Migration, the Team Adoption Path ("Adoption (Greenfield)" in the menu) and Adoption ("Adoption (Brownfield)"). The Onboarding section is `/onboarding/` and six step pages. Step 4, the Solution Design Protocol, has a written guide and is indexed. The hub and the other five steps are stubs and `noindex`. The Harness section is a visual feature overview at `/harness/`, the agentic stack at `/harness/stack/` and six stub comparison pages, `/harness/vs/<slug>/`. The comparison pages are `noindex`. Old paths such as `/inside-the-loop/` and the retired `/harness/vs/pi/` are redirect pages. Served at the GitHub Pages project-site root and composed with Web Docs by Web Portal. Browser agents get WebMCP tools; see `/cookbook/agents/`.
 
 ## Run locally
 
@@ -43,9 +43,9 @@ After fixing an accessibility violation, shrink `e2e/wcag-baseline.json` and com
 cd apps/web-explorer && WCAG_BASELINE=update yarn playwright test agent-accessibility
 ```
 
-## Dogfood graph data
+## Graph data
 
-The Dogfood graph is generated at build time, never committed. The `graph-data` target
+The Operational Graph page's graph is generated at build time, never committed. The `graph-data` target
 runs `scripts/ci/graph-json.mjs --view dogfood` over the docs and `docs/.og/edges.tsv`
 and writes `.generated/dogfood-graph.json` (git-ignored). `build`, `typecheck`, `lint`,
 `test`, `serve` and `dev` depend on it, so there is nothing to refresh by hand.

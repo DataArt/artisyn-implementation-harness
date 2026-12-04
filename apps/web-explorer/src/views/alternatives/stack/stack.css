@@ -1,0 +1,711 @@
+/* Agentic stack page — as- prefix; hero, kicker and lead come from migration-case.css (mc-). */
+
+.as-page {
+  /* One hue per shelf; text shades are ≥ 7:1 on the cards. Blue is the agent, orange the
+     person, as on every page (theme.ts). */
+  --as-harness: #a99ff7;
+  --as-agent: #7db2f0;
+  --as-access: #b5c0cc;
+  --as-model: #e8b04a;
+  --as-work: #f09a72;
+  --as-context: #4ade80;
+  --as-card: #111821;
+  --as-deep: #0d131b;
+  --as-line: #293541;
+}
+
+.as-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.as-page h3 {
+  margin: 0;
+}
+
+.as-asof {
+  display: inline-block;
+  margin: -16px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--as-line);
+  background: var(--as-deep);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.as-asof time {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ---------- Chips ---------- */
+
+.as-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.as-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--as-line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.as-chip-note {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--muted);
+}
+
+.as-chip-vs {
+  align-self: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #1a2433;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.as-chip.is-vs {
+  border-style: dashed;
+  border-color: #4a5a6c;
+}
+
+a.as-chip:hover,
+.as-span:hover {
+  border-color: var(--as-harness);
+}
+
+a.as-chip:focus-visible,
+.as-span:focus-visible,
+.as-back a:focus-visible,
+.as-installs-link:focus-visible {
+  outline: 2px solid var(--as-harness);
+  outline-offset: 2px;
+}
+
+.as-chip.is-supported {
+  border-color: rgba(169, 159, 247, 0.6);
+}
+
+/* #A99FF7 is 7:1 on the badge's dark fill. */
+.as-chip-ok {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(106, 89, 232, 0.22);
+  color: #a99ff7;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* White on #6A59E8 is 5:1. */
+.as-chip.is-self {
+  background: #6a59e8;
+  border-color: #6a59e8;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(124, 108, 240, 0.18);
+}
+
+/* ---------- 01 Stack diagram ---------- */
+
+.as-stack {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 190px;
+  gap: 14px;
+}
+
+.as-stack figcaption {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.as-key {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+
+.as-key.is-self {
+  background: #6a59e8;
+}
+
+.as-key.is-vs {
+  border: 1px dashed #4a5a6c;
+}
+
+.as-key.is-supported {
+  border: 1px solid rgba(169, 159, 247, 0.6);
+}
+
+.as-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px dashed;
+  background: var(--as-deep);
+}
+
+.as-rail.is-work {
+  border-color: rgba(240, 154, 114, 0.5);
+}
+
+.as-rail.is-context {
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.as-rail .as-chips {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.as-rail .as-chip {
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.as-rail-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.is-work .as-rail-title {
+  color: var(--as-work);
+}
+
+.is-context .as-rail-title {
+  color: var(--as-context);
+}
+
+.as-rail-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.as-rail-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--as-line);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.as-shelves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  grid-template-rows: repeat(4, auto);
+  gap: 10px;
+}
+
+.as-shelf {
+  position: relative;
+  padding: 16px 18px 18px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--as-line);
+  background: var(--as-card);
+  overflow: hidden;
+}
+
+/* The shelf's colour edge. */
+.as-shelf::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--as-shelf);
+}
+
+.as-shelf.is-harness {
+  --as-shelf: var(--as-harness);
+  grid-row: 1;
+  grid-column: 1;
+  background: linear-gradient(90deg, rgba(124, 108, 240, 0.14), transparent 60%), var(--as-card);
+}
+
+.as-shelf.is-agent {
+  --as-shelf: var(--as-agent);
+  grid-row: 2;
+  grid-column: 1;
+  background: linear-gradient(90deg, rgba(57, 135, 229, 0.14), transparent 60%), var(--as-card);
+}
+
+.as-shelf.is-access {
+  --as-shelf: var(--as-access);
+  grid-row: 3;
+  grid-column: 1 / -1;
+}
+
+.as-shelf.is-model {
+  --as-shelf: var(--as-model);
+  grid-row: 4;
+  grid-column: 1 / -1;
+  background: linear-gradient(90deg, rgba(232, 176, 74, 0.12), transparent 60%), var(--as-card);
+}
+
+.as-shelf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.as-shelf-num {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--as-shelf);
+  font-variant-numeric: tabular-nums;
+}
+
+.as-shelf h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.as-shelf-q {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--as-shelf);
+}
+
+.as-shelf-what {
+  margin: 6px 0 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.as-span {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px dashed #4a5a6c;
+  background: linear-gradient(180deg, rgba(124, 108, 240, 0.14), rgba(57, 135, 229, 0.14)), var(--as-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.as-span .as-chip-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.as-span-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.as-span .as-chip-vs {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ---------- 02 Two meanings ---------- */
+
+.as-statement {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 26px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(169, 159, 247, 0.45);
+  background:
+    radial-gradient(100% 140% at 0% 0%, rgba(124, 108, 240, 0.18), transparent 60%),
+    var(--as-deep);
+}
+
+.as-statement svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--as-harness);
+}
+
+.as-statement p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.as-statement em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--as-harness);
+}
+
+.as-rings-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.as-rings {
+  margin: 0;
+}
+
+.as-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+}
+
+.as-ring-label {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.as-ring.is-engineering {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 22px 34px 34px;
+  border: 2px solid var(--as-harness);
+  background: radial-gradient(circle, rgba(124, 108, 240, 0.06), rgba(124, 108, 240, 0.16));
+}
+
+.as-ring.is-engineering > .as-ring-label {
+  color: var(--as-harness);
+}
+
+.as-ring.is-agent {
+  width: 100%;
+  margin-top: 12px;
+  padding: 20px 32px 32px;
+  border: 2px solid var(--as-agent);
+  background: radial-gradient(circle, rgba(57, 135, 229, 0.06), rgba(57, 135, 229, 0.18));
+}
+
+.as-ring.is-agent > .as-ring-label {
+  color: var(--as-agent);
+}
+
+.as-ring.is-model {
+  width: 100%;
+  margin-top: 12px;
+  justify-content: center;
+  border: 2px solid var(--as-model);
+  background: radial-gradient(circle, rgba(232, 176, 74, 0.32), rgba(232, 176, 74, 0.1));
+}
+
+.as-ring.is-model > .as-ring-label {
+  color: var(--as-model);
+}
+
+.as-ring-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.as-ring-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--as-line);
+  border-left: 4px solid;
+  background: var(--as-card);
+}
+
+.as-ring-list .is-engineering {
+  border-left-color: var(--as-harness);
+}
+
+.as-ring-list .is-agent {
+  border-left-color: var(--as-agent);
+}
+
+.as-ring-list .is-model {
+  border-left-color: var(--as-model);
+}
+
+.as-ring-list b {
+  font-size: 15px;
+}
+
+.as-ring-list span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.as-ring-list small {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+/* ---------- 03 Families ---------- */
+
+.as-families-scroll {
+  position: relative;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--as-line);
+  background: var(--as-card);
+}
+
+.as-families {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.as-families th,
+.as-families td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #1e2835;
+  text-align: left;
+}
+
+.as-families tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.as-families thead th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.as-families th[scope='row'] {
+  font-weight: 700;
+}
+
+.as-cell {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.as-cell.is-0 {
+  border-color: rgba(169, 159, 247, 0.5);
+  color: var(--as-harness);
+}
+
+.as-cell.is-1 {
+  border-color: rgba(125, 178, 240, 0.5);
+  color: var(--as-agent);
+}
+
+.as-cell.is-2 {
+  border-color: rgba(181, 192, 204, 0.4);
+  color: var(--as-access);
+}
+
+.as-cell.is-3 {
+  border-color: rgba(232, 176, 74, 0.5);
+  color: var(--as-model);
+}
+
+.as-cell.is-4 {
+  border-color: rgba(74, 222, 128, 0.45);
+  color: var(--as-context);
+}
+
+.as-none {
+  color: var(--subtle);
+}
+
+/* ---------- 04 Rules ---------- */
+
+.as-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.as-rules li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--as-line);
+  background: var(--as-card);
+}
+
+.as-rule-num {
+  font-size: 24px;
+  font-weight: 780;
+  color: var(--as-harness);
+  font-variant-numeric: tabular-nums;
+}
+
+.as-rules b {
+  font-size: 15.5px;
+}
+
+.as-rules span:last-child {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.as-installs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(169, 159, 247, 0.45);
+  background: var(--as-deep);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.as-installs > svg {
+  color: var(--as-harness);
+}
+
+.as-installs > span {
+  flex: 1;
+  min-width: 220px;
+}
+
+.as-installs-link,
+.as-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--as-harness);
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.as-back {
+  margin: 22px 0 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .as-stack {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .as-shelves {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .as-rail .as-chips {
+    flex-direction: row;
+  }
+  .as-rail .as-chip {
+    width: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .as-rings-wrap,
+  .as-rules {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .as-stack {
+    grid-template-columns: 1fr;
+  }
+  .as-shelves {
+    grid-template-columns: 1fr;
+  }
+  .as-shelf.is-harness,
+  .as-shelf.is-agent,
+  .as-shelf.is-access,
+  .as-shelf.is-model,
+  .as-span {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  /* Single column: Kiro sits between the two shelves it spans. */
+  .as-shelf.is-harness {
+    order: 1;
+  }
+  .as-span {
+    order: 2;
+  }
+  .as-shelf.is-agent {
+    order: 3;
+  }
+  .as-shelf.is-access {
+    order: 4;
+  }
+  .as-shelf.is-model {
+    order: 5;
+  }
+  .as-shelf-q {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  .as-ring.is-engineering {
+    padding: 18px 20px 24px;
+  }
+  .as-ring.is-agent {
+    padding: 16px 18px 22px;
+  }
+}

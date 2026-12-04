@@ -8,6 +8,11 @@ const OVERVIEW: NavEntry[] = [
     description: 'What the harness does, feature by feature',
     exact: true,
   },
+  {
+    href: ROUTE_PATHS.agenticStack,
+    label: 'Agentic stack',
+    description: 'Harness, coding agent, model: which tool sits on which shelf',
+  },
 ];
 
 const COMPARISONS: NavEntry[] = ALTERNATIVES.map((alt) => ({
@@ -16,7 +21,10 @@ const COMPARISONS: NavEntry[] = ALTERNATIVES.map((alt) => ({
   description: alt.summary,
 }));
 
-/** Harness entry of the main navigation: the feature overview, then each comparison under "vs". */
+/**
+ * Harness entry of the main navigation: the feature overview and the agentic stack, then each
+ * comparison under "vs".
+ */
 export default function AlternativesMenu() {
   return (
     <NavMenu

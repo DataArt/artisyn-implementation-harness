@@ -1,0 +1,319 @@
+/* Operational Graph page — og- prefix, same reasoning as the other lazily loaded page
+   styles: unscoped rules from team-adoption-path.css stay active after a visitor
+   returns from that route. */
+
+.og-page {
+  padding: 40px 28px 90px;
+  max-width: 1200px;
+}
+.og-lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* How it works */
+.og-parts {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.og-part {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 22px 20px 20px;
+}
+.og-part h3 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+.og-part code {
+  display: block;
+  font-size: 12px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+.og-part p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Graph Explorer */
+.og-gx button:focus-visible,
+.og-gx a:focus-visible,
+.og-gx summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.og-gx-neighbours,
+.og-gx-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.og-gx-neighbours button,
+.og-gx-list button {
+  border: 0;
+  background: none;
+  min-height: 26px;
+  padding: 4px 0;
+  color: #c3ceda;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.og-gx-neighbours button:hover,
+.og-gx-list button:hover,
+.og-gx-list button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.og-gx-list {
+  border: 1px solid #2b3542;
+  border-radius: 12px;
+  background: #0d131b;
+  padding: 12px 16px;
+  max-height: 360px;
+  overflow: auto;
+}
+.og-gx-list summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.og-gx-list h3 {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.og-graph {
+  margin-top: 56px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 28px;
+}
+.og-graph-head h2 {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+}
+.og-graph-head p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.og-gx {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+}
+.og-gx-canvas {
+  border: 1px solid #2b3542;
+  border-radius: 12px;
+  background: #0d131b;
+}
+.og-gx-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+}
+.og-gx-ring {
+  fill: none;
+  stroke: #1c2530;
+  stroke-width: 1;
+}
+.og-gx-edge {
+  stroke: #5a6778;
+  stroke-opacity: 0.28;
+  stroke-width: 0.8;
+  transition: stroke-opacity 0.15s;
+}
+.og-gx-edge.is-dim {
+  stroke-opacity: 0.06;
+}
+.og-gx-edge.is-on {
+  stroke: var(--accent);
+  stroke-opacity: 0.95;
+  stroke-width: 1.6;
+}
+.og-gx-node {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.og-gx-node.is-dim {
+  opacity: 0.18;
+}
+.og-gx-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.og-gx-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.og-gx-legend button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #2b3542;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--surface2);
+  color: #c3ceda;
+  font-size: 13px;
+  text-align: left;
+  transition:
+    border-color 0.15s,
+    opacity 0.15s;
+}
+.og-gx-legend button:hover {
+  border-color: #5a6778;
+}
+.og-gx-legend button.is-off {
+  border-style: dashed;
+}
+.og-gx-legend button.is-off .og-gx-label {
+  text-decoration: line-through;
+}
+.og-gx-legend button.is-off .og-gx-swatch {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1.5px #718399;
+}
+.og-gx-legend em {
+  margin-left: auto;
+  font-style: normal;
+  color: #8fa0b1;
+  font-variant-numeric: tabular-nums;
+}
+.og-gx-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.og-gx-detail {
+  border: 1px solid #2b3542;
+  border-radius: 12px;
+  background: #0d131b;
+  padding: 16px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.og-gx-detail strong {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.og-gx-detail code {
+  font-size: 11.5px;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+.og-gx-detail p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.og-gx-detail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+.og-gx-tier {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 750;
+}
+.og-gx-hint {
+  color: var(--subtle) !important;
+}
+
+/* Simulation: the landing page's terminal widget replaying an og CLI session. */
+.og-sim {
+  margin-top: 56px;
+}
+.og-sim .og-graph-head {
+  margin-bottom: 20px;
+}
+.og-sim .og-graph-head code {
+  font-size: 0.9em;
+  color: var(--ink);
+}
+.og-try {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 24px 28px;
+}
+.og-try h3 {
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+.og-try > p {
+  color: var(--muted);
+  margin: 0;
+}
+.og-try ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.og-try li {
+  margin-top: 16px;
+}
+.og-try li > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.og-try .start-panel {
+  margin-top: 6px;
+  max-width: none;
+}
+@media (max-width: 600px) {
+  .og-try {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 960px) {
+  .og-gx,
+  .og-parts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .og-page {
+    padding: 40px 18px 70px;
+  }
+  .og-graph {
+    padding: 22px 18px;
+  }
+}

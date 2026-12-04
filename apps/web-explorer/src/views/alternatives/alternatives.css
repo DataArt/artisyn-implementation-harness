@@ -1884,3 +1884,10 @@
     columns: 1;
   }
 }
+
+/* #A99FF7 is 8.3:1 on the page. */
+.al-page .mc-lead a {
+  color: #a99ff7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
