@@ -18,48 +18,6 @@
   font-size: clamp(30px, 2.6vw, 36px);
 }
 
-/* The link to the published case study, under the hero lead. */
-.ad-source {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: -16px 0 32px;
-  padding: 8px 14px 8px 8px;
-  border: 1px solid var(--mc-line);
-  border-radius: 999px;
-  background: rgba(13, 19, 27, 0.7);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.ad-source:hover {
-  border-color: var(--mc-accent);
-}
-
-.ad-source:hover,
-.ad-source:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.ad-source:focus-visible {
-  outline: 2px solid var(--mc-accent);
-  outline-offset: 2px;
-}
-
-.ad-source-publisher {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #6a59e8;
-  color: #ffffff;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 /* ---------- 01 Adoption curve ---------- */
 
 .ad-curve {

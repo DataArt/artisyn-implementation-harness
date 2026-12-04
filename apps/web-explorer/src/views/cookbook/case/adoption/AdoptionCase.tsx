@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import {
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
   Boxes,
   Gauge,
@@ -21,7 +20,6 @@ import {
   PHASES,
   PILLARS,
   SCORES,
-  SOURCE,
   STAGES,
   type Delivery,
 } from './data';
@@ -149,12 +147,6 @@ export default function AdoptionCase() {
             and the workshops still run every week. The numbers below are the client&apos;s
             published results and the team&apos;s own telemetry.
           </p>
-          <a className="ad-source" href={SOURCE.url} target="_blank" rel="noopener noreferrer">
-            <span className="ad-source-publisher">{SOURCE.publisher}</span>
-            {SOURCE.label}
-            <ArrowUpRight size={15} aria-hidden="true" />
-            <span className="mc-sr-only"> (opens in a new tab)</span>
-          </a>
           <ul className="mc-score">
             {SCORES.map((s, i) => (
               <li key={s.label} className={i === 0 ? 'is-lead' : undefined}>

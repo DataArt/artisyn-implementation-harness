@@ -4,13 +4,6 @@
  * its timing come from the people who ran the workshops.
  */
 
-/** DataArt's published case study, the source of the numbers. */
-export const SOURCE = {
-  label: 'Read the original case study',
-  publisher: 'DataArt',
-  url: 'https://www.dataart.com/clients/case-studies/iwg-ai-first-delivery',
-};
-
 export type Score = { label: string; value: string; detail: string };
 
 export const SCORES: Score[] = [
