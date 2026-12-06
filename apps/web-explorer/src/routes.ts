@@ -228,7 +228,7 @@ export const routes: RouteEntry[] = [
     path: ROUTE_PATHS.harness,
     title: 'The Implementation Harness, feature by feature',
     description:
-      'What the Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec and Kiro.',
+      'What the Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec and Kiro specs.',
     index: true,
     keywords: [
       'features',

@@ -69,6 +69,31 @@
   text-decoration: none;
 }
 
+.as-chip-ext {
+  flex: none;
+  align-self: center;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+a.as-chip:hover .as-chip-ext,
+a.as-chip:focus-visible .as-chip-ext {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .as-chip-ext {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-chip-ext {
+    transition: none;
+  }
+}
+
 .as-chip-note {
   font-size: 12px;
   font-weight: 450;
@@ -92,13 +117,11 @@
   border-color: #4a5a6c;
 }
 
-a.as-chip:hover,
-.as-span:hover {
+a.as-chip:hover {
   border-color: var(--as-harness);
 }
 
 a.as-chip:focus-visible,
-.as-span:focus-visible,
 .as-back a:focus-visible,
 .as-installs-link:focus-visible {
   outline: 2px solid var(--as-harness);
@@ -235,8 +258,7 @@ a.as-chip:focus-visible,
 
 .as-shelves {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 170px;
-  grid-template-rows: repeat(4, auto);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -260,28 +282,20 @@ a.as-chip:focus-visible,
 
 .as-shelf.is-harness {
   --as-shelf: var(--as-harness);
-  grid-row: 1;
-  grid-column: 1;
   background: linear-gradient(90deg, rgba(124, 108, 240, 0.14), transparent 60%), var(--as-card);
 }
 
 .as-shelf.is-agent {
   --as-shelf: var(--as-agent);
-  grid-row: 2;
-  grid-column: 1;
   background: linear-gradient(90deg, rgba(57, 135, 229, 0.14), transparent 60%), var(--as-card);
 }
 
 .as-shelf.is-access {
   --as-shelf: var(--as-access);
-  grid-row: 3;
-  grid-column: 1 / -1;
 }
 
 .as-shelf.is-model {
   --as-shelf: var(--as-model);
-  grid-row: 4;
-  grid-column: 1 / -1;
   background: linear-gradient(90deg, rgba(232, 176, 74, 0.12), transparent 60%), var(--as-card);
 }
 
@@ -318,34 +332,31 @@ a.as-chip:focus-visible,
   color: var(--muted);
 }
 
-.as-span {
-  grid-row: 1 / 3;
-  grid-column: 2;
+.as-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px dashed #4a5a6c;
-  background: linear-gradient(180deg, rgba(124, 108, 240, 0.14), rgba(57, 135, 229, 0.14)), var(--as-card);
-  color: var(--ink);
-  text-decoration: none;
+  gap: 4px;
 }
 
-.as-span .as-chip-name {
-  font-size: 17px;
-  font-weight: 700;
+.as-group + .as-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--as-line);
 }
 
-.as-span-note {
-  font-size: 13px;
-  line-height: 1.5;
+.as-group-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-.as-span .as-chip-vs {
-  align-self: flex-start;
-  margin-top: auto;
+.as-group-note {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 /* ---------- 02 Two meanings ---------- */
@@ -358,8 +369,7 @@ a.as-chip:focus-visible,
   border-radius: 14px;
   border: 1px solid rgba(169, 159, 247, 0.45);
   background:
-    radial-gradient(100% 140% at 0% 0%, rgba(124, 108, 240, 0.18), transparent 60%),
-    var(--as-deep);
+    radial-gradient(100% 140% at 0% 0%, rgba(124, 108, 240, 0.18), transparent 60%), var(--as-deep);
 }
 
 .as-statement svg {
@@ -670,33 +680,6 @@ a.as-chip:focus-visible,
 @media (max-width: 620px) {
   .as-stack {
     grid-template-columns: 1fr;
-  }
-  .as-shelves {
-    grid-template-columns: 1fr;
-  }
-  .as-shelf.is-harness,
-  .as-shelf.is-agent,
-  .as-shelf.is-access,
-  .as-shelf.is-model,
-  .as-span {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  /* Single column: Kiro sits between the two shelves it spans. */
-  .as-shelf.is-harness {
-    order: 1;
-  }
-  .as-span {
-    order: 2;
-  }
-  .as-shelf.is-agent {
-    order: 3;
-  }
-  .as-shelf.is-access {
-    order: 4;
-  }
-  .as-shelf.is-model {
-    order: 5;
   }
   .as-shelf-q {
     margin-left: 0;

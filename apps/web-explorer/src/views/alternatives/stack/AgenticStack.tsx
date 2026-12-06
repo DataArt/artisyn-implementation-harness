@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Check, Download, Layers, Monitor, Plug } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Download, Layers, Monitor, Plug } from 'lucide-react';
 import Footer from '../../../components/Footer';
 import { ROUTE_PATHS, vsPath } from '../../../paths';
 import {
@@ -11,12 +11,18 @@ import {
   RINGS,
   RULES,
   SHELVES,
-  SPANNING,
   WORKSPACES,
   type Brand,
+  type ShelfGroup,
 } from './data';
 import '../../cookbook/case/migration/migration-case.css';
 import './stack.css';
+
+/** Host and path without the scheme or trailing slash, for the chip's tooltip. */
+const shortUrl = (url: string) => {
+  const u = new URL(url);
+  return `${u.hostname}${u.pathname}`.replace(/\/$/, '');
+};
 
 function Chip({ brand }: { brand: Brand }) {
   const cls = brand.self
@@ -44,6 +50,18 @@ function Chip({ brand }: { brand: Brand }) {
           {body}
           <span className="as-chip-vs">vs</span>
         </Link>
+      ) : brand.url ? (
+        <a
+          href={brand.url}
+          className={`${cls} is-ext`}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`${brand.name}: ${shortUrl(brand.url)} (opens in a new tab)`}
+        >
+          {body}
+          <ArrowUpRight className="as-chip-ext" size={13} aria-hidden="true" />
+          <span className="as-sr-only"> (opens in a new tab)</span>
+        </a>
       ) : (
         <span className={cls}>{body}</span>
       )}
@@ -51,7 +69,30 @@ function Chip({ brand }: { brand: Brand }) {
   );
 }
 
-/** Four shelves between two rails, with Kiro straddling the top two. */
+/** Chip rows for a shelf or rail; a labelled group gets its label and note above the chips. */
+function Groups({ groups }: { groups: ShelfGroup[] }) {
+  return groups.map((g) =>
+    g.label ? (
+      <div className="as-group" key={g.label}>
+        <span className="as-group-label">{g.label}</span>
+        {g.note && <span className="as-group-note">{g.note}</span>}
+        <ul className="as-chips">
+          {g.brands.map((b) => (
+            <Chip key={b.name} brand={b} />
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <ul className="as-chips" key="all">
+        {g.brands.map((b) => (
+          <Chip key={b.name} brand={b} />
+        ))}
+      </ul>
+    )
+  );
+}
+
+/** Four shelves between two rails. */
 function StackDiagram() {
   return (
     <figure className="as-stack">
@@ -59,17 +100,7 @@ function StackDiagram() {
         <span className="as-rail-title">
           <Monitor size={15} aria-hidden="true" /> {WORKSPACES.title}
         </span>
-        <ul className="as-chips">
-          {WORKSPACES.plain.map((w) => (
-            <Chip key={w} brand={{ name: w }} />
-          ))}
-        </ul>
-        <span className="as-rail-sub">{WORKSPACES.nativeNote}</span>
-        <ul className="as-chips">
-          {WORKSPACES.native.map((w) => (
-            <Chip key={w} brand={{ name: w }} />
-          ))}
-        </ul>
+        <Groups groups={WORKSPACES.groups} />
         <span className="as-rail-foot">Hosts the agent. Not a layer of it.</span>
       </aside>
 
@@ -86,18 +117,9 @@ function StackDiagram() {
               <span className="as-shelf-q">{s.question}</span>
             </div>
             <p className="as-shelf-what">{s.what}</p>
-            <ul className="as-chips">
-              {s.brands.map((b) => (
-                <Chip key={b.name} brand={b} />
-              ))}
-            </ul>
+            <Groups groups={s.groups} />
           </section>
         ))}
-        <Link href={vsPath(SPANNING.vs)} className="as-span">
-          <span className="as-chip-name">{SPANNING.name}</span>
-          <span className="as-span-note">{SPANNING.note}</span>
-          <span className="as-chip-vs">vs</span>
-        </Link>
       </div>
 
       <aside className="as-rail is-context" aria-label={CONTEXT.title}>
@@ -105,12 +127,8 @@ function StackDiagram() {
           <Plug size={15} aria-hidden="true" /> {CONTEXT.title}
         </span>
         <span className="as-rail-sub">{CONTEXT.via}</span>
-        <ul className="as-chips">
-          {CONTEXT.brands.map((b) => (
-            <Chip key={b.name} brand={b} />
-          ))}
-        </ul>
-        <span className="as-rail-foot">Feeds the agent context. Writes no code.</span>
+        <Groups groups={CONTEXT.groups} />
+        <span className="as-rail-foot">{CONTEXT.foot}</span>
       </aside>
 
       <figcaption>

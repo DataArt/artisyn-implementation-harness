@@ -97,8 +97,8 @@ export const ALTERNATIVES = [
   },
   {
     slug: 'kiro',
-    name: 'Kiro',
-    summary: 'An AWS IDE with spec-driven development built in',
+    name: 'Kiro specs',
+    summary: "The spec-driven workflow built into AWS's Kiro IDE",
   },
 ] as const;
 
