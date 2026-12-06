@@ -216,20 +216,6 @@ export const WORKSPACES = {
       ],
     },
     {
-      label: 'Terminal',
-      note: 'Where CLI agents run: Claude Code, Codex, Gemini CLI, Kiro CLI.',
-      brands: [
-        { name: 'Ghostty', url: 'https://ghostty.org/' },
-        { name: 'iTerm2', note: 'macOS', url: 'https://iterm2.com/' },
-        { name: 'Windows Terminal', url: 'https://github.com/microsoft/terminal' },
-        {
-          name: 'tmux',
-          note: 'keeps agent sessions alive',
-          url: 'https://github.com/tmux/tmux/wiki',
-        },
-      ],
-    },
-    {
       label: 'Terminal editors',
       note: 'Edit in the same window as the agent.',
       brands: [
