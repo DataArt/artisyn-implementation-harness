@@ -167,4 +167,62 @@ describe('launch scripts with a package outside the project', () => {
     assert.notEqual(containing.status, 0);
     assert.match(containing.stderr, /cannot be or contain the project root/);
   });
+
+  it('a launch that does not cover every installed host leaves VERSION alone (RF-018)', () => {
+    const { root, pkg, planFile } = setup();
+    write(
+      path.join(pkg, 'package.json'),
+      JSON.stringify({ name: '@dataart/artisyn-implementation-harness', version: '4.6.0' })
+    );
+    // An earlier verified launch installed claude; this run names no providers.
+    write(path.join(root, '.harness/state/launch/runs/old/verification.json'), '{}');
+    write(
+      path.join(root, '.harness/state/launch/runs/old/materialization.json'),
+      JSON.stringify({ providers: ['claude'] })
+    );
+    const written = runNode(materialize, [
+      '--root',
+      root,
+      '--package',
+      pkg,
+      '--plan',
+      planFile,
+      '--write',
+    ]);
+    assert.equal(written.status, 0, written.stderr);
+    const receipt = JSON.parse(
+      fs.readFileSync(
+        path.join(root, '.harness/state/launch/runs/ext/materialization.json'),
+        'utf8'
+      )
+    );
+    const evidenceFile = write(
+      path.join(root, 'evidence.json'),
+      JSON.stringify({
+        plan_sha256: receipt.plan_sha256,
+        outputs: receipt.files
+          .filter((entry: { temporary_intent?: boolean }) => !entry.temporary_intent)
+          .map((entry: { target: string }) => ({
+            target: entry.target,
+            status: 'verified',
+            evidence: 'read the file',
+            sha256: sha256(fs.readFileSync(path.join(root, entry.target))),
+          })),
+        checks: [{ name: 'content', status: 'passed', evidence: 'matches the template' }],
+      })
+    );
+    const done = runNode(finalize, [
+      '--root',
+      root,
+      '--package',
+      pkg,
+      '--run',
+      'ext',
+      '--evidence',
+      evidenceFile,
+      '--write',
+    ]);
+    assert.equal(done.status, 0, done.stderr + done.stdout);
+    assert.ok(!fs.existsSync(path.join(root, '.harness/state/VERSION')));
+  });
 });

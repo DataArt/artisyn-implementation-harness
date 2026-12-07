@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, it } from 'vitest';
@@ -343,7 +344,7 @@ describe('dev and design templates run the check first (AC-1, AC-12, AC-13)', ()
       for (const provider of Object.keys(PROVIDER_SKILLS)) {
         const text: string = providerText(template, provider, manifest);
         const skillsRoot = manifest.providers[provider].skills;
-        const call = `node ${skillsRoot}/${skill}/scripts/version-check.mjs --invoke "${PREFIX[provider]}implementation-harness" --skills-root ${skillsRoot}`;
+        const call = `node ${skillsRoot}/${skill}/scripts/version-check.mjs --invoke '${PREFIX[provider]}implementation-harness' --skills-root ${skillsRoot}`;
         const at = text.indexOf(call);
         assert.ok(at > 0, `${skill}/${provider}: call missing`);
         assert.ok(at < text.indexOf(anchor), `${skill}/${provider}: call after ${anchor}`);
@@ -417,5 +418,126 @@ describe('the package declares the network call and the VERSION state (AC-11)', 
       'utf8'
     );
     assert.match(launch, /\.harness\/state\/VERSION/, 'launch says finalize writes VERSION');
+  });
+});
+
+// ------------------------------------------------------------------ test-stage review fixes
+
+describe('version-check.mjs: review fixes (RF-016, RF-019, RF-020, RF-023)', () => {
+  it('the rendered Codex line keeps `$implementation-harness` when run through a shell', async () => {
+    const { providerText, loadManifest } = await load(
+      path.join(pkgRoot, 'scripts/provider-adapter.mjs')
+    );
+    const manifest = loadManifest(pkgRoot);
+    const template = fs.readFileSync(
+      path.join(pkgRoot, 'canonical/skills/dev/TEMPLATE.md'),
+      'utf8'
+    );
+    const line = providerText(template, 'codex', manifest)
+      .split('\n')
+      .find((l: string) => l.startsWith('node .agents/skills/dev/scripts/version-check.mjs'));
+    assert.ok(line);
+    // Swap the script for a probe that prints the argv the shell hands over.
+    const probe = line!.replace(/^node \S+/, "node -p 'JSON.stringify(process.argv.slice(1))' --");
+    const stdout = await new Promise<string>((resolve, reject) => {
+      const child = spawn('sh', ['-c', probe]);
+      let out = '';
+      child.stdout.on('data', (c) => (out += c));
+      child.on('error', reject);
+      child.on('close', () => resolve(out));
+    });
+    assert.deepEqual(JSON.parse(stdout), [
+      '--invoke',
+      '$implementation-harness',
+      '--skills-root',
+      '.agents/skills',
+    ]);
+  });
+
+  it('maps ./ and absolute skills roots to the host', async () => {
+    reply = latest('v4.6.0');
+    const root = project({ version: '4.5.0', channel: 'marketplace' });
+    for (const skillsRoot of ['./.claude/skills', path.join(root, '.claude/skills')]) {
+      const result = await runNodeAsync(
+        devScript,
+        ['--invoke', '/implementation-harness', '--skills-root', skillsRoot],
+        {
+          cwd: root,
+          env: { ARTISYN_HARNESS_PROJECT_ROOT: root, ARTISYN_HARNESS_RELEASES_API: api },
+        }
+      );
+      assert.ok(
+        result.stdout.includes('Then: /artisyn:implementation-harness patch apply'),
+        `${skillsRoot}: ${result.stdout}`
+      );
+    }
+  });
+
+  it('accepts false, 0, off and no as the opt-out', async () => {
+    const before = requests.length;
+    for (const value of ['false', 'FALSE', '0', 'off', 'no']) {
+      const result = await check(project({ version: '1.0.0' }), {
+        env: { CHECK_ARTISYN_HARNESS_VERSION: value },
+      });
+      assert.equal(result.stdout, '', value);
+    }
+    assert.equal(requests.length, before);
+  });
+
+  it('links the release by the tag the API returned, rebuilt from validated parts', async () => {
+    reply = latest('artisyn-implementation-harness-v4.7.0');
+    const result = await check(project({ version: '4.6.0' }));
+    assert.ok(
+      result.stdout.includes('/releases/tag/artisyn-implementation-harness-v4.7.0'),
+      result.stdout
+    );
+  });
+});
+
+// ------------------------------------------------------------------ GH-31 addendum: question tool
+
+describe('dev and design route every question through the host question tool (AC-14)', () => {
+  const cases: Array<[string, string]> = [
+    ['dev', '## Entry check'],
+    ['design', '**Step 3 — Present status and confirm**'],
+  ];
+  it('"How approvals work" points at runtime/interaction.md before the first question', () => {
+    for (const [skill, firstQuestion] of cases) {
+      const template = fs.readFileSync(
+        path.join(pkgRoot, `canonical/skills/${skill}/TEMPLATE.md`),
+        'utf8'
+      );
+      const approvals = template.slice(
+        template.indexOf('## How approvals work'),
+        template.indexOf('\n## ', template.indexOf('## How approvals work') + 5)
+      );
+      assert.ok(
+        approvals.includes(`{{provider:skills_root}}/${skill}/runtime/interaction.md`),
+        `${skill}: approvals section names the procedure`
+      );
+      assert.match(approvals, /Every question goes through the host's question tool/);
+      const first = template.slice(template.indexOf(firstQuestion));
+      assert.ok(
+        first.slice(0, 2500).includes('runtime/interaction.md'),
+        `${skill}: the first question names the procedure`
+      );
+    }
+  });
+
+  it('every host ships the procedure the rule points at', async () => {
+    const { loadManifest } = await load(path.join(pkgRoot, 'scripts/provider-adapter.mjs'));
+    const manifest = loadManifest(pkgRoot);
+    for (const provider of Object.keys(manifest.providers))
+      assert.ok(
+        fs.existsSync(
+          path.join(
+            pkgRoot,
+            'canonical',
+            manifest.providers[provider].runtimeSource,
+            'interaction.md'
+          )
+        ),
+        provider
+      );
   });
 });
