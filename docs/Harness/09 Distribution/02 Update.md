@@ -2,7 +2,7 @@
 id: a07f6c3d
 type: Product Concept
 title: Update
-description: Pinned updates, per-provider update and doctor hints, the 4.2.0 OG schema v1 update and the 4.5.0 switch of authored edges to TSV.
+description: Pinned updates, the dev and design version check at start and .harness/state/VERSION, per-provider update and doctor hints, the 4.2.0 OG schema v1 update and the 4.5.0 switch of authored edges to TSV.
 tags:
   [
     update,
@@ -19,9 +19,12 @@ tags:
     migrate-edges,
     ogignore,
     pi,
+    version check,
+    deployed version,
+    CHECK_ARTISYN_HARNESS_VERSION,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
+updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
 ---
 
 # Update
@@ -71,11 +74,108 @@ Releases from 4.1.0 are tagged `v<version>`; releases up to 4.0.2 keep the long 
 
 **One-time manual update for ZIP installs on 4.0.2 or earlier.** A ZIP install whose CLI is 4.0.2 or earlier builds the old long-tag URL, so its `update` cannot fetch 4.1.0 or later. Update it once by hand: download `artisyn-implementation-harness-v4.1.0.zip` and its `.sha256` from the `v4.1.0` release on the [releases page](https://github.com/DataArt/artisyn-implementation-harness/releases) and install it as in [Install](./01%20Install.md), or run `npx @dataart/artisyn-implementation-harness@4.1.0 update` from GitHub Packages. After that, `update` works again. The npm, marketplace, `gh skill` and skills.sh channels are unaffected.
 
-After every update, run `/implementation-harness patch apply`. Plugin installs use `/artisyn:implementation-harness patch apply`. In pi, run `/skill:implementation-harness patch apply`.
+After every update, run `/implementation-harness patch apply`. Plugin installs use `/artisyn:implementation-harness patch apply`. In pi, run `/skill:implementation-harness patch apply`. A full `patch apply` records the new version in `.harness/state/VERSION` (see [Deployed version](#deployed-version)).
 
 When `patch apply` reports that OG files changed, run `/implementation-harness reindex-graph` (plugin installs: `/artisyn:implementation-harness reindex-graph`). From 4.2.0, which introduces OG schema v1, it also runs any pending docs migration after a dry-run and your confirmation. See [Ops Model → Bootstrap and upgrade wiring](<../07 Operational Graph/01 Ops Model.md#bootstrap-and-upgrade-wiring>). For the 4.5.0 bundle, follow [Cutover](#cutover) instead.
 
 Host-native installs (marketplace, skills.sh, `gh skill`) record their channel when launch runs with `--channel`; the CLI's `update` on those installs only prints the host command above.
+
+## Version check at start
+
+`dev` and `design` each run their own `scripts/version-check.mjs` as their first action and speak only when the project is behind or its version is unknown.
+
+```mermaid
+flowchart LR
+    S["dev / design start"]:::skill --> V["scripts/version-check.mjs"]:::skill
+    VF[".harness/state/VERSION\n(committed)"]:::state -->|"read"| V
+    REC[".harness/state/launch/package.json\n(channel and package name)"]:::state -->|"read"| V
+    V -->|"one GET, 2 s timeout\nonly when VERSION is valid"| GH["api.github.com\nreleases/latest"]:::remote
+    V --> Q{"Output?"}:::gate
+    Q -->|"none"| GO["Continue"]:::skill
+    Q -->|"Harness update available"| A1["Ask once: Update now ·\nI'll run it myself · Skip"]:::gate
+    Q -->|"Harness version unknown"| A2["Ask once: Stop, I'll run\npatch apply first · Skip"]:::gate
+
+    classDef skill fill:#ede9fe,stroke:#6d28d9,color:#3b0764
+    classDef state fill:#fce7f3,stroke:#be185d,color:#831843
+    classDef remote fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef gate fill:#fef3c7,stroke:#b45309,color:#78350f
+```
+
+The two scripts are byte-identical, so each skill works wherever it is installed. The skill runs:
+
+```sh
+node <skills root>/{dev|design}/scripts/version-check.mjs --invoke '<prefix>implementation-harness' --skills-root <skills root>
+```
+
+### What the script does
+
+| Rule         | Behaviour                                                                                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Local        | `.harness/state/VERSION`, one semver line. It never falls back to the launch record's `version`                                          |
+| Remote       | One GET to `api.github.com/repos/DataArt/artisyn-implementation-harness/releases/latest` over HTTPS. Drafts and pre-releases never count |
+| Request      | No token and no `Authorization` header. No project data. 2-second timeout. Redirects refused                                             |
+| Cache        | None. Every start makes one request; an offline start costs at most about 3 seconds (1 s for `git rev-parse`, 2 s for the request)       |
+| Output       | Only versions that match a strict semver pattern. Remote text never reaches the agent                                                    |
+| Side effects | Writes no files. Always exits 0. Offline, timeout, HTTP errors and malformed replies print nothing                                       |
+| Opt-out      | `CHECK_ARTISYN_HARNESS_VERSION=true\|false`, default `true`. `false`, `0`, `off` and `no` skip the check                                 |
+| Project root | `ARTISYN_HARNESS_PROJECT_ROOT`, then `git rev-parse --show-toplevel` (1-second timeout), then the working directory                      |
+
+### Messages
+
+The script prints a message in two cases. In every other case it prints nothing, and the skill continues.
+
+| Case                       | First line                                                   | Next lines                                                                                        |
+| -------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Behind the latest release  | `Harness update available: <local> -> <latest> (channel: …)` | `Update: <command>` or `Manual: <steps>`, then `Then: <patch apply>`, then the release notes link |
+| VERSION missing or invalid | `Harness version unknown`                                    | Why, then `Then: <patch apply>`. No network call is made                                          |
+
+The `Update:` or `Manual:` line comes from the channel in the launch record:
+
+| Channel          | Line                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| `npm`            | `Update: npx @dataart/artisyn-implementation-harness@<latest> update`                           |
+| `marketplace`    | `Update:` with the host's command from [Update by channel](#update-by-channel)                  |
+| `skills.sh`      | `Update: npx skills update`                                                                     |
+| `gh-skill`       | `Update: gh skill install … implementation-harness@<tag> --scope project`                       |
+| `zip`            | `Manual:` download the ZIP and `.sha256` for the tag, or run the bundled CLI `update --version` |
+| `source`         | `Manual:` update the source checkout to the release tag                                         |
+| No launch record | `Manual:` update the harness through the channel it was installed from                          |
+
+`Then:` names `patch apply` in the host's syntax. Marketplace installs on Claude Code, Codex and Copilot get the `artisyn:` form, as `doctor` does.
+
+### What the agent asks
+
+The agent asks once, through the host's question tool, and follows the answer.
+
+| Output                     | Choices                                                                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| None                       | No question. The skill continues                                                                                                                                   |
+| `Harness update available` | **Update now** runs exactly the `Update:` command, then the `patch apply` route, then stops and asks you to restart the skill. Offered only with an `Update:` line |
+|                            | **I'll run it myself** shows the commands and stops                                                                                                                |
+|                            | **Skip** continues                                                                                                                                                 |
+| `Harness version unknown`  | **Stop, I'll run `patch apply` first** stops. **Skip** continues                                                                                                   |
+
+The agent never runs a printed command unless you pick **Update now**. It never commits or pushes; the `patch apply` route keeps its own gates. When the sandbox blocks the network (the Codex default), the agent asks once for network approval for this one command. Without approval it continues silently. To avoid host permission prompts, allow exactly this command.
+
+### Deployed version
+
+`.harness/state/VERSION` names the harness version whose files the project last received in full. Commit it, so the whole team shares it. The check compares this file, not the package on disk, with the latest release.
+
+| Writer                                                               | When                                                                                                             |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Launch (`finalize-launch.mjs --write`)                               | A verified finish whose run covers every installed host, with or without `--channel`                             |
+| `patch apply` (`node <package>/scripts/record-version.mjs --root .`) | An `applied` run, or a verified no-op, across every installed provider on the current package                    |
+| `yarn harness:version` (`stamp-harness-version.mjs`)                 | This repository only (channel `source`), when `.harness/state/` exists. Its `--check` fails when the file drifts |
+
+Scoped, bundle-argument and `partial` `patch apply` runs never write it. CLI `update` never writes it, because the project's files change only with `patch apply`. The message clears once both the channel update and a full `patch apply` have run.
+
+### Known limits
+
+- **The check follows the GitHub Release.** After a partial publish (Release published, npm job failed), npm projects are offered a version GitHub Packages does not have yet. Rerun the failed publish job. A rollback marks or deletes the GitHub Release ([Rollback](<./03 Versioning and Releases.md#rollback>)).
+- **Per-user plugins.** A marketplace plugin installed at user scope can lag a teammate's committed `.harness/state/VERSION`. The check gives no message for that.
+- **No launch record.** Installs launched without `--channel` and with no CLI record get the generic `Manual:` line.
+- **`source` is a repo-only channel.** Only this repository's hand-kept launch record uses it; the distribution model has five channels.
+- **Codex network approval.** Codex users who have not allowed network access see the approval request on every start, because nothing is cached.
 
 ## Updating to 4.2.0: OG schema v1
 

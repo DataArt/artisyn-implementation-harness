@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "43699e32-dc74-45b2-a0de-fa7f679e66c3",
+  "created_at": "2026-12-07T20:05:17.865495Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "GH-31 Document-stage: the shipped Dev and Design Lifecycle guides describe the start-up version check (dev/design run scripts/version-check.mjs first; Update now / I'll run it myself / Skip; Stop for patch apply / Skip; CHECK_ARTISYN_HARNESS_VERSION) and the rule that every fixed-choice question goes through the host question tool (runtime/interaction.md), starting with the entry check and resume confirmation. Design Resume Detection heading now runs right after the version check; the provider-launch reference says finalize records VERSION only when the run covers every installed host. 4 files updated (3 mapped, 1 canonical-only).",
+  "package_version": "4.6.0",
+  "base_release": "4.6.0",
+  "requires": [
+    "00df373b-5e33-4859-9417-3660ec0453f4",
+    "3d4378fc-7081-4cb3-be5d-42c3d668be25",
+    "6546e9dd-b450-408a-9da1-8bb60a684981"
+  ],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "10492fb94d207ecd0ede2fce5202a5d789975d2cda297c2ba2b437eb35c06091",
+      "after_sha256": "e91ef007323da5a9535003557d5fb096c2608bf4ed6fc67db286645388695252",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md.patch",
+      "payload_sha256": "f598906199f5f6691fcfa68f38964aac921b831c0ef3573aedcd089f2620d829",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "7735574960e7db73808e67da943c1299a8c32fe8b2380af9ff089967466e6b26",
+      "after_sha256": "4ef9e72afd1935db48d2a3cec9b26242164a5c3ce0e4076e1306e3fe59483dd1",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md.patch",
+      "payload_sha256": "e7cea222c06d0e5a35535ac520a5895571ad5809582fb3ae498c24430f1e439c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
+      "after_sha256": "00c9abee747de824e8afb106f6f76fad29abf3750dce39888e85645fbbeea7ad",
+      "payload": "diffs/canonical/skills/design/TEMPLATE.md.patch",
+      "payload_sha256": "aeb09512cc0837d0953e33ca4280bcbee0bf86915678f43136d190f911743bd3",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/08-provider-launch.md",
+      "old_path": null,
+      "before_sha256": "19055aea3415fc4c7cd2169f77830c64841f9c35b3774cce6fe3751591676faf",
+      "after_sha256": "d5b58a12b4c46432f5ef011e5a218e1db83d7b20afd28a4be73d5381248f3256",
+      "payload": "diffs/references/launch/08-provider-launch.md.patch",
+      "payload_sha256": "4c1f620556b641821460525efce6c5ec5b9b4f12ead4b9945a17852f50338792",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}

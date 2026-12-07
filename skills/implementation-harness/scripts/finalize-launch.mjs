@@ -10,7 +10,12 @@ import { fileURLToPath } from 'node:url';
 import { sha256, pruneEmptyAncestors, isWithin } from './lib/fs-safe.mjs';
 import { parseArgs } from './lib/cli.mjs';
 import { RUN_ID_RE, RUNTIME_TOKEN_RE } from './lib/constants.mjs';
-import { STATE_RELATIVE } from './lib/state-root.mjs';
+import {
+  STATE_RELATIVE,
+  installedProviders,
+  readPackageIdentity,
+  writeDeployedVersion,
+} from './lib/state-root.mjs';
 
 /** Resolve `relative` under `root` one path segment at a time, rejecting a
  * traversal segment or a symlink anywhere along the way. Unlike the
@@ -182,6 +187,13 @@ function main() {
       resolveGuardedPath(root, `${STATE_RELATIVE}/launch/runs/${args.run}/verification.json`),
       result
     );
+    // A verified finish that covers every installed host is the point the project runs this
+    // package's files: record its version for the dev/design start-up check. A provider-scoped
+    // run (adding one host to older ones) records nothing, like a scoped patch apply.
+    const runProviders = Array.isArray(receipt.providers) ? receipt.providers : [];
+    const identity = readPackageIdentity(pkg);
+    if (identity && installedProviders(root).every((name) => runProviders.includes(name)))
+      writeDeployedVersion(root, identity.version);
   }
   console.log(
     JSON.stringify({

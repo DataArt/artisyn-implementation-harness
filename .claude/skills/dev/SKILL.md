@@ -45,6 +45,11 @@ approving every move of a junior one. So:
   publish, deploy). Prepare the content first, combine related questions, ask once.
 - **Never invent extra gates.** If a stage reference does not name a stop, there is
   no stop.
+- **Every question goes through the host's question tool.** Before the first question of
+  the run (usually the entry check below), read
+  `.claude/skills/dev/runtime/interaction.md`. Ask every fixed-choice question
+  through it: the version check, the entry check, every sign-off and every mid-phase stop. Ask in
+  prose only when that file says no question tool is exposed.
 
 Commits need the developer's approval, given in the phase sign-off
 (`patterns/do-report-commit.md`). After a yes, make and verify exactly those
@@ -78,6 +83,28 @@ status labels live in `@scrum-master`'s own definition, so the two never drift.
 
 ---
 
+## Version check — first action
+
+Run once, before anything else:
+
+```sh
+node .claude/skills/dev/scripts/version-check.mjs --invoke '/implementation-harness' --skills-root .claude/skills
+```
+
+Ask through `.claude/skills/dev/runtime/interaction.md`, once:
+
+- No output → continue.
+- `Harness version unknown` → **Stop, I'll run `patch apply` first** / **Skip**.
+- `Harness update available` → show it, then **Update now** (only with an `Update:` line: run
+  it, then the `Then:` route, then stop and ask to restart the skill) / **I'll run it myself**
+  (show the commands, stop) / **Skip**.
+
+If the sandbox blocks the network, ask once for network approval for this command, otherwise
+continue silently. Never run the printed commands unless **Update now** was chosen. Turn it off
+with `CHECK_ARTISYN_HARNESS_VERSION=false`; allow exactly this command to avoid permission prompts.
+
+---
+
 ## Entry check — every entry, full-chain or direct stage
 
 This is the one place that decides fresh vs. resume. Stage references do not repeat it.
@@ -99,7 +126,8 @@ Decide:
 - **No report** → fresh. Full chain starts at Phase 1; a direct stage word starts at
   that stage (and Plan will write the missing intent first, see its Step 1).
 - **Status `✅ Complete`** → say so and stop. The ticket is finished.
-- **Report exists** → one question, same words everywhere:
+- **Report exists** → one question through `runtime/interaction.md` (choices **resume** /
+  **restart**), same words everywhere:
 
   > "I found existing work for `{TICKET}`: `{phase-row}`. {Artifacts found, one line.}
   >

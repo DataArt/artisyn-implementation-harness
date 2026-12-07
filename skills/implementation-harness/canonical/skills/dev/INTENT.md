@@ -10,6 +10,7 @@ companion_templates:
   - patterns/phase-sign-off.md
   - scripts/timing.mjs
   - scripts/timing.test.mjs
+  - scripts/version-check.mjs
   - templates/stat.schema.json
   - templates/stat.json
   - patterns/metrics.md
@@ -49,6 +50,8 @@ what/for whom/where the edges are and follows an interface (`interfaces/intent.m
 free in shape; `1-plan.md` answers how and follows a strict template with a
 `## Solution` section (approach + target-state Mermaid diagram when wiring matters);
 `2-report.md` records what happened. Nothing is repeated between them; they link.
+
+At start, before entry or resume detection, the skill runs its own `scripts/version-check.mjs`. It compares `.harness/state/VERSION` with the latest release from the GitHub releases API (`api.github.com/repos/DataArt/artisyn-implementation-harness/releases/latest`), one read-only GET with no token and no project data, 2-second timeout, no cache. When the project is behind or its version is unknown, the agent asks once (update now, run it yourself, skip; or stop for `patch apply` / skip). `CHECK_ARTISYN_HARNESS_VERSION=false` turns it off.
 
 ## Substitutions
 

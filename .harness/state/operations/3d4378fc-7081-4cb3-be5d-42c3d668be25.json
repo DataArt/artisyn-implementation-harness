@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "pi",
+  "created_at": "2026-12-07T19:49:48.741440Z",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "1645ad8dddf85afa239bdf499196e7b7058024cfabcdda46ccfae4623d3fb600",
+      "canonical_post_sha256": "740f05d93a570a8a3015f0f50ec0bda19c2fd76d4560a63cecab440db84f4259",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "bin/lib/reporter.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f141af89de466f4f68533869317f018368bc2bcaf94b9b6060d011ff6a4c5f8d",
+      "canonical_post_sha256": "09c8ffa20fa57824923d9d6de66c62e73ecea40dbaa09eee30ae8b7f49fc406c",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "canonical/skills/design/INTENT.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f8625e4e10480c37f797416e7d92ef945ee080e602d265cb60fa4d54c23295bd",
+      "canonical_post_sha256": "1eae638f4b75cc35db31d7711b4a413d21db490cdfcf77d3c809f24ac5753517",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "d1818764ee3834402f6dad51cd68d70469ee6b738b211b99a78d009967d101d7",
+      "canonical_post_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "canonical/skills/design/scripts/version-check.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "verification": "full payload, sha256 matches"
+    },
+    {
+      "path": "canonical/skills/dev/INTENT.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f0a70d1292482527ea2f36b36bd29e35190faf6d446258e85c5c3f6977dafab1",
+      "canonical_post_sha256": "864af0c26383b97b92a4ea4b6826252a4a555a66f8023277b0d1bf1828909427",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "canonical/skills/dev/TEMPLATE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "0dc3ae83cc13a7b674eae6cba163ce078c26fc0d3d61e68859fe7a0916a95e72",
+      "canonical_post_sha256": "84c0290225f1d80921409c34b43d3ea9fa11c9698be303d5b722476bf11ff488",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "canonical/skills/dev/scripts/version-check.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "verification": "full payload, sha256 matches"
+    },
+    {
+      "path": "references/launch/08-provider-launch.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "d611c5d6206df849f66d79d2b2522977aa0b42be805b0da14e990ec326b66c1f",
+      "canonical_post_sha256": "19055aea3415fc4c7cd2169f77830c64841f9c35b3774cce6fe3751591676faf",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "references/patch/05-patch-apply.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "4ffb036b1a813e8df9b6784cb184cd3e725ee2ab827c3192fbc092e686e3e540",
+      "canonical_post_sha256": "f9e56293002d92f1c5a26d51e9ddf8251b4f006956591dedef23e8c7a0696934",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "references/patch/06-patch-state.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "fe6d6fc7f564af964ac5278cc5a76d37b701d9573a12689533ae99e33bf3941d",
+      "canonical_post_sha256": "e9526b0ac564633a357032d56c3ddd8755318f077599084be3a76fe528ce6653",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "scripts/finalize-launch.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f7614bb8a5e65bf729105640781d051b5da2beaa7b0732b4ced1164ec98a519b",
+      "canonical_post_sha256": "2dde36f4f80c46364b404bc1ff839c4ad0bc512bdcbde20686da35588ad30732",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "scripts/lib/constants.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "7006a97e1c8051e5267b2b47fe8af9d7de5a878d8643cb01436641f4155327a4",
+      "canonical_post_sha256": "16fb545fcffb859f67b696f78cf53f6293be9418298a846d49a5d30354a137e3",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "scripts/lib/state-root.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "01cef66dc33ceef8caffb88f4a2e112b60942817d9a16be7b1d5f5a3f1dc9016",
+      "canonical_post_sha256": "1ab66674784f352e1901adb8cfc3d70ec0963f6892bea486cfd6606d527e623f",
+      "verification": "diff reconstructs after_sha256 from base HEAD"
+    },
+    {
+      "path": "scripts/record-version.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "713f41dd1fe93697f0356cb3e94e29a54293f876585ef6439cb084937ca259d5",
+      "verification": "full payload, sha256 matches"
+    }
+  ],
+  "decisions": [
+    "GH-31 dev story, Test-stage review fixes; replaces unreleased bundle 41d52fe2. Base is commit 2fc27b6 on feat/GH-31-harness-version-check. SKILL.md: base differs from checkpoint c584e156; bin/lib/reporter.mjs: no checkpoint; based on git 2fc27b6. CHANGELOG.md and the package version are left to yarn harness:version. Tests under apps/ are not package files."
+  ],
+  "unresolved": []
+}

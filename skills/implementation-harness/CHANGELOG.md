@@ -1,3 +1,13 @@
+## [4.7.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.6.0...v4.7.0) (2026-12-07)
+
+### Features
+
+- **harness:** check for a newer harness release when dev or design starts ([04a5f0d](https://github.com/DataArt/artisyn-implementation-harness/commit/04a5f0d97da3b785214b0978db162e4ebc652e6e))
+
+### Bug Fixes
+
+- **harness:** quote the codex invoke, guard host-scoped launches and harden the version check ([8616466](https://github.com/DataArt/artisyn-implementation-harness/commit/8616466f54ec86e4897089f437350d893622ea80))
+
 ## [4.6.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.5.0...v4.6.0) (2026-12-07)
 
 ### Features

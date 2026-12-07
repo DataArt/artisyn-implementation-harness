@@ -8,6 +8,9 @@
 // everything else about a provider — its paths, `agentFormat`, `invocationPrefix` —
 // this only bounds which manifest provider entries this version can actually render.
 export const PROVIDER_NAMES = ['claude', 'codex', 'copilot', 'pi'];
+// A plain semver release version (`1.2.3` or `1.2.3-rc.1`): the install CLI's `--version` and
+// the deployed version in `.harness/state/VERSION`. `bin/lib/reporter.mjs` re-exports it.
+export const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 // Agent output shapes the renderer implements (agent-format.mjs). The manifest
 // declares which one each provider uses; this only rejects one the renderer doesn't.
 export const SUPPORTED_AGENT_FORMATS = ['markdown', 'toml'];

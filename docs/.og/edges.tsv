@@ -103,6 +103,12 @@ from_id	to_id	edge_type
 63444176	b54f7afc	impl-to-engineering-guide
 63444176	decb4cf3	impl-to-hld
 63444176	e8c4f1b2	impl-to-lld
+63f29e5e	12ed86d1	impl-to-lld
+63f29e5e	5d2d1d54	impl-to-lld
+63f29e5e	7b4734f1	impl-to-engineering-guide
+63f29e5e	88115664	impl-to-engineering-guide
+63f29e5e	8912decf	impl-to-hld
+63f29e5e	bbd79b2b	impl-to-engineering-guide
 64576e6c	1ff56a70	references
 6a3f0e7a	16606e23	references
 6a3f0e7a	1ff56a70	references

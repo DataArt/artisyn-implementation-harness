@@ -1,0 +1,12 @@
+diff --git a/bin/lib/reporter.mjs b/bin/lib/reporter.mjs
+index b4ec220..fd42805 100644
+--- a/bin/lib/reporter.mjs
++++ b/bin/lib/reporter.mjs
+@@ -1,6 +1,6 @@
+ /** Text the CLI prints: version comparison, the next-step lines and the pinned update command. */
+ 
+-export const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
++export { VERSION_PATTERN } from '../../scripts/lib/constants.mjs';
+ 
+ const parse = (version) => {
+   const [core, ...rest] = String(version).split('-');

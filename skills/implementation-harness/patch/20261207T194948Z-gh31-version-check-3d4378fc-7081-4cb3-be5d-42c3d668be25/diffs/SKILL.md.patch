@@ -1,0 +1,15 @@
+diff --git a/SKILL.md b/SKILL.md
+index 9b867ae..6c1c6ec 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -22,8 +22,8 @@ Created: 2026-09-15
+ Last Reviewed: 2026-11-15
+ Purpose: Install the portable AI-dev harness, rebuild its operational graph standalone, harvest project skill improvements into its canonical templates, package direct canonical edits into a portable bundle, or apply canonical updates to an existing project.
+ Data Class: Internal
+-External Connections: None — operates on local project files; any MCP servers it configures for other skills (e.g. Jira/Confluence, AWS) are declared per-project in the generated `.mcp.json`, not used by this skill itself
+-Capabilities: Filesystem read/write scoped to the host project and this package's own directories (no access outside the repo); spawns one pinned local subprocess (`scripts/check-mermaid.mjs` renders via a configured, non-shell `spawnSync` call — no shell, no network-fetched code); may delegate single, disjoint-path stages to subagents per "Delegation safety" below. No credential handling, no network calls, and no push/deploy/commit of its own — those remain guarded commands presented to the developer to run.
++External Connections: One read-only HTTPS GET to the GitHub releases API (`api.github.com/repos/DataArt/artisyn-implementation-harness/releases/latest`), made by the installed `dev` and `design` skills' `scripts/version-check.mjs` at start: no token, no project data sent, 2-second timeout, skipped with `CHECK_ARTISYN_HARNESS_VERSION=false`. Otherwise operates on local project files; any MCP servers it configures for other skills (e.g. Jira/Confluence, AWS) are declared per-project in the generated `.mcp.json`, not used by this skill itself
++Capabilities: Filesystem read/write scoped to the host project and this package's own directories (no access outside the repo); spawns two pinned local subprocesses (`scripts/check-mermaid.mjs` renders via a configured, non-shell `spawnSync` call — no shell, no network-fetched code; the `dev`/`design` version check runs `git rev-parse --show-toplevel` with a 1-second timeout); may delegate single, disjoint-path stages to subagents per "Delegation safety" below. No credential handling, network access limited to the declared version check, and no push/deploy/commit of its own — those remain guarded commands presented to the developer to run.
+ Input: A route word (`launch` / `reindex-graph` / `patch harvest` / `patch prepare` / `patch apply`) plus project context gathered from the local repository
+ Output: Installed or updated skill/agent/doc files under the target project, plus launch/patch reports and manifests under `.harness/state/`
+ 

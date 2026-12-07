@@ -189,4 +189,25 @@ describe('stamp-harness-version.mjs', () => {
     runNode(script, ['--check', '--root', root]);
     assert.equal(fs.readFileSync(manifest, 'utf8'), before);
   });
+
+  it('also writes .harness/state/VERSION when the repo has harness state (GH-31 AC-10)', () => {
+    const root = project('4.0.0', '3.5.0');
+    writeAll(root, { '.harness/state/VERSION': '3.5.0\n' });
+    assert.equal(runNode(script, ['--check', '--root', root]).status, 1);
+
+    const result = runNode(script, ['--root', root]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fs.readFileSync(path.join(root, '.harness/state/VERSION'), 'utf8'), '4.0.0\n');
+    assert.equal(runNode(script, ['--check', '--root', root]).status, 0);
+
+    writeAll(root, { '.harness/state/VERSION': '3.9.0\n' });
+    const drift = runNode(script, ['--check', '--root', root]);
+    assert.equal(drift.status, 1, 'a stale VERSION fails the gate');
+  });
+
+  it('creates no .harness/state/VERSION in a repo without harness state', () => {
+    const root = project('4.0.0', '3.5.0');
+    assert.equal(runNode(script, ['--root', root]).status, 0);
+    assert.ok(!fs.existsSync(path.join(root, '.harness')));
+  });
 });

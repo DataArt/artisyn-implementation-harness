@@ -14,7 +14,7 @@ tags:
     approval gate,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:okf-migration, at: 2026-11-17T20:43:24Z }
+updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
 ---
 
 # Harness Release Pipeline Container
@@ -63,6 +63,7 @@ flowchart LR
 ## Responsibilities
 
 - On the feature branch: compute the version from the latest harness tag and the conventional commits after it (Nx Release; the repository itself is not versioned), stamp every shipped manifest, write the changelog entry (`yarn harness:version`); on every PR that touches the harness, its tooling or CI, `version-gate` checks the stamp and blocks harness PRs while a release waits for approval
+- In this repository, the stamp also keeps `.harness/state/VERSION` at the stamped version. The `dev` and `design` version check reads that file
 - On every merge (`build`): when the version is not fully published, build and attest the npm tarball and the Release ZIP + `.sha256` and keep them as a run artifact
 - After approval: `release` creates the tag `v<version>` through the API (releases up to 4.0.2 carry the long tag `artisyn-implementation-harness-v<version>`; the release files keep that descriptive name, e.g. `artisyn-implementation-harness-v4.1.0.zip`); then, in parallel, `publish-github-packages` publishes to GitHub Packages and `publish-github` publishes the GitHub Release with the ZIP and `.sha256`
 

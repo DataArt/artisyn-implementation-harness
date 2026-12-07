@@ -1,0 +1,15 @@
+diff --git a/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md b/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md
+index 5103f0e..97e0626 100644
+--- a/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md	
++++ b/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md	
+@@ -92,6 +92,10 @@ flowchart TD
+ | **Publish**           | `{{SKILL_PREFIX}}design publish <TICKET>`           | `{{DESIGN_DOCS_ROOT}}` updated — skipped entirely for a declined design                                                               |
+ | **Completion**        | `{{SKILL_PREFIX}}design complete <TICKET>`          | Implementation tickets optionally published, story archived to `approved/` or `declined/`, tracker synced, commit + PR handed over    |
+ 
++**Version check first.** Before Resume Detection, every `{{SKILL_PREFIX}}design` entry runs the design skill's `scripts/version-check.mjs`. It compares `.harness/state/VERSION` with the latest GitHub release of the harness. With no output, the run continues. When the project is behind, the agent asks once: **Update now**, **I'll run it myself** or **Skip**. **Update now** runs only the printed update command, then the printed `patch apply` route, then stops for a restart. When the version is unknown, the agent asks **Stop, I'll run `patch apply` first** or **Skip**. `CHECK_ARTISYN_HARNESS_VERSION=false` turns the check off.
++
++**Every question goes through the host's question tool.** Before the first question of a run, usually the resume confirmation, the agent reads the design skill's `runtime/interaction.md`. It asks the version check, the resume confirmation, every sign-off and every mid-phase stop through it. It asks in prose only when that file says the host exposes no question tool.
++
+ ---
+ 
+ ## Invariants

@@ -1,0 +1,13 @@
+diff --git a/canonical/skills/design/TEMPLATE.md b/canonical/skills/design/TEMPLATE.md
+index 94ff177..3829aa8 100644
+--- a/canonical/skills/design/TEMPLATE.md
++++ b/canonical/skills/design/TEMPLATE.md
+@@ -132,7 +132,7 @@ with `CHECK_ARTISYN_HARNESS_VERSION=false`; allow exactly this command to avoid
+ 
+ ---
+ 
+-## Resume Detection (run first, every time)
++## Resume Detection (every time, right after the version check)
+ 
+ **Step 1 — Locate the design folder**
+ 

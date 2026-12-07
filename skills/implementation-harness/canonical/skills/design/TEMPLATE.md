@@ -1,7 +1,7 @@
 ---
 name: design
 metadata:
-  version: 7.1.1
+  version: 7.2.0
 description: >
   Full design lifecycle ({{provider:invoke:design}} {ticket}): Context Gathering → Ceremony → Frame
   → Research → Evaluate → Solution → Review Gate → Address Feedback → Publish → Completion, or a
@@ -53,6 +53,11 @@ approving every move of a junior one. So:
   ask once.
 - **Never invent extra gates.** If a stage reference does not name a stop,
   there is no stop.
+- **Every question goes through the host's question tool.** Before the first question of
+  the run (usually the resume confirmation below), read
+  `{{provider:skills_root}}/design/runtime/interaction.md`. Ask every fixed-choice question
+  through it: the version check, the resume confirmation, every sign-off and every mid-phase stop. Ask in
+  prose only when that file says no question tool is exposed.
 
 Commits need the developer's approval, given in the phase sign-off
 (`patterns/do-report-commit.md`). After a yes, make and verify exactly that
@@ -105,7 +110,29 @@ title/slug.
 
 ---
 
-## Resume Detection (run first, every time)
+## Version check — first action
+
+Run once, before anything else:
+
+```sh
+node {{provider:skills_root}}/design/scripts/version-check.mjs --invoke '{{provider:invoke:implementation-harness}}' --skills-root {{provider:skills_root}}
+```
+
+Ask through `{{provider:skills_root}}/design/runtime/interaction.md`, once:
+
+- No output → continue.
+- `Harness version unknown` → **Stop, I'll run `patch apply` first** / **Skip**.
+- `Harness update available` → show it, then **Update now** (only with an `Update:` line: run
+  it, then the `Then:` route, then stop and ask to restart the skill) / **I'll run it myself**
+  (show the commands, stop) / **Skip**.
+
+If the sandbox blocks the network, ask once for network approval for this command, otherwise
+continue silently. Never run the printed commands unless **Update now** was chosen. Turn it off
+with `CHECK_ARTISYN_HARNESS_VERSION=false`; allow exactly this command to avoid permission prompts.
+
+---
+
+## Resume Detection (every time, right after the version check)
 
 **Step 1 — Locate the design folder**
 
@@ -159,7 +186,8 @@ the rest `pending`) rather than creating everything as freshly pending.
 >
 > Resuming from **Phase N — {Name}**. Type **yes** to continue, or name a specific phase and step to jump to (e.g. 'Evaluate, Step 4')."
 
-Wait for confirmation before proceeding. If the developer names a specific phase or phase+step, jump directly to it — do not re-run earlier steps.
+Ask it through `runtime/interaction.md` (choices **Continue from Phase N** / **Jump to a
+phase**, the jump target as free text) and wait for the answer before proceeding. If the developer names a specific phase or phase+step, jump directly to it — do not re-run earlier steps.
 
 On **resume**, the folder found here is `$DESIGN_DIR` — `{{DESIGN_STORIES_ROOT}}[{TICKET}] {name}/design/` or its `approved/`/`declined/` twin — for every stage and every metrics command from now on; `{{DESIGN_STORIES_ROOT}}` is whichever root Step 1's glob actually matched (Two-track checked both, so this is already settled). Stages do not search for it again; a direct folder path given as input is used as is. (`solution/` is the sibling directory at the same level as `design/`, not inside `$DESIGN_DIR`.)
 

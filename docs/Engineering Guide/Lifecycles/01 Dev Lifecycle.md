@@ -5,7 +5,7 @@ title: Dev Lifecycle — Context → Ceremony → Plan → Implement → Test �
 description: The Dev lifecycle's seven stages, invariants, patterns, and approval model for delivering a ticket
 tags: [dev lifecycle, plan, implement, test, document, completion, review findings ledger]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:dev-document, at: 2026-12-02T01:04:05Z }
+updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
 ---
 
 # Dev Lifecycle — Context → Ceremony → Plan → Implement → Test → Document → Completion
@@ -90,6 +90,8 @@ flowchart TD
 
 All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), alongside `stat.json`. The router's entry check finds that folder once, for every entry, and decides fresh vs. resume with one question.
 
+**Version check first.** Before the entry check, every `/dev` entry runs the dev skill's `scripts/version-check.mjs`. It compares `.harness/state/VERSION` with the latest GitHub release. With no output, the run continues. When the project is behind, the agent asks once: **Update now**, **I'll run it myself** or **Skip**. **Update now** runs only the printed update command, then the printed `patch apply` route, then stops for a restart. When the version is unknown, it asks **Stop, I'll run `patch apply` first** or **Skip**. `CHECK_ARTISYN_HARNESS_VERSION=false` turns the check off. The full contract is in [Update → Version check at start](<../../Harness/09 Distribution/02 Update.md#version-check-at-start>).
+
 ---
 
 ## Invariants
@@ -168,6 +170,8 @@ Tech Debt is a separate linked ledger carrying ownership, next action and option
 The dev skill's `patterns/phase-sign-off.md` and `patterns/approval-intelligent.md` own the approval model. Every phase ends the same way: **sign-off → report → commit**. The sign-off shows what was done, what was verified and by whom, what was auto-approved and why, and proposes the commits. It asks one question with two choices: yes, commit it, or no, with what to change. After a yes the agent makes the commits. The stage checks Git and only then closes, so the next phase starts on a clean worktree. `stage complete` is refused by the metrics CLI unless the sign-off is on record.
 
 Inside a phase the agent keeps going. Routine reads, reversible local edits, self-run checks, report updates and stage transitions are authorised for the whole ticket. Steps use intelligent checkpoints: the auto-approval conditions are stated before looking at the content, met means continue with a one-line record, anything else means ask. It pauses mid-phase only for something only a human can do or decide: a check needing their eyes or access, a guarded command, a material scope or architecture choice, accepting a real risk, or an external mutation. It prepares the content first and asks once. Where the host offers a native planning mode, its approval is the Plan sign-off, not an extra stop.
+
+Every fixed-choice question goes through the host's question tool. Before the first question of a run, usually the entry check, the agent reads the dev skill's `runtime/interaction.md`. It asks the version check, the entry check, every sign-off and every mid-phase stop through it. It asks in prose only when that file says the host exposes no question tool.
 
 ---
 
