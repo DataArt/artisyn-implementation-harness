@@ -9,6 +9,8 @@ export const PROVIDERS = {
   copilot: { dir: '.github', skills: '.github/skills', prefix: '/' },
 };
 export const PROVIDER_NAMES = Object.keys(PROVIDERS);
+/** Hosts with a plugin marketplace channel; pi has none. */
+export const MARKETPLACE_PROVIDERS = ['claude', 'codex', 'copilot'];
 export const PACKAGE_FOLDER = 'implementation-harness';
 
 /** Providers to install for. Flags win and keep their order; otherwise every host folder that
@@ -62,7 +64,12 @@ export function latestLaunchProviders(root) {
     try {
       const at = Date.parse(JSON.parse(fs.readFileSync(verification, 'utf8')).verified_at);
       const { providers } = JSON.parse(fs.readFileSync(receipt, 'utf8'));
-      if (!Array.isArray(providers) || !providers.every((name) => PROVIDERS[name])) continue;
+      if (
+        !Array.isArray(providers) ||
+        !providers.length ||
+        !providers.every((name) => PROVIDERS[name])
+      )
+        continue;
       verified.push({ at, mtime: fs.statSync(verification).mtimeMs, providers });
     } catch {
       continue;

@@ -9,7 +9,7 @@ const tools = { claude: 'Bash', copilot: 'execute', pi: 'bash' };
 // Only pi edits a keyed row; Claude and Copilot edit the plain row as before.
 const hostKeys = { pi: 'pi' };
 const writerRow =
-  /^([ \t]*\|[ \t]*`?@?docs-writer(?:[ \t]*\(([^)|`\r\n]*)\))?`?[ \t]*\|[^\r\n|]*\|)([^\r\n|]*)(\|[^\r\n]*)$/;
+  /^([ \t]*\|[ \t]*`?@?docs-writer`?(?:[ \t]*\(([^)|`\r\n]*)\)`?)?[ \t]*\|[^\r\n|]*\|)([^\r\n|]*)(\|[^\r\n]*)$/;
 const tableHeader = /^[ \t]*\|[ \t]*(?:Agent|Role)[ \t]*\|[^|]*\|[ \t]*Tools[ \t]*\|/i;
 const fenceMarker = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 

@@ -474,6 +474,29 @@ describe('next-step hints per provider', () => {
     ]);
   });
 
+  it('falls back to the folder readers when the newest verified run lists no providers', () => {
+    const { root } = projectWithInstalled('0.0.1', 'npm', '.agents');
+    launchRun(root, 'older', ['codex'], { verifiedAt: '2026-12-01T00:00:00.000Z' });
+    launchRun(root, 'newer', [], { verifiedAt: '2026-12-02T00:00:00.000Z' });
+
+    const result = cli(['update', '--force'], root);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(hints(result.stdout, 'patch apply'), ['$implementation-harness']);
+  });
+
+  it('doctor gives pi its own launch form on a marketplace install', () => {
+    const { root } = projectWithInstalled(ownVersion, 'marketplace', '.claude');
+    launchRun(root, 'run', ['claude', 'pi'], { verifiedAt: '2026-06-01T00:00:00.000Z' });
+
+    const result = cli(['doctor'], root);
+
+    assert.deepEqual(hints(result.stdout, 'launch'), [
+      '/artisyn:implementation-harness',
+      '/skill:implementation-harness',
+    ]);
+  });
+
   it('doctor keeps the artisyn: launch form for a marketplace install', () => {
     const { root } = projectWithInstalled(ownVersion, 'marketplace', '.claude');
     fs.mkdirSync(path.join(root, '.harness/state'), { recursive: true });

@@ -20,6 +20,7 @@ import {
   writePackageRecord,
 } from '../scripts/lib/state-root.mjs';
 import {
+  MARKETPLACE_PROVIDERS,
   PACKAGE_FOLDER,
   PROVIDER_NAMES,
   command,
@@ -275,7 +276,7 @@ function doctor(root) {
     say(`  update: ${updateCommand({ ...record, provider })}`);
     for (const name of hintProviders(root, located ?? installs[0]?.dir ?? root))
       say(
-        `  launch: ${record.channel === 'marketplace' ? `${command(name, 'launch').replace('implementation-harness', 'artisyn:implementation-harness')}` : launchCommand(name)}`
+        `  launch: ${record.channel === 'marketplace' && MARKETPLACE_PROVIDERS.includes(name) ? `${command(name, 'launch').replace('implementation-harness', 'artisyn:implementation-harness')}` : launchCommand(name)}`
       );
   } else if (installs.length === 0) {
     problem('no installed package and no install record; run `init`');
