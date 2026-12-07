@@ -45,6 +45,11 @@ approving every move of a junior one. So:
   publish, deploy). Prepare the content first, combine related questions, ask once.
 - **Never invent extra gates.** If a stage reference does not name a stop, there is
   no stop.
+- **Every question goes through the host's question tool.** Before the first question of
+  the run (usually the entry check below), read
+  `.agents/skills/dev/runtime/interaction.md`. Ask every fixed-choice question
+  through it: the version check, the entry check, every sign-off and every mid-phase stop. Ask in
+  prose only when that file says no question tool is exposed.
 
 Commits need the developer's approval, given in the phase sign-off
 (`patterns/do-report-commit.md`). After a yes, make and verify exactly those
@@ -83,7 +88,7 @@ status labels live in `@scrum-master`'s own definition, so the two never drift.
 Run once, before anything else:
 
 ```sh
-node .agents/skills/dev/scripts/version-check.mjs --invoke "$implementation-harness" --skills-root .agents/skills
+node .agents/skills/dev/scripts/version-check.mjs --invoke '$implementation-harness' --skills-root .agents/skills
 ```
 
 Ask through `.agents/skills/dev/runtime/interaction.md`, once:
@@ -121,7 +126,8 @@ Decide:
 - **No report** → fresh. Full chain starts at Phase 1; a direct stage word starts at
   that stage (and Plan will write the missing intent first, see its Step 1).
 - **Status `✅ Complete`** → say so and stop. The ticket is finished.
-- **Report exists** → one question, same words everywhere:
+- **Report exists** → one question through `runtime/interaction.md` (choices **resume** /
+  **restart**), same words everywhere:
 
   > "I found existing work for `{TICKET}`: `{phase-row}`. {Artifacts found, one line.}
   >

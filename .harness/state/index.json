@@ -14,9 +14,9 @@
       "note": "prepare 4.6.0: pi host support"
     },
     "SKILL.md": {
-      "recorded_sha256": "4edf873648b37a70da588132fc15df22bf584da4d42b0274baf857da659bc827",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "recorded_sha256": "740f05d93a570a8a3015f0f50ec0bda19c2fd76d4560a63cecab440db84f4259",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/adaptors/claude/browser.md": {
@@ -256,14 +256,14 @@
     },
     "canonical/skills/design/INTENT.md": {
       "recorded_sha256": "1eae638f4b75cc35db31d7711b4a413d21db490cdfcf77d3c809f24ac5753517",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/skills/design/TEMPLATE.md": {
-      "recorded_sha256": "e95ff4d9c7ecb2a8df54f99a69f0f8d405ebbab391e58a6fb734307f4224d843",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "recorded_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/skills/design/interfaces/architecture.md": {
@@ -414,14 +414,14 @@
     },
     "canonical/skills/dev/INTENT.md": {
       "recorded_sha256": "864af0c26383b97b92a4ea4b6826252a4a555a66f8023277b0d1bf1828909427",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/skills/dev/TEMPLATE.md": {
-      "recorded_sha256": "55ab58820be0f67ff18f156851a5d6a7053ecc48b8c684c63584db6fe5b3ce86",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "recorded_sha256": "84c0290225f1d80921409c34b43d3ea9fa11c9698be303d5b722476bf11ff488",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/skills/dev/interfaces/intent.md": {
@@ -737,8 +737,8 @@
     },
     "references/launch/08-provider-launch.md": {
       "recorded_sha256": "19055aea3415fc4c7cd2169f77830c64841f9c35b3774cce6fe3751591676faf",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "references/patch/03-patch.md": {
@@ -755,14 +755,14 @@
     },
     "references/patch/05-patch-apply.md": {
       "recorded_sha256": "f9e56293002d92f1c5a26d51e9ddf8251b4f006956591dedef23e8c7a0696934",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "references/patch/06-patch-state.md": {
       "recorded_sha256": "e9526b0ac564633a357032d56c3ddd8755318f077599084be3a76fe528ce6653",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "references/patch/07-patch-prepare.md": {
@@ -973,8 +973,8 @@
     },
     "scripts/lib/constants.mjs": {
       "recorded_sha256": "16fb545fcffb859f67b696f78cf53f6293be9418298a846d49a5d30354a137e3",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "scripts/lib/manifest.mjs": {
@@ -1007,9 +1007,9 @@
       "note": "prepare 20261115T000154Z: consumer-feedback round"
     },
     "scripts/finalize-launch.mjs": {
-      "recorded_sha256": "05b257f4144d3fdc1685ef797151c3fc3da6c33336b74c69c0898e581f6e220b",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "recorded_sha256": "2dde36f4f80c46364b404bc1ff839c4ad0bc512bdcbde20686da35588ad30732",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "scripts/lib/cli.mjs": {
@@ -1169,32 +1169,32 @@
     },
     "scripts/lib/state-root.mjs": {
       "recorded_sha256": "1ab66674784f352e1901adb8cfc3d70ec0963f6892bea486cfd6606d527e623f",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "bin/lib/reporter.mjs": {
       "recorded_sha256": "09c8ffa20fa57824923d9d6de66c62e73ecea40dbaa09eee30ae8b7f49fc406c",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/skills/design/scripts/version-check.mjs": {
-      "recorded_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "recorded_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/skills/dev/scripts/version-check.mjs": {
-      "recorded_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "recorded_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     },
     "scripts/record-version.mjs": {
       "recorded_sha256": "713f41dd1fe93697f0356cb3e94e29a54293f876585ef6439cb084937ca259d5",
-      "snapshot": "bundle:41d52fe2-6fb3-4156-9a22-65bed162ad2e",
-      "bundle_id": "41d52fe2-6fb3-4156-9a22-65bed162ad2e",
+      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
+      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
       "note": "prepare GH-31: start-up version check"
     }
   },
@@ -1283,10 +1283,10 @@
     },
     ".claude/skills/design/SKILL.md": {
       "canonical_source": "canonical/skills/design/TEMPLATE.md",
-      "canonical_sha256": "e95ff4d9c7ecb2a8df54f99a69f0f8d405ebbab391e58a6fb734307f4224d843",
-      "deployed_sha256": "fa45e0566e5658087c73eaac40f71f119291b8391f2ad0d86e3fc81b72075b5f",
+      "canonical_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
+      "deployed_sha256": "4560f47f08c26df4491ac1becdf7319f0c4d6f8d86cea049a006e903e2c56700",
       "rendered_base": "46ebbe2792894611861f83f7d0356cafb14442bbd0345d83a2269b1d73060f9e",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "d109cc6a392cd9aa611b03d4aa2f2d7f86d7cb37e2a4b0bfb027d65d51505798",
@@ -1618,10 +1618,10 @@
     },
     ".claude/skills/dev/SKILL.md": {
       "canonical_source": "canonical/skills/dev/TEMPLATE.md",
-      "canonical_sha256": "55ab58820be0f67ff18f156851a5d6a7053ecc48b8c684c63584db6fe5b3ce86",
-      "deployed_sha256": "779fb8788f6b0d5c3efc8d42d15406502f29456a125158ce30a0283204640b24",
+      "canonical_sha256": "84c0290225f1d80921409c34b43d3ea9fa11c9698be303d5b722476bf11ff488",
+      "deployed_sha256": "ec285c2e08bd91ee58ea632a1076098347b0ddbb211758546e3633d51b2a986f",
       "rendered_base": null,
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "cb7a4d58aa333b12a8dcf0af53f2d029b750341f78e4b84e7293d758770385e8",
@@ -2946,10 +2946,10 @@
     ".agents/skills/dev/SKILL.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/dev/TEMPLATE.md",
-      "canonical_sha256": "55ab58820be0f67ff18f156851a5d6a7053ecc48b8c684c63584db6fe5b3ce86",
+      "canonical_sha256": "84c0290225f1d80921409c34b43d3ea9fa11c9698be303d5b722476bf11ff488",
       "rendered_base": "9126a02ec9e854743853456d27d85b85fae84835e03b377890f2b2a90f5ef764",
-      "deployed_sha256": "ecea201b9be6c193d2bc7b3156403486b74c0209047328b2aa832fd1f7aff7ed",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "deployed_sha256": "295146fdcb5aa5c900d665312a2590cd2a810b89abb0a2b81cca830a10e2c2c6",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".agents/skills/dev/templates/plan.md": {
       "provider": "codex",
@@ -3354,10 +3354,10 @@
     ".agents/skills/design/SKILL.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/design/TEMPLATE.md",
-      "canonical_sha256": "e95ff4d9c7ecb2a8df54f99a69f0f8d405ebbab391e58a6fb734307f4224d843",
+      "canonical_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
       "rendered_base": "7ad2b75a4ef3d85bff0b2e87afc696a564a3cbc76f1d0b50331569dd801be7b7",
-      "deployed_sha256": "9fc1ca1eef3f66b5bbdddf500241eb4c00e1dc8aaa2b13db44b86d90c88d2b9a",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "deployed_sha256": "7c9bae7c15c18994e7eb7443c8d0f004e1c34080cde66332e083ae9758ab4854",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".agents/skills/design/templates/evaluate.md": {
       "provider": "codex",
@@ -4053,65 +4053,65 @@
       "canonical_source": "canonical/skills/dev/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "claude",
-      "canonical_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "deployed_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".claude/skills/design/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/design/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "claude",
-      "canonical_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "deployed_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".agents/skills/dev/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/dev/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "codex",
-      "canonical_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "deployed_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".agents/skills/design/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/design/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "codex",
-      "canonical_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "deployed_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".pi/skills/dev/SKILL.md": {
       "canonical_source": "canonical/skills/dev/TEMPLATE.md",
       "rendered_base": null,
       "provider": "pi",
-      "canonical_sha256": "55ab58820be0f67ff18f156851a5d6a7053ecc48b8c684c63584db6fe5b3ce86",
-      "deployed_sha256": "73794a6215ab9fa7fed5a225471d239d24c3b94ef47576090604b312c5137f21",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "84c0290225f1d80921409c34b43d3ea9fa11c9698be303d5b722476bf11ff488",
+      "deployed_sha256": "b1f09abd08fefd45662138d4e5adbc80d70b4efffb0cb91215bb4d693cc8d705",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".pi/skills/dev/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/dev/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "pi",
-      "canonical_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "deployed_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".pi/skills/design/SKILL.md": {
       "canonical_source": "canonical/skills/design/TEMPLATE.md",
       "rendered_base": null,
       "provider": "pi",
-      "canonical_sha256": "e95ff4d9c7ecb2a8df54f99a69f0f8d405ebbab391e58a6fb734307f4224d843",
-      "deployed_sha256": "e036947784ff50adbbfca48cb70696df781a1af0830eeb26551bab67ca4c15cb",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
+      "deployed_sha256": "142bd55c387d92a8e3a04e0239e4a8795cb069f73cfdbf68764905aec2d7e277",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     },
     ".pi/skills/design/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/design/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "pi",
-      "canonical_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "deployed_sha256": "69d37e64aa578afb3803319aa4bb2cb86bace0d532a9226b8c7e3f43444a8da8",
-      "note": "apply 41d52fe2 (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
     }
   }
 }

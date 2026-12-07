@@ -89,15 +89,18 @@ const releaseTag = (version) =>
   compareVersions(version, LAST_LONG_TAG) <= 0 ? `${LONG_TAG_PREFIX}${version}` : `v${version}`;
 const releaseAsset = (version) => `artisyn-implementation-harness-v${version}`;
 
-/** The version a release tag names, or null: `v<version>` or the long tag, nothing else. */
-function tagVersion(tag) {
+/** The version a release tag names and the tag rebuilt from validated parts, or null:
+ * `v<version>` or the long tag, nothing else.
+ */
+function parseTag(tag) {
   if (typeof tag !== 'string') return null;
-  const version = tag.startsWith(LONG_TAG_PREFIX)
-    ? tag.slice(LONG_TAG_PREFIX.length)
+  const prefix = tag.startsWith(LONG_TAG_PREFIX)
+    ? LONG_TAG_PREFIX
     : tag.startsWith('v')
-      ? tag.slice(1)
+      ? 'v'
       : null;
-  return version && VERSION_PATTERN.test(version) ? version : null;
+  const version = prefix ? tag.slice(prefix.length) : null;
+  return version && VERSION_PATTERN.test(version) ? { version, tag: `${prefix}${version}` } : null;
 }
 
 // ------------------------------------------------------------------ commands (as the CLI)
@@ -144,10 +147,23 @@ function patchApply(invoke, provider, channel) {
 
 // ------------------------------------------------------------------ project state
 
+/** The host whose skills folder `skillsRoot` names: `.claude/skills`, `./.claude/skills` or an
+ * absolute path inside the project all map the same way; anything else is unknown (null).
+ */
+function providerOf(skillsRoot, root) {
+  if (!skillsRoot) return null;
+  const relative = path.isAbsolute(skillsRoot) ? path.relative(root, skillsRoot) : skillsRoot;
+  const key = path.posix.normalize(relative.replace(/\\/g, '/')).replace(/\/+$/, '');
+  return PROVIDER_OF_SKILLS_ROOT[key] ?? null;
+}
+
 function projectRoot() {
   const forced = process.env.ARTISYN_HARNESS_PROJECT_ROOT;
   if (forced) return path.resolve(forced);
-  const git = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+  const git = spawnSync('git', ['rev-parse', '--show-toplevel'], {
+    encoding: 'utf8',
+    timeout: 1000,
+  });
   if (git.status === 0 && git.stdout.trim()) return path.resolve(git.stdout.trim());
   return process.cwd();
 }
@@ -205,7 +221,7 @@ async function latestVersion() {
     });
     if (!response.ok) return null;
     const body = await response.json();
-    return tagVersion(body?.tag_name);
+    return parseTag(body?.tag_name);
   } catch {
     return null;
   }
@@ -223,15 +239,12 @@ function args(argv) {
 }
 
 async function main() {
-  if (/^false$/i.test(process.env.CHECK_ARTISYN_HARNESS_VERSION?.trim() ?? '')) return '';
+  // `false` turns the check off; `0`, `off` and `no` are accepted for the same.
+  if (/^(false|0|off|no)$/i.test(process.env.CHECK_ARTISYN_HARNESS_VERSION?.trim() ?? ''))
+    return '';
   const { invoke, skillsRoot } = args(process.argv.slice(2));
-  const provider =
-    PROVIDER_OF_SKILLS_ROOT[
-      String(skillsRoot ?? '')
-        .replace(/\\/g, '/')
-        .replace(/\/+$/, '')
-    ] ?? null;
   const root = projectRoot();
+  const provider = providerOf(skillsRoot, root);
   const record = readRecord(root);
   const local = readDeployedVersion(root);
   const then = `Then: ${patchApply(invoke, provider, record.channel)}`;
@@ -243,8 +256,9 @@ async function main() {
       then,
     ].join('\n');
 
-  const latest = await latestVersion();
-  if (!latest || compareVersions(local, latest) >= 0) return '';
+  const release = await latestVersion();
+  if (!release || compareVersions(local, release.version) >= 0) return '';
+  const latest = release.version;
 
   const update = updateCommand({
     channel: record.channel,
@@ -256,7 +270,7 @@ async function main() {
     `Harness update available: ${local} -> ${latest} (channel: ${record.channel ?? 'unknown'})`,
     update ? `Update: ${update}` : `Manual: ${manualSteps(record.channel, latest)}`,
     then,
-    `Release notes: https://github.com/${REPO}/releases/tag/${releaseTag(latest)}`,
+    `Release notes: https://github.com/${REPO}/releases/tag/${release.tag}`,
   ].join('\n');
 }
 
