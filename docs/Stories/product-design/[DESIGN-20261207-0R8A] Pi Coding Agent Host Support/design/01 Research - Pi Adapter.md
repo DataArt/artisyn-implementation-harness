@@ -4,7 +4,7 @@ title: 'DESIGN-20261207-0R8A — Research: Pi Adapter'
 description: 'Neutral options research for D1, how the harness maps onto pi: install layout and capability-gap strategy'
 tags: [implementation-harness, pi, adapter, runtime procedures, research]
 generated: { by: process:design-research, at: 2026-12-07T11:20:00Z }
-updated: { by: process:design-research, at: 2026-12-07T11:20:00Z }
+updated: { by: process:design-evaluate, at: 2026-12-07T12:30:00Z }
 ---
 
 # DESIGN-20261207-0R8A: Pi Adapter — Research
@@ -370,7 +370,7 @@ flowchart LR
 
 ## Open Questions
 
-_Proposed classification, pending Research sign-off._ V = Viability: the answer can remove options. E = Evaluation input: the answer affects cost or detail only. "Spike" = a local pi 1.8.0 experiment in Evaluate Step 1b. "Developer" = a governance answer only the developer can give.
+_Proposed classification, confirmed at Research sign-off (2026-12-07)._ V = Viability: the answer can remove options. E = Evaluation input: the answer affects cost or detail only. "Spike" = a local pi 1.8.0 experiment in Evaluate Step 1b. "Developer" = a governance answer only the developer can give.
 
 | #     | Question                                                                                                                                                                                                                                                                             | V/E | Reason                                                                            | Resolve by                      |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --- | --------------------------------------------------------------------------------- | ------------------------------- |
@@ -387,6 +387,19 @@ _Proposed classification, pending Research sign-off._ V = Viability: the answer 
 | D1-11 | Is `pi --approve` in the EC5 live smoke an explicit grant or a trust bypass under EC7?                                                                                                                                                                                               | E   | Wording of EC7 and the smoke procedure                                            | Developer                       |
 
 Totals: 5 V / 6 E. Spike-resolvable V questions: D1-1, D1-2, D1-4, D1-7 (licence). Developer-only V question: D1-10.
+
+## OQ resolutions (Evaluate Step 1b, 2026-12-07)
+
+All spikes ran against pi 1.8.0 in an isolated scratch project with a scratch agent dir (`--agent-dir`). The developer's own pi agent dir was never touched. Skill lists came from RPC `get_commands`, so no model login was needed.
+
+| OQ          | Tier         | Resolution                                                                                                                                                                                                                                                                                                                                                                                                                            | Evidence                                                                                                                  |
+| ----------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| D1-1        | V → E        | **Downgraded.** D1-10 rules that documented Codex-layout reuse is not a support claim, so D1-1 no longer decides viability. Partial check: the canonical lifecycle skills, rendered to `SKILL.md` with `/skill:` invocation, all load in pi (7 of 7, no warnings). An end-to-end run needs a model login and stays with the EC5 live smoke.                                                                                           | Spike proj4. Canonical skills are `TEMPLATE.md` until launch renders them, so an unrendered copy loads 0 lifecycle skills |
+| D1-2        | V            | **Resolved.** On a name clash, `.pi/skills` wins over `.agents/skills`; the losing copy is not listed. A project `.pi/settings.json` entry `"skills": ["!**/.agents/skills/**"]` hides every `.agents/skills` entry. An exact `-path` exclusion did not hide it. A Codex+pi install stays clean if launch writes the glob exclusion.                                                                                                  | Spike proj (duplicate skill in both folders)                                                                              |
+| D1-4        | V → resolved | **Resolved (docs).** Print/JSON/RPC children load project resources only with `--approve`, a saved `/trust` decision in `~/.pi/agent/trust.json`, or `defaultProjectTrust: "always"`. Without them they silently skip project skills, MCP and extensions. Native delegation through a subagent extension needs a saved trust decision or an extension that passes `--approve`. This is a documented precondition, not a disqualifier. | pi `security.md` §Project trust without an interactive prompt                                                             |
+| D1-7        | V            | **Partly resolved.** The pi package, including its example extensions, is MIT-licensed. InfoSec scan coverage of TypeScript and harvest/apply of code artifacts stay open. They matter only if shipped extensions are chosen.                                                                                                                                                                                                         | `package.json` `license: MIT`                                                                                             |
+| Trust check | —            | Without `--approve` (default trust `ask`, non-interactive), pi loaded **no** project skills from `.pi/skills` or `.agents/skills`. This confirms `.agents/skills` is trust-gated.                                                                                                                                                                                                                                                     | Spike proj                                                                                                                |
+| D1-10       | V            | Answered by the developer: support needs a real pi adapter.                                                                                                                                                                                                                                                                                                                                                                           | Research sign-off                                                                                                         |
 
 ## Sources
 

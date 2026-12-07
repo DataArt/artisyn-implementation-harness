@@ -27,10 +27,10 @@ _Resolved once in Context Gathering. Every later phase reads these values instea
 ## State
 
 ```yaml
-current_stage: evaluate
-completed_stages: [context-gathering, ceremony, frame, research]
+current_stage: solution
+completed_stages: [context-gathering, ceremony, frame, research, evaluate]
 selected_artifacts: []
-next_action: 'Evaluate: spikes for V OQs, then D1 matrix, then D2 matrix'
+next_action: 'Solution: architecture, design per decision, stack, efforts'
 context_fingerprint: ''
 ```
 
@@ -64,7 +64,7 @@ Update this block whenever a phase starts, completes, or is invalidated. The
 | Ticket | DESIGN-20261207-0R8A                                                                                                                                                                |
 | Branch | `docs/design-20261207-0r8a-pi-host-support`                                                                                                                                         |
 | Status | 🔄 In Progress                                                                                                                                                                      |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate 🔄 · 📦 Solution ⏳ · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution 🔄 · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
 
 ---
 
@@ -74,15 +74,15 @@ Update this block whenever a phase starts, completes, or is invalidated. The
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 11m 19s · Wait to date: 1h 53m 19s (closed 1h 53m 19s + current 0s) · Unclassified: 13s
+Observed work: 19m 13s · Wait to date: 2h 32m 40s (closed 2h 32m 40s + current 0s) · Unclassified: 11s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait      | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------ | --------- | ------------ | ------------- | ------------------- | -------- | ------------- |
 | context-gathering (completed) | 2026-12-07T10:02:22.519Z | 2026-12-07T11:11:17.344Z | 1h 8m 55s   | 0s     | 1h 8m 55s | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | ceremony (completed)          | 2026-12-07T11:11:22.503Z | 2026-12-07T11:19:04.106Z | 7m 42s      | 20s    | 7m 22s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | frame (completed)             | 2026-12-07T11:19:09.592Z | 2026-12-07T11:40:36.059Z | 21m 26s     | 3m 8s  | 18m 18s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| research (active)             | 2026-12-07T11:40:36.108Z | unavailable              | unavailable | 7m 50s | 18m 45s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| evaluate (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| research (completed)          | 2026-12-07T11:40:36.108Z | 2026-12-07T12:07:23.522Z | 26m 47s     | 8m 3s  | 18m 45s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| evaluate (active)             | 2026-12-07T12:07:23.569Z | unavailable              | unavailable | 7m 42s | 39m 21s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | solution (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 | review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 | address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
@@ -99,22 +99,22 @@ _From Research OQ triage (2026-12-07). Classification confirmed by the developer
 
 | #     | Open question                                                                                                | V/E | Answer / status                                                                                                                                                                             |
 | ----- | ------------------------------------------------------------------------------------------------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D1-1  | D1: Does a Codex-rendered `.agents/skills` install run end to end in pi 1.8.0?                               | (V) | Confirmed — spike in Evaluate 1b                                                                                                                                                            |
-| D1-2  | D1: Discovery order of `.pi/skills` vs `.agents/skills`; which copy wins; can project settings hide entries? | (V) | Confirmed — spike                                                                                                                                                                           |
+| D1-1  | D1: Does a Codex-rendered `.agents/skills` install run end to end in pi 1.8.0?                               | (V) | **Downgraded to (E), Evaluate 1b:** D1-10 makes it non-deciding; rendered canonical skills load in pi 7/7; end-to-end run left to EC5 smoke                                                 |
+| D1-2  | D1: Discovery order of `.pi/skills` vs `.agents/skills`; which copy wins; can project settings hide entries? | (V) | **Resolved (spike):** `.pi/skills` wins a clash; `"skills": ["!**/.agents/skills/**"]` in `.pi/settings.json` hides Codex copies; exact `-path` does not                                    |
 | D1-3  | D1: Does pi load both `AGENTS.md` and `CLAUDE.md` in one folder?                                             | (E) | Confirmed — spike                                                                                                                                                                           |
-| D1-4  | D1: Do subagent child processes load project skills/MCP/extensions; is trust saved?                          | (V) | Confirmed — spike                                                                                                                                                                           |
+| D1-4  | D1: Do subagent child processes load project skills/MCP/extensions; is trust saved?                          | (V) | **Resolved (docs):** children load project resources only with `--approve`, saved `/trust`, or `defaultProjectTrust: always` — a documented precondition                                    |
 | D1-5  | D1: Is 'partly enforced' tool scoping acceptable wording vs Engineering Guide/04?                            | (E) | Confirmed — Evaluate                                                                                                                                                                        |
 | D1-6  | D1: Does subagent `agentScope` default to user, needing `both` + confirmation?                               | (E) | Confirmed — spike                                                                                                                                                                           |
-| D1-7  | D1: Licence of pi example extensions; InfoSec scan of TypeScript; harvest/apply of code artifacts            | (V) | Confirmed — spike + Evaluate                                                                                                                                                                |
+| D1-7  | D1: Licence of pi example extensions; InfoSec scan of TypeScript; harvest/apply of code artifacts            | (V) | **Partly resolved:** pi examples are MIT; scan/harvest of code only matters for Option C (not recommended)                                                                                  |
 | D1-8  | D1: Can `invocationPrefix` hold `/skill:` everywhere it renders?                                             | (E) | Confirmed — Evaluate (code read)                                                                                                                                                            |
 | D1-9  | D1: Can `.pi/prompts/` give short `/dev` commands without clashes?                                           | (E) | Confirmed — spike                                                                                                                                                                           |
 | D1-10 | D1: Does documented Codex-layout reuse count as 'support' under Engineering Guide/04?                        | (V) | **Answered (developer, 2026-12-07):** no — support needs a real pi adapter. Option A survives only as an interim 'known to work, unsupported' note                                          |
 | D1-11 | D1: Is `pi --approve` in the live smoke an explicit grant or a trust bypass (EC7)?                           | (E) | Confirmed — developer                                                                                                                                                                       |
 | D2-1  | D2: Is a channel an origin or a client — is an `npm:` pi install a sixth channel?                            | (V) | **Answered (developer, 2026-12-07):** origin — `pi install npm:` of the GitHub Packages tarball is a second client of the npm channel; a `git:` install from the repo is still a new origin |
-| D2-2  | D2: Does `pi install git:…@tag` work on this repo's yarn-workspace root?                                     | (V) | Confirmed — spike                                                                                                                                                                           |
-| D2-3  | D2: Can `pi install npm:@dataart/…` resolve GitHub Packages with an env-var token?                           | (V) | Confirmed — spike                                                                                                                                                                           |
+| D2-2  | D2: Does `pi install git:…@tag` work on this repo's yarn-workspace root?                                     | (V) | **Resolved (spike): fails today** — root `postinstall: husky` exits 127 under `npm install --omit=dev`; Option B conditional                                                                |
+| D2-3  | D2: Can `pi install npm:@dataart/…` resolve GitHub Packages with an env-var token?                           | (V) | **Resolved (spike):** viable with a user-level or `.pi/npm/.npmrc` (project-root `.npmrc` ignored) and a `read:packages` token                                                              |
 | D2-4  | D2: Can one npm package carry the install CLI and the `pi` key?                                              | (E) | Confirmed — Evaluate                                                                                                                                                                        |
-| D2-5  | D2: How does the D1 choice constrain D2?                                                                     | (V) | Confirmed — sequencing: evaluate D1 first                                                                                                                                                   |
+| D2-5  | D2: How does the D1 choice constrain D2?                                                                     | (V) | **Resolved:** D1 evaluated first                                                                                                                                                            |
 | D2-6  | D2: Which copy wins on a name clash (package vs `.pi/skills` vs `.agents/skills`)?                           | (E) | Confirmed — spike with D1-2                                                                                                                                                                 |
 | D2-7  | D2: Does the Release ZIP contain `package.json`?                                                             | (E) | Confirmed — Evaluate (build read)                                                                                                                                                           |
 | D2-8  | D2: Does skills.sh know pi; can `gh skill` target a folder pi reads?                                         | (E) | Confirmed — Evaluate                                                                                                                                                                        |
@@ -129,6 +129,36 @@ _From Research OQ triage (2026-12-07). Classification confirmed by the developer
 _Filled in during the Evaluate phase closing step and updated by any `patterns/waf-review.md` invocation._
 
 <!-- Append dated blocks here. Each block added by Evaluate or the waf-review pattern. -->
+
+### WAF — Evaluate — 2026-12-07
+
+_Recommended option, D1 Pi adapter: Option B — dedicated `pi` provider, fallback-first capability-detecting runtime._
+
+| Pillar                 | Rating | Headline                                                                  |
+| ---------------------- | ------ | ------------------------------------------------------------------------- |
+| Operational Excellence | 🟢     | Same adapter pattern as Copilot; one fixture and one smoke row            |
+| Security               | 🟢     | No shipped code; credentials only in `auth.json`/env; trust explicit      |
+| Reliability            | 🟡     | Without a subagent extension, independent review routes to the human gate |
+| Performance Efficiency | 🟢     | No overhead beyond skill loading                                          |
+| Cost Optimization      | 🟢     | One adaptor set                                                           |
+| Sustainability         | 🟢     | Glob exclusion avoids duplicate skill copies                              |
+
+_Recommended option, D2 Channel for pi users: Option A — existing five channels with `--provider pi`._
+
+| Pillar                 | Rating | Headline                                                    |
+| ---------------------- | ------ | ----------------------------------------------------------- |
+| Operational Excellence | 🟢     | One update story for every host                             |
+| Security               | 🟢     | Attestation and pinning unchanged                           |
+| Reliability            | 🟡     | Pre-existing CLI bug: `init` places only the first provider |
+| Performance Efficiency | 🟢     | No clone or extra install step                              |
+| Cost Optimization      | 🟢     | Smallest change set                                         |
+| Sustainability         | 🟢     | One package copy per project                                |
+
+**P1 items (resolve before implementation):**
+
+- None. P2: multi-character `invocationPrefix`, `.pi/` detection precedence, multi-provider `init` placement, partial tool-scope wording.
+
+Full elaboration: `design/02 Evaluate - Pi Adapter.md`, `design/02 Evaluate - Channel for Pi Users.md`
 
 ---
 
@@ -148,6 +178,7 @@ _Filled in during the Evaluate phase closing step and updated by any `patterns/w
 | 2026-12-07 | Ceremony | No tracker issue (free-form local ID); tracker step skipped. Branch checked out by developer.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | 2026-12-07 | Frame    | 3 known requirements, 4 proposed requirements accepted; 2 decisions confirmed (D1 Pi adapter, D2 Channel for pi users)                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 2026-12-07 | Research | @product-architect returned 10 options (D1: A Codex-layout reuse, B dedicated provider + fallbacks, C + shipped extensions, D + user-installed extensions, E hybrid shared skills; D2: A existing channels + --provider pi, B pi git package, C pi npm package, D both, E local pi package via .pi/settings.json); developer confirmed sets complete. Research corrects Frame: `.agents/skills` is trust-gated too, and pi's subagent extension enforces built-in tool scopes (Frame's 'instruction-only' holds only for skill `allowed-tools`) |
+| 2026-12-07 | Evaluate | Step 1b spikes on pi 1.8.0 resolved D1-2, D1-4, D2-2, D2-3; recommended D1 Option B (dedicated pi provider, fallback-first) and D2 Option A (existing channels + `--provider pi`); WAF: 5 🟢 / 1 🟡 (Reliability) each; 0 P1 items                                                                                                                                                                                                                                                                                                              |
 
 ---
 

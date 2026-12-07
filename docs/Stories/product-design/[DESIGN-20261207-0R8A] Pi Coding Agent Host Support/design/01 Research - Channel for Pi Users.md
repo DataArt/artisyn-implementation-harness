@@ -4,7 +4,7 @@ title: DESIGN-20261207-0R8A — Research: Channel for Pi Users
 description: Neutral options research for D2, how pi users get the implementation-harness package
 tags: [implementation-harness, pi, channel, distribution, research]
 generated: { by: process:design-research, at: 2026-12-07T11:20:00Z }
-updated: { by: process:design-research, at: 2026-12-07T11:20:00Z }
+updated: { by: process:design-evaluate, at: 2026-12-07T12:30:00Z }
 ---
 
 # DESIGN-20261207-0R8A: Channel for Pi Users — Research
@@ -432,7 +432,7 @@ Options A and E change only the provider and launch rows: the Install CLI option
 
 ## Open Questions
 
-Proposed classification, pending Research sign-off.
+Proposed classification, confirmed at Research sign-off (2026-12-07).
 V means the answer can rule out options. E means it feeds Evaluate.
 "Spike" means a local pi 1.8.0 experiment in Evaluate Step 1b. "Developer" means a governance answer only the developer can give.
 
@@ -451,6 +451,19 @@ V means the answer can rule out options. E means it feeds Evaluate.
 | D2-11 | What do `doctor` and `update` show for a pi-managed install?                                                                                                                                            | E   | Governance detail for B, C and D                                              | Evaluate                               |
 
 Totals: 4 V and 7 E. Spike-resolvable V questions: D2-2, D2-3. Developer-only V question: D2-1.
+
+## OQ resolutions (Evaluate Step 1b, 2026-12-07)
+
+All spikes ran against pi 1.8.0 in an isolated scratch project with a scratch agent dir (`--agent-dir`). The developer's own pi agent dir was never touched.
+
+| OQ   | Tier | Resolution                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Evidence          |
+| ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| D2-1 | V    | Answered by the developer: a channel is an origin. `pi install npm:` of the GitHub Packages tarball is a second client of the npm channel. A `git:` install is a new origin.                                                                                                                                                                                                                                                                                                                                         | Research sign-off |
+| D2-2 | V    | **Resolved: fails today.** `pi install -l git:github.com/DataArt/artisyn-implementation-harness@v4.5.0` clones into project `.pi/git/…`, then runs `npm install --omit=dev` at the repo root. The root `postinstall: husky` fails (`husky: command not found`, exit 127) because husky is a devDependency. Option B and the git half of D are **conditional** on changing the root `postinstall` (for example `husky \|\| true`, or `prepare`). The repo root has no `extensions/`, `prompts/` or `themes/` folders. | Spike proj2, 52 s |
+| D2-3 | V    | **Resolved: viable with setup.** pi runs `npm install --prefix .pi/npm`, so a project-root `.npmrc` is ignored (the request went to npmjs.org, 404). A user-level npmrc (`~/.npmrc` or `NPM_CONFIG_USERCONFIG`) or an `.npmrc` inside `.pi/npm/` routes `@dataart` to `npm.pkg.github.com`. The final fetch returned 403 only because the local gh token lacks `read:packages`. The channel docs already state that requirement.                                                                                     | Spike proj3       |
+| D2-5 | V    | **Resolved by sequencing.** D1 is evaluated first; D2 reads D1's recommendation.                                                                                                                                                                                                                                                                                                                                                                                                                                     | —                 |
+
+Extra finding: pi's `--skill <path>` loads a skill for one run. A pi user can run launch from a package delivered to any folder, for example `pi --skill .github/skills/implementation-harness` after `gh skill`. Every existing channel can therefore bootstrap a pi install.
 
 ## Sources
 
