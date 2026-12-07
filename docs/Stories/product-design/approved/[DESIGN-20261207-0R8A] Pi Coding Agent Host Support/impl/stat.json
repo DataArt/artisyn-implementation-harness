@@ -26,22 +26,30 @@
     },
     {
       "id": "ceremony",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "eee68456-0354-4d41-80c6-b17a7a0e4275",
           "started_at": "2026-12-07T13:49:26.377Z",
-          "ended_at": null,
+          "ended_at": "2026-12-07T13:49:57.945Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "plan",
-      "status": "pending",
-      "attempts": [],
+      "status": "active",
+      "attempts": [
+        {
+          "id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+          "started_at": "2026-12-07T13:50:08.129Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -69,7 +77,98 @@
       "flags": []
     }
   ],
-  "steps": [],
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Tests",
+      "order": 1,
+      "plan_ref": "1-plan.md#step-1",
+      "depends_on": [],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "step-02",
+      "title": "Manifest",
+      "order": 2,
+      "plan_ref": "1-plan.md#step-2",
+      "depends_on": ["step-01"],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "step-03",
+      "title": "Renderers",
+      "order": 3,
+      "plan_ref": "1-plan.md#step-3",
+      "depends_on": ["step-02"],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "step-04",
+      "title": "Launch planner and receipt",
+      "order": 4,
+      "plan_ref": "1-plan.md#step-4",
+      "depends_on": ["step-02", "step-03"],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "step-05",
+      "title": "Runtime procedures",
+      "order": 5,
+      "plan_ref": "1-plan.md#step-5",
+      "depends_on": ["step-02"],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "step-06",
+      "title": "Launch references",
+      "order": 6,
+      "plan_ref": "1-plan.md#step-6",
+      "depends_on": ["step-04", "step-05"],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "step-07",
+      "title": "install CLI",
+      "order": 7,
+      "plan_ref": "1-plan.md#step-7",
+      "depends_on": ["step-02"],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "step-08",
+      "title": "Live smoke",
+      "order": 8,
+      "plan_ref": "1-plan.md#step-8",
+      "depends_on": ["step-06", "step-07"],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "step-09",
+      "title": "Patch references",
+      "order": 9,
+      "plan_ref": "1-plan.md#step-9",
+      "depends_on": ["step-08"],
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    }
+  ],
   "intervals": [
     {
       "id": "a0e8beeb-14b4-404f-8cf9-f62e9a91ad7e",
@@ -125,8 +224,111 @@
       "kind": "work",
       "activity": "planning",
       "started_at": "2026-12-07T13:49:55.662Z",
+      "ended_at": "2026-12-07T13:49:57.945Z",
+      "last_observed_at": "2026-12-07T13:49:57.945Z"
+    },
+    {
+      "id": "b53af1e2-3c40-4855-893a-991c8bb2ac81",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T13:50:08.129Z",
+      "ended_at": "2026-12-07T13:58:15.511Z",
+      "last_observed_at": "2026-12-07T13:58:15.511Z"
+    },
+    {
+      "id": "acf9542d-65f1-491a-b95d-c269f0485382",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-07T13:58:15.511Z",
+      "ended_at": "2026-12-07T13:58:31.248Z",
+      "last_observed_at": "2026-12-07T13:58:31.248Z"
+    },
+    {
+      "id": "95643f23-88dc-47e5-b49e-1a33fa9da21d",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T13:58:31.248Z",
+      "ended_at": "2026-12-07T13:58:31.491Z",
+      "last_observed_at": "2026-12-07T13:58:31.491Z"
+    },
+    {
+      "id": "320eedb7-40f1-419a-b28c-b09df90eecf5",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-07T13:58:31.491Z",
+      "ended_at": "2026-12-07T14:01:38.878Z",
+      "last_observed_at": "2026-12-07T14:01:38.878Z"
+    },
+    {
+      "id": "bcb1fdcf-d57d-42c8-89ee-28424291f1e6",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T14:01:38.878Z",
+      "ended_at": "2026-12-07T14:02:00.897Z",
+      "last_observed_at": "2026-12-07T14:02:00.897Z"
+    },
+    {
+      "id": "6071e902-1174-465f-9fc2-ac190e02014e",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off (rework 1)",
+      "started_at": "2026-12-07T14:02:00.897Z",
+      "ended_at": "2026-12-07T14:02:50.606Z",
+      "last_observed_at": "2026-12-07T14:02:50.606Z"
+    },
+    {
+      "id": "0f650a7e-3505-463c-a5e2-ded436a6fd03",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T14:02:50.606Z",
+      "ended_at": "2026-12-07T14:02:50.741Z",
+      "last_observed_at": "2026-12-07T14:02:50.741Z"
+    },
+    {
+      "id": "25008945-dc63-4332-a954-6c7f3b773a61",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off (rework 2)",
+      "started_at": "2026-12-07T14:02:50.741Z",
+      "ended_at": "2026-12-07T14:03:23.681Z",
+      "last_observed_at": "2026-12-07T14:03:23.681Z"
+    },
+    {
+      "id": "335104ec-7036-498f-bdde-3ca8ab09d180",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T14:03:23.681Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-07T13:49:55.662Z"
+      "last_observed_at": "2026-12-07T14:03:23.681Z"
     }
   ],
   "checks": [
@@ -159,21 +361,51 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "plan-audit-02",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "name": "Architecture audit",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T13:58:31.364Z",
+      "ended_at": "2026-12-07T13:58:31.364Z",
+      "result": "passed",
+      "evidence_ref": "@architect round 1 reiterate (13 findings, RF-1..RF-13 applied); round 2 go",
+      "source": "worker",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "06dfb994-f047-4db6-8891-31b8a9ae1897",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T14:03:23.723Z",
+      "ended_at": "2026-12-07T14:03:23.723Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it' after reworks: manual smoke runbook step; patch rules after live smoke; RF-13 accepted",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T13:49:55.858Z",
+    "as_of": "2026-12-07T14:03:24.271Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 75.032,
-    "observed_wait_seconds": 833.987,
+    "observed_work_seconds": 587.094,
+    "observed_wait_seconds": 1119.76,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 6.821000000000026,
+    "unclassified_seconds": 17.398999999999887,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 833.987,
+    "approval_wait_seconds": 1119.76,
     "failed_checks": 0,
     "first_pass_verification_rate": null,
     "human_reported_seconds": null,
@@ -182,15 +414,15 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-07T13:49:55.857Z",
+    "as_of": "2026-12-07T14:03:24.269Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "25360aa3e9593d0572f2a53addaf7346e941a6020e5b0b17764440f3b58dfba5",
     "findings": {
-      "total": 0,
+      "total": 13,
       "by_kind": {
         "deviation": 0,
         "bug": 0,
-        "design": 0,
+        "design": 13,
         "improve": 0,
         "security": 0,
         "performance": 0,
@@ -198,21 +430,21 @@
       },
       "by_severity": {
         "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0,
+        "high": 4,
+        "medium": 3,
+        "low": 6,
         "info": 0
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 13,
         "pre-existing": 0,
         "ruled-out": 0,
         "advisory": 0
       },
       "by_resolution": {
         "open": 0,
-        "fixed": 0,
-        "accepted": 0,
+        "fixed": 12,
+        "accepted": 1,
         "tech-debt": 0,
         "doc-updated": 0
       },
