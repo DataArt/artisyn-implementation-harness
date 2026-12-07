@@ -100,11 +100,19 @@ new/renamed/retired commands without regenerating the whole file.
 
 When the patch adds the Plain English lint to docs-writer, apply the
 [agent table rule](../../canonical/root-instructions/INTERFACE.md#required-categories).
-Refresh the installed Claude and Copilot docs-writer rows. Keep Codex's
+Refresh the installed Claude, Copilot and pi docs-writer rows. Keep Codex's
 workspace-write entry. Edit only those rows, preserve existing tool names, and
 leave absent root files or rows alone. With the updated package already installed,
 use `node <package>/scripts/refresh-docs-writer-row.mjs --dir <project> --provider <provider>`.
-Repeat `--provider` for each selected provider.
+Repeat `--provider` for each selected provider, for example `--provider codex --provider pi`.
+The docs-writer row refresh is keyed by host. In a shared `AGENTS.md`, pi edits only the
+`@docs-writer (pi)` row, so the file is edited once per host row. In a pi-only file, it
+edits the plain row.
+
+When pi is installed, re-evaluate the `skills` exclusion entries in `.pi/settings.json`
+with the launch rule (AD-5). Apply adds an exclusion entry for each newly rendered skill
+in `.agents/skills` and removes the entry for each skill no longer rendered. Never exclude
+`implementation-harness`. Keep every other local setting.
 
 Freeze the bundle and pending local operation record before writes. For incoming
 patches, write/verify the reconciled canonical state first, then deploy its outputs.
