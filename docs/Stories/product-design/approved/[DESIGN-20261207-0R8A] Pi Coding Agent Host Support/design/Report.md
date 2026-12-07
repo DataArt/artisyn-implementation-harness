@@ -27,11 +27,22 @@ _Resolved once in Context Gathering. Every later phase reads these values instea
 ## State
 
 ```yaml
-current_stage: publish
+current_stage: done
 completed_stages:
-  [context-gathering, ceremony, frame, research, evaluate, solution, review-gate, address-feedback]
+  [
+    context-gathering,
+    ceremony,
+    frame,
+    research,
+    evaluate,
+    solution,
+    review-gate,
+    address-feedback,
+    publish,
+    completion,
+  ]
 selected_artifacts: [architecture, design, stack, efforts]
-next_action: 'Publish: doc impact, doc updates, architect review'
+next_action: 'Implementation via /dev from solution/Efforts.md'
 context_fingerprint: ''
 ```
 
@@ -64,8 +75,8 @@ Update this block whenever a phase starts, completes, or is invalidated. The
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ticket | DESIGN-20261207-0R8A                                                                                                                                                                          |
 | Branch | `docs/design-20261207-0r8a-pi-host-support`                                                                                                                                                   |
-| Status | 🔄 In Progress                                                                                                                                                                                |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review ✅ · 💬 Address Feedback ⏭️ (skipped) · 📤 Publish 🔄 · 🏁 Completion ⏳ |
+| Status | ✅ Complete                                                                                                                                                                                   |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review ✅ · 💬 Address Feedback ⏭️ (skipped) · 📤 Publish ✅ · 🏁 Completion ✅ |
 
 ---
 
@@ -102,7 +113,7 @@ _Solution Step 1b, 2026-12-07. Selected interfaces: `architecture` (new provider
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 43m 20s · Wait to date: 2h 37m 19s (closed 2h 37m 19s + current 0s) · Unclassified: 49s
+Observed work: 44m 8s · Wait to date: 2h 38m 9s (closed 2h 38m 9s + current 0s) · Unclassified: 1m 0s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait      | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | --------- | ------------ | ------------- | ------------------- | -------- | ------------- |
@@ -114,8 +125,8 @@ Observed work: 43m 20s · Wait to date: 2h 37m 19s (closed 2h 37m 19s + current 
 | solution (completed)          | 2026-12-07T12:54:33.529Z | 2026-12-07T13:12:46.321Z | 18m 13s     | 17m 31s | 41s       | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | review-gate (completed)       | 2026-12-07T13:12:46.362Z | 2026-12-07T13:14:30.828Z | 1m 44s      | 30s     | 1m 0s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
 | address-feedback (skipped)    | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| publish (active)              | 2026-12-07T13:14:53.906Z | unavailable              | unavailable | 5m 58s  | 2m 58s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| publish (completed)           | 2026-12-07T13:14:53.906Z | 2026-12-07T13:24:07.793Z | 9m 14s      | 6m 16s  | 2m 58s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| completion (active)           | 2026-12-07T13:24:19.671Z | unavailable              | unavailable | 30s     | 49s       | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 
 <!-- design-metrics:end -->
 
@@ -234,14 +245,16 @@ Pass 2 (final): all 16 pass-1 findings resolved; 4 new [mechanical] gaps plus 1 
 
 ## Efforts
 
-| Date       | Phase    | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-07 | Ceremony | No tracker issue (free-form local ID); tracker step skipped. Branch checked out by developer.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 2026-12-07 | Frame    | 3 known requirements, 4 proposed requirements accepted; 2 decisions confirmed (D1 Pi adapter, D2 Channel for pi users)                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 2026-12-07 | Research | @product-architect returned 10 options (D1: A Codex-layout reuse, B dedicated provider + fallbacks, C + shipped extensions, D + user-installed extensions, E hybrid shared skills; D2: A existing channels + --provider pi, B pi git package, C pi npm package, D both, E local pi package via .pi/settings.json); developer confirmed sets complete. Research corrects Frame: `.agents/skills` is trust-gated too, and pi's subagent extension enforces built-in tool scopes (Frame's 'instruction-only' holds only for skill `allowed-tools`) |
-| 2026-12-07 | Evaluate | Step 1b spikes on pi 1.8.0 resolved D1-2, D1-4, D2-2, D2-3; recommended D1 Option B (dedicated pi provider, fallback-first) and D2 Option A (existing channels + `--provider pi`); WAF: 5 🟢 / 1 🟡 (Reliability) each; 0 P1 items                                                                                                                                                                                                                                                                                                              |
-| 2026-12-07 | Solution | Selected artifacts written (Architecture, Design ×2, Stack, Efforts; AD-1…AD-15); @product-architect review 2 passes, R1–R6 approved by developer; WAF review: pass, 0 P1; quality gate pass (Mermaid CLI unavailable, syntax inspection); estimates deferred to /dev planning by developer                                                                                                                                                                                                                                                     |
-| 2026-12-07 | Review   | Approved in session by the developer with no feedback; no draft PR opened (MR review waived). Address Feedback skipped (no concerns). Metrics: review-gate reopened once to attach the approval check before closing (tool requires an active stage)                                                                                                                                                                                                                                                                                            |
+| Date       | Phase      | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-07 | Ceremony   | No tracker issue (free-form local ID); tracker step skipped. Branch checked out by developer.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| 2026-12-07 | Frame      | 3 known requirements, 4 proposed requirements accepted; 2 decisions confirmed (D1 Pi adapter, D2 Channel for pi users)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 2026-12-07 | Research   | @product-architect returned 10 options (D1: A Codex-layout reuse, B dedicated provider + fallbacks, C + shipped extensions, D + user-installed extensions, E hybrid shared skills; D2: A existing channels + --provider pi, B pi git package, C pi npm package, D both, E local pi package via .pi/settings.json); developer confirmed sets complete. Research corrects Frame: `.agents/skills` is trust-gated too, and pi's subagent extension enforces built-in tool scopes (Frame's 'instruction-only' holds only for skill `allowed-tools`)                                                                                                                                                                                                  |
+| 2026-12-07 | Evaluate   | Step 1b spikes on pi 1.8.0 resolved D1-2, D1-4, D2-2, D2-3; recommended D1 Option B (dedicated pi provider, fallback-first) and D2 Option A (existing channels + `--provider pi`); WAF: 5 🟢 / 1 🟡 (Reliability) each; 0 P1 items                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 2026-12-07 | Solution   | Selected artifacts written (Architecture, Design ×2, Stack, Efforts; AD-1…AD-15); @product-architect review 2 passes, R1–R6 approved by developer; WAF review: pass, 0 P1; quality gate pass (Mermaid CLI unavailable, syntax inspection); estimates deferred to /dev planning by developer                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 2026-12-07 | Review     | Approved in session by the developer with no feedback; no draft PR opened (MR review waived). Address Feedback skipped (no concerns). Metrics: review-gate reopened once to attach the approval check before closing (tool requires an active stage)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 2026-12-07 | Publish    | Approved by Anton Merkulov (in session); docs updated: `docs/Harness/09 Distribution/00 Overview.md` (Hosts section, pi designed not released), `index.md`, `docs/Harness/06 Roadmap/01 Harness Roadmap.md` (§2 status, §5.12); 2 story-to-product edges indexed; @product-architect OK on pass 2. Deviation from Architecture.md's Publish list (developer J1/J2): pi install/launch rows in `01 Install.md`/`00 Overview.md` deferred to /dev Document because the commands are not released. Deferred to /dev Document: Engineering Guide 04 (repo + canonical copy), canonical 05 MCP Setup, Release Runbook §8, 09 Distribution 01 Install / 00 Overview command row / 02 Update, 02 Quick Start, Roadmap pi → supported, package + e2e LLD |
+| 2026-12-07 | Completion | Outcome approved. Implementation tickets: skipped (developer choice). Story archived to `docs/Stories/product-design/approved/`; relative links checked (none broken); graph edges are id-based and unaffected. Tracker sync: not applicable — local design ID, no GitHub issue                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 ---
 
@@ -249,5 +262,6 @@ Pass 2 (final): all 16 pass-1 findings resolved; 4 new [mechanical] gaps plus 1 
 
 _Filled in during Completion after implementation tickets are created._
 
-| Ticket | Summary | Tracker |
-| ------ | ------- | ------- |
+| Ticket | Summary                                                                                                                    | Tracker |
+| ------ | -------------------------------------------------------------------------------------------------------------------------- | ------- |
+| —      | Not published: developer chose Skip at Completion (2026-12-07). The 7 work items stay in `solution/Efforts.md` for `/dev`. | —       |

@@ -7,7 +7,7 @@
   "ticket_created_at": null,
   "ticket_created_source": null,
   "started_at": "2026-12-07T10:02:22.519Z",
-  "completed_at": null,
+  "completed_at": "2026-12-07T13:25:39.439Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -118,21 +118,29 @@
     },
     {
       "id": "publish",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "9a4cfe6f-edff-4f6d-8dbc-a45840ea4c86",
           "started_at": "2026-12-07T13:14:53.906Z",
-          "ended_at": null,
+          "ended_at": "2026-12-07T13:24:07.793Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": []
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "27f38a60-ba94-47fb-b562-618c6696eb41",
+          "started_at": "2026-12-07T13:24:19.671Z",
+          "ended_at": "2026-12-07T13:25:39.395Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
     }
   ],
   "steps": [],
@@ -440,8 +448,65 @@
       "kind": "work",
       "activity": "documentation",
       "started_at": "2026-12-07T13:23:50.142Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-07T13:23:50.142Z"
+      "ended_at": "2026-12-07T13:24:07.793Z",
+      "last_observed_at": "2026-12-07T13:24:07.793Z"
+    },
+    {
+      "id": "8257409d-5803-4a8c-a46a-f0dbf21500da",
+      "stage_id": "completion",
+      "stage_attempt_id": "27f38a60-ba94-47fb-b562-618c6696eb41",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T13:24:19.671Z",
+      "ended_at": "2026-12-07T13:24:30.991Z",
+      "last_observed_at": "2026-12-07T13:24:30.991Z"
+    },
+    {
+      "id": "9dc930ce-d442-4eaf-8710-d06e1a4a6566",
+      "stage_id": "completion",
+      "stage_attempt_id": "27f38a60-ba94-47fb-b562-618c6696eb41",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting implementation ticket choice",
+      "started_at": "2026-12-07T13:24:30.991Z",
+      "ended_at": "2026-12-07T13:24:51.145Z",
+      "last_observed_at": "2026-12-07T13:24:51.145Z"
+    },
+    {
+      "id": "5a147596-a19d-4659-b363-7cbbb2b027ea",
+      "stage_id": "completion",
+      "stage_attempt_id": "27f38a60-ba94-47fb-b562-618c6696eb41",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T13:24:51.145Z",
+      "ended_at": "2026-12-07T13:25:09.872Z",
+      "last_observed_at": "2026-12-07T13:25:09.872Z"
+    },
+    {
+      "id": "f8015da9-3ab8-455b-96f0-62462bb18e26",
+      "stage_id": "completion",
+      "stage_attempt_id": "27f38a60-ba94-47fb-b562-618c6696eb41",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-12-07T13:25:09.872Z",
+      "ended_at": "2026-12-07T13:25:39.206Z",
+      "last_observed_at": "2026-12-07T13:25:39.206Z"
+    },
+    {
+      "id": "f0d96981-3fbb-4e25-90c9-a699efdfc858",
+      "stage_id": "completion",
+      "stage_attempt_id": "27f38a60-ba94-47fb-b562-618c6696eb41",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T13:25:39.206Z",
+      "ended_at": "2026-12-07T13:25:39.395Z",
+      "last_observed_at": "2026-12-07T13:25:39.395Z"
     }
   ],
   "checks": [
@@ -588,22 +653,38 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "27f38a60-ba94-47fb-b562-618c6696eb41",
+      "step": null,
+      "design_revision": 1,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T13:25:39.247Z",
+      "ended_at": "2026-12-07T13:25:39.247Z",
+      "result": "passed",
+      "evidence_ref": "Developer: 'Approve and commit' — approved outcome, tickets skipped, archived, no tracker",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T13:23:50.406Z",
+    "as_of": "2026-12-07T13:25:39.444Z",
     "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 2600.2159999999994,
-    "observed_wait_seconds": 9439.172,
+    "cycle_time_seconds": 12196.92,
+    "observed_work_seconds": 2648.102999999999,
+    "observed_wait_seconds": 9488.660000000002,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 9439.172,
-    "unclassified_seconds": 48.54099999999926,
+    "wait_seconds_to_date": 9488.660000000002,
+    "unclassified_seconds": 60.198999999998705,
     "rework_seconds": 0,
     "blocked_seconds": 60.162,
-    "approval_wait_seconds": 9379.01,
+    "approval_wait_seconds": 9428.498000000001,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
