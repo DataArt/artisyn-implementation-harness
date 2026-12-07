@@ -25,21 +25,29 @@
     },
     {
       "id": "ceremony",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "786d4e07-1367-4fa2-9335-b650fb49432d",
           "started_at": "2026-12-07T11:11:22.503Z",
-          "ended_at": null,
+          "ended_at": "2026-12-07T11:19:04.106Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "frame",
-      "status": "pending",
-      "attempts": []
+      "status": "active",
+      "attempts": [
+        {
+          "id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
+          "started_at": "2026-12-07T11:19:09.592Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "research",
@@ -144,8 +152,65 @@
       "kind": "work",
       "activity": "planning",
       "started_at": "2026-12-07T11:18:44.267Z",
+      "ended_at": "2026-12-07T11:19:04.106Z",
+      "last_observed_at": "2026-12-07T11:19:04.106Z"
+    },
+    {
+      "id": "f1b15199-7688-4d92-8c07-c11e40da0e19",
+      "stage_id": "frame",
+      "stage_attempt_id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T11:19:09.592Z",
+      "ended_at": "2026-12-07T11:21:28.489Z",
+      "last_observed_at": "2026-12-07T11:21:28.489Z"
+    },
+    {
+      "id": "5d7a7190-d7f3-4c3d-8b92-d3d578d08ff3",
+      "stage_id": "frame",
+      "stage_attempt_id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting decisions sign-off",
+      "started_at": "2026-12-07T11:21:28.489Z",
+      "ended_at": "2026-12-07T11:25:40.095Z",
+      "last_observed_at": "2026-12-07T11:25:40.095Z"
+    },
+    {
+      "id": "9b8eaecf-21e4-4064-949d-e5d8d58a0bcb",
+      "stage_id": "frame",
+      "stage_attempt_id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T11:25:40.095Z",
+      "ended_at": "2026-12-07T11:26:11.881Z",
+      "last_observed_at": "2026-12-07T11:26:11.881Z"
+    },
+    {
+      "id": "2c8244e5-13eb-420f-a94a-23698af43d38",
+      "stage_id": "frame",
+      "stage_attempt_id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting frame sign-off",
+      "started_at": "2026-12-07T11:26:11.881Z",
+      "ended_at": "2026-12-07T11:40:18.397Z",
+      "last_observed_at": "2026-12-07T11:40:18.397Z"
+    },
+    {
+      "id": "0a52b58e-2f9b-4a8f-82f6-0109e36f2e00",
+      "stage_id": "frame",
+      "stage_attempt_id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T11:40:18.397Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-07T11:18:44.267Z"
+      "last_observed_at": "2026-12-07T11:40:18.397Z"
     }
   ],
   "checks": [
@@ -180,22 +245,54 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "frame-decisions-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame decisions sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T11:25:40.146Z",
+      "ended_at": "2026-12-07T11:25:40.146Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose '2: merge layout+capabilities' — D1 Pi adapter (layout + capability gaps), D2 Channel for pi users",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "frame-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T11:40:18.441Z",
+      "ended_at": "2026-12-07T11:40:18.441Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Approve, keep all ECs' (EC1-EC7 accepted, 2 decisions)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T11:18:44.424Z",
+    "as_of": "2026-12-07T11:40:18.673Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 0.329,
-    "observed_wait_seconds": 4576.26,
+    "observed_work_seconds": 190.851,
+    "observed_wait_seconds": 5674.382,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 4576.26,
-    "unclassified_seconds": 5.358000000000175,
+    "wait_seconds_to_date": 5674.382,
+    "unclassified_seconds": 10.963000000000648,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 4576.26,
+    "approval_wait_seconds": 5674.382,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
