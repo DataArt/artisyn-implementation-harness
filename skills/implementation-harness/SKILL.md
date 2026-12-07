@@ -46,7 +46,8 @@ location are independent. Never infer Q6 from the host or discovery directory.
 Read [Host capabilities](references/host-capabilities.md) before executing an operation.
 Use the current host's procedures for execution; the target provider's procedures
 are copied into installed artifacts by the manifest. Invoke this skill using the
-host's native syntax (`/implementation-harness` in Claude or Copilot, `$implementation-harness` in Codex).
+host's native syntax (`/implementation-harness` in Claude or Copilot, `$implementation-harness` in Codex,
+`/skill:implementation-harness` in pi).
 
 ## Route
 
@@ -104,7 +105,8 @@ provider selection and storage setup and report initialization. Create/resume on
 names, dependencies, and completion evidence. Load the execution host's
 `canonical/adaptors/<host>/task-tracking.md`: Claude uses its Task tools when
 exposed; Codex uses `update_plan` when exposed; Copilot uses the durable report and
-mirrors an exposed native TODO tracker when available. Otherwise track in the report. Enforce
+mirrors an exposed native TODO tracker when available. Pi uses the durable report and
+mirrors a todo-style tool when an extension exposes one. Otherwise track in the report. Enforce
 ordering explicitly when the native tracker has no dependency support. Record the
 selected mechanism once. Updating progress does not enter Plan mode.
 Reports persist progress across sessions and accompany available native tracking.

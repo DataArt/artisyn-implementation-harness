@@ -72,6 +72,7 @@ context inspection or Q&A. Load the execution host's
 and follow its native tracker contract:
 Claude uses `TaskCreate`/`TaskUpdate`/`TaskList` when exposed; Codex uses `update_plan`
 when exposed. Copilot uses the durable report and mirrors an exposed native TODO tracker.
+Pi uses the durable report and mirrors a todo-style tool when an extension exposes one.
 Inspect tools available in this session first; a failed tool-discovery
 call alone does not prove a tracker is absent. Record the selected tracker (and, when
 falling back, the discovery evidence) once in the report.
