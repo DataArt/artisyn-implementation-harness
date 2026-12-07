@@ -2,7 +2,7 @@
 id: c4e17a02
 type: Product Concept
 title: Distribution
-description: How the Artisyn Implementation Harness is distributed — package identity, the five pinned channels, the install contract and the inbound improvement path
+description: How the Artisyn Implementation Harness is distributed — package identity, the five pinned channels, the install contract, the inbound improvement path and host support status
 tags:
   [
     distribution,
@@ -17,9 +17,11 @@ tags:
     pinning,
     install contract,
     harness state,
+    hosts,
+    pi,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
+updated: { by: process:design-publish, at: 2026-12-07T16:00:00Z }
 ---
 
 # Distribution
@@ -114,6 +116,31 @@ The harness ships through five channels; only the npm channel needs a token.
 The marketplace and `gh skill` channels read the repository at the release tag. skills.sh installs from the default branch and records the commit it resolved at install time. npm and the ZIP are artifacts the release workflow publishes. Codex and Copilot CLI marketplace values follow the official host documentation.
 
 Curated third-party directories are not a channel.
+
+## Hosts
+
+The package supports three coding-agent hosts today; pi is designed as a fourth host and is not yet released.
+
+| Host        | Status                                            |
+| ----------- | ------------------------------------------------- |
+| Claude Code | Supported                                         |
+| Codex       | Supported                                         |
+| Copilot CLI | Supported                                         |
+| pi (pi.dev) | Designed (DESIGN-20261207-0R8A), not yet released |
+
+Pi install and launch commands are not part of the install docs until the release.
+
+Pi design decisions, recorded in design story DESIGN-20261207-0R8A:
+
+- Pi is a separate fourth provider in the one canonical manifest, with its own runtime procedures.
+- Pi resources live under `.pi/` in the consumer project. Its instructions file is `AGENTS.md`. Pi shares `AGENTS.md` with Codex when both hosts are selected. Claude Code keeps `CLAUDE.md`.
+- Pi runs skills as `/skill:<name>`.
+- Pi users install through the existing channels except the plugin marketplace, which is not available for pi. Channel count, attestation, release lane and install contract do not change.
+- Each pi procedure detects the tools the session exposes and falls back when one is missing. Lifecycles never stall. Self-review is never labelled independent.
+- The package ships no pi extensions. Extensions are optional, user-installed and not verified by the harness.
+- Nothing the harness ships bypasses pi's project trust.
+- Model credentials never live in the project.
+- Pi becomes a supported host only after deterministic e2e and a live smoke run on a recorded pi version. The claim is re-checked on each pi minor release.
 
 ## Pinning
 

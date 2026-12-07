@@ -1,4 +1,5 @@
 ---
+id: dad7d61c
 type: Solution Architecture
 title: 'DESIGN-20261207-0R8A — Architecture: Pi Coding Agent Host Support'
 description: Integrated solution record for adding pi as the fourth host of the implementation-harness package, with install targets, flows and decisions AD-1 to AD-15

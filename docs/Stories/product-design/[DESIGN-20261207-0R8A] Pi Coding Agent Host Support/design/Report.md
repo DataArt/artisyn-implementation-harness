@@ -102,7 +102,7 @@ _Solution Step 1b, 2026-12-07. Selected interfaces: `architecture` (new provider
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 37m 22s · Wait to date: 2h 34m 21s (closed 2h 34m 21s + current 0s) · Unclassified: 42s
+Observed work: 43m 20s · Wait to date: 2h 37m 19s (closed 2h 37m 19s + current 0s) · Unclassified: 49s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait      | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | --------- | ------------ | ------------- | ------------------- | -------- | ------------- |
@@ -114,7 +114,7 @@ Observed work: 37m 22s · Wait to date: 2h 34m 21s (closed 2h 34m 21s + current 
 | solution (completed)          | 2026-12-07T12:54:33.529Z | 2026-12-07T13:12:46.321Z | 18m 13s     | 17m 31s | 41s       | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | review-gate (completed)       | 2026-12-07T13:12:46.362Z | 2026-12-07T13:14:30.828Z | 1m 44s      | 30s     | 1m 0s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
 | address-feedback (skipped)    | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| publish (pending)             | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| publish (active)              | 2026-12-07T13:14:53.906Z | unavailable              | unavailable | 5m 58s  | 2m 58s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 
 <!-- design-metrics:end -->

@@ -118,8 +118,16 @@
     },
     {
       "id": "publish",
-      "status": "pending",
-      "attempts": []
+      "status": "active",
+      "attempts": [
+        {
+          "id": "9a4cfe6f-edff-4f6d-8dbc-a45840ea4c86",
+          "started_at": "2026-12-07T13:14:53.906Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "completion",
@@ -400,6 +408,40 @@
       "started_at": "2026-12-07T13:14:30.730Z",
       "ended_at": "2026-12-07T13:14:30.828Z",
       "last_observed_at": "2026-12-07T13:14:30.828Z"
+    },
+    {
+      "id": "5e3628f5-4d09-4063-bd8c-63f4ce9c848e",
+      "stage_id": "publish",
+      "stage_attempt_id": "9a4cfe6f-edff-4f6d-8dbc-a45840ea4c86",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T13:14:53.906Z",
+      "ended_at": "2026-12-07T13:20:52.403Z",
+      "last_observed_at": "2026-12-07T13:20:52.403Z"
+    },
+    {
+      "id": "aeef70a9-d1af-4c7a-a617-0cc1c81f4549",
+      "stage_id": "publish",
+      "stage_attempt_id": "9a4cfe6f-edff-4f6d-8dbc-a45840ea4c86",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting publish sign-off",
+      "started_at": "2026-12-07T13:20:52.403Z",
+      "ended_at": "2026-12-07T13:23:50.142Z",
+      "last_observed_at": "2026-12-07T13:23:50.142Z"
+    },
+    {
+      "id": "010ca62c-3f67-45e1-858f-160abbc75d23",
+      "stage_id": "publish",
+      "stage_attempt_id": "9a4cfe6f-edff-4f6d-8dbc-a45840ea4c86",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T13:23:50.142Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-07T13:23:50.142Z"
     }
   ],
   "checks": [
@@ -530,22 +572,38 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "publish-signoff-01",
+      "stage_id": "publish",
+      "stage_attempt_id": "9a4cfe6f-edff-4f6d-8dbc-a45840ea4c86",
+      "step": null,
+      "design_revision": 1,
+      "name": "Publish sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T13:23:50.184Z",
+      "ended_at": "2026-12-07T13:23:50.184Z",
+      "result": "passed",
+      "evidence_ref": "Developer: 'Approve and commit' — 3 docs/Harness docs updated, @product-architect OK on pass 2",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T13:14:47.220Z",
+    "as_of": "2026-12-07T13:23:50.406Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 2241.7189999999996,
-    "observed_wait_seconds": 9261.433,
+    "observed_work_seconds": 2600.2159999999994,
+    "observed_wait_seconds": 9439.172,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 9261.433,
-    "unclassified_seconds": 41.59100000000035,
+    "wait_seconds_to_date": 9439.172,
+    "unclassified_seconds": 48.54099999999926,
     "rework_seconds": 0,
     "blocked_seconds": 60.162,
-    "approval_wait_seconds": 9201.271,
+    "approval_wait_seconds": 9379.01,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
