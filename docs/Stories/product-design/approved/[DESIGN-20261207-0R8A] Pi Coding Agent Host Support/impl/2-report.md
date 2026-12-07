@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-07T13:34:39Z }
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -65,17 +65,17 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 9m 47s · Wait: 18m 40s · Unclassified: 17s
+Observed work: 37m 1s · Wait: 2h 10m 20s · Unclassified: 52s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
-| context    | 2026-12-07T13:34:40.059Z | 2026-12-07T13:49:19.793Z | 14m 40s     | 1m 15s | 13m 25s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| ceremony   | 2026-12-07T13:49:26.377Z | 2026-12-07T13:49:57.945Z | 32s         | 3s     | 29s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| plan       | 2026-12-07T13:50:08.129Z | unavailable              | unavailable | 8m 30s | 4m 46s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| implement  | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| test       | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| document   | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| completion | unavailable              | unavailable              | unavailable | 0s     | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
+| ---------- | ------------------------ | ------------------------ | ----------- | ------ | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
+| context    | 2026-12-07T13:34:40.059Z | 2026-12-07T13:49:19.793Z | 14m 40s     | 1m 15s | 13m 25s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| ceremony   | 2026-12-07T13:49:26.377Z | 2026-12-07T13:49:57.945Z | 32s         | 3s     | 29s        | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| plan       | 2026-12-07T13:50:08.129Z | 2026-12-07T14:03:29.339Z | 13m 21s     | 8m 35s | 4m 46s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| implement  | 2026-12-07T14:03:40.415Z | 2026-12-07T16:22:52.913Z | 2h 19m 12s  | 27m 9s | 1h 51m 40s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| test       | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| document   | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| completion | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 
 Quality (recorded inventory): findings 13 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -86,19 +86,19 @@ Quality (recorded inventory): findings 13 · open 0 · PR findings 0 · critical
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 9m 47s · Wait: 18m 40s · Unclassified: 17s
+Observed work: 37m 1s · Wait: 2h 10m 20s · Unclassified: 52s
 
-| Step                                | Started (UTC) | Completed (UTC) | Elapsed     | Work | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
-| ----------------------------------- | ------------- | --------------- | ----------- | ---- | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
-| step-01: Tests                      | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| step-02: Manifest                   | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| step-03: Renderers                  | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| step-04: Launch planner and receipt | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| step-05: Runtime procedures         | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| step-06: Launch references          | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| step-07: install CLI                | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| step-08: Live smoke                 | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| step-09: Patch references           | unavailable   | unavailable     | unavailable | 0s   | 0s   | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| Step                                | Started (UTC)            | Completed (UTC)          | Elapsed    | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
+| ----------------------------------- | ------------------------ | ------------------------ | ---------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
+| step-01: Tests                      | 2026-12-07T14:03:40.459Z | 2026-12-07T14:14:19.502Z | 10m 39s    | 10m 39s | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| step-02: Manifest                   | 2026-12-07T14:14:28.493Z | 2026-12-07T14:15:13.413Z | 45s        | 45s     | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| step-03: Renderers                  | 2026-12-07T14:15:13.527Z | 2026-12-07T14:17:43.208Z | 2m 30s     | 2m 30s  | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| step-04: Launch planner and receipt | 2026-12-07T14:17:43.342Z | 2026-12-07T14:22:46.965Z | 5m 4s      | 5m 4s   | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| step-05: Runtime procedures         | 2026-12-07T14:22:47.041Z | 2026-12-07T14:22:47.151Z | 0s         | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| step-06: Launch references          | 2026-12-07T14:22:47.638Z | 2026-12-07T14:25:11.908Z | 2m 24s     | 2m 24s  | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| step-07: install CLI                | 2026-12-07T14:22:47.242Z | 2026-12-07T14:22:47.358Z | 0s         | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| step-08: Live smoke                 | 2026-12-07T14:25:11.996Z | 2026-12-07T16:16:38.606Z | 1h 51m 27s | 58s     | 1h 50m 29s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| step-09: Patch references           | 2026-12-07T16:16:38.720Z | 2026-12-07T16:19:06.451Z | 2m 28s     | 2m 28s  | 0s         | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 
 <!-- dev-metrics-step:end -->
 
@@ -122,12 +122,56 @@ Observed work: 9m 47s · Wait: 18m 40s · Unclassified: 17s
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
+**Delivery summary.** pi is now the fourth provider of the `implementation-harness` package. Launch renders `.pi/skills`, `.pi/agents`, `.pi/settings.json` (with per-skill exclusions), `.pi/mcp.json` (`${VAR}` only), `.pi/harness-runtime` and a shared `AGENTS.md` keyed by host. The install CLI detects `.pi/` and prints hints in each recorded provider's syntax. The patch references carry the pi harvest and apply rules. The developer ran the live smoke on pi 1.8.0, and also launched pi into this repository: its outputs are committed separately as this repo's own pi install.
+
 ## Implementation Notes
 
 _Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
 
 - **Task tracking:** Claude native tasks (`TaskCreate`/`TaskUpdate`), one per stage; this report stays authoritative.
 - **Ceremony:** no tracker step (local design ID, no GitHub issue). Branch: the design branch is reused at the developer's choice.
+
+### Step 1 — Tests
+
+Delegated to @implementation-harness. 60 new cases: pi-provider.spec.ts 41, cli/commands.spec.ts 16, plus one each in state-root, provider-launch and worker-briefs. 57 fail for the expected reasons; 4 new regression guards already pass. Verified by my own run: `57 failed | 349 passed (406)`. Traps: named imports of not-yet-existing exports break spec loading (namespace imports used); `PROVIDER_SKILL_FOLDERS` is unexported, so it is tested through `resolvePackagePath`; plan fixtures seed `adaptors/pi` from Copilot until Step 5.
+
+### Step 2 — Manifest
+
+Inline, as planned. `.pi/skills` sits before `.agents/skills` in `PROVIDER_SKILL_FOLDERS`, matching the detection order. Suite: 49 failed | 357 passed; AC-1 and AC-2 green.
+
+### Step 3 — Renderers
+
+Delegated to @implementation-harness. Small addition beyond the plan text: `renderPiAgent` throws when an agent lists tools but none map to pi, because an empty `tools` line would widen the role's scope. No shipped agent hits this (`scrum-master` renders `tools: read`). Suite: 43 failed | 363 passed; AC-3, AC-4 green.
+
+### Step 4 — Launch planner and receipt
+
+Delegated to @implementation-harness. Live plan check on a temp project with `.agents/skills/dev/`: one `AGENTS.md` derived output with `providers: [codex, pi]`, plus `skill_exclusions: ["!**/.agents/skills/dev/**"]` on `.pi/settings.json`. **Divergence:** the existing GH-43 test in `plain-english-patch.spec.ts` required `refresh-docs-writer-row.mjs` to be byte-identical to the GH-43 bundle payload, so any change to the script broke it. The test now keeps the payload sha256 check and runs both the bundled payload and the current script, expecting the same Claude, Codex and Copilot results. The bundle is untouched. Exclusions follow the manifest `skills` path (`.agents/skills`), not the name Codex. Suite: 11 failed | 395 passed.
+
+### Step 5 — Runtime procedures
+
+Inline, run alongside Step 4 (separate files). Each procedure states its detect, native and fallback paths. `host-capabilities.md` became a host-to-adaptor table, because the four-way semicolon sentence failed the plain-English check. AC-10 and the four delegation-brief cases pass.
+
+### Step 7 — install CLI
+
+Inline, run alongside Step 4 (separate files). `hintProviders` takes the newest verified run's `providers` (by `verified_at`; runs without it rank after, by `verification.json` mtime), else `readersOf` the package folder. `update` and `doctor` print one hint per provider. The marketplace rewrite stays. Live `init --provider pi` in a temp git project placed `.pi/skills/implementation-harness` and printed `/skill:implementation-harness launch`.
+
+### Step 6 — Launch references
+
+Delegated to @implementation-harness. `INTERFACE.md`'s "another provider's paths" ban now has an exception for a shared file. Block C keeps the plan's `skill_exclusions` when it reconciles an existing `.pi/settings.json`. The plain-English check reports only three length warnings, all on existing sentences the edit lengthened. Suite: 5 failed | 401 passed (AC-14 only).
+
+### Step 8 — Live smoke
+
+I wrote `3-pi-smoke.md` and the developer ran it by hand on pi 1.8.0. They reported "launched PI and seems it works good", then confirmed "I ran it all, all pass" for every row. The rows hold the developer's attestation, not observations I captured. No row needed a fix.
+
+### Step 9 — Patch references
+
+Delegated to @implementation-harness, after the smoke as planned. The smoke changed none of the AD-15 rules. AC-14 needs each rule in one sentence, so future edits must keep them that way. Final recorded checks: unit 406/406, typecheck and lint pass (exit 0).
+
+### Implement sign-off
+
+The developer accepted the GH-43 test change. The developer's in-repo pi launch (`.pi/`, the keyed `AGENTS.md` rows, `.harness/state/launch/*`, an operation record and a reflection) is committed separately as `chore(pi)`, at the developer's choice. That output is also evidence: `.pi/settings.json` hides the six lifecycle skills under `.agents/skills`, and `AGENTS.md` carries `@docs-writer (Codex)` and `@docs-writer (pi)` rows.
+
+At commit time the pre-commit ESLint hook rejected two unused `desired` destructures in `plan-provider-launch.mjs`. The project lint target covers only the e2e app, which is why it missed them. They became a `withoutDesired()` helper with no behaviour change. ESLint is now clean on every changed code file, the unit suite passed again (406/406), and the developer approved committing with the fix.
 
 ## Tech Debt
 
