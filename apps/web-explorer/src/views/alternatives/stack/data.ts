@@ -86,7 +86,12 @@ export const SHELVES: Shelf[] = [
           { name: 'OpenCode', url: 'https://opencode.ai/' },
           { name: 'Goose', url: 'https://block.github.io/goose/' },
           { name: 'Aider', url: 'https://aider.chat/' },
-          { name: 'Pi', url: 'https://github.com/earendil-works/pi', note: 'minimal, extensible' },
+          {
+            name: 'Pi',
+            url: 'https://github.com/earendil-works/pi',
+            note: 'minimal, extensible',
+            supported: true,
+          },
         ],
       },
       {
