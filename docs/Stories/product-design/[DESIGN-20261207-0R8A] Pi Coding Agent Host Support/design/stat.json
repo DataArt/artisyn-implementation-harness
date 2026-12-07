@@ -38,21 +38,29 @@
     },
     {
       "id": "frame",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "69c8a690-aab4-4ad1-bf31-71e5653ce4e2",
           "started_at": "2026-12-07T11:19:09.592Z",
-          "ended_at": null,
+          "ended_at": "2026-12-07T11:40:36.059Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "research",
-      "status": "pending",
-      "attempts": []
+      "status": "active",
+      "attempts": [
+        {
+          "id": "c959b952-1745-419b-b93b-703ee4f9b212",
+          "started_at": "2026-12-07T11:40:36.108Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "evaluate",
@@ -209,8 +217,42 @@
       "kind": "work",
       "activity": "planning",
       "started_at": "2026-12-07T11:40:18.397Z",
+      "ended_at": "2026-12-07T11:40:36.059Z",
+      "last_observed_at": "2026-12-07T11:40:36.059Z"
+    },
+    {
+      "id": "b93878fd-acd4-4a0c-972b-22445d46b8ce",
+      "stage_id": "research",
+      "stage_attempt_id": "c959b952-1745-419b-b93b-703ee4f9b212",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-07T11:40:36.108Z",
+      "ended_at": "2026-12-07T11:48:26.135Z",
+      "last_observed_at": "2026-12-07T11:48:26.135Z"
+    },
+    {
+      "id": "55405206-4589-4be9-869c-dec7a9a05329",
+      "stage_id": "research",
+      "stage_attempt_id": "c959b952-1745-419b-b93b-703ee4f9b212",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting research sign-off",
+      "started_at": "2026-12-07T11:48:26.135Z",
+      "ended_at": "2026-12-07T12:07:10.703Z",
+      "last_observed_at": "2026-12-07T12:07:10.703Z"
+    },
+    {
+      "id": "321dc151-34cf-4fd9-877d-a1ed5acca753",
+      "stage_id": "research",
+      "stage_attempt_id": "c959b952-1745-419b-b93b-703ee4f9b212",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-07T12:07:10.703Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-07T11:40:18.397Z"
+      "last_observed_at": "2026-12-07T12:07:10.703Z"
     }
   ],
   "checks": [
@@ -277,22 +319,38 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "research-signoff-01",
+      "stage_id": "research",
+      "stage_attempt_id": "c959b952-1745-419b-b93b-703ee4f9b212",
+      "step": null,
+      "design_revision": 0,
+      "name": "Research sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T12:07:10.743Z",
+      "ended_at": "2026-12-07T12:07:10.743Z",
+      "result": "passed",
+      "evidence_ref": "Developer: 'Approve and commit'; D1-10 answered 'Needs a real pi adapter'; D2-1 answered 'Origin'",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T11:40:18.673Z",
+    "as_of": "2026-12-07T12:07:12.977Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 190.851,
-    "observed_wait_seconds": 5674.382,
+    "observed_work_seconds": 678.54,
+    "observed_wait_seconds": 6798.95,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 5674.382,
-    "unclassified_seconds": 10.963000000000648,
+    "wait_seconds_to_date": 6798.95,
+    "unclassified_seconds": 13.010000000000218,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 5674.382,
+    "approval_wait_seconds": 6798.95,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
