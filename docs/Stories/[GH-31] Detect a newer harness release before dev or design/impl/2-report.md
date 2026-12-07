@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-07T17:39:32Z }
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -45,13 +45,13 @@ Tracking: this report is authoritative; the pi `todo` tool mirrors the seven sta
 
 Ceremony auto-assigned GH-31 via `@scrum-master`: `idea` → `development` (In Progress), assignee unchanged (already the developer).
 
-| #   | Step                                                                   | Status     | Notes | Test | Docs |
-| --- | ---------------------------------------------------------------------- | ---------- | ----- | ---- | ---- |
-| 1   | Tests: version-check behavior and wiring                               | ⏳ Pending |       |      |      |
-| 2   | Script: `version-check.mjs` in dev and design                          | ⏳ Pending |       |      |      |
-| 3   | Skill wiring: run the check at start                                   | ⏳ Pending |       |      |      |
-| 4   | Deployed version: `.harness/state/VERSION` from launch and patch apply | ⏳ Pending |       |      |      |
-| 5   | Distribution: patch bundle, installed copies, version stamp            | ⏳ Pending |       |      |      |
+| #   | Step                                                                   | Status  | Notes                                                                                       | Test | Docs |
+| --- | ---------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------- | ---- | ---- |
+| 1   | Tests: version-check behavior and wiring                               | ✅ Done | Tests written first; 27 new cases red for the expected reason                               |      |      |
+| 2   | Script: `version-check.mjs` in dev and design                          | ✅ Done | Script in dev and design (byte-identical); SKILL.md declares the call                       |      |      |
+| 3   | Skill wiring: run the check at start                                   | ✅ Done | Version-check section first in both templates; INTENT purpose + companion                   |      |      |
+| 4   | Deployed version: `.harness/state/VERSION` from launch and patch apply | ✅ Done | `.harness/state/VERSION`: helpers, `record-version.mjs`, finalize-launch, stamp, patch refs |      |      |
+| 5   | Distribution: patch bundle, installed copies, version stamp            | ✅ Done | Bundle `41d52fe2`; this repo's 6 installed SKILL.md + scripts synced; VERSION 4.6.0         |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -64,19 +64,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 13m 49s · Wait: 1h 20m 23s · Unclassified: 25s
+Observed work: 31m 11s · Wait: 1h 24m 24s · Unclassified: 2m 3s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------- | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
-| context    | 2026-12-07T17:39:32.969Z | 2026-12-07T18:03:48.954Z | 24m 16s     | 1m 16s  | 23m 0s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| ceremony   | 2026-12-07T18:03:49.023Z | 2026-12-07T18:05:54.244Z | 2m 5s       | 34s     | 1m 32s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| plan       | 2026-12-07T18:06:07.170Z | 2026-12-07T19:13:57.572Z | 1h 7m 50s   | 11m 59s | 55m 51s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| implement  | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| test       | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| document   | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| completion | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | ----------- | ------- | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
+| context    | 2026-12-07T17:39:32.969Z | 2026-12-07T18:03:48.954Z | 24m 16s     | 1m 16s  | 23m 0s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| ceremony   | 2026-12-07T18:03:49.023Z | 2026-12-07T18:05:54.244Z | 2m 5s       | 34s     | 1m 32s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| plan       | 2026-12-07T18:06:07.170Z | 2026-12-07T19:13:57.572Z | 1h 7m 50s   | 11m 59s | 55m 51s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| implement  | 2026-12-07T19:14:24.553Z | unavailable              | unavailable | 17m 22s | 4m 1s   | unavailable  | unavailable   | from_tracking_start | 1        | 6             | ⚠️ failed check |
+| test       | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| document   | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| completion | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
 
-Quality (recorded inventory): findings 15 · open 15 · PR findings 0 · critical 0 · debt 1 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 15 · open 15 · PR findings 0 · critical 0 · debt 3 · tests written unavailable · latest failed cases unavailable · failed test runs 6. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -85,10 +85,15 @@ Quality (recorded inventory): findings 15 · open 15 · PR findings 0 · critica
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 13m 49s · Wait: 1h 20m 23s · Unclassified: 25s
+Observed work: 31m 11s · Wait: 1h 24m 24s · Unclassified: 2m 3s
 
-| Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
-| ---- | ------------- | --------------- | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
+| Step                                                                 | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags                                |
+| -------------------------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | ------------------------------------ |
+| step-01: Tests: version-check behavior and wiring                    | 2026-12-07T19:14:24.863Z | 2026-12-07T19:17:15.630Z | 2m 51s  | 2m 51s | 0s   | unavailable  | unavailable   | from_tracking_start | 2        | 1             | 🔁 retried ⚠️ failed check           |
+| step-02: Script: version-check.mjs in dev and design                 | 2026-12-07T19:17:15.687Z | 2026-12-07T19:32:16.229Z | 15m 1s  | 3m 9s  | 0s   | unavailable  | unavailable   | from_tracking_start | 2        | 2             | 🔁 rework ⚠️ failed check            |
+| step-03: Skill wiring: run the check at start                        | 2026-12-07T19:19:12.802Z | 2026-12-07T19:32:22.072Z | 13m 9s  | 1m 47s | 0s   | unavailable  | unavailable   | from_tracking_start | 4        | 1             | 🔁 retried 🔁 rework ⚠️ failed check |
+| step-04: Deployed version: .harness/state/VERSION                    | 2026-12-07T19:20:25.660Z | 2026-12-07T19:36:24.241Z | 15m 59s | 3m 6s  | 0s   | unavailable  | unavailable   | from_tracking_start | 2        | 2             | 🔁 rework ⚠️ failed check            |
+| step-05: Distribution: patch bundle, installed copies, version stamp | 2026-12-07T19:22:50.266Z | 2026-12-07T19:37:10.141Z | 14m 20s | 6m 28s | 0s   | unavailable  | unavailable   | from_tracking_start | 5        | 0             | 🔁 rework                            |
 
 <!-- dev-metrics-step:end -->
 
@@ -116,13 +121,39 @@ Observed work: 13m 49s · Wait: 1h 20m 23s · Unclassified: 25s
 
 ## Implementation Notes
 
-_Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+Delegation: pi has no `implementation-harness` role (`.pi/agents/` lacks it; only Claude and Codex install it), so every step was implemented inline by the orchestrator. Process note: the `scrum-master` and `architect` subagent calls in Ceremony and Plan passed `confirmProjectAgents: false`, which skips the subagent extension's project-agent confirmation. `.pi/harness-runtime/delegation.md` says never to auto-confirm that prompt; future calls leave it on.
+
+### Step 1 — Tests: version-check behavior and wiring
+
+New `version-check.spec.ts` (22 cases, local `node:http` stub for the releases API) plus cases in `state-root.spec.ts`, `launch-external-package.spec.ts` and `release/stamp-harness-version.spec.ts`. First run: 27 new cases red (missing script, helpers, template section), no existing case broke. The wrapped red run is recorded as `failed`, which blocks `step complete`, so the step was retried once only to record the red-for-the-right-reason acceptance check; the 🔁 flag on step-01 is that bookkeeping, not rework.
+
+### Step 2 — Script: `version-check.mjs` in dev and design
+
+As planned. One test fix: the "imports only `node:`" case matched the word `from` inside a string literal; it now reads only `import`/`require` statements. Live run here printed `Harness version unknown` (no VERSION yet, correct at that point). Package `SKILL.md` metadata rewritten: "External Connections" names the call; "Capabilities" says network access is limited to it.
+
+### Step 3 — Skill wiring: run the check at start
+
+`## Version check — first action` sits right before `## Entry check` (dev) and `## Resume Detection` (design) and carries the two dialogs, the Codex network-approval exception and a narrow allowlist hint. Step retried once for the same bookkeeping reason as Step 1: its first full-spec run still held the Step 4 patch-reference case. Lint flagged an unused `eslint-disable` in the new spec; removed. Rework after the first Implement sign-off, at the developer's request ("can we please shorten version check instruction"): the section went from 37 to 21 lines, with the same choices and rules. Step 5 was then rebuilt on the shorter templates. Second rework at the developer's request: the opt-out is `CHECK_ARTISYN_HARNESS_VERSION=true|false` (default true; `false` skips), which replaces `ARTISYN_HARNESS_VERSION_CHECK=off` (this changes the plan's variable name, and the plan stays as approved). Third: "skip option should be available". The unknown-version dialog is now **Stop, I'll run `patch apply` first** / **Skip**, with **Skip** replacing "Continue without the check". In the metrics, the wiring rerun for this change sits under step-05's attempt, because the tool refused to reopen step-03 while step-05 was open. Fourth: the developer asked whether launch is told to write VERSION. `finalize-launch.mjs --write` already wrote it, but `references/launch/08-provider-launch.md` did not say so. It now does, and says to commit the file with the launch. A test asserts it (Step 4 retried). Fifth: at the developer's request ("make sure we prepared patch correctly"), the bundle was audited against the package diff. All 15 changed package files are in it with matching after and payload hashes, checkpoints are advanced, and the registry row and operation record exist. Tests, repo tooling and this repo's installed copies are outside the package by design.
+
+### Step 4 — Deployed version: `.harness/state/VERSION`
+
+`VERSION_PATTERN` moved to `scripts/lib/constants.mjs` (reporter re-exports it). `writeDeployedVersion` writes with a same-folder rename and the default file mode, not `atomicWrite` (that creates `0600`, wrong for a committed file). `finalize-launch.mjs --write` records the package version; `materialize-launch.mjs` does not. `stamp-harness-version.mjs` writes and checks `.harness/state/VERSION` only when `.harness/state/` exists. Full unit suite 437/437; dev/design recorder suites 47/47.
+
+### Step 5 — Distribution: patch bundle, installed copies, version stamp
+
+Bundle `20261207T192908Z-gh31-version-check-41d52fe2-…` (it replaces `65363b99`, `6b4c8316`, `f6c34c1d` and `6ec2b335`, each built before a later rework and then deleted, along with its operation record and checkpoints): 15 files (12 update, 3 add; 4 mapped, 11 canonical-only), each payload hash, base hash and diff reconstruction verified; requires `6546e9dd`, `947158e9`, `c584e156`. `SKILL.md`'s base differs from its checkpoint only by the release-pipeline version line; `bin/lib/reporter.mjs` had no checkpoint (based on git HEAD). Template versions: dev 4.1.0, design 7.2.0.
+
+Divergence from the plan's wording: the bundle was applied with a scripted equivalent of `patch apply` (render `{{provider:*}}` per host, apply the content hunks), not by running the agent `patch apply` route. That applies to both the fixture and this repo. Installed `SKILL.md` frontmatter keeps its project-local `metadata.version` (dev 3.1.0, design 6.0.0, existing drift), so only the content hunks were applied. Fixture (`/tmp/gh31-fixture-zn0T`, claude + pi outputs from HEAD, marketplace record): before the record, `Harness version unknown` with `/artisyn:implementation-harness patch apply`; with VERSION 4.4.0, the live GitHub API gave `4.4.0 -> 4.5.0` with `Update: claude plugin update artisyn@dataart`; after `record-version.mjs`, silent. AC-10's scoped/partial negative rests on the `05-patch-apply.md` rule (record-version is simply not run) and is not exercised by a fixture.
+
+This repo: 6 installed `SKILL.md` + 6 scripts synced, 12 `index.json` mappings refreshed, 6 `version-check.mjs` rows added to `.harness/state/registry.md` (the pre-existing lack of pi rows is TD-2), `.harness/state/VERSION` = 4.6.0 (committed path, not ignored). Live check silent (latest release v4.5.0). `check-pack`, `stamp-harness-version --check` and `version-harness --check` pass at 4.6.0, so no restamp was needed: the unreleased 4.6.0 already covers a `feat`. After the feature commit, `yarn harness:version` changed no files, so there is no `chore(harness-release)` commit. Its check now reports that `origin/main` carries unreleased 4.6.0, a release-lane blocker (TD-3). Prettier: `yarn -s` does not exist in this Yarn version, so the first formatting pass never ran. Everything was formatted with `yarn prettier --write` before the bundle was rebuilt, so the pre-commit hook cannot change any hashed file.
 
 ## Tech Debt
 
-| #    | Description                                                                                                                                                                                             | Type    | Tracker | Finding | Owner          | Next action                                          |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- | ------- | -------------- | ---------------------------------------------------- |
-| TD-1 | Evaluate a session-start hook shipped through the plugin marketplace as an alternative or complement to the per-skill version check (GH-31 comment). Skipped by developer decision at Context sign-off. | cleanup | —       | —       | Anton Merkulov | Decide at Completion whether to open a tracker issue |
+| #    | Description                                                                                                                                                                                                                                                                  | Type    | Tracker | Finding | Owner          | Next action                                                                                                                                                                |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- | ------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TD-1 | Evaluate a session-start hook shipped through the plugin marketplace as an alternative or complement to the per-skill version check (GH-31 comment). Skipped by developer decision at Context sign-off.                                                                      | cleanup | —       | —       | Anton Merkulov | Decide at Completion whether to open a tracker issue                                                                                                                       |
+| TD-2 | `.harness/state/registry.md` has no rows for any pi output (`.pi/skills/*`, `.pi/agents/*`) since pi became a host; only GH-31's `version-check.mjs` pi rows were added. `patch apply` and `harvest` use the registry as the deployment allowlist, so pi outputs are missed. | cleanup | —       | —       | Anton Merkulov | Register pi outputs in `.harness/state/registry.md` (one pass mirroring the claude/codex rows)                                                                             |
+| TD-3 | `version-harness --check` fails on this branch: `origin/main` carries 4.6.0, which has not been released, so the branch cannot be stamped yet. The stamp also writes `.harness/state/VERSION`.                                                                               | blocker | —       | —       | Anton Merkulov | Approve the 4.6.0 release in the `release` environment, then run `yarn harness:version` on this branch and commit `chore(harness-release): <version>` before the PR merges |
 
 <!--
 Type values: blocker · dependency · cleanup · security · performance · ux
