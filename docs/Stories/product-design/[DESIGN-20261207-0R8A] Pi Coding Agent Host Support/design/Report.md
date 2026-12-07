@@ -27,10 +27,10 @@ _Resolved once in Context Gathering. Every later phase reads these values instea
 ## State
 
 ```yaml
-current_stage: solution
-completed_stages: [context-gathering, ceremony, frame, research, evaluate]
-selected_artifacts: []
-next_action: 'Solution: architecture, design per decision, stack, efforts'
+current_stage: review-gate
+completed_stages: [context-gathering, ceremony, frame, research, evaluate, solution]
+selected_artifacts: [architecture, design, stack, efforts]
+next_action: 'Review Gate: open draft MR'
 context_fingerprint: ''
 ```
 
@@ -64,7 +64,34 @@ Update this block whenever a phase starts, completes, or is invalidated. The
 | Ticket | DESIGN-20261207-0R8A                                                                                                                                                                |
 | Branch | `docs/design-20261207-0r8a-pi-host-support`                                                                                                                                         |
 | Status | 🔄 In Progress                                                                                                                                                                      |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution 🔄 · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review 🔄 · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+
+---
+
+## Solution Concern Scan
+
+_Solution Step 1b, 2026-12-07. Selected interfaces: `architecture` (new provider boundary in the package's install targets and launch), `design` (per decision: manifest entry, runtime procedures, install CLI behaviour), `stack` (pi 1.8.0 host compatibility and the Agent Skills format), `efforts` (implementation slices and smoke). None omitted._
+
+| Concern                      | Status         | Evidence / resolution                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Boundaries and ownership     | Material       | New `pi` provider in `canonical/manifest.json`, `adaptors/pi/`, install CLI; owned by `@implementation-harness` → Architecture + Design                                                                                                                                                                                                                |
+| User and business behavior   | Material       | Launch and lifecycle invocation as `/skill:<name>`; fallbacks change how approvals and reviews surface in pi → Design - Pi Adapter                                                                                                                                                                                                                     |
+| Data and state               | Informational  | Launch state stays in `.harness/state/`; reports stay authoritative; no new data                                                                                                                                                                                                                                                                       |
+| Interfaces and compatibility | Material       | `INVOCATION_PREFIX_RE = /^\S{1,4}$/` (`scripts/lib/constants.mjs:16`) rejects `/skill:` → widen; shared `AGENTS.md` for Codex+pi → developer chose shared file with a host table                                                                                                                                                                       |
+| Security and privacy         | Material       | Trust gating (`.pi/*` and `.agents/skills`), credentials only in `~/.pi/agent/auth.json`/env, `.pi/mcp.json` with `${VAR}`, partial tool-scope enforcement wording → Architecture decisions                                                                                                                                                            |
+| Reliability and recovery     | Material       | Detect-then-fallback for delegation, tracking, planning, ask-user; subagent children skip project resources without saved trust → Design - Pi Adapter                                                                                                                                                                                                  |
+| Performance and capacity     | Not applicable | No runtime services; skill loading only                                                                                                                                                                                                                                                                                                                |
+| Operations and delivery      | Material       | install CLI `pi` provider and detection order (claude, pi, codex, copilot); `init` keeps single-provider placement by design (architect review finding 2: multi-placement would change the install contract and `package.local.json`), so only the `--provider` doc wording changes; launch table and compatibility guide → Design - Channel + Efforts |
+| Cost and licensing           | Informational  | No shipped third-party code; pi is MIT                                                                                                                                                                                                                                                                                                                 |
+| Compliance and policy        | Informational  | Security Scan scope unchanged (no executable artifacts)                                                                                                                                                                                                                                                                                                |
+| Evolution and migration      | Material       | Existing installs unaffected; pi added via `patch apply`/launch; follow-ups recorded for shipped extensions and a native pi package → Efforts                                                                                                                                                                                                          |
+
+**Resolved during the scan:**
+
+- OQ-1 (Evaluate D1) — prefix length: code read; validator widens to accept `/skill:`. Rendering is plain concatenation (`scripts/lib/manifest.mjs:110`).
+- OQ-2 (Evaluate D1) — instruction file: pi's `loadContextFileFromDir` loads exactly one file per folder in order `AGENTS.override.md`, `AGENTS.md`, `AGENTS.MD`, `CLAUDE.md`, `CLAUDE.MD`. **Developer decision (2026-12-07):** the pi provider owns `AGENTS.md`; in Codex+pi installs the shared `AGENTS.md` is planned once with a host invocation table.
+- OQ-5 (Evaluate D1) — `pi --approve` in the live smoke is pi's documented explicit one-time trust decision for automated runs (`security.md`), not a bypass.
+- OQ-6 (Evaluate D1) — `/dev`-style aliases through `.pi/prompts/`: not material; left out of scope.
 
 ---
 
@@ -74,20 +101,20 @@ Update this block whenever a phase starts, completes, or is invalidated. The
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 19m 13s · Wait to date: 2h 32m 40s (closed 2h 32m 40s + current 0s) · Unclassified: 11s
+Observed work: 36m 41s · Wait to date: 2h 33m 21s (closed 2h 33m 21s + current 0s) · Unclassified: 11s
 
-| Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait      | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
-| ----------------------------- | ------------------------ | ------------------------ | ----------- | ------ | --------- | ------------ | ------------- | ------------------- | -------- | ------------- |
-| context-gathering (completed) | 2026-12-07T10:02:22.519Z | 2026-12-07T11:11:17.344Z | 1h 8m 55s   | 0s     | 1h 8m 55s | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| ceremony (completed)          | 2026-12-07T11:11:22.503Z | 2026-12-07T11:19:04.106Z | 7m 42s      | 20s    | 7m 22s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| frame (completed)             | 2026-12-07T11:19:09.592Z | 2026-12-07T11:40:36.059Z | 21m 26s     | 3m 8s  | 18m 18s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| research (completed)          | 2026-12-07T11:40:36.108Z | 2026-12-07T12:07:23.522Z | 26m 47s     | 8m 3s  | 18m 45s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| evaluate (active)             | 2026-12-07T12:07:23.569Z | unavailable              | unavailable | 7m 42s | 39m 21s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| solution (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| publish (pending)             | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| completion (pending)          | unavailable              | unavailable              | unavailable | 0s     | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait      | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
+| ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | --------- | ------------ | ------------- | ------------------- | -------- | ------------- |
+| context-gathering (completed) | 2026-12-07T10:02:22.519Z | 2026-12-07T11:11:17.344Z | 1h 8m 55s   | 0s      | 1h 8m 55s | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| ceremony (completed)          | 2026-12-07T11:11:22.503Z | 2026-12-07T11:19:04.106Z | 7m 42s      | 20s     | 7m 22s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| frame (completed)             | 2026-12-07T11:19:09.592Z | 2026-12-07T11:40:36.059Z | 21m 26s     | 3m 8s   | 18m 18s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| research (completed)          | 2026-12-07T11:40:36.108Z | 2026-12-07T12:07:23.522Z | 26m 47s     | 8m 3s   | 18m 45s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| evaluate (completed)          | 2026-12-07T12:07:23.569Z | 2026-12-07T12:54:33.480Z | 47m 10s     | 7m 49s  | 39m 21s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| solution (active)             | 2026-12-07T12:54:33.529Z | unavailable              | unavailable | 17m 21s | 41s       | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| publish (pending)             | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 
 <!-- design-metrics:end -->
 
@@ -160,6 +187,39 @@ _Recommended option, D2 Channel for pi users: Option A — existing five channel
 
 Full elaboration: `design/02 Evaluate - Pi Adapter.md`, `design/02 Evaluate - Channel for Pi Users.md`
 
+### WAF — Solution — 2026-12-07
+
+_Target: `solution/Architecture.md` + `solution/Design - Pi Adapter.md` + `solution/Design - Channel for Pi Users.md`._
+
+| Pillar                 | Rating | Strengths                                                                                                                                                                                  | Gaps                                                                                                                              | Recommendations                                                                    |
+| ---------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Operational Excellence | 🟢     | Same provider pattern as Copilot (AD-1); deterministic e2e for manifest, rendered files and install CLI; launch report names next steps                                                    | Pi version drift in discovery and trust semantics                                                                                 | P2: record the tested pi version and re-run the smoke on pi minor releases (AD-14) |
+| Security               | 🟢     | No shipped executable code (AD-7); credentials only in `auth.json`/env, `.pi/mcp.json` `${VAR}` only (AD-11); trust never bypassed, `--approve` only as explicit one-time decision (AD-10) | Role tool scopes partly enforced (MCP, bash sub-commands)                                                                         | P2: compatibility guide states partial enforcement exactly (AD-9)                  |
+| Reliability            | 🟡     | Detect-then-fallback never stalls a lifecycle (AD-6); untrusted-project failure has a documented recovery (`/trust`, `/reload`)                                                            | Without a subagent extension, independent review always routes to the human gate; subagent children without saved trust fall back | P2: delegation procedure records the fallback reason (AD-10)                       |
+| Performance Efficiency | 🟢     | No runtime services; skill loading only                                                                                                                                                    | —                                                                                                                                 | —                                                                                  |
+| Cost Optimization      | 🟢     | One adaptor set, one fixture, one smoke row; no new channel                                                                                                                                | —                                                                                                                                 | —                                                                                  |
+| Sustainability         | 🟢     | Glob exclusion avoids duplicate skill copies (AD-5); one package copy per provider                                                                                                         | —                                                                                                                                 | —                                                                                  |
+
+**P1 items:** none.
+
+### Architect review — Solution — 2026-12-07
+
+`@product-architect` (read-only, pass 1 of max 2): **NOT OK**, 6 scope + 10 mechanical findings. Mechanical findings 7–16 applied (parts table, reconciliation wording, `.pi/mcp.json` shape, `pending`/`blocked` status vocabulary, split capability diagram, never auto-`--approve`, never auto-confirm the project-agent prompt, AD-4 wording, trust labels, matching channel tables). Scope findings 1–6 resolved by orchestrator proposals R1–R6, carried to the Solution sign-off as named decisions: R1 shared `AGENTS.md` planned once with `providers: [codex, pi]` and host-keyed rows; R2 single package placement kept, detection order claude, pi, codex, copilot; R3 per-skill exclusions for rendered lifecycle skills only (spike-proven), package folder never excluded; R4 no special update form needed; R5 new AD-15 patch-state rules for pi; R6 `update`/`doctor` hints per provider in the latest launch receipt.
+
+Pass 2 (final): all 16 pass-1 findings resolved; 4 new [mechanical] gaps plus 1 optional, all auto-applied without a third pass — N1 exclusion also when this plan renders the skill into `.agents/skills`; N2 exclusion decided by pi's render-set names regardless of copy owner; N3 "latest launch" = newest `verified_at` written by `scripts/finalize-launch.mjs`, receipt path `launch/runs/<id>/materialization.json`; N4 pre-launch fallback hints for every host reading the package folder; optional — launch receipt records `dropped_tools` per agent for AD-15 harvest. No scope findings remain.
+
+### Quality gate — Solution — 2026-12-07
+
+| Check                                             | Result                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Framed requirements mapped                     | Pass — EC1 → AD-1/2/3/12/13; EC2 → AD-6; EC3 → AD-11; EC4 → AD-4/5/13; EC5 → AD-14; EC6 → AD-6/8/10; EC7 → AD-10; Frame constraints → AD-1 (one manifest), AD-12 (five channels), AD-11 (no credentials), AD-10 (trust), AD-9 (tool scopes), AD-7 (no executable code) |
+| 2. Material concerns resolved                     | Pass — every material row of the Solution Concern Scan maps to a selected artifact or developer decision                                                                                                                                                               |
+| 3. No rationale, rejected options or placeholders | Pass — the only "rejected" hit is a validator test expectation; "todo" hits name pi's todo tool                                                                                                                                                                        |
+| 4. Architecture is the canonical E2E record       | Pass — AD-1…AD-15 all present in `solution/Architecture.md` (re-checked after both architect passes); Design, Stack and Efforts cite only register ids and add no new decisions                                                                                        |
+| 5. Mermaid rendering                              | **Limitation recorded** — the repo's `mmdc` fails (`puppeteer` missing) and the `mermaid` parser needs a browser DOM. Syntax-oriented inspection of all 6 diagrams instead; one fix applied (quoted `FLAG{"--provider given?"}` in `Design - Channel for Pi Users.md`) |
+| 6. Relative links                                 | Pass — 0 broken (re-checked after revisions)                                                                                                                                                                                                                           |
+| Overall                                           | Pass, with the rendering limitation above                                                                                                                                                                                                                              |
+
 ---
 
 ## Gate
@@ -179,6 +239,7 @@ Full elaboration: `design/02 Evaluate - Pi Adapter.md`, `design/02 Evaluate - Ch
 | 2026-12-07 | Frame    | 3 known requirements, 4 proposed requirements accepted; 2 decisions confirmed (D1 Pi adapter, D2 Channel for pi users)                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 2026-12-07 | Research | @product-architect returned 10 options (D1: A Codex-layout reuse, B dedicated provider + fallbacks, C + shipped extensions, D + user-installed extensions, E hybrid shared skills; D2: A existing channels + --provider pi, B pi git package, C pi npm package, D both, E local pi package via .pi/settings.json); developer confirmed sets complete. Research corrects Frame: `.agents/skills` is trust-gated too, and pi's subagent extension enforces built-in tool scopes (Frame's 'instruction-only' holds only for skill `allowed-tools`) |
 | 2026-12-07 | Evaluate | Step 1b spikes on pi 1.8.0 resolved D1-2, D1-4, D2-2, D2-3; recommended D1 Option B (dedicated pi provider, fallback-first) and D2 Option A (existing channels + `--provider pi`); WAF: 5 🟢 / 1 🟡 (Reliability) each; 0 P1 items                                                                                                                                                                                                                                                                                                              |
+| 2026-12-07 | Solution | Selected artifacts written (Architecture, Design ×2, Stack, Efforts; AD-1…AD-15); @product-architect review 2 passes, R1–R6 approved by developer; WAF review: pass, 0 P1; quality gate pass (Mermaid CLI unavailable, syntax inspection); estimates deferred to /dev planning by developer                                                                                                                                                                                                                                                     |
 
 ---
 

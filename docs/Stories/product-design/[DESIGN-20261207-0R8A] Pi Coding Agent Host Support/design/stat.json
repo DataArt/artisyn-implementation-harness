@@ -64,21 +64,29 @@
     },
     {
       "id": "evaluate",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "fa89a50a-0b5d-405a-8c5e-83baee8fdfa6",
           "started_at": "2026-12-07T12:07:23.569Z",
-          "ended_at": null,
+          "ended_at": "2026-12-07T12:54:33.480Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "solution",
-      "status": "pending",
-      "attempts": []
+      "status": "active",
+      "attempts": [
+        {
+          "id": "5bff580d-331c-4541-9714-34624385e478",
+          "started_at": "2026-12-07T12:54:33.529Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "review-gate",
@@ -293,8 +301,42 @@
       "kind": "work",
       "activity": "review",
       "started_at": "2026-12-07T12:54:26.471Z",
+      "ended_at": "2026-12-07T12:54:33.480Z",
+      "last_observed_at": "2026-12-07T12:54:33.480Z"
+    },
+    {
+      "id": "b37b1577-f149-41c1-8889-35c957cb9fb6",
+      "stage_id": "solution",
+      "stage_attempt_id": "5bff580d-331c-4541-9714-34624385e478",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T12:54:33.529Z",
+      "ended_at": "2026-12-07T13:11:54.349Z",
+      "last_observed_at": "2026-12-07T13:11:54.349Z"
+    },
+    {
+      "id": "521cac51-7224-480e-887d-32ea1b7f3dbd",
+      "stage_id": "solution",
+      "stage_attempt_id": "5bff580d-331c-4541-9714-34624385e478",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting solution sign-off",
+      "started_at": "2026-12-07T13:11:54.349Z",
+      "ended_at": "2026-12-07T13:12:35.832Z",
+      "last_observed_at": "2026-12-07T13:12:35.832Z"
+    },
+    {
+      "id": "5bf640b8-556a-4dc9-bee1-d42539d2d100",
+      "stage_id": "solution",
+      "stage_attempt_id": "5bff580d-331c-4541-9714-34624385e478",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T13:12:35.832Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-07T12:54:26.471Z"
+      "last_observed_at": "2026-12-07T13:12:35.832Z"
     }
   ],
   "checks": [
@@ -393,22 +435,38 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "solution-signoff-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "5bff580d-331c-4541-9714-34624385e478",
+      "step": null,
+      "design_revision": 0,
+      "name": "Solution sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T13:12:35.871Z",
+      "ended_at": "2026-12-07T13:12:35.871Z",
+      "result": "passed",
+      "evidence_ref": "Developer: 'Approve, no estimates now' — artifacts and R1–R6 approved; Estimate column left empty for /dev planning",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T12:54:26.693Z",
+    "as_of": "2026-12-07T13:12:35.974Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 1153.423,
-    "observed_wait_seconds": 9159.788,
+    "observed_work_seconds": 2201.252,
+    "observed_wait_seconds": 9201.271,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 9159.788,
-    "unclassified_seconds": 11.0049999999992,
+    "wait_seconds_to_date": 9201.271,
+    "unclassified_seconds": 10.973999999998341,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 9159.788,
+    "approval_wait_seconds": 9201.271,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
