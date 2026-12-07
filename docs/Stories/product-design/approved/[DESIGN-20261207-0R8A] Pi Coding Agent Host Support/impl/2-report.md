@@ -69,7 +69,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 18m 37s · Wait: 2h 29m 28s · Unclassified: 1m 40s
+Observed work: 1h 18m 37s · Wait: 2h 29m 28s · Unclassified: 1m 57s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed    | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
 | ---------- | ------------------------ | ------------------------ | ---------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
@@ -90,7 +90,7 @@ Quality (recorded inventory): findings 28 · open 0 · PR findings 5 · critical
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 18m 37s · Wait: 2h 29m 28s · Unclassified: 1m 40s
+Observed work: 1h 18m 37s · Wait: 2h 29m 28s · Unclassified: 1m 57s
 
 | Step                                | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
 | ----------------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
@@ -278,4 +278,5 @@ identified, not that docs were skipped; say so in a line below the table. -->
 - **Tracker:** not applicable (local design ID, no GitHub issue).
 - **Tech debt:** none recorded.
 - **PR title:** `feat(harness): add pi as the fourth supported host`
+- **Metrics:** all seven stages are complete. `timing.mjs complete` is refused because metrics unit `step-10` was registered for addendum 1 but never started: steps can start only inside Implement, and that work ran as Test-stage rework (see Step 10's note). Steps 11 and 12 were tracked in this report only. The ticket-level end time is therefore not recorded. Closing `step-10` would need Implement reopened with a fresh sign-off.
 - **External actions:** the developer approved "prepare a patch then bump version and commit all". Push and the PR are the developer's.
