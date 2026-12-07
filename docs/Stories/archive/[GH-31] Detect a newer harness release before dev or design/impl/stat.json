@@ -7,7 +7,7 @@
   "ticket_created_at": "2026-11-22T20:46:02Z",
   "ticket_created_source": "GitHub issue createdAt",
   "started_at": "2026-12-07T17:39:32.969Z",
-  "completed_at": null,
+  "completed_at": "2026-12-07T20:14:16.240Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -96,8 +96,16 @@
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "c2f9a575-505c-4792-9510-5a5cbbba71d7",
+          "started_at": "2026-12-07T20:09:51.568Z",
+          "ended_at": "2026-12-07T20:14:16.175Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     }
   ],
@@ -2697,6 +2705,40 @@
       "started_at": "2026-12-07T20:07:57.318Z",
       "ended_at": "2026-12-07T20:09:41.147Z",
       "last_observed_at": "2026-12-07T20:09:41.147Z"
+    },
+    {
+      "id": "08579f09-a03a-425b-8aaf-f2688960e20a",
+      "stage_id": "completion",
+      "stage_attempt_id": "c2f9a575-505c-4792-9510-5a5cbbba71d7",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T20:09:51.568Z",
+      "ended_at": "2026-12-07T20:11:07.071Z",
+      "last_observed_at": "2026-12-07T20:11:07.071Z"
+    },
+    {
+      "id": "e6b22d6e-c460-4ce6-88c3-3e2ffb5fcd9f",
+      "stage_id": "completion",
+      "stage_attempt_id": "c2f9a575-505c-4792-9510-5a5cbbba71d7",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-12-07T20:11:07.071Z",
+      "ended_at": "2026-12-07T20:13:41.095Z",
+      "last_observed_at": "2026-12-07T20:13:41.095Z"
+    },
+    {
+      "id": "808ee21b-c687-4545-a1ef-14703aee5cbb",
+      "stage_id": "completion",
+      "stage_attempt_id": "c2f9a575-505c-4792-9510-5a5cbbba71d7",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-07T20:13:41.095Z",
+      "ended_at": "2026-12-07T20:14:16.175Z",
+      "last_observed_at": "2026-12-07T20:14:16.175Z"
     }
   ],
   "checks": [
@@ -4223,21 +4265,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "c2f9a575-505c-4792-9510-5a5cbbba71d7",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T20:13:41.156Z",
+      "ended_at": "2026-12-07T20:13:41.156Z",
+      "result": "passed",
+      "evidence_ref": "Developer: tracker 'No tracker action'; TD issues 'create TD-1 only'; archive commit 'Yes, commit it'",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T20:09:41.164Z",
-    "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 3442.506,
-    "observed_wait_seconds": 5410.631999999999,
+    "as_of": "2026-12-07T20:14:26.704Z",
+    "lead_time_seconds": 1294094.24,
+    "cycle_time_seconds": 9283.271,
+    "observed_work_seconds": 3553.089,
+    "observed_wait_seconds": 5564.655999999999,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 155.09800000000268,
+    "unclassified_seconds": 165.56700000000092,
     "rework_seconds": 373.682,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 5410.631999999999,
+    "approval_wait_seconds": 5564.655999999999,
     "failed_checks": 6,
     "first_pass_verification_rate": 0.2,
     "human_reported_seconds": null,
@@ -4246,9 +4303,9 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-07T20:09:41.081Z",
+    "as_of": "2026-12-07T20:14:26.699Z",
     "source": "2-report.md",
-    "source_sha256": "48596c4ece5909c304c599e980247bb9937d0330dab463f0b3c6f0333e1275eb",
+    "source_sha256": "37e2743351ea112c6f0e585ba94ab65926b261547218f062d4b0ec804dac9383",
     "findings": {
       "total": 41,
       "by_kind": {
@@ -4307,8 +4364,8 @@
     },
     "tech_debt": {
       "total": 4,
-      "ticketed": 0,
-      "unticketed": 4
+      "ticketed": 1,
+      "unticketed": 3
     },
     "tests": {
       "written": 35,
