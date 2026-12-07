@@ -1,0 +1,24 @@
+diff --git a/references/patch/05-patch-apply.md b/references/patch/05-patch-apply.md
+index e7de695..9575990 100644
+--- a/references/patch/05-patch-apply.md
++++ b/references/patch/05-patch-apply.md
+@@ -100,11 +100,17 @@ new/renamed/retired commands without regenerating the whole file.
+ 
+ When the patch adds the Plain English lint to docs-writer, apply the
+ [agent table rule](../../canonical/root-instructions/INTERFACE.md#required-categories).
+-Refresh the installed Claude and Copilot docs-writer rows. Keep Codex's
++Refresh the installed Claude, Copilot and pi docs-writer rows. Keep Codex's
+ workspace-write entry. Edit only those rows, preserve existing tool names, and
+ leave absent root files or rows alone. With the updated package already installed,
+ use `node <package>/scripts/refresh-docs-writer-row.mjs --dir <project> --provider <provider>`.
+-Repeat `--provider` for each selected provider.
++Repeat `--provider` for each selected provider, for example `--provider codex --provider pi`.
++The docs-writer row refresh is keyed by host. In a shared `AGENTS.md`, pi edits only the
++`@docs-writer (pi)` row, so the file is edited once per host row. In a pi-only file, it
++edits the plain row.
++
++When pi is installed, leave the `skills` list in `.pi/settings.json` alone. It belongs to
++the project.
+ 
+ Freeze the bundle and pending local operation record before writes. For incoming
+ patches, write/verify the reconciled canonical state first, then deploy its outputs.

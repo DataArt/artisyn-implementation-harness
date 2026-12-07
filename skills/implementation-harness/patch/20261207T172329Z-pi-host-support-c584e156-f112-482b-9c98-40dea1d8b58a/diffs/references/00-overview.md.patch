@@ -1,0 +1,22 @@
+diff --git a/references/00-overview.md b/references/00-overview.md
+index db278bc..430b507 100644
+--- a/references/00-overview.md
++++ b/references/00-overview.md
+@@ -2,7 +2,7 @@
+ 
+ [README](../README.md) explains the process with diagrams. [SKILL](../SKILL.md) routes
+ commands. The launch contract is a router plus stage-scoped references, loaded
+-as each stage starts.
++as each stage starts. Launch installs for four hosts: Claude, Codex, Copilot and pi.
+ 
+ | Reference                                                | Responsibility                                                                      |
+ | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+@@ -50,7 +50,7 @@ project answers, secrets, or personalized baselines as canonical payloads.
+ 
+ The package follows semver. `package.json` in the package folder is the one version source.
+ A release stamps it into `SKILL.md` (`metadata.version`), the plugin manifest and the three
+-marketplace files (Claude, Codex, Copilot), and a CI gate fails on any mismatch, so do not
++marketplace files (Claude, Codex, Copilot; pi has none), and a CI gate fails on any mismatch, so do not
+ edit those versions by hand. The plugin root is the source repository's `skills/` folder, so
+ a marketplace install holds only this package, not the repository. `CHANGELOG.md` is generated from conventional commits with scope `harness`, below its
+ curated-history line. A breaking change, such as a rename or a state move, raises the major

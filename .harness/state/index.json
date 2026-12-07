@@ -8,16 +8,16 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "README.md": {
-      "recorded_sha256": "f510d1f9684f7c92385b4a1666404339bc3a37ba2dc833363e5030facd70e46f",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "15685480c1fd2490362781cfbbd19b0536062ea8dbaf23ce019bf99a71777339",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "SKILL.md": {
-      "recorded_sha256": "eb9ad4757413ed1439944c08b7cc5f67a95071e83ba29c3941408f01c041bf70",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "29586ce693b0b32a7d31d9657b0fc38db6e76720203f41c01515856b3f8f1ee6",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "canonical/adaptors/claude/browser.md": {
       "recorded_sha256": "a710499dd875ecf35f2d4cbfdaa635aa2cfbe21bfcf457826a402fbc50ab32bc",
@@ -168,15 +168,16 @@
       "snapshot": "bundle:63cc5487-12a1-4dc8-9841-6752e0372404"
     },
     "canonical/docs/Engineering Guide/04 AI Coding Tool Compatibility.md": {
-      "recorded_sha256": "d5996cc14092ec1a2e27592fb85bd6987416c9b7e5ff63850f8a522c1feb92fa",
-      "snapshot": "bundle:00df373b-5e33-4859-9417-3660ec0453f4",
-      "bundle_id": "00df373b-5e33-4859-9417-3660ec0453f4",
-      "note": "prepare GH-39: worker brief guide docs"
+      "recorded_sha256": "f920db3253674befc5d4987cbefe0ce2f2dfeedbe79afe8a37aee1a9a26a14d6",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "canonical/docs/Engineering Guide/05 MCP Setup.md": {
-      "recorded_sha256": "9e189f70abd4756357653011f7fcaaf82dd4e6281c2666cf44218d1d2569b635",
-      "snapshot": "state/objects/9e189f70abd4756357653011f7fcaaf82dd4e6281c2666cf44218d1d2569b635",
-      "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
+      "recorded_sha256": "75282d8814a33eb9943662614d7155f2b52a18907898a7cd4f9bedcb2b6dd96b",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "canonical/docs/Engineering Guide/Documentation/01 Principles.md": {
       "recorded_sha256": "651f3772a1679e5e7884efc3132dfe115532b9855eb80f4f609c1b6fca903e98",
@@ -238,20 +239,20 @@
       "bundle_id": "dfbba699-b8d1-4750-82d9-76e13b8d0400"
     },
     "canonical/manifest.json": {
-      "recorded_sha256": "d3dcbe9aadcf9491aadb6243f04ed169dcf628861a86abc0e20c8e9e79b22c12",
-      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
-      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
-      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
+      "recorded_sha256": "3b4f42ad9deb0de725a1d0d2e31dc9705584a323de6144c5a68e963d36f37f34",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "canonical/mcp.json": {
       "recorded_sha256": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
       "snapshot": "bundle:63cc5487-12a1-4dc8-9841-6752e0372404"
     },
     "canonical/settings.json": {
-      "recorded_sha256": "4f520be1ee5e260368a8295f9bd8a0e99be4ec096d9830d255bb5b60cc43928f",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "bb694fd1d944f8f3a197fd266e4e44289a1d219d29bf90f03ec52878c9f0badc",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "canonical/skills/design/INTENT.md": {
       "recorded_sha256": "f8625e4e10480c37f797416e7d92ef945ee080e602d265cb60fa4d54c23295bd",
@@ -699,28 +700,28 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "references/00-overview.md": {
-      "recorded_sha256": "c6bddac2410e3c8b6b6ca9c13b99867dd4e2141eafe14784ce27fa46d55ff4eb",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "2620a4e93d23ea2ec026de7d2cd96020586b86be5eebeef2a806ec2d0847a073",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/launch/01-launch.md": {
-      "recorded_sha256": "46065554d6964cac4e4c3a01e9fc99a7124aa06623973e48993b5b03717f8256",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "ab3068a67f8a049332957bdc12357c48dd07b9dbf5dce6755164777f7a53f6ef",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/launch/01a-launch-plan.md": {
-      "recorded_sha256": "4c36808df5508eb9f9a3c7b8297ddcdbfd84cb2b47220d14396bead155e7a182",
-      "snapshot": "bundle:679f598f-34a7-4642-895a-b1c0cfe7770c",
-      "bundle_id": "679f598f-34a7-4642-895a-b1c0cfe7770c",
-      "note": "prepare GH-39: worker briefs and component search scope"
+      "recorded_sha256": "aeaee8190a7ffe7b610889cdaed85a7bec04e98b02201dc7905b8e6cd15bb707",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/launch/01b-launch-install.md": {
-      "recorded_sha256": "c9595068d066abd1bdf80ca52536d4303f23e5d52d59fb616cf3af4d26ae9d00",
-      "snapshot": "bundle:679f598f-34a7-4642-895a-b1c0cfe7770c",
-      "bundle_id": "679f598f-34a7-4642-895a-b1c0cfe7770c",
-      "note": "prepare GH-39: worker briefs and component search scope"
+      "recorded_sha256": "5fe1d1020db968132d2494d47284c81fc9e07e47fd17b9a98f735a433f0ce0c5",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/launch/01c-launch-docs.md": {
       "recorded_sha256": "478d832d7dc3d11a3b074b02c46138e0a80a07e6b9063f96ebc52d68dce8f2b0",
@@ -729,16 +730,16 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "references/launch/02-launch-questions.md": {
-      "recorded_sha256": "e37a1ed23bc1177cc958c0ab5dc7d295f6657c8461cf7f68c2411465aac5b0c7",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "a1a3828f45f573cde0c1f2edd365126aae0b3972fd08f7423b983af1a249c1d3",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/launch/08-provider-launch.md": {
-      "recorded_sha256": "ad757c2d8ab28f99c39555cb17594d2b4685ff0c5116c4e672823face2b0d2ef",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "d611c5d6206df849f66d79d2b2522977aa0b42be805b0da14e990ec326b66c1f",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/patch/03-patch.md": {
       "recorded_sha256": "ecf753bc72123626b059fb6ac060add5acd8012c9894cdc2611ce7e103c9d9ae",
@@ -747,22 +748,22 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "references/patch/04-patch-harvest.md": {
-      "recorded_sha256": "f51888ea08f0f54fa096aa9b7ca20f4fa13ede6e096e041eac7888750597d6f9",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "4305cd35baa32163660c7fc6ee748c8b82134d1347f4ccb2155345b6796b3c7c",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/patch/05-patch-apply.md": {
-      "recorded_sha256": "3bc8d47424c871f5ff53aaa06d3b2f7b86615059342fdae14f528da8a59b50f0",
-      "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
-      "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
-      "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
+      "recorded_sha256": "4ffb036b1a813e8df9b6784cb184cd3e725ee2ab827c3192fbc092e686e3e540",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/patch/06-patch-state.md": {
-      "recorded_sha256": "88fa0991438450259b0faf7a5b830d160bdef89383a3e532321079d94094dde4",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "fe6d6fc7f564af964ac5278cc5a76d37b701d9573a12689533ae99e33bf3941d",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "references/patch/07-patch-prepare.md": {
       "recorded_sha256": "c1458e544b344bb83d7839632925c94b1129b662c9633aa48f7cd0ea28a474e3",
@@ -959,20 +960,22 @@
       "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
     },
     "references/host-capabilities.md": {
-      "recorded_sha256": "f67276e7db7617ffef4c6cd1ca93261e0b26366107726efbee6c8ba986c6be6b",
-      "snapshot": "state/objects/f67276e7db7617ffef4c6cd1ca93261e0b26366107726efbee6c8ba986c6be6b",
-      "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
+      "recorded_sha256": "b432c9a0ee822b5b6d4e8d0129039bafae1777009be54b8617064e46f7b70fb5",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "scripts/lib/agent-format.mjs": {
-      "recorded_sha256": "113b115678ce76040146a3f58c364a2415dbff5eb0f426198a66e6c252156b97",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "c9f05615655e3e0a1ab2c5a3145b1ed434aa05186737a9d6948c5899de044e91",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "scripts/lib/constants.mjs": {
-      "recorded_sha256": "78b489aa53529c736179dec9e39e3b0d62c3ea17a9972755d39defe03fba5c7e",
-      "snapshot": "state/objects/78b489aa53529c736179dec9e39e3b0d62c3ea17a9972755d39defe03fba5c7e",
-      "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
+      "recorded_sha256": "7006a97e1c8051e5267b2b47fe8af9d7de5a878d8643cb01436641f4155327a4",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "scripts/lib/manifest.mjs": {
       "recorded_sha256": "4d4da7b53fd2743c97e16ad634489be4257a8c66efe5dec10cc850e1e26226ec",
@@ -981,20 +984,22 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "scripts/lib/mcp-config.mjs": {
-      "recorded_sha256": "234761a88a00f5e812e12fd386c4b46ac7e0c56c2fede9ff4ce72042e64da504",
-      "snapshot": "state/objects/234761a88a00f5e812e12fd386c4b46ac7e0c56c2fede9ff4ce72042e64da504",
-      "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
+      "recorded_sha256": "dda4f8a2451a15079a6d78c8b86b0d63b3c6645a66bf85d84c17817ee5fc0e5e",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "scripts/materialize-launch.mjs": {
-      "recorded_sha256": "89a67082fadaa4168e1095079cfc7ff02c47475357fbc11ed218780767efb46e",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "fdb6fbfad353b57ccc11bff1b1a942e8c8da46bbe5a124cf605e55ea042d8741",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "scripts/plan-provider-launch.mjs": {
-      "recorded_sha256": "941422ec6dd534442dd2083e6d84c3f94d9bd02a767262e781572cdee5f14bca",
-      "snapshot": "state/objects/941422ec6dd534442dd2083e6d84c3f94d9bd02a767262e781572cdee5f14bca",
-      "bundle_id": "6630df3d-f6bf-4651-8732-8048942ad1fe"
+      "recorded_sha256": "ed28bbf5b631b1f30e9b965f3c9e44d7df5d5003b2c68c6b026e64cbed83d26c",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "scripts/check-mermaid.mjs": {
       "recorded_sha256": "954291ab2b1a9654c2750992664fdd33e758fb8e5804d0f1a4bdc1826339cd40",
@@ -1002,10 +1007,10 @@
       "note": "prepare 20261115T000154Z: consumer-feedback round"
     },
     "scripts/finalize-launch.mjs": {
-      "recorded_sha256": "7021483aabebe008911f665fe222d53bd188c8ed1a89f2fd9e38d92c7f244418",
-      "snapshot": "bundle:6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "bundle_id": "6ceda622-d5e0-4df0-bc91-395f67ead813",
-      "note": "prepare 4.2.0: OKF knowledge base"
+      "recorded_sha256": "f7614bb8a5e65bf729105640781d051b5da2beaa7b0732b4ced1164ec98a519b",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "scripts/lib/cli.mjs": {
       "recorded_sha256": "998aabe42f1c046bba0a9c289b0912c5f70dbadda89378a7b6b13d500f0dc124",
@@ -1033,9 +1038,10 @@
       "note": "release ZIP v3.2.0 (first observed support-file baseline)"
     },
     "canonical/root-instructions/INTERFACE.md": {
-      "recorded_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
-      "snapshot": "state/objects/12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
-      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
+      "recorded_sha256": "d43de3cb9b74329a268f5d0275b5b2e762e160270020a0d8f91b80752c6582e2",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "canonical/docs/.og/gitignore": {
       "recorded_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
@@ -1054,9 +1060,10 @@
       "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
     },
     "scripts/refresh-docs-writer-row.mjs": {
-      "recorded_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
-      "snapshot": "state/objects/e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
-      "bundle_id": "6e3afd49-822a-4e04-9392-ad0a7bbdfb53"
+      "recorded_sha256": "8b909d9955284133af3cecc8b782975e0a542392e63b49478927cabbc9b1b928",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     },
     "canonical/docs/.og/graph.mjs": {
       "recorded_sha256": "0afe7ac907563b61df2090169cbe924ffc62172b63e204b05adbd3d1765988d9",
@@ -1099,6 +1106,72 @@
       "snapshot": "bundle:947158e9-9338-4361-976e-de2b8820c448",
       "bundle_id": "947158e9-9338-4361-976e-de2b8820c448",
       "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42) (added)"
+    },
+    "bin/artisyn-implementation-harness.mjs": {
+      "recorded_sha256": "3175c2fe629691a0f0302fcf0a337108812e101959b3a9ff1078baafdab4cc98",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "bin/lib/providers.mjs": {
+      "recorded_sha256": "4fb99f0db705d8e32333d42c8654d644977505ff29c8e9a2ba15232d6cd41e60",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "canonical/adaptors/pi/browser.md": {
+      "recorded_sha256": "3a3c85bc83a924c36ab18fa9d24502f79a3b892974a7de2fa7eb7788ac34cac8",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "canonical/adaptors/pi/context.md": {
+      "recorded_sha256": "199ec7457edfa5aa2b6a99b7833bb25b3a4ccc9073008d2bc79ab08389dfa76f",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "canonical/adaptors/pi/credentials.md": {
+      "recorded_sha256": "e024f321ad17df5e165753faef53a6d7d232fc495b4431b2390f758335912991",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "canonical/adaptors/pi/delegation.md": {
+      "recorded_sha256": "b6ae8ff775f371d37e86a49af69133b82afe97c676463db4b56777fb42bfa1ba",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "canonical/adaptors/pi/interaction.md": {
+      "recorded_sha256": "7292f608a2815da5644dbf040adeaa30bb64f4d618c03091de42e50afd428d03",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "canonical/adaptors/pi/planning.md": {
+      "recorded_sha256": "fc8146970c33045f6f62c68e1d9d5b17aa22e4a60b4ac6a9ed024c895d5c3c79",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "canonical/adaptors/pi/review.md": {
+      "recorded_sha256": "05aee336d20884c087d3198f281340986e575838378ad659080575f9e5f5daee",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "canonical/adaptors/pi/task-tracking.md": {
+      "recorded_sha256": "d59c282b60fd9f25ffbf692f51eb08403cad95784ae37c1bfc6c74afc90cbb2d",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
+    },
+    "scripts/lib/state-root.mjs": {
+      "recorded_sha256": "01cef66dc33ceef8caffb88f4a2e112b60942817d9a16be7b1d5f5a3f1dc9016",
+      "snapshot": "bundle:c584e156-f112-482b-9c98-40dea1d8b58a",
+      "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+      "note": "prepare 4.6.0: pi host support"
     }
   },
   "mappings": {

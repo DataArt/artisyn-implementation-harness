@@ -1,0 +1,295 @@
+{
+  "schema_version": 2,
+  "bundle_id": "c584e156-f112-482b-9c98-40dea1d8b58a",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-07T17:23:29.709457Z",
+  "files": [
+    {
+      "path": "README.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f510d1f9684f7c92385b4a1666404339bc3a37ba2dc833363e5030facd70e46f",
+      "canonical_post_sha256": "15685480c1fd2490362781cfbbd19b0536062ea8dbaf23ce019bf99a71777339",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "SKILL.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "603e93a3ce02ac3c969bd0adc148063acf081c9415c5d03edae56638d39deb7f",
+      "canonical_post_sha256": "29586ce693b0b32a7d31d9657b0fc38db6e76720203f41c01515856b3f8f1ee6",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "bin/artisyn-implementation-harness.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "ab7269148089bb2c065c98f8b100b6f4c2bd25c84bd070a67956d1f9a2ab5dd0",
+      "canonical_post_sha256": "3175c2fe629691a0f0302fcf0a337108812e101959b3a9ff1078baafdab4cc98",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "bin/lib/providers.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "4a2c73868c234c26146ed451964ea3ef45f348b5d832a5e5a7d122a556f4b307",
+      "canonical_post_sha256": "4fb99f0db705d8e32333d42c8654d644977505ff29c8e9a2ba15232d6cd41e60",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "canonical/adaptors/pi/browser.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "3a3c85bc83a924c36ab18fa9d24502f79a3b892974a7de2fa7eb7788ac34cac8",
+      "verification": "full content (add)"
+    },
+    {
+      "path": "canonical/adaptors/pi/context.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "199ec7457edfa5aa2b6a99b7833bb25b3a4ccc9073008d2bc79ab08389dfa76f",
+      "verification": "full content (add)"
+    },
+    {
+      "path": "canonical/adaptors/pi/credentials.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "e024f321ad17df5e165753faef53a6d7d232fc495b4431b2390f758335912991",
+      "verification": "full content (add)"
+    },
+    {
+      "path": "canonical/adaptors/pi/delegation.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "b6ae8ff775f371d37e86a49af69133b82afe97c676463db4b56777fb42bfa1ba",
+      "verification": "full content (add)"
+    },
+    {
+      "path": "canonical/adaptors/pi/interaction.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "7292f608a2815da5644dbf040adeaa30bb64f4d618c03091de42e50afd428d03",
+      "verification": "full content (add)"
+    },
+    {
+      "path": "canonical/adaptors/pi/planning.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "fc8146970c33045f6f62c68e1d9d5b17aa22e4a60b4ac6a9ed024c895d5c3c79",
+      "verification": "full content (add)"
+    },
+    {
+      "path": "canonical/adaptors/pi/review.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "05aee336d20884c087d3198f281340986e575838378ad659080575f9e5f5daee",
+      "verification": "full content (add)"
+    },
+    {
+      "path": "canonical/adaptors/pi/task-tracking.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": null,
+      "canonical_post_sha256": "d59c282b60fd9f25ffbf692f51eb08403cad95784ae37c1bfc6c74afc90cbb2d",
+      "verification": "full content (add)"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/04 AI Coding Tool Compatibility.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "d5996cc14092ec1a2e27592fb85bd6987416c9b7e5ff63850f8a522c1feb92fa",
+      "canonical_post_sha256": "f920db3253674befc5d4987cbefe0ce2f2dfeedbe79afe8a37aee1a9a26a14d6",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/05 MCP Setup.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "9e189f70abd4756357653011f7fcaaf82dd4e6281c2666cf44218d1d2569b635",
+      "canonical_post_sha256": "75282d8814a33eb9943662614d7155f2b52a18907898a7cd4f9bedcb2b6dd96b",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "canonical/manifest.json",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "d3dcbe9aadcf9491aadb6243f04ed169dcf628861a86abc0e20c8e9e79b22c12",
+      "canonical_post_sha256": "3b4f42ad9deb0de725a1d0d2e31dc9705584a323de6144c5a68e963d36f37f34",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "12ad863071c23cc83a5d48db72d22deabc74f51f2b2c07e0cd149cfee4a486d2",
+      "canonical_post_sha256": "d43de3cb9b74329a268f5d0275b5b2e762e160270020a0d8f91b80752c6582e2",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "canonical/settings.json",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "4f520be1ee5e260368a8295f9bd8a0e99be4ec096d9830d255bb5b60cc43928f",
+      "canonical_post_sha256": "bb694fd1d944f8f3a197fd266e4e44289a1d219d29bf90f03ec52878c9f0badc",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/00-overview.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "c6bddac2410e3c8b6b6ca9c13b99867dd4e2141eafe14784ce27fa46d55ff4eb",
+      "canonical_post_sha256": "2620a4e93d23ea2ec026de7d2cd96020586b86be5eebeef2a806ec2d0847a073",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/host-capabilities.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f67276e7db7617ffef4c6cd1ca93261e0b26366107726efbee6c8ba986c6be6b",
+      "canonical_post_sha256": "b432c9a0ee822b5b6d4e8d0129039bafae1777009be54b8617064e46f7b70fb5",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/launch/01-launch.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "46065554d6964cac4e4c3a01e9fc99a7124aa06623973e48993b5b03717f8256",
+      "canonical_post_sha256": "ab3068a67f8a049332957bdc12357c48dd07b9dbf5dce6755164777f7a53f6ef",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/launch/01a-launch-plan.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "4c36808df5508eb9f9a3c7b8297ddcdbfd84cb2b47220d14396bead155e7a182",
+      "canonical_post_sha256": "aeaee8190a7ffe7b610889cdaed85a7bec04e98b02201dc7905b8e6cd15bb707",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/launch/01b-launch-install.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "c9595068d066abd1bdf80ca52536d4303f23e5d52d59fb616cf3af4d26ae9d00",
+      "canonical_post_sha256": "5fe1d1020db968132d2494d47284c81fc9e07e47fd17b9a98f735a433f0ce0c5",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/launch/02-launch-questions.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "e37a1ed23bc1177cc958c0ab5dc7d295f6657c8461cf7f68c2411465aac5b0c7",
+      "canonical_post_sha256": "a1a3828f45f573cde0c1f2edd365126aae0b3972fd08f7423b983af1a249c1d3",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/launch/08-provider-launch.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "ad757c2d8ab28f99c39555cb17594d2b4685ff0c5116c4e672823face2b0d2ef",
+      "canonical_post_sha256": "d611c5d6206df849f66d79d2b2522977aa0b42be805b0da14e990ec326b66c1f",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/patch/04-patch-harvest.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f51888ea08f0f54fa096aa9b7ca20f4fa13ede6e096e041eac7888750597d6f9",
+      "canonical_post_sha256": "4305cd35baa32163660c7fc6ee748c8b82134d1347f4ccb2155345b6796b3c7c",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/patch/05-patch-apply.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "3bc8d47424c871f5ff53aaa06d3b2f7b86615059342fdae14f528da8a59b50f0",
+      "canonical_post_sha256": "4ffb036b1a813e8df9b6784cb184cd3e725ee2ab827c3192fbc092e686e3e540",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "references/patch/06-patch-state.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "88fa0991438450259b0faf7a5b830d160bdef89383a3e532321079d94094dde4",
+      "canonical_post_sha256": "fe6d6fc7f564af964ac5278cc5a76d37b701d9573a12689533ae99e33bf3941d",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "scripts/finalize-launch.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "7021483aabebe008911f665fe222d53bd188c8ed1a89f2fd9e38d92c7f244418",
+      "canonical_post_sha256": "f7614bb8a5e65bf729105640781d051b5da2beaa7b0732b4ced1164ec98a519b",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "scripts/lib/agent-format.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "113b115678ce76040146a3f58c364a2415dbff5eb0f426198a66e6c252156b97",
+      "canonical_post_sha256": "c9f05615655e3e0a1ab2c5a3145b1ed434aa05186737a9d6948c5899de044e91",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "scripts/lib/constants.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "78b489aa53529c736179dec9e39e3b0d62c3ea17a9972755d39defe03fba5c7e",
+      "canonical_post_sha256": "7006a97e1c8051e5267b2b47fe8af9d7de5a878d8643cb01436641f4155327a4",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "scripts/lib/mcp-config.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "234761a88a00f5e812e12fd386c4b46ac7e0c56c2fede9ff4ce72042e64da504",
+      "canonical_post_sha256": "dda4f8a2451a15079a6d78c8b86b0d63b3c6645a66bf85d84c17817ee5fc0e5e",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "scripts/lib/state-root.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "1e8f355538d1a5d14ea2dff80e4eae1fa1c42fe8d548fe83ef6b9043975e8ea1",
+      "canonical_post_sha256": "01cef66dc33ceef8caffb88f4a2e112b60942817d9a16be7b1d5f5a3f1dc9016",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "scripts/materialize-launch.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "89a67082fadaa4168e1095079cfc7ff02c47475357fbc11ed218780767efb46e",
+      "canonical_post_sha256": "fdb6fbfad353b57ccc11bff1b1a942e8c8da46bbe5a124cf605e55ea042d8741",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "scripts/plan-provider-launch.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "941422ec6dd534442dd2083e6d84c3f94d9bd02a767262e781572cdee5f14bca",
+      "canonical_post_sha256": "ed28bbf5b631b1f30e9b965f3c9e44d7df5d5003b2c68c6b026e64cbed83d26c",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    },
+    {
+      "path": "scripts/refresh-docs-writer-row.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "e9d683bd260802a45e0dbb8375b035b0cd055af86974576233bb7d155e699aba",
+      "canonical_post_sha256": "8b909d9955284133af3cecc8b782975e0a542392e63b49478927cabbc9b1b928",
+      "verification": "diff reconstructs after_sha256 from base 33eebe1"
+    }
+  ],
+  "decisions": [
+    "DESIGN-20261207-0R8A dev story, Completion stage, at the developer's request ('prepare a patch then bump version and commit all'). Base is commit 33eebe1 (the story's plan commit); every base matches its index checkpoint except SKILL.md (release-pipeline version line only) and three files with no checkpoint yet (bin/artisyn-implementation-harness.mjs, bin/lib/providers.mjs, scripts/lib/state-root.mjs), based on reachable git history. CHANGELOG.md and the package version are left to yarn harness:version. Tests under apps/ are not package files."
+  ],
+  "unresolved": []
+}

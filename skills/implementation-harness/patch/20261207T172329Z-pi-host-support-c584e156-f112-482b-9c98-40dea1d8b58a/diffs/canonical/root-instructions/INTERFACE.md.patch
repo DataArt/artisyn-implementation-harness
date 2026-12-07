@@ -1,0 +1,39 @@
+diff --git a/canonical/root-instructions/INTERFACE.md b/canonical/root-instructions/INTERFACE.md
+index 43ff3e6..52d18a7 100644
+--- a/canonical/root-instructions/INTERFACE.md
++++ b/canonical/root-instructions/INTERFACE.md
+@@ -1,7 +1,7 @@
+ # Root instructions interface
+ 
+ The root instruction file is the one file every session loads: `CLAUDE.md` for
+-Claude, `AGENTS.md` for Codex, `.github/copilot-instructions.md` for Copilot. It is
++Claude, `AGENTS.md` for Codex and pi, `.github/copilot-instructions.md` for Copilot. It is
+ the highest-leverage file in the harness. It points; it does not inline. Length
+ stays within the Documentation Principles budget for root context (60–130 prose
+ lines). Launch generates a scaffold from this interface and the project's facts;
+@@ -34,9 +34,15 @@ commands for each selected lifecycle in order. Use the provider's invocation pre
+ **How: agents.** The installed agents with their layer and tools, one table, so the
+ assistant delegates to the right role instead of doing the work itself.
+ 
+-List `Bash` in the Claude docs-writer row and `execute` in the Copilot row.
++List `Bash` in the Claude docs-writer row, `execute` in the Copilot row and `bash` in the pi row.
+ These tools run the Plain English lint. The Codex row keeps `Workspace write` as its sandbox scope.
+ 
++**Shared file.** Codex and pi share `AGENTS.md` when both are installed. The file then
++states each host-specific value per host: the invocation form (Codex `$<name>`, pi
++`/skill:<name>`), the skills path (`.agents/skills`, `.pi/skills`) and the agents path
++(`.codex/agents`, `.pi/agents`). The Agents table has one docs-writer row per host, keyed
++by host: `@docs-writer (Codex)` and `@docs-writer (pi)`.
++
+ **How: tracker and integrations.** The issue tracker, who talks to it (the scrum
+ agent, never a skill directly), where story folders live, and how MCP servers are
+ configured and enabled. No credentials, ever.
+@@ -59,6 +65,7 @@ used for this; it requires a story that passed Test.
+ 
+ - Deployment configuration values (regions, account IDs, hostnames) or credentials.
+ - Rules duplicated from an article; link the article instead.
+-- Another provider's paths or invocation syntax.
++- Another provider's paths or invocation syntax. The one exception is a shared file: it
++  names the values of every host that reads it.
+ - Generated prose nobody edited: a root file that reads like boilerplate is
+   rewritten by hand before launch closes.

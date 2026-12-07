@@ -1,0 +1,25 @@
+diff --git a/references/host-capabilities.md b/references/host-capabilities.md
+index f6f07ff..3b5cfc0 100644
+--- a/references/host-capabilities.md
++++ b/references/host-capabilities.md
+@@ -1,10 +1,16 @@
+ # Bootstrap host capabilities
+ 
+ Record the current execution host and available capabilities in the operation report.
+-For Claude read `canonical/adaptors/claude/`; for Codex read
+-`canonical/adaptors/codex/`; for Copilot read `canonical/adaptors/copilot/`,
+-relative to the physical package root. Read
+-`task-tracking.md` and `interaction.md` first; load delegation, review, browser,
++Read the adaptor folder for the current host, relative to the physical package root:
++
++| Host    | Adaptor folder                |
++| ------- | ----------------------------- |
++| Claude  | `canonical/adaptors/claude/`  |
++| Codex   | `canonical/adaptors/codex/`   |
++| Copilot | `canonical/adaptors/copilot/` |
++| pi      | `canonical/adaptors/pi/`      |
++
++Read `task-tracking.md` and `interaction.md` first; load delegation, review, browser,
+ credentials, context, and planning procedures when their corresponding stage needs them.
+ These are execution procedures, independent of Q6's installation targets.
+ 
