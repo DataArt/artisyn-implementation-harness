@@ -11,10 +11,6 @@ import { resolvePlanReplacements } from './lib/tokens.mjs';
 import { parseArgs } from './lib/cli.mjs';
 import { SAFE_NAME_RE } from './lib/constants.mjs';
 
-// The shared Agent Skills folder. Codex renders skills here, and pi also reads it.
-const SHARED_SKILLS = '.agents/skills';
-// The package itself is never hidden from pi, wherever a channel placed it (AD-5).
-const PACKAGE_SKILL = 'implementation-harness';
 // Host names as root instructions print them, e.g. the `@docs-writer (pi)` row.
 const HOST_LABELS = { claude: 'Claude', codex: 'Codex', copilot: 'Copilot', pi: 'pi' };
 
@@ -154,46 +150,18 @@ function planAgentFiles(provider, providerConfig, agent, manifest, packageRoot, 
   });
 }
 
-/** `.pi/settings.json` `skills` entries that hide duplicate lifecycle skills from pi
- * (AD-5): one per selected skill already in `.agents/skills`, or rendered there by
- * another selected provider in this plan. Never the package itself.
- */
-function piSkillExclusions(root, manifest, providers, skills) {
-  const renderedThere = providers.some(
-    (p) => p !== 'pi' && manifest.providers[p].skills === SHARED_SKILLS
-  );
-  return skills
-    .filter(
-      (skill) =>
-        skill !== PACKAGE_SKILL &&
-        (renderedThere || fs.existsSync(path.join(root, SHARED_SKILLS, skill)))
-    )
-    .map((skill) => `!**/${SHARED_SKILLS}/${skill}/**`);
-}
-
 /** Collect native config renderings by physical destination. Configuration paths
  * can be shared by any selected providers; no provider pair owns this decision.
- * The pi settings rendering carries its frozen `skill_exclusions`, so the comparison,
- * the materialize re-render and a reserved derivation all render the same bytes.
  */
-function planProviderConfig(provider, providerConfig, manifest, packageRoot, configs, exclusions) {
+function planProviderConfig(provider, providerConfig, manifest, packageRoot, configs) {
   const kinds = provider === 'codex' ? ['settings'] : ['settings', 'mcp'];
   for (const render of kinds) {
     const target = providerConfig[render];
     const source = `canonical/${manifest.canonical[render]}`;
-    const extra =
-      provider === 'pi' && render === 'settings' ? { skill_exclusions: exclusions } : {};
-    const desired = renderItem('', { provider, render, ...extra }, packageRoot, manifest);
+    const desired = renderItem('', { provider, render }, packageRoot, manifest);
     if (!configs.has(target)) configs.set(target, []);
-    configs.get(target).push({ source, provider, render, ...extra, desired });
+    configs.get(target).push({ source, provider, render, desired });
   }
-}
-
-/** A config candidate as the plan records it: everything but its rendered bytes. */
-function withoutDesired(candidate) {
-  const rendering = { ...candidate };
-  delete rendering.desired;
-  return rendering;
 }
 
 /** Equal bytes need one automatic write. Conflicting renderings or local edits
@@ -216,13 +184,16 @@ function planConfigOutputs(configs, root, packageRoot, plan) {
         rule: conflicting
           ? 'Reconcile differing native configuration renderings for this shared output once. Preserve unrelated settings, hooks, servers and local policy; verify compatibility with every listed provider.'
           : 'Reconcile canonical settings and MCP declarations with existing config. Preserve unrelated settings, hooks, servers and local policy; validate provider syntax.',
-        renderings: candidates.map(withoutDesired),
+        renderings: candidates.map(({ source, provider, render }) => ({
+          source,
+          provider,
+          render,
+        })),
         inputs: [],
       });
     } else {
       // All candidates render the same frozen bytes; one renderer writes them.
-      const { source, provider, ...rendering } = withoutDesired(first);
-      add(source, target, provider, { ...rendering, ...ownership });
+      add(first.source, target, first.provider, { render: first.render, ...ownership });
     }
   }
 }
@@ -257,7 +228,7 @@ function planInstructions(instructions, manifest, root, plan) {
 }
 
 function planProvider(provider, selected, manifest, root, packageRoot, plan, outputs) {
-  const { skills, agents, exclusions } = selected;
+  const { skills, agents } = selected;
   const providerConfig = manifest.providers[provider];
   const add = createFileAdder(root, packageRoot, plan);
   for (const skill of skills)
@@ -271,7 +242,7 @@ function planProvider(provider, selected, manifest, root, packageRoot, plan, out
         `${providerConfig.agentRuntime}/${file}`,
         provider
       );
-  planProviderConfig(provider, providerConfig, manifest, packageRoot, outputs.configs, exclusions);
+  planProviderConfig(provider, providerConfig, manifest, packageRoot, outputs.configs);
   const target = providerConfig.instructions;
   if (!outputs.instructions.has(target)) outputs.instructions.set(target, []);
   outputs.instructions.get(target).push(provider);
@@ -308,19 +279,8 @@ export function buildPlan(root, packageRoot, selection) {
     derived_outputs: [],
   };
   const outputs = { configs: new Map(), instructions: new Map() };
-  const exclusions = providers.includes('pi')
-    ? piSkillExclusions(root, manifest, providers, skills)
-    : [];
   for (const provider of providers)
-    planProvider(
-      provider,
-      { skills, agents, exclusions },
-      manifest,
-      root,
-      packageRoot,
-      plan,
-      outputs
-    );
+    planProvider(provider, { skills, agents }, manifest, root, packageRoot, plan, outputs);
   planInstructions(outputs.instructions, manifest, root, plan);
   planConfigOutputs(outputs.configs, root, packageRoot, plan);
   freezeAdapterSources(manifest, packageRoot, plan);

@@ -31,8 +31,8 @@ For pi outputs, follow the pi rules in `06-patch-state.md`. Map pi tool names in
 `.pi/agents/*.md` back to canonical names: `read` → `Read`, `edit` → `Edit`,
 `write` → `Write`, `find` → `Glob`, `grep` → `Grep`, `bash` → `Bash`. Never promote pi
 tool names into canonical agents. Tools listed in `dropped_tools` in the launch receipt
-were dropped by launch, so they are not harvested as deletions. The `skills` exclusion
-entries in `.pi/settings.json` are harness-owned: never harvest an exclusion entry into
+were dropped by launch, so they are not harvested as deletions. Treat any `skills` entries
+in `.pi/settings.json` as project-owned local settings: never harvest them into
 `canonical/settings.json`.
 
 Compare each permanent file with its stored rendered deployment baseline. Use the

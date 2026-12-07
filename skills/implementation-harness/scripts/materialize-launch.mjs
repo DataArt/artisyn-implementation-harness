@@ -30,22 +30,8 @@ const isPlainObject = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 const isStringList = (value) =>
   Array.isArray(value) && value.every((item) => typeof item === 'string');
-// A `.pi/settings.json` skill exclusion names one safe skill folder (AD-5).
-const SKILL_EXCLUSION_RE = /^!\*\*\/\.agents\/skills\/[a-z][a-z0-9-]*\/\*\*$/;
-
-/** Pi-only plan fields: `skill_exclusions` on the pi settings entry and
- * `dropped_tools` on pi agent entries. Both are frozen at plan time.
- */
+/** The pi-only plan field: `dropped_tools` on pi agent entries, frozen at plan time. */
 function assertPiFields(item) {
-  if (Object.hasOwn(item, 'skill_exclusions')) {
-    if (item.provider !== 'pi' || item.render !== 'settings')
-      throw new Error(`skill_exclusions belong only to the pi settings entry: ${item.target}`);
-    if (!isStringList(item.skill_exclusions))
-      throw new Error(`Invalid skill exclusion list: ${item.target}`);
-    for (const entry of item.skill_exclusions)
-      if (!SKILL_EXCLUSION_RE.test(entry))
-        throw new Error(`Invalid skill exclusion ${entry}; expected !**/.agents/skills/<name>/**`);
-  }
   if (Object.hasOwn(item, 'dropped_tools')) {
     if (item.provider !== 'pi' || item.render !== 'agent')
       throw new Error(`dropped_tools belong only to pi agent entries: ${item.target}`);

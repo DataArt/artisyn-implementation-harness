@@ -306,7 +306,7 @@ requires an explicit resolved scope, even during a single-provider apply.
 
 ## Pi provider outputs
 
-Resolve pi destinations from the canonical manifest. Pi follows five rules (AD-15).
+Resolve pi destinations from the canonical manifest. Pi follows these rules (AD-15).
 
 - **Tool names.** Pi agents in `.pi/agents/*.md` use pi tool names. Harvest maps them
   back: `read` → `Read`, `edit` → `Edit`, `write` → `Write`, `find` → `Glob`,
@@ -314,12 +314,9 @@ Resolve pi destinations from the canonical manifest. Pi follows five rules (AD-1
 - **Dropped tools.** Launch drops canonical tools pi cannot name. The launch receipt
   (`materialization.json`) lists them per agent. Harvest reads that list, so a tool in
   `dropped_tools` is not harvested as a deletion.
-- **Exclusion entries.** Launch writes `skills` exclusion entries such as
-  `!**/.agents/skills/<name>/**` into `.pi/settings.json`. These entries are harness-owned.
-  Never harvest an exclusion entry into `canonical/settings.json`.
-- **Exclusion refresh.** Patch apply re-evaluates the exclusion entries with the launch rule.
-  It adds an exclusion entry for each newly rendered skill in `.agents/skills` and removes
-  the entry for each skill no longer rendered. It never excludes `implementation-harness`.
+- **Project `skills` entries.** Any `skills` entries in `.pi/settings.json` are
+  project-owned local settings. Harvest never promotes them into `canonical/settings.json`,
+  and apply never edits them.
 - **Shared `AGENTS.md`.** When Codex and pi are both installed, the `AGENTS.md` record
   carries `providers: [codex, pi]` and follows the shared-output contract above. The
   docs-writer row refresh is keyed by host: Codex keeps `@docs-writer (Codex)`, and pi

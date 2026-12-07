@@ -109,10 +109,8 @@ The docs-writer row refresh is keyed by host. In a shared `AGENTS.md`, pi edits 
 `@docs-writer (pi)` row, so the file is edited once per host row. In a pi-only file, it
 edits the plain row.
 
-When pi is installed, re-evaluate the `skills` exclusion entries in `.pi/settings.json`
-with the launch rule (AD-5). Apply adds an exclusion entry for each newly rendered skill
-in `.agents/skills` and removes the entry for each skill no longer rendered. Never exclude
-`implementation-harness`. Keep every other local setting.
+When pi is installed, leave the `skills` list in `.pi/settings.json` alone. It belongs to
+the project.
 
 Freeze the bundle and pending local operation record before writes. For incoming
 patches, write/verify the reconciled canonical state first, then deploy its outputs.

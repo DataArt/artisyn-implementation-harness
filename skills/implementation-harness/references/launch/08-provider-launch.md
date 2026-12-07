@@ -263,10 +263,11 @@ Launch drops any other tool from the pi agent. List each dropped tool in the lau
 The receipt records them per agent as `dropped_tools`. This is the one exception to the rule
 that unsupported fields fail.
 
-Pi also reads `.agents/skills`. So the plan adds one `.pi/settings.json` `skills` entry
-`!**/.agents/skills/<name>/**` for each selected skill already in `.agents/skills`, or
-rendered there by Codex in this plan. It never excludes skills outside the selection. It
-never excludes `implementation-harness`, so the package stays findable.
+Pi also reads `.agents/skills`. When a skill with the same name sits in both folders, pi
+warns about the duplicate and uses the copy in `.pi/skills`. This is expected in a project
+that runs Codex and pi. Launch never edits the project's `skills` list. A project that wants
+to silence the warning adds `!**/.agents/skills/<name>/**` to its own `.pi/settings.json`,
+or sets it with `pi config`.
 
 When Codex and pi are both selected, `AGENTS.md` is one shared output for Codex and pi.
 Its record lists `providers: ["codex", "pi"]`. Write each host's invocation form, skills

@@ -14,8 +14,7 @@ export { providerText, renderAgent, renderConfig };
 
 /** Render one plan file entry's already-substituted text into its final bytes:
  * apply `{{provider:*}}` tokens (unless already `adapted`), then the entry's
- * declared renderer (`agent`, `settings`/`mcp`, or plain `text`). A pi settings
- * entry's `skill_exclusions` go to the config renderer.
+ * declared renderer (`agent`, `settings`/`mcp`, or plain `text`).
  */
 export function renderItem(text, item, packageRoot, manifest, adapted = false) {
   if (!item.provider) return text;
@@ -27,8 +26,7 @@ export function renderItem(text, item, packageRoot, manifest, adapted = false) {
       item.render,
       item.provider,
       JSON.parse(fs.readFileSync(path.join(packageRoot, 'canonical', c.settings), 'utf8')),
-      JSON.parse(fs.readFileSync(path.join(packageRoot, 'canonical', c.mcp), 'utf8')),
-      { skillExclusions: item.skill_exclusions }
+      JSON.parse(fs.readFileSync(path.join(packageRoot, 'canonical', c.mcp), 'utf8'))
     );
   }
   if (item.render && item.render !== 'text') throw new Error(`Unknown renderer: ${item.render}`);

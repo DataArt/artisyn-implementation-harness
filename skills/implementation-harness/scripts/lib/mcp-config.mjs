@@ -61,10 +61,8 @@ function claudeMcp(mcp) {
  * regardless of `kind`; Claude renders each `kind` to its own native file.
  * MCP declarations are validated for every provider even when only settings
  * are being rendered, so an unsupported entry never disappears silently.
- * `skillExclusions` are the planner's `.pi/settings.json` `skills` entries (AD-5);
- * only pi uses them.
  */
-export function renderConfig(kind, provider, settings, mcp, { skillExclusions } = {}) {
+export function renderConfig(kind, provider, settings, mcp) {
   if (settings.schemaVersion !== 1 || !mcp.mcpServers)
     throw new Error('Invalid canonical configuration');
   if (!['claude', 'codex', 'copilot', 'pi'].includes(provider))
@@ -72,7 +70,7 @@ export function renderConfig(kind, provider, settings, mcp, { skillExclusions } 
   if (!['settings', 'mcp'].includes(kind)) throw new Error(`Unknown config kind: ${kind}`);
   const servers = codexMcp(mcp.mcpServers);
   if (provider === 'copilot') return renderCopilotConfig(kind, settings, mcp);
-  if (provider === 'pi') return renderPiConfig(kind, settings, mcp, skillExclusions);
+  if (provider === 'pi') return renderPiConfig(kind, settings, mcp);
   if (provider === 'codex') return toml({ ...settings.codex, mcp_servers: servers });
   if (kind === 'settings') return JSON.stringify(settings.claude, null, 2) + '\n';
   return JSON.stringify(claudeMcp(mcp), null, 2) + '\n';
@@ -166,20 +164,14 @@ function renderCopilotConfig(kind, settings, mcp) {
 }
 
 /** Render `.pi/settings.json` or `.pi/mcp.json` (AD-11). Settings are `settings.pi`
- * plus the planner's skill exclusions. MCP has the `.mcp.json` shape: stdio servers
- * keep `command`, `args` and `${VAR}` env values; HTTP servers get `url` and a bearer
- * `Authorization` header. Never a literal credential, `auth` value or `!command`.
+ * as declared; a project's own `skills` list stays local. MCP has the `.mcp.json`
+ * shape: stdio servers keep `command`, `args` and `${VAR}` env values; HTTP servers
+ * get `url` and a bearer `Authorization` header. Never a literal credential, `auth` value or `!command`.
  */
-function renderPiConfig(kind, settings, mcp, skillExclusions = []) {
+function renderPiConfig(kind, settings, mcp) {
   const native = settings.pi;
   if (!isObject(native)) throw new Error('Missing native settings for pi');
-  if (!Array.isArray(skillExclusions) || skillExclusions.some((v) => typeof v !== 'string'))
-    throw new Error('Pi skill exclusions must be a list of strings');
-  if (kind === 'settings') {
-    const out = structuredClone(native);
-    if (skillExclusions.length) out.skills = [...(native.skills ?? []), ...skillExclusions];
-    return JSON.stringify(out, null, 2) + '\n';
-  }
+  if (kind === 'settings') return JSON.stringify(native, null, 2) + '\n';
   const servers = {};
   for (const [name, server] of Object.entries(mcp.mcpServers)) {
     if (server.bearerTokenEnvVar && !server.url)

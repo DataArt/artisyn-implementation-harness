@@ -128,8 +128,8 @@ The adapter renders Claude settings and MCP separately and assembles both into
 Codex config.toml. For pi it renders `.pi/settings.json` and `.pi/mcp.json` separately.
 Existing non-identical configuration is a reserved derivation: the
 materializer does not overwrite it. An existing `.pi/settings.json` that differs is a
-reserved derivation too. Keep the plan's `skill_exclusions` entries in its `skills` list
-when you reconcile it. Reconcile exact changes while preserving existing
+reserved derivation too. Keep the project's own `skills` list as it is: launch never edits
+it. Reconcile exact changes while preserving existing
 hooks, permissions, servers and unrelated keys; validate the final syntax. When the
 materializer created a new config, treat that file as the baseline: merge MCP declarations
 into it and preserve every materialized setting. Never replace it with a hand-written

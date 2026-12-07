@@ -325,109 +325,53 @@ describe('pi launch plan and receipt', () => {
     }
   });
 
-  it('AC-7: excludes selected skills already in .agents/skills, never others or the package', () => {
-    const f = fixture();
-    try {
-      for (const name of ['dev', 'other', 'implementation-harness'])
-        fs.mkdirSync(path.join(f.root, '.agents/skills', name), { recursive: true });
-      const plan = buildPlan(f.root, f.pkg, {
-        run_id: 'exclude',
-        providers: ['pi'],
-        skills: ['dev', 'design'],
-      });
-      const entry = plan.files.find((item: any) => item.target === '.pi/settings.json');
-      expect(entry.skill_exclusions).toEqual(['!**/.agents/skills/dev/**']);
-      const result = f.run(plan);
-      expect(result.status, result.stderr).toBe(0);
-      expect(
-        JSON.parse(fs.readFileSync(path.join(f.root, '.pi/settings.json'), 'utf8')).skills
-      ).toEqual(['!**/.agents/skills/dev/**']);
-    } finally {
-      f.cleanup();
-    }
-  });
-
-  it('AC-7: excludes skills that Codex renders into .agents/skills in the same plan', () => {
-    const f = fixture();
-    try {
-      const plan = buildPlan(f.root, f.pkg, {
-        run_id: 'exclude',
-        providers: ['codex', 'pi'],
-        skills: ['dev', 'design'],
-      });
-      const entry = plan.files.find((item: any) => item.target === '.pi/settings.json');
-      expect([...entry.skill_exclusions].sort()).toEqual([
-        '!**/.agents/skills/design/**',
-        '!**/.agents/skills/dev/**',
-      ]);
-    } finally {
-      f.cleanup();
-    }
-  });
-
-  it('AC-7: compares and reserves .pi/settings.json with the same exclusions', () => {
+  // Addendum 1 (RF-18): the harness never edits pi's `skills` list. Duplicates in a
+  // Codex+pi project are solved by the project, not by launch.
+  it('AC-7: renders settings.pi only and never plans skill exclusions', () => {
     const f = fixture();
     try {
       fs.mkdirSync(path.join(f.root, '.agents/skills/dev'), { recursive: true });
-      const selection = { run_id: 'exclude', providers: ['pi'], skills: ['dev'] };
-      const exclusions = ['!**/.agents/skills/dev/**'];
+      const selection = { run_id: 'settings', providers: ['codex', 'pi'], skills: ['dev'] };
       const rendered = renderConfig(
         'settings',
         'pi',
         f.canonical('settings.json'),
-        f.canonical('mcp.json'),
-        { skillExclusions: exclusions }
+        f.canonical('mcp.json')
       );
-      expect(JSON.parse(rendered).skills).toEqual(exclusions);
+      expect(JSON.parse(rendered)).toEqual(f.canonical('settings.json').pi);
+      expect(JSON.parse(rendered)).not.toHaveProperty('skills');
 
-      // Existing bytes equal to the render with exclusions: no derivation.
-      fs.mkdirSync(path.join(f.root, '.pi'));
-      fs.writeFileSync(path.join(f.root, '.pi/settings.json'), rendered);
-      const same = buildPlan(f.root, f.pkg, selection);
-      expect(same.derived_outputs.some((item: any) => item.target === '.pi/settings.json')).toBe(
-        false
-      );
+      const plan = buildPlan(f.root, f.pkg, selection);
+      const entry = plan.files.find((item: any) => item.target === '.pi/settings.json');
+      expect(entry).not.toHaveProperty('skill_exclusions');
+      expect(JSON.stringify(plan)).not.toContain('skill_exclusions');
+      const result = f.run(plan);
+      expect(result.status, result.stderr).toBe(0);
+      expect(
+        JSON.parse(fs.readFileSync(path.join(f.root, '.pi/settings.json'), 'utf8'))
+      ).not.toHaveProperty('skills');
 
-      // Local edits: one reserved derivation that records the exclusions it renders with.
-      fs.writeFileSync(path.join(f.root, '.pi/settings.json'), '{"theme":"dark"}\n');
-      const edited = buildPlan(f.root, f.pkg, selection);
-      const reserved = edited.derived_outputs.find(
-        (item: any) => item.target === '.pi/settings.json'
-      );
-      expect(reserved.renderings).toHaveLength(1);
-      for (const rendering of reserved.renderings)
-        expect(rendering).toMatchObject({
-          provider: 'pi',
-          render: 'settings',
-          skill_exclusions: exclusions,
-        });
+      // A project's own `skills` list is local: launch reserves it and never rewrites it.
+      const local = '{"skills":["!**/.agents/skills/dev/**"]}\n';
+      const project = fs.mkdtempSync(path.join(os.tmpdir(), 'pi-local-settings-'));
+      try {
+        fs.mkdirSync(path.join(project, '.pi'));
+        fs.writeFileSync(path.join(project, '.pi/settings.json'), local);
+        const edited = buildPlan(project, f.pkg, { ...selection, run_id: 'local' });
+        expect(edited.files.some((item: any) => item.target === '.pi/settings.json')).toBe(false);
+        const reserved = edited.derived_outputs.find(
+          (item: any) => item.target === '.pi/settings.json'
+        );
+        expect(reserved.renderings).toEqual([
+          { source: 'canonical/settings.json', provider: 'pi', render: 'settings' },
+        ]);
+      } finally {
+        fs.rmSync(project, { recursive: true, force: true });
+      }
     } finally {
       f.cleanup();
     }
   });
-
-  it.each([['!**/.agents/skills/../x/**'], ['dev'], [42]])(
-    'AC-7: materialize rejects the malformed exclusion %j',
-    (bad) => {
-      const f = fixture();
-      try {
-        fs.mkdirSync(path.join(f.root, '.agents/skills/dev'), { recursive: true });
-        const plan = buildPlan(f.root, f.pkg, {
-          run_id: 'exclude',
-          providers: ['pi'],
-          skills: ['dev'],
-        });
-        plan.files.find((item: any) => item.target === '.pi/settings.json').skill_exclusions = [
-          bad,
-        ];
-        const result = f.run(plan, '--check');
-        expect(result.status).not.toBe(0);
-        expect(result.stderr).toMatch(/exclusion/i);
-      } finally {
-        f.cleanup();
-      }
-    }
-  );
 
   it('AC-8: records dropped_tools per pi agent in the plan and the receipt', () => {
     const f = fixture();
@@ -471,6 +415,16 @@ describe('host-keyed docs-writer rows', () => {
     expect(after).toBe(table('Workspace write', 'read, edit, write, find, grep, bash'));
     expect(refreshDocsWriterRow(after, 'pi')).toBe(after);
     expect(refreshDocsWriterRow(after, 'codex')).toBe(after);
+  });
+
+  it('AC-9: finds the pi row when only the name is backticked', () => {
+    const before = table('Workspace write', 'read, edit').replace(
+      '`@docs-writer (pi)`',
+      '`@docs-writer` (pi)'
+    );
+    const after = refreshDocsWriterRow(before, 'pi');
+    expect(after).toBe(before.replace('| read, edit |', '| read, edit, bash |'));
+    expect(refreshDocsWriterRow(after, 'pi')).toBe(after);
   });
 
   it('AC-9: updates the plain row in a pi-only file', () => {
@@ -589,10 +543,19 @@ describe('pi in the launch references', () => {
     expect(states(pi, /exception/i, /unsupported fields/i)).toBe(true);
   });
 
-  it('AC-11: the ## Pi section states the exclusion rule and the shared AGENTS.md rule', () => {
+  it('AC-11: the ## Pi section states the duplicate-skill warning and the project-level fix', () => {
     const pi = section(read('references/launch/08-provider-launch.md'), /^Pi\s*$/);
-    expect(pi).toContain('!**/.agents/skills/<name>/**');
-    expect(states(pi, /\bnever\b/i, /exclude/i, /`implementation-harness`/)).toBe(true);
+    expect(states(pi, /warn/i, /duplicate|same name/i)).toBe(true);
+    expect(states(pi, /`\.pi\/skills`/, /\buses\b|\bwins\b/i)).toBe(true);
+    expect(states(pi, /\bnever\b/i, /`skills` list/)).toBe(true);
+    expect(states(pi, /!\*\*\/\.agents\/skills\/<name>\/\*\*/, /own `\.pi\/settings\.json`/)).toBe(
+      true
+    );
+    expect(pi).toContain('`pi config`');
+  });
+
+  it('AC-11: the ## Pi section states the shared AGENTS.md rule', () => {
+    const pi = section(read('references/launch/08-provider-launch.md'), /^Pi\s*$/);
     expect(states(pi, /AGENTS\.md/, /shared/i, /codex/i)).toBe(true);
   });
 
@@ -622,16 +585,10 @@ describe('pi rules in the patch references (AD-15)', () => {
       expect(states(text, /dropped_tools/, /deletions?/i, /\bnot\b|\bnever\b/i)).toBe(true);
   });
 
-  it('AC-14: harvest never promotes exclusion entries into canonical/settings.json', () => {
+  it('AC-14: harvest treats skills entries in .pi/settings.json as project-owned', () => {
     for (const text of [state(), harvest()])
-      expect(states(text, /exclusion/i, /canonical\/settings\.json/, /\bnot\b|\bnever\b/i)).toBe(
-        true
-      );
-  });
-
-  it('AC-14: apply refreshes the exclusion entries', () => {
-    for (const text of [state(), apply()])
-      expect(states(text, /exclusion/i, /\badds?\b/i, /\bremoves?\b/i)).toBe(true);
+      expect(states(text, /`skills` entries/, /project-owned/i)).toBe(true);
+    for (const text of [state(), harvest(), apply()]) expect(text).not.toMatch(/exclusion/i);
   });
 
   it('AC-14: the shared AGENTS.md record and the host-keyed docs-writer refresh', () => {
