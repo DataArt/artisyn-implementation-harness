@@ -13,6 +13,11 @@ const OVERVIEW: NavEntry[] = [
     label: 'Agentic stack',
     description: 'Harness, coding agent, model: which tool sits on which shelf',
   },
+  {
+    href: ROUTE_PATHS.aiNativeSdlc,
+    label: 'AI-native SDLC',
+    description: 'Four vendor lifecycles, one merged reading, where the harness fits',
+  },
 ];
 
 const COMPARISONS: NavEntry[] = ALTERNATIVES.map((alt) => ({
@@ -22,8 +27,8 @@ const COMPARISONS: NavEntry[] = ALTERNATIVES.map((alt) => ({
 }));
 
 /**
- * Harness entry of the main navigation: the feature overview and the agentic stack, then each
- * comparison under "vs".
+ * Harness entry of the main navigation: the feature overview, the agentic stack and the AI-native
+ * SDLC, then each comparison under "vs".
  */
 export default function AlternativesMenu() {
   return (

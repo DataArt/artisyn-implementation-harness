@@ -46,6 +46,7 @@ export const ROUTES: string[] = [
   '/get-started/',
   '/harness/',
   '/harness/stack/',
+  '/harness/sdlc/',
   ...ALTERNATIVE_SLUGS.map((slug) => `/harness/vs/${slug}/`),
   '/onboarding/',
   ...ONBOARDING_SLUGS.map((slug) => `/onboarding/${slug}/`),

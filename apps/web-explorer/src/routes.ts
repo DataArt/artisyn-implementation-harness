@@ -248,6 +248,22 @@ export const routes: RouteEntry[] = [
     keywords: ['agentic-stack', 'agent-harness', 'coding-agents', 'llm', 'comparison'],
     sources: ['src/views/alternatives/stack'],
   },
+  {
+    path: ROUTE_PATHS.aiNativeSdlc,
+    title: 'The AI-native SDLC: four readings and a merged one',
+    description:
+      'How Anthropic, OpenAI, AWS AI-DLC and the Slalom AI-PDLC describe the software lifecycle with agents in it, side by side with the traditional SDLC on six stages, merged into one reading, with the parts the Implementation Harness covers.',
+    index: true,
+    keywords: [
+      'sdlc',
+      'ai-dlc',
+      'agentic-development',
+      'ai-native-sdlc',
+      'lifecycle',
+      'comparison',
+    ],
+    sources: ['src/views/alternatives/sdlc'],
+  },
   // Comparison pages are stubs until each one is researched; they stay out of search till then.
   ...ALTERNATIVES.map((alt): RouteEntry => ({
     path: vsPath(alt.slug),
