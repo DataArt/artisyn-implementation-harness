@@ -3,9 +3,9 @@ id: 32b4135e
 type: Product Concept
 title: Quick Start
 description: Human-facing quick start for bringing the harness into a project — install the implementation-harness package through a channel, then run /implementation-harness launch
-tags: [quick start, onboarding, implementation-harness launch, install, channels]
+tags: [quick start, onboarding, implementation-harness launch, install, channels, pi]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:dev-document, at: 2026-11-21T21:40:00Z }
+updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
 ---
 
 # Quick Start
@@ -29,7 +29,7 @@ flowchart LR
 ## Prerequisites
 
 - A git repository — initialize one first if the project doesn't have one yet.
-- An AI coding assistant with skill support: Claude Code, Codex, or Copilot CLI.
+- An AI coding assistant with skill support: Claude Code, Codex, Copilot CLI or pi.
 
 ## Install
 
@@ -44,7 +44,7 @@ claude plugin install artisyn@dataart --scope project
 npx @dataart/artisyn-implementation-harness@4.0.0 init
 ```
 
-Use the version you want in place of `4.0.0`. The `.npmrc` setup and every other channel (Codex, Copilot CLI, skills.sh, `gh skill`, Release ZIP) are in [Distribution → Install](<../09 Distribution/01 Install.md>).
+Use the version you want in place of `4.0.0`. The `.npmrc` setup and every other channel (Codex, Copilot CLI, pi, skills.sh, `gh skill`, Release ZIP) are in [Distribution → Install](<../09 Distribution/01 Install.md>).
 
 ## Run it
 
@@ -53,10 +53,13 @@ Invoke the skill in the host's native syntax:
 ```
 /implementation-harness launch           # Claude Code or Copilot CLI, direct install
 $implementation-harness launch           # Codex, direct install
+/skill:implementation-harness launch     # pi, direct install
 /artisyn:implementation-harness launch   # plugin install
 ```
 
 No arguments also triggers launch.
+
+In pi, trust the project first: accept the prompt, or run `/trust`, then `/reload`. Pi has no plugin install. For pi, pass `--provider pi` to `init`; pi needs harness `4.6.0` or higher.
 
 ## What to expect
 

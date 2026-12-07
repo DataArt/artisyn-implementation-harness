@@ -121,6 +121,21 @@ describe('state-root.mjs: package record', () => {
     assert.equal(fs.realpathSync(local.path), fs.realpathSync(installed));
   });
 
+  it('re-resolves a package installed in the pi skills folder (.pi/skills)', async () => {
+    const { writePackageRecord, resolvePackagePath } = await load(modulePath);
+    const root = tmpDir();
+    const name = '@dataart/artisyn-implementation-harness';
+    writePackageRecord(root, { name, version: '4.0.0', channel: 'npm', path: '/gone' });
+    fs.rmSync(path.join(root, '.harness/state/launch/package.local.json'));
+    const installed = path.join(root, '.pi/skills/implementation-harness');
+    writeAll(installed, { 'package.json': JSON.stringify({ name, version: '4.0.0' }) });
+
+    const found = resolvePackagePath(root, { home: tmpDir() });
+
+    assert.ok(found, 'package in .pi/skills not found');
+    assert.equal(fs.realpathSync(found), fs.realpathSync(installed));
+  });
+
   it('finds the package in the host plugin cache and ignores other versions', async () => {
     const { writePackageRecord, resolvePackagePath } = await load(modulePath);
     const root = tmpDir();

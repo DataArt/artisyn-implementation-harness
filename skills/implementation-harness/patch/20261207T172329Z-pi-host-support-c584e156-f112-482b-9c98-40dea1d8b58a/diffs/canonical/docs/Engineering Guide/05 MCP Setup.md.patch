@@ -1,0 +1,52 @@
+diff --git a/canonical/docs/Engineering Guide/05 MCP Setup.md b/canonical/docs/Engineering Guide/05 MCP Setup.md
+index 7ad919a..5e7a3fb 100644
+--- a/canonical/docs/Engineering Guide/05 MCP Setup.md	
++++ b/canonical/docs/Engineering Guide/05 MCP Setup.md	
+@@ -46,7 +46,7 @@ Claude Code loads this at session start and resolves the shared `.mcp.json`'s
+ `${JIRA_PERSONAL_TOKEN}` / `${CONFLUENCE_PERSONAL_TOKEN}` references from it — no
+ separate `.env` file or shell `source` step is needed.
+ 
+-**Codex / Copilot** — export the same values into the environment used to launch
++**Codex / Copilot / pi** — export the same values into the environment used to launch
+ the assistant (see the provider credential sections below):
+ 
+ ```bash
+@@ -99,7 +99,7 @@ narrower if the project only needs a subset).
+ }
+ ```
+ 
+-**Codex / Copilot** — export the same value into the assistant's process environment:
++**Codex / Copilot / pi** — export the same value into the assistant's process environment:
+ 
+ ```bash
+ export GITHUB_PERSONAL_ACCESS_TOKEN="<your-github-pat>"
+@@ -131,6 +131,18 @@ GitHub integration: verify whether it meets the need before adding a duplicate s
+ Personal overrides in `.github/copilot/settings.local.json` must be gitignored;
+ that file is not a credential store.
+ 
++## Pi credentials
++
++MCP servers are declared in `.pi/mcp.json` under `mcpServers`, the same shape as
++`.mcp.json`. The file is tracked and holds `${VAR}` references only. A stdio server
++uses `command`, `args` and `env`; an HTTP server uses `url` and `headers`, with
++`"Authorization": "Bearer ${TOKEN}"`. Supply values through the process environment
++used to start pi. Never write `auth`, `oauth` secrets or `!command` values into it.
++
++Pi's own model credentials live only in `~/.pi/agent/auth.json`, written by
++`pi auth login <provider>`, or in the provider's environment variables. Never put them
++in the project. Pi reads `.pi/mcp.json` only after you trust the project.
++
+ ## Provide only what's selected
+ 
+ Include only the services this project actually selected. Bootstrap writes
+@@ -150,7 +162,9 @@ Inspect configured servers with the host's MCP listing — for Claude Code:
+ claude mcp list
+ ```
+ 
+-For Copilot, use the host's MCP view or `copilot mcp list` in a terminal. A listed
++For Copilot, use the host's MCP view or `copilot mcp list` in a terminal. For pi,
++trust the project (`/trust`), run `/reload`, then check the server tools in the
++session. A listed
+ configuration does not prove a connection: verify the required server tools in the
+ active session. Missing capabilities remain unverified.
+ 

@@ -112,6 +112,9 @@ from_id	to_id	edge_type
 6a3f0e7a	eab1759b	references
 6c9a33fd	2f617a4e	references
 6c9a33fd	3a92c36e	references
+6d37b5a5	48960fc2	impl-to-engineering-guide
+6d37b5a5	5d2d1d54	impl-to-lld
+6d37b5a5	bbd79b2b	impl-to-engineering-guide
 6d4a93f8	5d2d1d54	references
 6d4a93f8	9f7cbce1	references
 6d4a93f8	efcac6df	references
@@ -233,6 +236,8 @@ d3ed6c71	decb4cf3	impl-to-hld
 d3ed6c71	e8c4f1b2	impl-to-lld
 d8a46ea4	1ff56a70	references
 d8a46ea4	bb22babb	references
+dad7d61c	1ff56a70	story-to-product
+dad7d61c	c4e17a02	story-to-product
 dbd128b0	2f617a4e	story-to-hld
 dbd128b0	3a7c9e1d	story-to-hld
 dbd128b0	6b2f1e4a	story-to-hld

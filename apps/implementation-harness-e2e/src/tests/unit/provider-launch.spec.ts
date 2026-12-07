@@ -371,4 +371,62 @@ describe('provider planner/materializer/finalizer pipeline', () => {
       fs.rmSync(root, { recursive: true, force: true });
     }
   });
+
+  // DESIGN-20261207-0R8A AC-13: `update` and `doctor` pick the newest verified launch run
+  // by this timestamp, so finalization must write it.
+  it('writes verified_at as a UTC ISO timestamp to verification.json', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'provider-verified-'));
+    const pkg = path.join(root, 'implementation-harness');
+    const run = (script: string, args: string[]) => {
+      const result = spawnSync(
+        process.execPath,
+        [path.join(pkg, 'scripts', script), '--root', root, '--package', pkg, ...args],
+        { encoding: 'utf8' }
+      );
+      assert.equal(result.status, 0, result.stderr + result.stdout);
+    };
+    try {
+      fs.mkdirSync(pkg);
+      for (const folder of ['canonical', 'scripts'])
+        fs.cpSync(path.join(origin, folder), path.join(pkg, folder), { recursive: true });
+      const plan: any = buildPlan(root, pkg, { run_id: 'stamp', providers: [PROVIDERS.claude] });
+      const planFile = path.join(root, 'plan.json');
+      fs.writeFileSync(planFile, JSON.stringify(plan));
+      run('materialize-launch.mjs', ['--plan', planFile, '--write']);
+      const runDir = path.join(root, '.harness/state/launch/runs/stamp');
+      const receipt = JSON.parse(
+        fs.readFileSync(path.join(runDir, 'materialization.json'), 'utf8')
+      );
+      for (const item of receipt.derived_outputs)
+        fs.writeFileSync(path.join(root, item.target), 'Project guidance\n');
+      const evidence = {
+        plan_sha256: receipt.plan_sha256,
+        outputs: [...receipt.files, ...receipt.derived_outputs].map((item: any) => ({
+          target: item.target,
+          sha256: sha(fs.readFileSync(path.join(root, item.target))),
+          status: 'verified',
+          evidence: 'Synthetic fixture output',
+        })),
+        checks: [{ status: 'passed', evidence: 'Synthetic fixture integrity check.' }],
+      };
+      const evidenceFile = path.join(root, 'evidence.json');
+      fs.writeFileSync(evidenceFile, JSON.stringify(evidence));
+      const before = Date.now();
+      run('finalize-launch.mjs', ['--run', 'stamp', '--evidence', evidenceFile, '--write']);
+      const after = Date.now();
+      const verification = JSON.parse(
+        fs.readFileSync(path.join(runDir, 'verification.json'), 'utf8')
+      );
+      assert.match(
+        verification.verified_at ?? '',
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/,
+        'verified_at must be a UTC ISO timestamp'
+      );
+      const stamped = Date.parse(verification.verified_at);
+      // Second precision is allowed, so the lower bound drops the milliseconds.
+      assert.ok(stamped >= Math.floor(before / 1000) * 1000 && stamped <= after);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

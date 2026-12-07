@@ -28,6 +28,16 @@ import { RUN_ID_RE, SHA256_RE } from './lib/constants.mjs';
 
 const isPlainObject = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
+const isStringList = (value) =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string');
+/** The pi-only plan field: `dropped_tools` on pi agent entries, frozen at plan time. */
+function assertPiFields(item) {
+  if (Object.hasOwn(item, 'dropped_tools')) {
+    if (item.provider !== 'pi' || item.render !== 'agent')
+      throw new Error(`dropped_tools belong only to pi agent entries: ${item.target}`);
+    if (!isStringList(item.dropped_tools)) throw new Error(`Invalid dropped_tools: ${item.target}`);
+  }
+}
 
 // Every file a provider-tagged plan re-renders again at materialize time, and
 // so must have its exact bytes frozen when the plan was built. Kept in sync
@@ -133,6 +143,7 @@ function assertValidExpectedHash(expected) {
  */
 function prepareFileEntry(item, { root, canonical, knowns, manifest, targets }) {
   if (!isPlainObject(item)) throw new Error('File entry must be an object');
+  assertPiFields(item);
   const source = relativeFile(canonical, item.source);
   const target = relativeFile(root, item.target);
   assertNotProtectedOutput(canonical, root, target);
@@ -318,6 +329,7 @@ function materializeFiles(prepared, root, receipt, save) {
         intent: item.intent ?? null,
         provider: item.providers?.length > 1 ? 'shared' : (item.provider ?? null),
         ...(item.providers ? { providers: item.providers } : {}),
+        ...(item.dropped_tools ? { dropped_tools: item.dropped_tools } : {}),
         before_sha256: observed,
         materialized_sha256: sha256(output),
         status: 'materialized',

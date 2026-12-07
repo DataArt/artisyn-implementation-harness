@@ -20,10 +20,12 @@ import {
   writePackageRecord,
 } from '../scripts/lib/state-root.mjs';
 import {
+  MARKETPLACE_PROVIDERS,
   PACKAGE_FOLDER,
   PROVIDER_NAMES,
   command,
   detectProviders,
+  hintProviders,
   launchCommand,
   providerOfPath,
   skillsFolder,
@@ -53,7 +55,7 @@ Commands
 
 Options
   --dir <path>               Project root (default: git top level, else the working directory)
-  --provider <name>          claude, codex or copilot; repeatable (init)
+  --provider <name>          claude, codex, copilot or pi; repeatable (init)
   --channel <npm|zip>        How this package was obtained (init; default npm)
   --version <x.y.z>          Version to update to (update)
   --force                    Replace a different version (init) or allow a downgrade (update)
@@ -124,7 +126,7 @@ function init(root, options) {
   if (providers.length === 0)
     throw new Exit(
       2,
-      'No provider detected. Create .claude/, .agents/ or .github/ in the project, or pass --provider claude|codex|copilot.'
+      'No provider detected. Create .claude/, .pi/, .agents/ or .github/ in the project, or pass --provider claude|codex|copilot|pi.'
     );
   const channel = options.channel ?? 'npm';
   if (!CHANNELS.includes(channel))
@@ -173,7 +175,8 @@ async function update(root, options) {
     say(
       `This install came from ${record.channel}; update it with: ${updateCommand({ ...record, provider })}`
     );
-    say(`Then run \`${command(provider, 'patch apply')}\`.`);
+    for (const name of hintProviders(root, target))
+      say(`Then run \`${hint(name, 'patch apply', record.channel)}\`.`);
     return;
   }
   const wanted = options.version ?? own.version;
@@ -200,7 +203,8 @@ async function update(root, options) {
     path: target,
   });
   say(`Updated ${record.name} ${installed} -> ${wanted} (${record.channel})`);
-  say(`Next: run \`${command(provider, 'patch apply')}\``);
+  for (const name of hintProviders(root, target))
+    say(`Next: run \`${command(name, 'patch apply')}\``);
 }
 
 async function updateFromRelease({ target, wanted, base }) {
@@ -233,6 +237,16 @@ async function updateFromRelease({ target, wanted, base }) {
   } finally {
     fs.rmSync(scratch, { recursive: true, force: true });
   }
+}
+
+/** A next-step command for `provider`: plugin installs use the `artisyn:` namespace on the
+ * hosts that have a plugin marketplace.
+ */
+function hint(provider, route, channel) {
+  const text = command(provider, route);
+  return channel === 'marketplace' && MARKETPLACE_PROVIDERS.includes(provider)
+    ? text.replace(PACKAGE_FOLDER, `artisyn:${PACKAGE_FOLDER}`)
+    : text;
 }
 
 // --------------------------------------------------------------------------------- doctor
@@ -270,9 +284,8 @@ function doctor(root) {
     else if (installs.length === 0) problem('the recorded package cannot be found on this machine');
     const provider = installs[0]?.provider ?? 'claude';
     say(`  update: ${updateCommand({ ...record, provider })}`);
-    say(
-      `  launch: ${record.channel === 'marketplace' ? `${command(provider, 'launch').replace('implementation-harness', 'artisyn:implementation-harness')}` : launchCommand(provider)}`
-    );
+    for (const name of hintProviders(root, located ?? installs[0]?.dir ?? root))
+      say(`  launch: ${hint(name, 'launch', record.channel)}`);
   } else if (installs.length === 0) {
     problem('no installed package and no install record; run `init`');
   } else {

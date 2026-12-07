@@ -1,0 +1,33 @@
+diff --git a/README.md b/README.md
+index 7972eb5..d0113da 100644
+--- a/README.md
++++ b/README.md
+@@ -27,7 +27,7 @@ root docs/entrypoints — is the bootstrap's own scaffolding, not deployable pay
+ 
+ ## Local toolkit and durable project state
+ 
+-Launch first selects one or more of Claude, Codex, and Copilot. The canonical manifest maps sources
++Launch first selects one or more of Claude, Codex, Copilot and pi. The canonical manifest maps sources
+ to provider destinations; native settings and MCP declarations live beside it.
+ See [Provider launch](references/launch/08-provider-launch.md) for executable plan generation,
+ adaptation and verification. Permanent provider files remain editable project artifacts.
+@@ -242,7 +242,7 @@ symlinks are local discovery links for working on this source repository.
+ 
+ Consumer projects receive a release artifact, not a copy of this authoring directory. A direct
+ install puts the package in the project's selected host skill directory, such as
+-`.agents/skills/` for Codex, `.claude/skills/` for Claude, or `.github/skills/` for Copilot; a
++`.agents/skills/` for Codex, `.claude/skills/` for Claude, `.github/skills/` for Copilot, or `.pi/skills/` for pi; a
+ marketplace install keeps it in the host plugin cache. The package folder is named
+ `implementation-harness/`. Record its
+ physical location as `package:`; all selected hosts then share the project's `.harness/state/`. See
+@@ -253,3 +253,10 @@ physical location as `package:`; all selected hosts then share the project's `.h
+ Install the package under `.github/skills/` (or through the Copilot plugin marketplace), invoke `/implementation-harness launch`
+ and select `copilot` in Q6. Claude and Codex may remain selected alongside it.
+ See [provider destinations](references/launch/08-provider-launch.md#copilot).
++
++## Pi
++
++Install the package with the install CLI (`--provider pi`, into `.pi/skills/`) or with
++skills.sh (into `.agents/skills/`, which pi also reads). Trust the project in pi, then invoke
++`/skill:implementation-harness launch` and select `pi` in Q6. Pi has no plugin marketplace.
++See [provider destinations](references/launch/08-provider-launch.md#pi).

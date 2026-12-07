@@ -51,6 +51,8 @@ Key constraint: the site is public — no access gate sits in front of any route
 | `$x-ray`                  | Full-strength, project-aware code review — heavier reviewer pass, typically run by whoever approves the MR                      |
 | `$implementation-harness` | Harness install and cross-project patch router (`launch` / `patch harvest` / `patch prepare` / `patch apply` / `reindex-graph`) |
 
+This file is shared by Codex and pi. Commands are written in Codex form (`$dev`, skills in `.agents/skills/`). In pi, invoke the same skills as `/skill:dev`, `/skill:design` and so on; pi's copies live in `.pi/skills/` (`.pi/settings.json` hides the duplicate `.agents/skills/` copies from pi).
+
 ## How
 
 ### Skill commands
@@ -75,14 +77,15 @@ Code often lands in plain chat with no lifecycle run active (no `$dev` story, no
 
 ### Agents
 
-Use the installed roles under `.codex/agents/` through the available delegation mechanism. Follow `.codex/harness-runtime/delegation.md` for review handoffs.
+Use the installed roles through the available delegation mechanism: Codex roles under `.codex/agents/` (handoffs per `.codex/harness-runtime/delegation.md`), pi roles under `.pi/agents/` (handoffs per `.pi/harness-runtime/delegation.md`).
 
 | Agent                     | Layer                                                                                                             | Tools                                              |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | `@onboarding`             | All (read-only guide)                                                                                             | Read-only                                          |
 | `@web`                    | Web Docs (`apps/web-docs/`, `docs/`)                                                                              | Workspace write                                    |
 | `@architect`              | All (reviewer + doc author)                                                                                       | Workspace write                                    |
-| `@docs-writer`            | `docs/` (content authoring)                                                                                       | Workspace write                                    |
+| `@docs-writer (Codex)`    | `docs/` (content authoring)                                                                                       | Workspace write                                    |
+| `@docs-writer (pi)`       | `docs/` (content authoring)                                                                                       | read, write, edit, find, grep, bash                |
 | `@product-architect`      | `docs/Harness/` (product-track governance, read-only)                                                             | Read-only                                          |
 | `@implementation-harness` | Harness package (`skills/implementation-harness/`, `apps/implementation-harness-e2e/`); repo-local, never shipped | Workspace write                                    |
 | `@scrum-master`           | GitHub Issues only (issue reads/writes/status)                                                                    | Shell (`gh issue`, `gh label`, `gh search issues`) |

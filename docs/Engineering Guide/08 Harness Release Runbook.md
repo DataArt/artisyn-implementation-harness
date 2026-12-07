@@ -15,12 +15,13 @@ tags:
     immutable releases,
     baseline tag,
     smoke checklist,
+    pi,
     harness release,
     changelog,
     release notes,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-11-23T10:00:00Z }
+updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
 ---
 
 # Harness Release Runbook
@@ -239,6 +240,10 @@ In a scratch consumer project (not this repo), after `publish-github-packages` a
 | skills.sh             | `npx skills add DataArt/artisyn-implementation-harness --skill implementation-harness` installs exactly that skill                                                                                                                                                                |
 | Attestations          | `gh attestation verify artisyn-implementation-harness-v4.1.0.zip --repo DataArt/artisyn-implementation-harness` passes; so does the npm tarball fetched with `npm pack @dataart/artisyn-implementation-harness@4.1.0` (the release job already proved it is the attested tarball) |
 | gh skill              | `gh skill install DataArt/artisyn-implementation-harness implementation-harness@v4.1.0 --scope project` (pinned form only)                                                                                                                                                        |
+| pi (install CLI)      | `npx @dataart/artisyn-implementation-harness init --provider pi` places the package in `.pi/skills/implementation-harness/` and prints `/skill:implementation-harness launch`; in pi, trust the project (`/trust`, then `/reload`) and run it                                     |
+| pi (`pi --skill`)     | After the `gh skill` install: `pi --skill .github/skills/implementation-harness "/skill:implementation-harness launch"` starts launch and asks its first question                                                                                                                 |
+
+Pi has no plugin marketplace, so it has no marketplace row. The pi rows need a pi login on the developer's machine; credentials stay in `~/.pi/agent/auth.json` or the environment.
 
 The marketplace agent E2E (`yarn nx run implementation-harness-e2e:agent-e2e`) is a guarded command — it spends real agent budget, so the developer starts it; it never runs in CI. Its bootstrap cases need `HARNESS_E2E_AWS_REGION` set to the AWS region they configure `aws-mcp` for; it has no default.
 

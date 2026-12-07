@@ -4,13 +4,19 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadManifest } from './provider-adapter.mjs';
 
-const tools = { claude: 'Bash', copilot: 'execute' };
-const writerRow = /^([ \t]*\|[ \t]*`?@?docs-writer`?[ \t]*\|[^\r\n|]*\|)([^\r\n|]*)(\|[^\r\n]*)$/;
+const tools = { claude: 'Bash', copilot: 'execute', pi: 'bash' };
+// A shared AGENTS.md keys the docs-writer row by host, e.g. `@docs-writer (pi)`.
+// Only pi edits a keyed row; Claude and Copilot edit the plain row as before.
+const hostKeys = { pi: 'pi' };
+const writerRow =
+  /^([ \t]*\|[ \t]*`?@?docs-writer`?(?:[ \t]*\(([^)|`\r\n]*)\)`?)?[ \t]*\|[^\r\n|]*\|)([^\r\n|]*)(\|[^\r\n]*)$/;
 const tableHeader = /^[ \t]*\|[ \t]*(?:Agent|Role)[ \t]*\|[^|]*\|[ \t]*Tools[ \t]*\|/i;
 const fenceMarker = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 
-function addTool(row, tool) {
-  return row.replace(writerRow, (original, start, cell, end) => {
+/** Add `tool` to the row whose host key is `key` (`undefined` means the plain row). */
+function addTool(row, tool, key) {
+  return row.replace(writerRow, (original, start, host, cell, end) => {
+    if (host?.trim().toLowerCase() !== key) return original;
     const current = cell
       .trim()
       .split(',')
@@ -23,9 +29,8 @@ function addTool(row, tool) {
   });
 }
 
-export function refreshDocsWriterRow(markdown, provider) {
-  const tool = tools[provider];
-  if (!tool) return markdown;
+/** Call `edit` on every Agents-table row outside fenced code; returns the new text. */
+function mapCatalogRows(markdown, edit) {
   const lines = markdown.split(/(\r?\n)/);
   let fence;
   let catalog = false;
@@ -50,9 +55,22 @@ export function refreshDocsWriterRow(markdown, provider) {
     }
     if (tableHeader.test(line)) catalog = true;
     else if (!line.trimStart().startsWith('|')) catalog = false;
-    else if (catalog) lines[index] = addTool(line, tool);
+    else if (catalog) lines[index] = edit(line);
   }
   return lines.join('');
+}
+
+export function refreshDocsWriterRow(markdown, provider) {
+  const tool = tools[provider];
+  if (!tool) return markdown;
+  let keyed = false;
+  mapCatalogRows(markdown, (line) => {
+    if (writerRow.exec(line)?.[2] !== undefined) keyed = true;
+    return line;
+  });
+  // A file without keyed rows belongs to one host, so pi edits its plain row there.
+  const key = keyed ? hostKeys[provider] : undefined;
+  return mapCatalogRows(markdown, (line) => addTool(line, tool, key));
 }
 
 function run() {

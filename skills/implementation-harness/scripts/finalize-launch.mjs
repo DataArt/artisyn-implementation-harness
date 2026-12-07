@@ -170,6 +170,8 @@ function main() {
     run_id: args.run,
     plan_sha256: receipt.plan_sha256,
     status: 'verified',
+    // The install CLI picks the latest verified launch run by this timestamp.
+    verified_at: new Date().toISOString(),
     outputs: evidence.outputs,
     checks: evidence.checks,
     removed_intents: cleanup.map((e) => e.target),

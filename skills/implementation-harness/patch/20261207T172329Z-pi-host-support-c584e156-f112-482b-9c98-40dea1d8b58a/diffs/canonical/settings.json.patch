@@ -1,0 +1,12 @@
+diff --git a/canonical/settings.json b/canonical/settings.json
+index 400c0c0..eee292c 100644
+--- a/canonical/settings.json
++++ b/canonical/settings.json
+@@ -18,5 +18,6 @@
+       "default_mode_request_user_input": true
+     }
+   },
+-  "copilot": {}
++  "copilot": {},
++  "pi": {}
+ }

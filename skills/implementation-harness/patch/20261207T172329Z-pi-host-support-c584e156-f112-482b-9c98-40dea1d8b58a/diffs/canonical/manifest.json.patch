@@ -1,0 +1,22 @@
+diff --git a/canonical/manifest.json b/canonical/manifest.json
+index 9316905..8f11083 100644
+--- a/canonical/manifest.json
++++ b/canonical/manifest.json
+@@ -41,6 +41,17 @@
+       "agentExtension": "agent.md",
+       "agentRuntime": ".github/harness-runtime",
+       "runtimeSource": "adaptors/copilot"
++    },
++    "pi": {
++      "skills": ".pi/skills",
++      "agents": ".pi/agents",
++      "instructions": "AGENTS.md",
++      "settings": ".pi/settings.json",
++      "mcp": ".pi/mcp.json",
++      "invocationPrefix": "/skill:",
++      "agentFormat": "markdown",
++      "agentRuntime": ".pi/harness-runtime",
++      "runtimeSource": "adaptors/pi"
+     }
+   },
+   "runtimeFiles": [

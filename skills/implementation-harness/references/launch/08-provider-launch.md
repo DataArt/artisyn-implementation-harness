@@ -240,3 +240,44 @@ renderings are written automatically; differing renderings or local edits requir
 reconciliation. Record every provider that uses the shared output. Execute bootstrap
 using the current host's runtime procedures, independent of Q6; install the Copilot
 procedures into Copilot outputs. Verify the capabilities actually available in the session.
+
+## Pi
+
+Select `pi` in Q6, alone or with the other providers. Install the package where pi finds
+it: `.pi/skills/` (install CLI `--provider pi`, or the Release ZIP unzipped there) or
+`.agents/skills/` (skills.sh). Then
+invoke `/skill:implementation-harness launch`. For a package in a folder pi never scans,
+start pi with `pi --skill <path-to-package> "/skill:implementation-harness launch"`.
+
+| Artifact     | Destination                               |
+| ------------ | ----------------------------------------- |
+| Skills       | `.pi/skills/<name>/SKILL.md`              |
+| Agents       | `.pi/agents/<name>.md`                    |
+| Instructions | `AGENTS.md` (shared with Codex)           |
+| Settings     | `.pi/settings.json`                       |
+| MCP          | `.pi/mcp.json` (`mcpServers`)             |
+| Runtime      | `.pi/harness-runtime/` from `adaptors/pi` |
+
+Pi agents carry `name`, `description` and `tools` only. Tools map to pi names: Read to
+`read`, Edit to `edit`, Write to `write`, Glob to `find`, Grep to `grep`, Bash to `bash`.
+Launch drops any other tool from the pi agent. List each dropped tool in the launch report.
+The receipt records them per agent as `dropped_tools`. This is the one exception to the rule
+that unsupported fields fail. An agent that declares tools, none of which map to pi, fails
+launch. An empty `tools` line would widen the role's scope.
+
+Pi also reads `.agents/skills`. When a skill with the same name sits in both folders, pi
+warns about the duplicate and uses the copy in `.pi/skills`. This is expected in a project
+that runs Codex and pi. Launch never edits the project's `skills` list. A project that wants
+to silence the warning adds `!**/.agents/skills/<name>/**` to its own `.pi/settings.json`,
+or sets it with `pi config`.
+
+When Codex and pi are both selected, `AGENTS.md` is one shared output for Codex and pi.
+The same holds when one of them is selected and an earlier verified launch installed the
+other. The installed host only widens the shared ownership; it adds no other files to the
+plan. The `AGENTS.md` record lists `providers: ["codex", "pi"]`. Write each host's invocation form, skills
+path and agents path, and one docs-writer row per host: `@docs-writer (Codex)` and
+`@docs-writer (pi)`. With pi alone and no Codex install, `AGENTS.md` belongs to pi.
+
+Pi loads `.pi/*` and `.agents/skills` only in a trusted project. `AGENTS.md` needs no
+trust. Next steps in the launch report: trust the project through the prompt or `/trust`,
+then run `/reload`.

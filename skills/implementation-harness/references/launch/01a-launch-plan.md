@@ -4,7 +4,7 @@ Stage sequence and tracking live in [01-launch.md](01-launch.md).
 
 ## 1. Initialize storage, recover, and inspect
 
-**First launch action:** select one or more of `claude`, `codex`, and `copilot`, reusing an explicit
+**First launch action:** select one or more of `claude`, `codex`, `copilot` and `pi`, reusing an explicit
 selection already supplied by the developer. Record Q6 before provider output planning.
 `package:` is the installed bootstrap package, independent of the selected targets; use one
 package and one state root (`.harness/state/`) for all selected providers. In consumer projects,

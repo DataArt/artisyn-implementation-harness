@@ -18,5 +18,6 @@
       "default_mode_request_user_input": true
     }
   },
-  "copilot": {}
+  "copilot": {},
+  "pi": {}
 }
