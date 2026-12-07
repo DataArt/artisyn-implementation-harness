@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "lifecycle": "design",
-  "design_revision": 0,
+  "design_revision": 1,
   "ticket": "DESIGN-20261207-0R8A",
   "tracking_started_at": "2026-12-07T10:02:22.477Z",
   "ticket_created_at": null,
@@ -77,26 +77,44 @@
     },
     {
       "id": "solution",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "5bff580d-331c-4541-9714-34624385e478",
           "started_at": "2026-12-07T12:54:33.529Z",
-          "ended_at": null,
+          "ended_at": "2026-12-07T13:12:46.321Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "review-gate",
-      "status": "pending",
-      "attempts": []
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "8e69a8bb-05de-4506-9594-480b5f8502bb",
+          "started_at": "2026-12-07T13:12:46.362Z",
+          "ended_at": "2026-12-07T13:14:16.404Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        },
+        {
+          "id": "a41eec5e-a4d2-4854-b54b-2296032de91a",
+          "started_at": "2026-12-07T13:14:30.730Z",
+          "ended_at": "2026-12-07T13:14:30.828Z",
+          "trigger": "reopened",
+          "outcome": "completed"
+        }
+      ]
     },
     {
       "id": "address-feedback",
-      "status": "pending",
-      "attempts": []
+      "status": "skipped",
+      "attempts": [],
+      "skip_reason": "no_concerns",
+      "evidence_ref": "Developer approved in session with no feedback (2026-12-07)",
+      "skipped_at": "2026-12-07T13:14:30.872Z"
     },
     {
       "id": "publish",
@@ -335,8 +353,53 @@
       "kind": "work",
       "activity": "documentation",
       "started_at": "2026-12-07T13:12:35.832Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-07T13:12:35.832Z"
+      "ended_at": "2026-12-07T13:12:46.321Z",
+      "last_observed_at": "2026-12-07T13:12:46.321Z"
+    },
+    {
+      "id": "c0d70024-8824-4d7a-add2-c39212ee7422",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "8e69a8bb-05de-4506-9594-480b5f8502bb",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-07T13:12:46.362Z",
+      "ended_at": "2026-12-07T13:13:16.194Z",
+      "last_observed_at": "2026-12-07T13:13:16.194Z"
+    },
+    {
+      "id": "047df86b-6a6f-4724-8e73-8d21c7266cc0",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "8e69a8bb-05de-4506-9594-480b5f8502bb",
+      "step": null,
+      "kind": "wait",
+      "reason": "external_dependency",
+      "detail": "Awaiting developer to push branch and open draft PR",
+      "started_at": "2026-12-07T13:13:16.194Z",
+      "ended_at": "2026-12-07T13:14:16.356Z",
+      "last_observed_at": "2026-12-07T13:14:16.356Z"
+    },
+    {
+      "id": "67a33c2c-7080-4adb-bb82-5205f370fa78",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "8e69a8bb-05de-4506-9594-480b5f8502bb",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-07T13:14:16.356Z",
+      "ended_at": "2026-12-07T13:14:16.404Z",
+      "last_observed_at": "2026-12-07T13:14:16.404Z"
+    },
+    {
+      "id": "91809dc2-e855-40e7-bb0f-64f8b1c8ac08",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "a41eec5e-a4d2-4854-b54b-2296032de91a",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-07T13:14:30.730Z",
+      "ended_at": "2026-12-07T13:14:30.828Z",
+      "last_observed_at": "2026-12-07T13:14:30.828Z"
     }
   ],
   "checks": [
@@ -451,21 +514,37 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "design-approval-01",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "a41eec5e-a4d2-4854-b54b-2296032de91a",
+      "step": null,
+      "design_revision": 1,
+      "name": "Design approval",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T13:14:30.780Z",
+      "ended_at": "2026-12-07T13:14:30.780Z",
+      "result": "passed",
+      "evidence_ref": "Developer in chat 2026-12-07: 'approved by me, no feedback, lets proceed to publish' — in-session approval, no draft PR opened (branch not pushed)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T13:12:35.974Z",
+    "as_of": "2026-12-07T13:14:47.220Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 2201.252,
-    "observed_wait_seconds": 9201.271,
+    "observed_work_seconds": 2241.7189999999996,
+    "observed_wait_seconds": 9261.433,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "wait_seconds_to_date": 9201.271,
-    "unclassified_seconds": 10.973999999998341,
+    "wait_seconds_to_date": 9261.433,
+    "unclassified_seconds": 41.59100000000035,
     "rework_seconds": 0,
-    "blocked_seconds": 0,
+    "blocked_seconds": 60.162,
     "approval_wait_seconds": 9201.271,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,

@@ -27,10 +27,11 @@ _Resolved once in Context Gathering. Every later phase reads these values instea
 ## State
 
 ```yaml
-current_stage: review-gate
-completed_stages: [context-gathering, ceremony, frame, research, evaluate, solution]
+current_stage: publish
+completed_stages:
+  [context-gathering, ceremony, frame, research, evaluate, solution, review-gate, address-feedback]
 selected_artifacts: [architecture, design, stack, efforts]
-next_action: 'Review Gate: open draft MR'
+next_action: 'Publish: doc impact, doc updates, architect review'
 context_fingerprint: ''
 ```
 
@@ -59,12 +60,12 @@ Update this block whenever a phase starts, completes, or is invalidated. The
 
 ## Status
 
-| Field  | Value                                                                                                                                                                               |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket | DESIGN-20261207-0R8A                                                                                                                                                                |
-| Branch | `docs/design-20261207-0r8a-pi-host-support`                                                                                                                                         |
-| Status | 🔄 In Progress                                                                                                                                                                      |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review 🔄 · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Field  | Value                                                                                                                                                                                         |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ticket | DESIGN-20261207-0R8A                                                                                                                                                                          |
+| Branch | `docs/design-20261207-0r8a-pi-host-support`                                                                                                                                                   |
+| Status | 🔄 In Progress                                                                                                                                                                                |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review ✅ · 💬 Address Feedback ⏭️ (skipped) · 📤 Publish 🔄 · 🏁 Completion ⏳ |
 
 ---
 
@@ -101,7 +102,7 @@ _Solution Step 1b, 2026-12-07. Selected interfaces: `architecture` (new provider
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 36m 41s · Wait to date: 2h 33m 21s (closed 2h 33m 21s + current 0s) · Unclassified: 11s
+Observed work: 37m 22s · Wait to date: 2h 34m 21s (closed 2h 34m 21s + current 0s) · Unclassified: 42s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait      | Input tokens | Output tokens | Coverage            | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | --------- | ------------ | ------------- | ------------------- | -------- | ------------- |
@@ -110,9 +111,9 @@ Observed work: 36m 41s · Wait to date: 2h 33m 21s (closed 2h 33m 21s + current 
 | frame (completed)             | 2026-12-07T11:19:09.592Z | 2026-12-07T11:40:36.059Z | 21m 26s     | 3m 8s   | 18m 18s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | research (completed)          | 2026-12-07T11:40:36.108Z | 2026-12-07T12:07:23.522Z | 26m 47s     | 8m 3s   | 18m 45s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
 | evaluate (completed)          | 2026-12-07T12:07:23.569Z | 2026-12-07T12:54:33.480Z | 47m 10s     | 7m 49s  | 39m 21s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| solution (active)             | 2026-12-07T12:54:33.529Z | unavailable              | unavailable | 17m 21s | 41s       | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
-| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
-| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
+| solution (completed)          | 2026-12-07T12:54:33.529Z | 2026-12-07T13:12:46.321Z | 18m 13s     | 17m 31s | 41s       | unavailable  | unavailable   | from_tracking_start | 1        | 0             |
+| review-gate (completed)       | 2026-12-07T13:12:46.362Z | 2026-12-07T13:14:30.828Z | 1m 44s      | 30s     | 1m 0s     | unavailable  | unavailable   | from_tracking_start | 2        | 0             |
+| address-feedback (skipped)    | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 | publish (pending)             | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 | completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s        | unavailable  | unavailable   | from_tracking_start | 0        | 0             |
 
@@ -224,9 +225,9 @@ Pass 2 (final): all 16 pass-1 findings resolved; 4 new [mechanical] gaps plus 1 
 
 ## Gate
 
-- Approver: —
-- Draft MR: —
-- Approved: — _(a date once approved, or `declined`)_
+- Approver: Anton Merkulov (`@antonioMerkulov`, sole CODEOWNER for `docs/`; self-approved)
+- Draft MR: none — in-session approval; MR review waived (branch not pushed at approval time)
+- Approved: 2026-12-07
 - Decline reason: — _(filled in by Address Feedback only if declined)_
 
 ---
@@ -240,6 +241,7 @@ Pass 2 (final): all 16 pass-1 findings resolved; 4 new [mechanical] gaps plus 1 
 | 2026-12-07 | Research | @product-architect returned 10 options (D1: A Codex-layout reuse, B dedicated provider + fallbacks, C + shipped extensions, D + user-installed extensions, E hybrid shared skills; D2: A existing channels + --provider pi, B pi git package, C pi npm package, D both, E local pi package via .pi/settings.json); developer confirmed sets complete. Research corrects Frame: `.agents/skills` is trust-gated too, and pi's subagent extension enforces built-in tool scopes (Frame's 'instruction-only' holds only for skill `allowed-tools`) |
 | 2026-12-07 | Evaluate | Step 1b spikes on pi 1.8.0 resolved D1-2, D1-4, D2-2, D2-3; recommended D1 Option B (dedicated pi provider, fallback-first) and D2 Option A (existing channels + `--provider pi`); WAF: 5 🟢 / 1 🟡 (Reliability) each; 0 P1 items                                                                                                                                                                                                                                                                                                              |
 | 2026-12-07 | Solution | Selected artifacts written (Architecture, Design ×2, Stack, Efforts; AD-1…AD-15); @product-architect review 2 passes, R1–R6 approved by developer; WAF review: pass, 0 P1; quality gate pass (Mermaid CLI unavailable, syntax inspection); estimates deferred to /dev planning by developer                                                                                                                                                                                                                                                     |
+| 2026-12-07 | Review   | Approved in session by the developer with no feedback; no draft PR opened (MR review waived). Address Feedback skipped (no concerns). Metrics: review-gate reopened once to attach the approval check before closing (tool requires an active stage)                                                                                                                                                                                                                                                                                            |
 
 ---
 
