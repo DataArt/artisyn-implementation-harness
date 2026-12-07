@@ -26,22 +26,30 @@
     },
     {
       "id": "ceremony",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "3b01c357-62d6-4bb9-87e3-0a4aae78f3c5",
           "started_at": "2026-12-07T23:06:29.412Z",
-          "ended_at": null,
+          "ended_at": "2026-12-07T23:08:04.902Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "plan",
-      "status": "pending",
-      "attempts": [],
+      "status": "active",
+      "attempts": [
+        {
+          "id": "7d99b93e-a02f-4f9a-b587-bda7768cd266",
+          "started_at": "2026-12-07T23:08:04.943Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -194,8 +202,65 @@
       "kind": "work",
       "activity": "planning",
       "started_at": "2026-12-07T23:07:25.374Z",
+      "ended_at": "2026-12-07T23:08:04.902Z",
+      "last_observed_at": "2026-12-07T23:08:04.902Z"
+    },
+    {
+      "id": "aaaf5c04-94c3-48ad-90da-b72bb13839c3",
+      "stage_id": "plan",
+      "stage_attempt_id": "7d99b93e-a02f-4f9a-b587-bda7768cd266",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T23:08:04.943Z",
+      "ended_at": "2026-12-07T23:17:56.184Z",
+      "last_observed_at": "2026-12-07T23:17:56.184Z"
+    },
+    {
+      "id": "5ef0dd40-0dec-47a3-addc-6bc34c1b7e48",
+      "stage_id": "plan",
+      "stage_attempt_id": "7d99b93e-a02f-4f9a-b587-bda7768cd266",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Developer redirect: Well Architected interfaces structure",
+      "started_at": "2026-12-07T23:17:56.184Z",
+      "ended_at": "2026-12-07T23:19:10.756Z",
+      "last_observed_at": "2026-12-07T23:19:10.756Z"
+    },
+    {
+      "id": "d995aac3-b712-4690-825d-4417126ab2aa",
+      "stage_id": "plan",
+      "stage_attempt_id": "7d99b93e-a02f-4f9a-b587-bda7768cd266",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T23:19:10.756Z",
+      "ended_at": "2026-12-07T23:22:46.724Z",
+      "last_observed_at": "2026-12-07T23:22:46.724Z"
+    },
+    {
+      "id": "173620b0-aa49-41a4-bc97-fe97d7f836d7",
+      "stage_id": "plan",
+      "stage_attempt_id": "7d99b93e-a02f-4f9a-b587-bda7768cd266",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-07T23:22:46.724Z",
+      "ended_at": "2026-12-07T23:23:57.641Z",
+      "last_observed_at": "2026-12-07T23:23:57.641Z"
+    },
+    {
+      "id": "9dfd2f7a-6055-4979-809a-a6e5809f91e1",
+      "stage_id": "plan",
+      "stage_attempt_id": "7d99b93e-a02f-4f9a-b587-bda7768cd266",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T23:23:57.641Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-07T23:07:25.374Z"
+      "last_observed_at": "2026-12-07T23:23:57.641Z"
     }
   ],
   "checks": [
@@ -228,21 +293,51 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "plan-arch-audit-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "7d99b93e-a02f-4f9a-b587-bda7768cd266",
+      "step": null,
+      "name": "Plan architecture audit",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T23:17:56.114Z",
+      "ended_at": "2026-12-07T23:17:56.114Z",
+      "result": "passed",
+      "evidence_ref": "@architect round 1 reiterate (RF-1..RF-17; RF-15 open), round 2 go with 4 low (RF-18..RF-21 auto-applied)",
+      "source": "worker",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "7d99b93e-a02f-4f9a-b587-bda7768cd266",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T23:23:57.682Z",
+      "ended_at": "2026-12-07T23:23:57.682Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it' on the 10-step plan; RF-15/RF-24 decided as 'Findings section' (add Web & Deployment findings section to both war reports, keep the pillar argument)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T23:07:51.456Z",
+    "as_of": "2026-12-07T23:23:57.849Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 70.362,
-    "observed_wait_seconds": 478.636,
+    "observed_work_seconds": 917.0989999999999,
+    "observed_wait_seconds": 624.1250000000001,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 34.14100000000002,
+    "unclassified_seconds": 8.307999999999879,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 286.289,
+    "approval_wait_seconds": 357.206,
     "failed_checks": 0,
     "first_pass_verification_rate": null,
     "human_reported_seconds": null,
@@ -251,15 +346,15 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-07T23:07:51.454Z",
+    "as_of": "2026-12-07T23:23:57.846Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "cc946fe32d6077eaa21c9af5408540e70f6d6b213897dc1d9e41550df7974dce",
     "findings": {
-      "total": 0,
+      "total": 27,
       "by_kind": {
         "deviation": 0,
         "bug": 0,
-        "design": 0,
+        "design": 27,
         "improve": 0,
         "security": 0,
         "performance": 0,
@@ -267,20 +362,20 @@
       },
       "by_severity": {
         "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0,
+        "high": 2,
+        "medium": 12,
+        "low": 13,
         "info": 0
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 27,
         "pre-existing": 0,
         "ruled-out": 0,
         "advisory": 0
       },
       "by_resolution": {
         "open": 0,
-        "fixed": 0,
+        "fixed": 27,
         "accepted": 0,
         "tech-debt": 0,
         "doc-updated": 0

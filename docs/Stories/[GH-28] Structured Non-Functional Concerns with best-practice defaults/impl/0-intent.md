@@ -97,3 +97,21 @@ acceptance criterion ("structure and defaults agreed").
 ## Open questions
 
 None.
+
+## Addendum — Plan, 2026-12-08
+
+During Plan the developer changed decisions 3 and 4. The original answers above stay
+as the record; these supersede them.
+
+- **"Cloud" becomes "Well Architected".** Its six pillars apply to any system, cloud
+  or on-prem: Operational Excellence, Security, Reliability, Performance Efficiency,
+  Cost Optimization, Sustainability. Launch writes them for every project.
+- **Q11 only picks the vocabulary.** The framework (AWS, Azure, GCP or generic) sets
+  names and reference links. Q11 = None means generic pillars, never a skip. Q11b
+  confirms only the Web and Deployment groups.
+- **Concern docs are defined upfront as interfaces.** Each concern has its own
+  installed interface under `Engineering Guide/Documentation/NFR Interfaces/<Group>/`.
+  The interface says what the doc must answer and gives the sourced defaults. This
+  replaces the single defaults catalog.
+- **`war` and `where-we-are` install whenever the Architecture lifecycle is on**,
+  no longer only when Q11 is not None.
