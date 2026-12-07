@@ -16,11 +16,12 @@ import { buildPlan } from '../../../../../skills/implementation-harness/scripts/
 const origin = fileURLToPath(
   new URL('../../../../../skills/implementation-harness', import.meta.url)
 );
-const ADAPTORS = ['claude', 'codex', 'copilot'] as const;
+const ADAPTORS = ['claude', 'codex', 'copilot', 'pi'] as const;
 const OUTPUTS = {
   claude: { agents: '.claude/agents', extension: 'md', runtime: '.claude/harness-runtime' },
   codex: { agents: '.codex/agents', extension: 'toml', runtime: '.codex/harness-runtime' },
   copilot: { agents: '.github/agents', extension: 'agent.md', runtime: '.github/harness-runtime' },
+  pi: { agents: '.pi/agents', extension: 'md', runtime: '.pi/harness-runtime' },
 } as const;
 const WARNING = 'Never run ripgrep across `packages/processor/vendor/`.';
 

@@ -59,17 +59,20 @@ function claudeMcp(mcp) {
 /** Render one provider config file (`kind`: 'settings' or 'mcp') from the
  * canonical settings/MCP JSON. Codex always combines both into one TOML file
  * regardless of `kind`; Claude renders each `kind` to its own native file.
- * MCP declarations are validated for both providers even when only settings
+ * MCP declarations are validated for every provider even when only settings
  * are being rendered, so an unsupported entry never disappears silently.
+ * `skillExclusions` are the planner's `.pi/settings.json` `skills` entries (AD-5);
+ * only pi uses them.
  */
-export function renderConfig(kind, provider, settings, mcp) {
+export function renderConfig(kind, provider, settings, mcp, { skillExclusions } = {}) {
   if (settings.schemaVersion !== 1 || !mcp.mcpServers)
     throw new Error('Invalid canonical configuration');
-  if (!['claude', 'codex', 'copilot'].includes(provider))
+  if (!['claude', 'codex', 'copilot', 'pi'].includes(provider))
     throw new Error(`Unknown provider: ${provider}`);
   if (!['settings', 'mcp'].includes(kind)) throw new Error(`Unknown config kind: ${kind}`);
   const servers = codexMcp(mcp.mcpServers);
   if (provider === 'copilot') return renderCopilotConfig(kind, settings, mcp);
+  if (provider === 'pi') return renderPiConfig(kind, settings, mcp, skillExclusions);
   if (provider === 'codex') return toml({ ...settings.codex, mcp_servers: servers });
   if (kind === 'settings') return JSON.stringify(settings.claude, null, 2) + '\n';
   return JSON.stringify(claudeMcp(mcp), null, 2) + '\n';
@@ -158,6 +161,41 @@ function renderCopilotConfig(kind, settings, mcp) {
     out.type = server.command ? 'stdio' : 'http';
     out.tools = ['*'];
     servers[name] = out;
+  }
+  return JSON.stringify({ mcpServers: servers }, null, 2) + '\n';
+}
+
+/** Render `.pi/settings.json` or `.pi/mcp.json` (AD-11). Settings are `settings.pi`
+ * plus the planner's skill exclusions. MCP has the `.mcp.json` shape: stdio servers
+ * keep `command`, `args` and `${VAR}` env values; HTTP servers get `url` and a bearer
+ * `Authorization` header. Never a literal credential, `auth` value or `!command`.
+ */
+function renderPiConfig(kind, settings, mcp, skillExclusions = []) {
+  const native = settings.pi;
+  if (!isObject(native)) throw new Error('Missing native settings for pi');
+  if (!Array.isArray(skillExclusions) || skillExclusions.some((v) => typeof v !== 'string'))
+    throw new Error('Pi skill exclusions must be a list of strings');
+  if (kind === 'settings') {
+    const out = structuredClone(native);
+    if (skillExclusions.length) out.skills = [...(native.skills ?? []), ...skillExclusions];
+    return JSON.stringify(out, null, 2) + '\n';
+  }
+  const servers = {};
+  for (const [name, server] of Object.entries(mcp.mcpServers)) {
+    if (server.bearerTokenEnvVar && !server.url)
+      throw new Error(`MCP ${name} bearer token requires HTTP transport`);
+    if (server.command) {
+      const out = { command: server.command };
+      if (server.args) out.args = server.args;
+      if (server.env)
+        out.env = Object.fromEntries(Object.keys(server.env).map((key) => [key, `\${${key}}`]));
+      servers[name] = out;
+    } else {
+      const out = { url: server.url };
+      if (server.bearerTokenEnvVar)
+        out.headers = { Authorization: `Bearer \${${server.bearerTokenEnvVar}}` };
+      servers[name] = out;
+    }
   }
   return JSON.stringify({ mcpServers: servers }, null, 2) + '\n';
 }

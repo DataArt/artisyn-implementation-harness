@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { cpSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -36,40 +36,47 @@ describe('GH-43 root instruction patch', () => {
     const refresher = manifest.changes.find(({ path }: { path: string }) => path === rowRefresher);
     const payload = readFileSync(join(bundle, refresher.payload));
     expect(checksum(payload)).toBe(refresher.payload_sha256);
-    expect(readFileSync(join(pkgRoot, rowRefresher))).toEqual(payload);
+    // The script has changed since GH-43 (pi host-keyed rows), so run the bundle payload
+    // from a scratch copy of the package, then the current script, on the same files.
+    const bundled = tmpDir();
+    for (const dir of ['canonical', 'scripts'])
+      cpSync(join(pkgRoot, dir), join(bundled, dir), { recursive: true });
+    writeFileSync(join(bundled, rowRefresher), payload);
 
-    const root = tmpDir();
-    const row = (tools: string) =>
-      `# Team guide\n\n| Agent | Layer | Tools |\n| --- | --- | --- |\n| \`@docs-writer\` | \`docs/\` | ${tools} |\n| @other-agent | source | Custom tool |\n\nOur team's custom wording.\n`;
-    const example = '```markdown\n' + row('Example tools') + '```\n\n';
-    writeAll(root, {
-      'CLAUDE.md': example + row('Read, Edit, Write, Glob, Grep'),
-      'AGENTS.md': row('Workspace write'),
-      '.github/copilot-instructions.md': row('read, edit, search, custom'),
-    });
+    for (const script of [join(bundled, rowRefresher), join(pkgRoot, rowRefresher)]) {
+      const root = tmpDir();
+      const row = (tools: string) =>
+        `# Team guide\n\n| Agent | Layer | Tools |\n| --- | --- | --- |\n| \`@docs-writer\` | \`docs/\` | ${tools} |\n| @other-agent | source | Custom tool |\n\nOur team's custom wording.\n`;
+      const example = '```markdown\n' + row('Example tools') + '```\n\n';
+      writeAll(root, {
+        'CLAUDE.md': example + row('Read, Edit, Write, Glob, Grep'),
+        'AGENTS.md': row('Workspace write'),
+        '.github/copilot-instructions.md': row('read, edit, search, custom'),
+      });
 
-    const args = [
-      '--dir',
-      root,
-      '--provider',
-      'claude',
-      '--provider',
-      'codex',
-      '--provider',
-      'copilot',
-    ];
-    const applied = runNode(join(pkgRoot, rowRefresher), args);
-    expect(applied.status).toBe(0);
-    expect(readFileSync(join(root, 'CLAUDE.md'), 'utf8')).toBe(
-      example + row('Read, Edit, Write, Glob, Grep, Bash')
-    );
-    expect(readFileSync(join(root, 'AGENTS.md'), 'utf8')).toBe(row('Workspace write'));
-    expect(readFileSync(join(root, '.github/copilot-instructions.md'), 'utf8')).toBe(
-      row('read, edit, search, custom, execute')
-    );
-    const after = snapshot(root);
-    expect(runNode(join(pkgRoot, rowRefresher), args).status).toBe(0);
-    expect(snapshot(root)).toEqual(after);
+      const args = [
+        '--dir',
+        root,
+        '--provider',
+        'claude',
+        '--provider',
+        'codex',
+        '--provider',
+        'copilot',
+      ];
+      const applied = runNode(script, args);
+      expect(applied.status).toBe(0);
+      expect(readFileSync(join(root, 'CLAUDE.md'), 'utf8')).toBe(
+        example + row('Read, Edit, Write, Glob, Grep, Bash')
+      );
+      expect(readFileSync(join(root, 'AGENTS.md'), 'utf8')).toBe(row('Workspace write'));
+      expect(readFileSync(join(root, '.github/copilot-instructions.md'), 'utf8')).toBe(
+        row('read, edit, search, custom, execute')
+      );
+      const after = snapshot(root);
+      expect(runNode(script, args).status).toBe(0);
+      expect(snapshot(root)).toEqual(after);
+    }
   });
 });
 

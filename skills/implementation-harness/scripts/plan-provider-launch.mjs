@@ -3,12 +3,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadManifest, renderItem } from './provider-adapter.mjs';
+import { agentFields, loadManifest, renderItem } from './provider-adapter.mjs';
+import { piAgentTools } from './lib/agent-format.mjs';
 import { walk } from './lib/fs-walk.mjs';
 import { sha256 } from './lib/fs-safe.mjs';
 import { resolvePlanReplacements } from './lib/tokens.mjs';
 import { parseArgs } from './lib/cli.mjs';
 import { SAFE_NAME_RE } from './lib/constants.mjs';
+
+// The shared Agent Skills folder. Codex renders skills here, and pi also reads it.
+const SHARED_SKILLS = '.agents/skills';
+// The package itself is never hidden from pi, wherever a channel placed it (AD-5).
+const PACKAGE_SKILL = 'implementation-harness';
+// Host names as root instructions print them, e.g. the `@docs-writer (pi)` row.
+const HOST_LABELS = { claude: 'Claude', codex: 'Codex', copilot: 'Copilot', pi: 'pi' };
 
 // Every file this script's own output causes to be re-rendered again at
 // materialize time — so a plan built against one version can't silently be
@@ -119,11 +127,20 @@ function planSkillFiles(provider, providerConfig, skill, manifest, packageRoot, 
     );
 }
 
-function planAgentFiles(provider, providerConfig, agent, manifest, add) {
+/** Canonical tools pi has no name for. Launch drops them from the pi agent and the
+ * receipt records them, so harvest never reads them as deletions (AD-8, AD-15).
+ */
+function piDroppedTools(packageRoot, source) {
+  const text = fs.readFileSync(path.join(packageRoot, source), 'utf8');
+  return { dropped_tools: piAgentTools(agentFields(text).tools).dropped };
+}
+
+function planAgentFiles(provider, providerConfig, agent, manifest, packageRoot, add) {
   const base = `canonical/${manifest.canonical.agents}/${agent.template}`;
   const extension =
     providerConfig.agentExtension ?? (providerConfig.agentFormat === 'toml' ? 'toml' : 'md');
   add(`${base}/TEMPLATE.md`, `${providerConfig.agents}/${agent.name}.${extension}`, provider, {
+    ...(provider === 'pi' ? piDroppedTools(packageRoot, `${base}/TEMPLATE.md`) : {}),
     render: 'agent',
     agent_name: agent.name,
     instanceKnowns: agentInstanceKnowns(agent),
@@ -137,18 +154,46 @@ function planAgentFiles(provider, providerConfig, agent, manifest, add) {
   });
 }
 
+/** `.pi/settings.json` `skills` entries that hide duplicate lifecycle skills from pi
+ * (AD-5): one per selected skill already in `.agents/skills`, or rendered there by
+ * another selected provider in this plan. Never the package itself.
+ */
+function piSkillExclusions(root, manifest, providers, skills) {
+  const renderedThere = providers.some(
+    (p) => p !== 'pi' && manifest.providers[p].skills === SHARED_SKILLS
+  );
+  return skills
+    .filter(
+      (skill) =>
+        skill !== PACKAGE_SKILL &&
+        (renderedThere || fs.existsSync(path.join(root, SHARED_SKILLS, skill)))
+    )
+    .map((skill) => `!**/${SHARED_SKILLS}/${skill}/**`);
+}
+
 /** Collect native config renderings by physical destination. Configuration paths
  * can be shared by any selected providers; no provider pair owns this decision.
+ * The pi settings rendering carries its frozen `skill_exclusions`, so the comparison,
+ * the materialize re-render and a reserved derivation all render the same bytes.
  */
-function planProviderConfig(provider, providerConfig, manifest, packageRoot, configs) {
+function planProviderConfig(provider, providerConfig, manifest, packageRoot, configs, exclusions) {
   const kinds = provider === 'codex' ? ['settings'] : ['settings', 'mcp'];
   for (const render of kinds) {
     const target = providerConfig[render];
     const source = `canonical/${manifest.canonical[render]}`;
-    const desired = renderItem('', { provider, render }, packageRoot, manifest);
+    const extra =
+      provider === 'pi' && render === 'settings' ? { skill_exclusions: exclusions } : {};
+    const desired = renderItem('', { provider, render, ...extra }, packageRoot, manifest);
     if (!configs.has(target)) configs.set(target, []);
-    configs.get(target).push({ source, provider, render, desired });
+    configs.get(target).push({ source, provider, render, ...extra, desired });
   }
+}
+
+/** A config candidate as the plan records it: everything but its rendered bytes. */
+function withoutDesired(candidate) {
+  const rendering = { ...candidate };
+  delete rendering.desired;
+  return rendering;
 }
 
 /** Equal bytes need one automatic write. Conflicting renderings or local edits
@@ -171,37 +216,54 @@ function planConfigOutputs(configs, root, packageRoot, plan) {
         rule: conflicting
           ? 'Reconcile differing native configuration renderings for this shared output once. Preserve unrelated settings, hooks, servers and local policy; verify compatibility with every listed provider.'
           : 'Reconcile canonical settings and MCP declarations with existing config. Preserve unrelated settings, hooks, servers and local policy; validate provider syntax.',
-        renderings: candidates.map(({ source, provider, render }) => ({
-          source,
-          provider,
-          render,
-        })),
+        renderings: candidates.map(withoutDesired),
         inputs: [],
       });
     } else {
       // All candidates render the same frozen bytes; one renderer writes them.
-      add(first.source, target, first.provider, { render: first.render, ...ownership });
+      const { source, provider, ...rendering } = withoutDesired(first);
+      add(source, target, provider, { ...rendering, ...ownership });
     }
   }
 }
 
-function planInstructions(provider, providerConfig, root, plan) {
-  plan.derived_outputs.push({
-    target: providerConfig.instructions,
-    expected_target_sha256: fs.existsSync(path.join(root, providerConfig.instructions))
-      ? sha256(fs.readFileSync(path.join(root, providerConfig.instructions)))
-      : null,
-    rule: `Derive ${provider} root instructions from shared confirmed project facts. Preserve existing useful guidance and reference only installed skills and roles. Include an Agents table mapping each actual component, owned paths, specialist identity and responsibilities; never invent fixed component categories.`,
-    inputs: [],
+/** The per-host values a shared root instruction file must state (AD-4). */
+function sharedInstructionsRule(providers, manifest) {
+  const hosts = providers.map((name) => {
+    const p = manifest.providers[name];
+    return `${HOST_LABELS[name] ?? name} invokes skills as \`${p.invocationPrefix}<name>\`, reads skills from \`${p.skills}\` and agents from \`${p.agents}\``;
   });
+  const rows = providers.map((name) => `\`@docs-writer (${HOST_LABELS[name] ?? name})\``);
+  return ` This file is shared by ${providers.map((n) => HOST_LABELS[n] ?? n).join(' and ')}. State each host-specific value per host: ${hosts.join('; ')}. Give the Agents table one docs-writer row per host: ${rows.join(' and ')}.`;
 }
 
-function planProvider(provider, { skills, agents }, manifest, root, packageRoot, plan, configs) {
+/** One root instruction output per path. Hosts sharing a path (Codex and pi share
+ * `AGENTS.md`) get one derivation recorded with every owner, like shared config.
+ */
+function planInstructions(instructions, manifest, root, plan) {
+  for (const [target, owners] of instructions) {
+    const providers = [...owners].sort();
+    const shared = providers.length > 1;
+    plan.derived_outputs.push({
+      target,
+      ...(shared ? { providers } : {}),
+      expected_target_sha256: fs.existsSync(path.join(root, target))
+        ? sha256(fs.readFileSync(path.join(root, target)))
+        : null,
+      rule: `Derive ${providers.join(' and ')} root instructions from shared confirmed project facts. Preserve existing useful guidance and reference only installed skills and roles. Include an Agents table mapping each actual component, owned paths, specialist identity and responsibilities; never invent fixed component categories.${shared ? sharedInstructionsRule(providers, manifest) : ''}`,
+      inputs: [],
+    });
+  }
+}
+
+function planProvider(provider, selected, manifest, root, packageRoot, plan, outputs) {
+  const { skills, agents, exclusions } = selected;
   const providerConfig = manifest.providers[provider];
   const add = createFileAdder(root, packageRoot, plan);
   for (const skill of skills)
     planSkillFiles(provider, providerConfig, skill, manifest, packageRoot, add);
-  for (const agent of agents) planAgentFiles(provider, providerConfig, agent, manifest, add);
+  for (const agent of agents)
+    planAgentFiles(provider, providerConfig, agent, manifest, packageRoot, add);
   if (agents.length)
     for (const file of ['delegation.md', 'credentials.md'])
       add(
@@ -209,8 +271,10 @@ function planProvider(provider, { skills, agents }, manifest, root, packageRoot,
         `${providerConfig.agentRuntime}/${file}`,
         provider
       );
-  planProviderConfig(provider, providerConfig, manifest, packageRoot, configs);
-  planInstructions(provider, providerConfig, root, plan);
+  planProviderConfig(provider, providerConfig, manifest, packageRoot, outputs.configs, exclusions);
+  const target = providerConfig.instructions;
+  if (!outputs.instructions.has(target)) outputs.instructions.set(target, []);
+  outputs.instructions.get(target).push(provider);
 }
 
 function freezeAdapterSources(manifest, packageRoot, plan) {
@@ -243,10 +307,22 @@ export function buildPlan(root, packageRoot, selection) {
     files: [],
     derived_outputs: [],
   };
-  const configs = new Map();
+  const outputs = { configs: new Map(), instructions: new Map() };
+  const exclusions = providers.includes('pi')
+    ? piSkillExclusions(root, manifest, providers, skills)
+    : [];
   for (const provider of providers)
-    planProvider(provider, { skills, agents }, manifest, root, packageRoot, plan, configs);
-  planConfigOutputs(configs, root, packageRoot, plan);
+    planProvider(
+      provider,
+      { skills, agents, exclusions },
+      manifest,
+      root,
+      packageRoot,
+      plan,
+      outputs
+    );
+  planInstructions(outputs.instructions, manifest, root, plan);
+  planConfigOutputs(outputs.configs, root, packageRoot, plan);
   freezeAdapterSources(manifest, packageRoot, plan);
   assertNoDuplicateTargets(plan);
   return plan;

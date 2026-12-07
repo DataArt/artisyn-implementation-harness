@@ -1,5 +1,5 @@
 /** Read the canonical agent frontmatter format and render it into each
- * provider's native agent file (Claude Markdown frontmatter, Codex TOML).
+ * provider's native agent file (Claude, Copilot and pi Markdown frontmatter, Codex TOML).
  */
 import { AGENT_FRONTMATTER_FIELDS, AGENT_WRITE_TOOLS, SAFE_NAME_RE } from './constants.mjs';
 
@@ -114,6 +114,7 @@ export function renderAgent(text, provider, name) {
   if (provider === 'claude') return renderClaudeAgent(text, fields, name);
   if (provider === 'codex') return renderCodexAgent(fields, name);
   if (provider === 'copilot') return renderCopilotAgent(text, fields, name);
+  if (provider === 'pi') return renderPiAgent(fields, name);
   throw new Error(`Unknown provider: ${provider}`);
 }
 
@@ -158,6 +159,53 @@ function renderCopilotAgent(text, fields, name) {
     'include-custom-instructions: true',
     ...(fields.model ? [`model: ${JSON.stringify(fields.model)}`] : []),
     ...(metadata ? [`metadata:\n${metadata.trimEnd()}`] : []),
+    '---',
+    '',
+    fields.body,
+    '',
+  ].join('\n');
+}
+
+// Pi's built-in tool names. A canonical tool outside this map is dropped from the
+// rendered `tools` line; the launch receipt records it as `dropped_tools` (AD-8).
+const PI_TOOLS = {
+  Read: 'read',
+  Edit: 'edit',
+  Write: 'write',
+  Glob: 'find',
+  Grep: 'grep',
+  Bash: 'bash',
+};
+
+/** Map a canonical `tools` value to pi tool names in canonical order, and list the
+ * canonical tools pi has no name for.
+ */
+export function piAgentTools(value = '') {
+  const tools = [];
+  const dropped = [];
+  for (const raw of value.split(',')) {
+    const tool = raw.trim();
+    if (!tool) continue;
+    const list = Object.hasOwn(PI_TOOLS, tool) ? tools : dropped;
+    const name = Object.hasOwn(PI_TOOLS, tool) ? PI_TOOLS[tool] : tool;
+    if (!list.includes(name)) list.push(name);
+  }
+  return { tools, dropped };
+}
+
+/** Pi agents carry name, description and tools only. Pi picks the model itself, so
+ * `model` is never written.
+ */
+function renderPiAgent(fields, name) {
+  const { tools } = piAgentTools(fields.tools);
+  // An empty tools line would widen the role's scope, not narrow it.
+  if (fields.tools && !tools.length)
+    throw new Error(`Pi agent ${name} has no tool pi can map; add a built-in tool`);
+  return [
+    '---',
+    `name: ${name}`,
+    `description: ${JSON.stringify(fields.description.trim())}`,
+    ...(tools.length ? [`tools: ${tools.join(', ')}`] : []),
     '---',
     '',
     fields.body,

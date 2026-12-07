@@ -20,7 +20,7 @@ export const IGNORE_ENTRIES = [
   `${STATE_RELATIVE}/launch/package.local.json`,
 ];
 
-const PROVIDER_SKILL_FOLDERS = ['.claude/skills', '.agents/skills', '.github/skills'];
+const PROVIDER_SKILL_FOLDERS = ['.claude/skills', '.pi/skills', '.agents/skills', '.github/skills'];
 const PLUGIN_CACHE_ROOTS = ['.claude/plugins', '.codex/plugins', '.copilot/plugins'];
 const PACKAGE_FOLDER = 'implementation-harness';
 const CACHE_SEARCH_DEPTH = 8;

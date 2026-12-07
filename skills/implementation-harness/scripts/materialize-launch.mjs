@@ -28,6 +28,30 @@ import { RUN_ID_RE, SHA256_RE } from './lib/constants.mjs';
 
 const isPlainObject = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
+const isStringList = (value) =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string');
+// A `.pi/settings.json` skill exclusion names one safe skill folder (AD-5).
+const SKILL_EXCLUSION_RE = /^!\*\*\/\.agents\/skills\/[a-z][a-z0-9-]*\/\*\*$/;
+
+/** Pi-only plan fields: `skill_exclusions` on the pi settings entry and
+ * `dropped_tools` on pi agent entries. Both are frozen at plan time.
+ */
+function assertPiFields(item) {
+  if (Object.hasOwn(item, 'skill_exclusions')) {
+    if (item.provider !== 'pi' || item.render !== 'settings')
+      throw new Error(`skill_exclusions belong only to the pi settings entry: ${item.target}`);
+    if (!isStringList(item.skill_exclusions))
+      throw new Error(`Invalid skill exclusion list: ${item.target}`);
+    for (const entry of item.skill_exclusions)
+      if (!SKILL_EXCLUSION_RE.test(entry))
+        throw new Error(`Invalid skill exclusion ${entry}; expected !**/.agents/skills/<name>/**`);
+  }
+  if (Object.hasOwn(item, 'dropped_tools')) {
+    if (item.provider !== 'pi' || item.render !== 'agent')
+      throw new Error(`dropped_tools belong only to pi agent entries: ${item.target}`);
+    if (!isStringList(item.dropped_tools)) throw new Error(`Invalid dropped_tools: ${item.target}`);
+  }
+}
 
 // Every file a provider-tagged plan re-renders again at materialize time, and
 // so must have its exact bytes frozen when the plan was built. Kept in sync
@@ -133,6 +157,7 @@ function assertValidExpectedHash(expected) {
  */
 function prepareFileEntry(item, { root, canonical, knowns, manifest, targets }) {
   if (!isPlainObject(item)) throw new Error('File entry must be an object');
+  assertPiFields(item);
   const source = relativeFile(canonical, item.source);
   const target = relativeFile(root, item.target);
   assertNotProtectedOutput(canonical, root, target);
@@ -318,6 +343,7 @@ function materializeFiles(prepared, root, receipt, save) {
         intent: item.intent ?? null,
         provider: item.providers?.length > 1 ? 'shared' : (item.provider ?? null),
         ...(item.providers ? { providers: item.providers } : {}),
+        ...(item.dropped_tools ? { dropped_tools: item.dropped_tools } : {}),
         before_sha256: observed,
         materialized_sha256: sha256(output),
         status: 'materialized',
