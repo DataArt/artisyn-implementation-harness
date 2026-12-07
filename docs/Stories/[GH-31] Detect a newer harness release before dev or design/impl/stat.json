@@ -40,8 +40,16 @@
     },
     {
       "id": "plan",
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+          "started_at": "2026-12-07T18:06:07.170Z",
+          "ended_at": "2026-12-07T19:13:57.572Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     },
     {
@@ -219,6 +227,98 @@
       "started_at": "2026-12-07T18:04:22.609Z",
       "ended_at": "2026-12-07T18:05:54.244Z",
       "last_observed_at": "2026-12-07T18:05:54.244Z"
+    },
+    {
+      "id": "4c71dbe5-010e-41ad-a23e-fc6213053028",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T18:06:07.170Z",
+      "ended_at": "2026-12-07T18:14:23.923Z",
+      "last_observed_at": "2026-12-07T18:14:23.923Z"
+    },
+    {
+      "id": "880f8f07-9da7-4275-afe8-41ecd609bfb3",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-07T18:14:23.923Z",
+      "ended_at": "2026-12-07T19:04:56.362Z",
+      "last_observed_at": "2026-12-07T19:04:56.362Z"
+    },
+    {
+      "id": "5c68081e-c3b0-4cd3-b310-d6c7615f262f",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T19:04:56.362Z",
+      "ended_at": "2026-12-07T19:08:17.472Z",
+      "last_observed_at": "2026-12-07T19:08:17.472Z"
+    },
+    {
+      "id": "50aa7362-70f2-48aa-aa11-537f7bd0aceb",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-07T19:08:17.472Z",
+      "ended_at": "2026-12-07T19:10:11.491Z",
+      "last_observed_at": "2026-12-07T19:10:11.491Z"
+    },
+    {
+      "id": "b40e6fa8-29c6-4f31-ad1d-745e507882ea",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T19:10:11.491Z",
+      "ended_at": "2026-12-07T19:10:32.814Z",
+      "last_observed_at": "2026-12-07T19:10:32.814Z"
+    },
+    {
+      "id": "b76e2b4d-fa6e-49f0-8b9a-7f3a77b263ce",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-07T19:10:32.814Z",
+      "ended_at": "2026-12-07T19:12:12.456Z",
+      "last_observed_at": "2026-12-07T19:12:12.456Z"
+    },
+    {
+      "id": "6760a504-fe69-45ca-8766-a2fff7d73dd7",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T19:12:12.456Z",
+      "ended_at": "2026-12-07T19:12:12.669Z",
+      "last_observed_at": "2026-12-07T19:12:12.669Z"
+    },
+    {
+      "id": "ddd7669f-1bf9-4d62-a917-0a3a2f959827",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-07T19:12:12.669Z",
+      "ended_at": "2026-12-07T19:13:57.572Z",
+      "last_observed_at": "2026-12-07T19:13:57.572Z"
     }
   ],
   "checks": [
@@ -251,21 +351,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "532d1c7a-66ed-40cf-8b15-529ea53c7287",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T19:13:57.307Z",
+      "ended_at": "2026-12-07T19:13:57.307Z",
+      "result": "passed",
+      "evidence_ref": "Developer selected 'Yes, commit it' after reworks: .harness/state/VERSION, no cache, no record fallback, missing-version and update dialogs",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T18:05:54.258Z",
+    "as_of": "2026-12-07T19:14:09.980Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 109.29700000000001,
-    "observed_wait_seconds": 1471.9089999999999,
+    "observed_work_seconds": 828.6959999999999,
+    "observed_wait_seconds": 4822.912,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 0.12400000000002365,
+    "unclassified_seconds": 25.443999999999505,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1471.9089999999999,
+    "approval_wait_seconds": 4822.912,
     "failed_checks": 0,
     "first_pass_verification_rate": null,
     "human_reported_seconds": null,
@@ -274,35 +389,35 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-07T18:05:54.193Z",
+    "as_of": "2026-12-07T19:14:09.976Z",
     "source": "2-report.md",
-    "source_sha256": "422fe1303a2b63a6899626e7e6198f369b2d6e783fd7a071fa556c0c988ba709",
+    "source_sha256": "a544d8d22acdde5de07350458f8218ad2e996ddf9d40724ef75cd93b0e3b4ec4",
     "findings": {
-      "total": 0,
+      "total": 15,
       "by_kind": {
         "deviation": 0,
         "bug": 0,
-        "design": 0,
-        "improve": 0,
-        "security": 0,
-        "performance": 0,
-        "docs": 0
+        "design": 7,
+        "improve": 2,
+        "security": 2,
+        "performance": 1,
+        "docs": 3
       },
       "by_severity": {
         "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0,
+        "high": 1,
+        "medium": 6,
+        "low": 8,
         "info": 0
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 15,
         "pre-existing": 0,
         "ruled-out": 0,
         "advisory": 0
       },
       "by_resolution": {
-        "open": 0,
+        "open": 15,
         "fixed": 0,
         "accepted": 0,
         "tech-debt": 0,
@@ -351,6 +466,22 @@
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": []
+    "closure_issues": [
+      "RF-001: open",
+      "RF-002: open",
+      "RF-003: open",
+      "RF-004: open",
+      "RF-005: open",
+      "RF-006: open",
+      "RF-007: open",
+      "RF-008: open",
+      "RF-009: open",
+      "RF-010: open",
+      "RF-011: open",
+      "RF-012: open",
+      "RF-013: open",
+      "RF-014: open",
+      "RF-015: open"
+    ]
   }
 }
