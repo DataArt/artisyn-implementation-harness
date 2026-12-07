@@ -16,8 +16,8 @@ updated: { by: process:dev-context, at: 2026-12-07T13:34:39Z }
 | Branch | `docs/design-20261207-0r8a-pi-host-support` (design branch reused, developer choice)                           |
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
-| Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                    |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Context Sources
 
@@ -69,17 +69,17 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 15m 23s · Wait: 2h 28m 22s · Unclassified: 1m 25s
+Observed work: 1h 18m 37s · Wait: 2h 29m 28s · Unclassified: 1m 40s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
-| context    | 2026-12-07T13:34:40.059Z | 2026-12-07T13:49:19.793Z | 14m 40s     | 1m 15s  | 13m 25s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| ceremony   | 2026-12-07T13:49:26.377Z | 2026-12-07T13:49:57.945Z | 32s         | 3s      | 29s        | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| plan       | 2026-12-07T13:50:08.129Z | 2026-12-07T14:03:29.339Z | 13m 21s     | 8m 35s  | 4m 46s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| implement  | 2026-12-07T14:03:40.415Z | 2026-12-07T16:22:52.913Z | 2h 19m 12s  | 27m 9s  | 1h 51m 40s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| test       | 2026-12-07T16:23:07.933Z | 2026-12-07T16:42:19.863Z | 19m 12s     | 13m 23s | 5m 49s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| document   | 2026-12-07T16:42:38.194Z | 2026-12-07T17:19:50.581Z | 37m 12s     | 24m 59s | 12m 14s    | unavailable  | unavailable   | from_tracking_start | 1        | 2             | ⚠️ failed check |
-| completion | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed    | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | ---------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
+| context    | 2026-12-07T13:34:40.059Z | 2026-12-07T13:49:19.793Z | 14m 40s    | 1m 15s  | 13m 25s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| ceremony   | 2026-12-07T13:49:26.377Z | 2026-12-07T13:49:57.945Z | 32s        | 3s      | 29s        | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| plan       | 2026-12-07T13:50:08.129Z | 2026-12-07T14:03:29.339Z | 13m 21s    | 8m 35s  | 4m 46s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| implement  | 2026-12-07T14:03:40.415Z | 2026-12-07T16:22:52.913Z | 2h 19m 12s | 27m 9s  | 1h 51m 40s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| test       | 2026-12-07T16:23:07.933Z | 2026-12-07T16:42:19.863Z | 19m 12s    | 13m 23s | 5m 49s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| document   | 2026-12-07T16:42:38.194Z | 2026-12-07T17:19:50.581Z | 37m 12s    | 24m 59s | 12m 14s    | unavailable  | unavailable   | from_tracking_start | 1        | 2             | ⚠️ failed check |
+| completion | 2026-12-07T17:20:05.330Z | 2026-12-07T17:24:24.875Z | 4m 20s     | 3m 14s  | 1m 5s      | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
 
 Quality (recorded inventory): findings 28 · open 0 · PR findings 5 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 2. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -90,7 +90,7 @@ Quality (recorded inventory): findings 28 · open 0 · PR findings 5 · critical
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 15m 23s · Wait: 2h 28m 22s · Unclassified: 1m 25s
+Observed work: 1h 18m 37s · Wait: 2h 29m 28s · Unclassified: 1m 40s
 
 | Step                                | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
 | ----------------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
@@ -268,3 +268,14 @@ identified, not that docs were skipped; say so in a line below the table. -->
 
 | Date | Phase | Human time | AI tokens | Notes |
 | ---- | ----- | ---------- | --------- | ----- |
+
+## Completion
+
+- **Date:** 2026-12-07
+- **Location:** kept in place at `docs/Stories/product-design/approved/[DESIGN-20261207-0R8A] Pi Coding Agent Host Support/`. The approved design folder is already the archive for this story, and DESIGN-20261121-UU4L set the same precedent.
+- **Patch bundle:** `c584e156-f112-482b-9c98-40dea1d8b58a` (`skills/implementation-harness/patch/20261207T172329Z-pi-host-support-…`). It holds 35 files, every diff checks against its `after_sha256`, and none are unresolved. It was committed in `1bc55cc`, and `index.json` checkpoints advanced.
+- **Version stamp (AC-16):** a first stamp was rolled back so the bundle came first, then `yarn harness:version` stamped 4.6.0. The changelog lists the pi features and fixes. Committed in `f8aa314` as `chore(harness-release): 4.6.0`; `version-harness --check` passes (recorded check `completion-version-gate-01`).
+- **Tracker:** not applicable (local design ID, no GitHub issue).
+- **Tech debt:** none recorded.
+- **PR title:** `feat(harness): add pi as the fourth supported host`
+- **External actions:** the developer approved "prepare a patch then bump version and commit all". Push and the PR are the developer's.
