@@ -1,3 +1,17 @@
+## [4.6.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.5.0...v4.6.0) (2026-12-07)
+
+### Features
+
+- **harness:** add pi harvest and apply rules to the patch references ([aa2778b](https://github.com/DataArt/artisyn-implementation-harness/commit/aa2778b10d34047e8b8937f7e0b23d93168519cf))
+- **harness:** add pi provider and per-provider hints to the install CLI ([f0a2513](https://github.com/DataArt/artisyn-implementation-harness/commit/f0a251316e97056bd387b5821d0cd80f539ce0f5))
+- **harness:** add pi provider manifest, renderers and launch planning ([f964b1f](https://github.com/DataArt/artisyn-implementation-harness/commit/f964b1ffcd2a0366e746ebb5bdc1ddc35953a57b))
+- **harness:** add pi runtime procedures and launch references ([11e48d2](https://github.com/DataArt/artisyn-implementation-harness/commit/11e48d29a49908b0f610ee5c63a8443651b2176b))
+
+### Bug Fixes
+
+- **harness:** address pi review findings in install CLI hints and docs-writer rows ([6909839](https://github.com/DataArt/artisyn-implementation-harness/commit/6909839ac9537427140c486f1d1022d7b3b49716))
+- **harness:** plan shared AGENTS.md and next-step hints from every verified launch ([c31fdc5](https://github.com/DataArt/artisyn-implementation-harness/commit/c31fdc5b6a3c277195d70f693762c27a98d5371a))
+
 ## [4.5.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.4.0...v4.5.0) (2026-12-03)
 
 ### Features
