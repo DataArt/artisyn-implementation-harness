@@ -124,7 +124,7 @@ node <package>/scripts/finalize-launch.mjs --run <id> --evidence <run-dir>/evide
 ```
 
 The finalizer rejects stale/missing evidence, unresolved undeclared tokens, changed outputs,
-and unsafe paths, then writes verification.json. With `--write` it also records the package
+and unsafe paths, then writes verification.json. With `--write`, when the run covers every installed host, it also records the package
 version in `.harness/state/VERSION`, the deployed version the `dev` and `design` start-up check
 reads; commit it with the launch. It can remove recorded INTENT copies from
 older plans for migration compatibility; current plans never create them. Interrupted

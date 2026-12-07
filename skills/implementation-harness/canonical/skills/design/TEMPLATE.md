@@ -132,7 +132,7 @@ with `CHECK_ARTISYN_HARNESS_VERSION=false`; allow exactly this command to avoid 
 
 ---
 
-## Resume Detection (run first, every time)
+## Resume Detection (every time, right after the version check)
 
 **Step 1 — Locate the design folder**
 

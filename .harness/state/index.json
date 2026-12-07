@@ -212,16 +212,16 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md": {
-      "recorded_sha256": "10492fb94d207ecd0ede2fce5202a5d789975d2cda297c2ba2b437eb35c06091",
-      "snapshot": "bundle:00df373b-5e33-4859-9417-3660ec0453f4",
-      "bundle_id": "00df373b-5e33-4859-9417-3660ec0453f4",
-      "note": "prepare GH-39: worker brief guide docs"
+      "recorded_sha256": "e91ef007323da5a9535003557d5fb096c2608bf4ed6fc67db286645388695252",
+      "snapshot": "bundle:43699e32-dc74-45b2-a0de-fa7f679e66c3",
+      "bundle_id": "43699e32-dc74-45b2-a0de-fa7f679e66c3",
+      "note": "prepare GH-31: lifecycle guides (Document stage)"
     },
     "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md": {
-      "recorded_sha256": "7735574960e7db73808e67da943c1299a8c32fe8b2380af9ff089967466e6b26",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "4ef9e72afd1935db48d2a3cec9b26242164a5c3ce0e4076e1306e3fe59483dd1",
+      "snapshot": "bundle:43699e32-dc74-45b2-a0de-fa7f679e66c3",
+      "bundle_id": "43699e32-dc74-45b2-a0de-fa7f679e66c3",
+      "note": "prepare GH-31: lifecycle guides (Document stage)"
     },
     "canonical/docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md": {
       "recorded_sha256": "3f05c5acc922d67df671508ec84b7ae5ca55d4ea143d11b35a17b4a5cf057f12",
@@ -261,10 +261,10 @@
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/skills/design/TEMPLATE.md": {
-      "recorded_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
-      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "note": "prepare GH-31: start-up version check"
+      "recorded_sha256": "00c9abee747de824e8afb106f6f76fad29abf3750dce39888e85645fbbeea7ad",
+      "snapshot": "bundle:43699e32-dc74-45b2-a0de-fa7f679e66c3",
+      "bundle_id": "43699e32-dc74-45b2-a0de-fa7f679e66c3",
+      "note": "prepare GH-31: lifecycle guides (Document stage)"
     },
     "canonical/skills/design/interfaces/architecture.md": {
       "recorded_sha256": "9cf39916c24401ca61d5f64193e79c5dc9b26c3a2065845139a8221bb7ffbb1e",
@@ -736,10 +736,10 @@
       "note": "prepare 4.6.0: pi host support"
     },
     "references/launch/08-provider-launch.md": {
-      "recorded_sha256": "19055aea3415fc4c7cd2169f77830c64841f9c35b3774cce6fe3751591676faf",
-      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "note": "prepare GH-31: start-up version check"
+      "recorded_sha256": "d5b58a12b4c46432f5ef011e5a218e1db83d7b20afd28a4be73d5381248f3256",
+      "snapshot": "bundle:43699e32-dc74-45b2-a0de-fa7f679e66c3",
+      "bundle_id": "43699e32-dc74-45b2-a0de-fa7f679e66c3",
+      "note": "prepare GH-31: lifecycle guides (Document stage)"
     },
     "references/patch/03-patch.md": {
       "recorded_sha256": "ecf753bc72123626b059fb6ac060add5acd8012c9894cdc2611ce7e103c9d9ae",
@@ -1283,10 +1283,10 @@
     },
     ".claude/skills/design/SKILL.md": {
       "canonical_source": "canonical/skills/design/TEMPLATE.md",
-      "canonical_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
-      "deployed_sha256": "4560f47f08c26df4491ac1becdf7319f0c4d6f8d86cea049a006e903e2c56700",
+      "canonical_sha256": "00c9abee747de824e8afb106f6f76fad29abf3750dce39888e85645fbbeea7ad",
+      "deployed_sha256": "4cb8714e328d0e60a80ef3b88b9ea0e4f5398a3661a16446a028b4b1bceea324",
       "rendered_base": "46ebbe2792894611861f83f7d0356cafb14442bbd0345d83a2269b1d73060f9e",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local",
+      "note": "apply 3d4378fc + 43699e32 (GH-31); frontmatter metadata.version kept project-local",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "d109cc6a392cd9aa611b03d4aa2f2d7f86d7cb37e2a4b0bfb027d65d51505798",
@@ -2515,18 +2515,18 @@
     },
     "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
-      "canonical_sha256": "b12289b05eeddb1ad35d0a79d02f6ef21c9c29a26da9c054ce10c2bf171d8179",
-      "deployed_sha256": "b4b43383fd2adb78dcd9e563c755d4ce40a0d6badef2eb89d2d0a52c46c17707",
+      "canonical_sha256": "e91ef007323da5a9535003557d5fb096c2608bf4ed6fc67db286645388695252",
+      "deployed_sha256": "2c408eb95a4389cc38f86316d58d0bf6fe8cbc9420bc6fb7572a7c71a8e5a9a7",
       "rendered_base": null,
-      "note": "deployed by apply 6678df37-6181-4971-ae10-72c729996d1a (bundle fe0b575a); clean rendered output (prettier-formatted)",
+      "note": "GH-31 Document stage (bundle 43699e32); project copy written by @docs-writer alongside the canonical copy",
       "provider": "shared"
     },
     "docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
-      "canonical_sha256": "a71a72e49f5042201fcfdb27e63a952a87a0b977838bfefa43f96c3ca21324a2",
-      "deployed_sha256": "047d88bc6c70545cc68ece5638cd1ff535469f93032fe9181b62971a634afc20",
+      "canonical_sha256": "4ef9e72afd1935db48d2a3cec9b26242164a5c3ce0e4076e1306e3fe59483dd1",
+      "deployed_sha256": "4174bba6017eeec8e0e98e1fac047a652f3ba372139784bc5d858449a4cacf4b",
       "rendered_base": "047d88bc6c70545cc68ece5638cd1ff535469f93032fe9181b62971a634afc20",
-      "note": "baseline from apply of bundle 991523ee-2a51-4f30-90f4-678ab0e95243",
+      "note": "GH-31 Document stage (bundle 43699e32); project copy written by @docs-writer alongside the canonical copy",
       "provider": "claude"
     },
     "docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md": {
@@ -3354,10 +3354,10 @@
     ".agents/skills/design/SKILL.md": {
       "provider": "codex",
       "canonical_source": "canonical/skills/design/TEMPLATE.md",
-      "canonical_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
+      "canonical_sha256": "00c9abee747de824e8afb106f6f76fad29abf3750dce39888e85645fbbeea7ad",
       "rendered_base": "7ad2b75a4ef3d85bff0b2e87afc696a564a3cbc76f1d0b50331569dd801be7b7",
-      "deployed_sha256": "7c9bae7c15c18994e7eb7443c8d0f004e1c34080cde66332e083ae9758ab4854",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
+      "deployed_sha256": "38635fe751ec5652a192e42ea8da0c3ce6df50d4538b0999cf06dc9dcae14aee",
+      "note": "apply 3d4378fc + 43699e32 (GH-31); frontmatter metadata.version kept project-local"
     },
     ".agents/skills/design/templates/evaluate.md": {
       "provider": "codex",
@@ -4101,9 +4101,9 @@
       "canonical_source": "canonical/skills/design/TEMPLATE.md",
       "rendered_base": null,
       "provider": "pi",
-      "canonical_sha256": "d344d8773a8e3168046e54b6d210627de02507d22e6df899cb18e894d9454378",
-      "deployed_sha256": "142bd55c387d92a8e3a04e0239e4a8795cb069f73cfdbf68764905aec2d7e277",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "00c9abee747de824e8afb106f6f76fad29abf3750dce39888e85645fbbeea7ad",
+      "deployed_sha256": "5f6e960db9478d979c73a1236e152257fa8c846a392d5a8466e2a286d39ea929",
+      "note": "apply 3d4378fc + 43699e32 (GH-31); frontmatter metadata.version kept project-local"
     },
     ".pi/skills/design/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/design/scripts/version-check.mjs",
