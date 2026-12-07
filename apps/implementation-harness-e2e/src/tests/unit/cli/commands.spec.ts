@@ -48,18 +48,13 @@ function projectWithInstalled(version: string, channel: string, provider = '.cla
 }
 
 /** A launch run under `.harness/state/launch/runs/<id>/`: the receipt's `providers` and,
- * when verified, a `verification.json` with an optional `verified_at`. Every file gets a
- * fixed mtime, so ordering never depends on how fast the test writes.
+ * when verified, a `verification.json` with an optional `verified_at`.
  */
 function launchRun(
   root: string,
   id: string,
   providers: string[],
-  {
-    verifiedAt,
-    mtime,
-    verified = true,
-  }: { verifiedAt?: string; mtime?: string; verified?: boolean } = {}
+  { verifiedAt, verified = true }: { verifiedAt?: string; verified?: boolean } = {}
 ) {
   const dir = path.join(root, '.harness/state/launch/runs', id);
   write(
@@ -76,11 +71,6 @@ function launchRun(
         ...(verifiedAt ? { verified_at: verifiedAt } : {}),
       })
     );
-  if (mtime) {
-    const time = new Date(mtime);
-    for (const file of fs.readdirSync(dir)) fs.utimesSync(path.join(dir, file), time, time);
-    fs.utimesSync(dir, time, time);
-  }
 }
 
 /** Every `<prefix>implementation-harness <route>` command the output names, sorted:
@@ -374,21 +364,28 @@ describe('update on the zip channel', () => {
 });
 
 describe('next-step hints per provider', () => {
-  it('update prints one patch apply hint per provider in the newest verified launch run', () => {
+  // Addendum 2 (RF-20): hints cover every provider a verified launch installed, not only
+  // the newest run's.
+  it('update prints one patch apply hint per provider across every verified launch run', () => {
     const { root } = projectWithInstalled('0.0.1', 'npm', '.agents');
-    // Chosen by verified_at, not by run name, mtime or an unverified later run.
-    launchRun(root, 'a-newest', ['codex', 'pi'], {
-      verifiedAt: '2026-06-01T00:00:00.000Z',
-      mtime: '2020-01-01T00:00:00Z',
-    });
-    launchRun(root, 'z-older', ['claude'], {
-      verifiedAt: '2026-01-01T00:00:00.000Z',
-      mtime: '2025-01-01T00:00:00Z',
-    });
-    launchRun(root, 'zz-unverified', ['copilot'], {
-      verified: false,
-      mtime: '2026-01-01T00:00:00Z',
-    });
+    launchRun(root, 'first', ['claude'], { verifiedAt: '2026-01-01T00:00:00.000Z' });
+    launchRun(root, 'second', ['codex', 'pi'], { verifiedAt: '2026-06-01T00:00:00.000Z' });
+    launchRun(root, 'unverified', ['copilot'], { verified: false });
+
+    const result = cli(['update', '--force'], root);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(hints(result.stdout, 'patch apply'), [
+      '$implementation-harness',
+      '/implementation-harness',
+      '/skill:implementation-harness',
+    ]);
+  });
+
+  it('keeps the Codex hint after a Codex launch and a later pi-only launch', () => {
+    const { root } = projectWithInstalled('0.0.1', 'npm', '.agents');
+    launchRun(root, 'codex', ['codex'], { verifiedAt: '2026-01-01T00:00:00.000Z' });
+    launchRun(root, 'pi', ['pi'], { verifiedAt: '2026-06-01T00:00:00.000Z' });
 
     const result = cli(['update', '--force'], root);
 
@@ -399,29 +396,34 @@ describe('next-step hints per provider', () => {
     ]);
   });
 
-  it('counts a run without verified_at, ordered after every timestamped run', () => {
-    const { root } = projectWithInstalled('0.0.1', 'npm', '.agents');
-    launchRun(root, 'legacy', ['codex'], { mtime: '2026-12-01T00:00:00Z' });
-    launchRun(root, 'stamped', ['pi'], {
-      verifiedAt: '2026-01-01T00:00:00.000Z',
-      mtime: '2020-01-01T00:00:00Z',
-    });
+  it('counts a run verified before verified_at existed', () => {
+    const { root } = projectWithInstalled('0.0.1', 'npm', '.claude');
+    launchRun(root, 'legacy', ['claude']);
+    launchRun(root, 'stamped', ['pi'], { verifiedAt: '2026-01-01T00:00:00.000Z' });
 
     const result = cli(['update', '--force'], root);
 
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(hints(result.stdout, 'patch apply'), ['/skill:implementation-harness']);
+    assert.deepEqual(hints(result.stdout, 'patch apply'), [
+      '/implementation-harness',
+      '/skill:implementation-harness',
+    ]);
   });
 
-  it('orders runs without verified_at by file mtime', () => {
+  it('skips malformed, empty and unknown-provider runs', () => {
     const { root } = projectWithInstalled('0.0.1', 'npm', '.claude');
-    launchRun(root, 'b-old', ['claude'], { mtime: '2024-01-01T00:00:00Z' });
-    launchRun(root, 'a-new', ['pi'], { mtime: '2025-01-01T00:00:00Z' });
+    launchRun(root, 'good', ['codex'], { verifiedAt: '2026-01-01T00:00:00.000Z' });
+    launchRun(root, 'empty', [], { verifiedAt: '2026-02-01T00:00:00.000Z' });
+    launchRun(root, 'unknown', ['emacs'], { verifiedAt: '2026-03-01T00:00:00.000Z' });
+    launchRun(root, 'broken', ['pi'], { verifiedAt: '2026-04-01T00:00:00.000Z' });
+    write(path.join(root, '.harness/state/launch/runs/broken/materialization.json'), '{oops');
+    launchRun(root, 'bad-verification', ['copilot']);
+    write(path.join(root, '.harness/state/launch/runs/bad-verification/verification.json'), '{');
 
     const result = cli(['update', '--force'], root);
 
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(hints(result.stdout, 'patch apply'), ['/skill:implementation-harness']);
+    assert.deepEqual(hints(result.stdout, 'patch apply'), ['$implementation-harness']);
   });
 
   it('keeps one hint for a Codex user whose only receipt predates verified_at', () => {
@@ -450,7 +452,7 @@ describe('next-step hints per provider', () => {
     }
   );
 
-  it('doctor prints one launch hint per provider in the newest verified launch run', () => {
+  it('doctor prints one launch hint per provider across every verified launch run', () => {
     const { root } = projectWithInstalled(ownVersion, 'npm', '.agents');
     launchRun(root, 'run', ['codex', 'pi'], { verifiedAt: '2026-06-01T00:00:00.000Z' });
 
@@ -474,15 +476,19 @@ describe('next-step hints per provider', () => {
     ]);
   });
 
-  it('falls back to the folder readers when the newest verified run lists no providers', () => {
+  it('falls back to the folder readers when no verified run lists a provider', () => {
     const { root } = projectWithInstalled('0.0.1', 'npm', '.agents');
-    launchRun(root, 'older', ['codex'], { verifiedAt: '2026-12-01T00:00:00.000Z' });
-    launchRun(root, 'newer', [], { verifiedAt: '2026-12-02T00:00:00.000Z' });
+    launchRun(root, 'empty', [], { verifiedAt: '2026-12-02T00:00:00.000Z' });
+    launchRun(root, 'broken', ['claude']);
+    write(path.join(root, '.harness/state/launch/runs/broken/materialization.json'), 'null');
 
     const result = cli(['update', '--force'], root);
 
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(hints(result.stdout, 'patch apply'), ['$implementation-harness']);
+    assert.deepEqual(hints(result.stdout, 'patch apply'), [
+      '$implementation-harness',
+      '/skill:implementation-harness',
+    ]);
   });
 
   it('doctor gives pi its own launch form on a marketplace install', () => {
@@ -492,6 +498,19 @@ describe('next-step hints per provider', () => {
     const result = cli(['doctor'], root);
 
     assert.deepEqual(hints(result.stdout, 'launch'), [
+      '/artisyn:implementation-harness',
+      '/skill:implementation-harness',
+    ]);
+  });
+
+  it('update prints the artisyn: patch apply form for a marketplace install, plain for pi', () => {
+    const { root } = projectWithInstalled(ownVersion, 'marketplace', '.claude');
+    launchRun(root, 'run', ['claude', 'pi'], { verifiedAt: '2026-06-01T00:00:00.000Z' });
+
+    const result = cli(['update'], root);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(hints(result.stdout, 'patch apply'), [
       '/artisyn:implementation-harness',
       '/skill:implementation-harness',
     ]);

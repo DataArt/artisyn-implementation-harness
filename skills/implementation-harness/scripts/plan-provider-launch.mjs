@@ -10,6 +10,7 @@ import { sha256 } from './lib/fs-safe.mjs';
 import { resolvePlanReplacements } from './lib/tokens.mjs';
 import { parseArgs } from './lib/cli.mjs';
 import { SAFE_NAME_RE } from './lib/constants.mjs';
+import { installedProviders } from './lib/state-root.mjs';
 
 // Host names as root instructions print them, e.g. the `@docs-writer (pi)` row.
 const HOST_LABELS = { claude: 'Claude', codex: 'Codex', copilot: 'Copilot', pi: 'pi' };
@@ -212,6 +213,12 @@ function sharedInstructionsRule(providers, manifest) {
  * `AGENTS.md`) get one derivation recorded with every owner, like shared config.
  */
 function planInstructions(instructions, manifest, root, plan) {
+  // An earlier verified launch may have installed a host that shares a planned path, such as
+  // Codex before a pi-only launch. It widens that file's ownership; it adds no other output.
+  for (const name of installedProviders(root)) {
+    const owners = instructions.get(manifest.providers[name]?.instructions);
+    if (owners && !owners.includes(name)) owners.push(name);
+  }
   for (const [target, owners] of instructions) {
     const providers = [...owners].sort();
     const shared = providers.length > 1;

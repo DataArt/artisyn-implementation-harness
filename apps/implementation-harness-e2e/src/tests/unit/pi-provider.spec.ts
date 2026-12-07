@@ -313,6 +313,59 @@ describe('pi launch plan and receipt', () => {
     }
   );
 
+  /** A verified launch run from an earlier launch, as the planner reads it. */
+  const verifiedRun = (root: string, id: string, providers: string[], verified = true) => {
+    const dir = path.join(root, '.harness/state/launch/runs', id);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'materialization.json'), JSON.stringify({ providers }));
+    if (verified)
+      fs.writeFileSync(path.join(dir, 'verification.json'), JSON.stringify({ status: 'verified' }));
+  };
+
+  // Addendum 2 (RF-19): an incremental launch sees hosts that an earlier verified launch installed.
+  it.each([
+    ['codex', 'pi'],
+    ['pi', 'codex'],
+  ])(
+    'AC-6: a %s-only launch after a verified %s launch plans a shared AGENTS.md',
+    (selected: string, installed: string) => {
+      const f = fixture();
+      try {
+        verifiedRun(f.root, 'earlier', [installed]);
+        verifiedRun(f.root, 'unverified', ['claude'], false);
+        const plan = buildPlan(f.root, f.pkg, { run_id: 'later', providers: [selected] });
+        const shared = plan.derived_outputs.filter((item: any) => item.target === 'AGENTS.md');
+        expect(shared).toHaveLength(1);
+        expect(shared[0].providers).toEqual(['codex', 'pi']);
+        expect(shared[0].rule).toContain('@docs-writer (Codex)');
+        expect(shared[0].rule).toContain('@docs-writer (pi)');
+        // Installed hosts widen ownership only: no other host's files or instructions.
+        expect(plan.files.every((item: any) => item.provider === selected)).toBe(true);
+        expect(plan.derived_outputs.some((item: any) => item.target === 'CLAUDE.md')).toBe(false);
+        const result = f.run(plan);
+        expect(result.status, result.stderr).toBe(0);
+      } finally {
+        f.cleanup();
+      }
+    }
+  );
+
+  it('AC-6: an earlier Claude launch does not widen a pi-only AGENTS.md', () => {
+    const f = fixture();
+    try {
+      verifiedRun(f.root, 'earlier', ['claude']);
+      const plan = buildPlan(f.root, f.pkg, { run_id: 'later', providers: ['pi'] });
+      const instructions = plan.derived_outputs.filter((item: any) =>
+        ['AGENTS.md', 'CLAUDE.md'].includes(item.target)
+      );
+      expect(instructions).toHaveLength(1);
+      expect(instructions[0].target).toBe('AGENTS.md');
+      expect(instructions[0].providers).toBeUndefined();
+    } finally {
+      f.cleanup();
+    }
+  });
+
   it('AC-6: plans both CLAUDE.md and AGENTS.md for Claude and pi', () => {
     const f = fixture();
     try {

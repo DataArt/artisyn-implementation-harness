@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { PROVIDER_NAMES } from './constants.mjs';
 
 export const STATE_RELATIVE = '.harness/state';
 export const PACKAGE_NAME = '@dataart/artisyn-implementation-harness';
@@ -136,4 +137,34 @@ export function resolvePackagePath(root, { home = os.homedir() } = {}) {
   if (!found) return null;
   writeJson(localFile, { path: found });
   return found;
+}
+
+/** Every provider a verified launch installed: the union of `providers` over each run in
+ * `launch/runs/` that has both `verification.json` and `materialization.json`. Unverified,
+ * malformed and empty runs and unknown names are skipped. Order follows `PROVIDER_NAMES`.
+ * An empty list means no verified launch receipt exists yet.
+ */
+export function installedProviders(root) {
+  const runs = path.join(stateDirOf(root), 'launch', 'runs');
+  const found = new Set();
+  let ids;
+  try {
+    ids = fs.readdirSync(runs);
+  } catch {
+    return [];
+  }
+  for (const id of ids) {
+    const verification = path.join(runs, id, 'verification.json');
+    const receipt = path.join(runs, id, 'materialization.json');
+    if (!fs.existsSync(verification) || !fs.existsSync(receipt)) continue;
+    try {
+      JSON.parse(fs.readFileSync(verification, 'utf8'));
+      const { providers } = JSON.parse(fs.readFileSync(receipt, 'utf8'));
+      if (!Array.isArray(providers)) continue;
+      for (const name of providers) if (PROVIDER_NAMES.includes(name)) found.add(name);
+    } catch {
+      continue;
+    }
+  }
+  return PROVIDER_NAMES.filter((name) => found.has(name));
 }

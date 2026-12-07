@@ -176,7 +176,7 @@ async function update(root, options) {
       `This install came from ${record.channel}; update it with: ${updateCommand({ ...record, provider })}`
     );
     for (const name of hintProviders(root, target))
-      say(`Then run \`${command(name, 'patch apply')}\`.`);
+      say(`Then run \`${hint(name, 'patch apply', record.channel)}\`.`);
     return;
   }
   const wanted = options.version ?? own.version;
@@ -239,6 +239,16 @@ async function updateFromRelease({ target, wanted, base }) {
   }
 }
 
+/** A next-step command for `provider`: plugin installs use the `artisyn:` namespace on the
+ * hosts that have a plugin marketplace.
+ */
+function hint(provider, route, channel) {
+  const text = command(provider, route);
+  return channel === 'marketplace' && MARKETPLACE_PROVIDERS.includes(provider)
+    ? text.replace(PACKAGE_FOLDER, `artisyn:${PACKAGE_FOLDER}`)
+    : text;
+}
+
 // --------------------------------------------------------------------------------- doctor
 
 function doctor(root) {
@@ -275,9 +285,7 @@ function doctor(root) {
     const provider = installs[0]?.provider ?? 'claude';
     say(`  update: ${updateCommand({ ...record, provider })}`);
     for (const name of hintProviders(root, located ?? installs[0]?.dir ?? root))
-      say(
-        `  launch: ${record.channel === 'marketplace' && MARKETPLACE_PROVIDERS.includes(name) ? `${command(name, 'launch').replace('implementation-harness', 'artisyn:implementation-harness')}` : launchCommand(name)}`
-      );
+      say(`  launch: ${hint(name, 'launch', record.channel)}`);
   } else if (installs.length === 0) {
     problem('no installed package and no install record; run `init`');
   } else {
