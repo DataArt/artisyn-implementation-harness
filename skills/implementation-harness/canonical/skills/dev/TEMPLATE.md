@@ -1,7 +1,7 @@
 ---
 name: dev
 metadata:
-  version: 4.0.1
+  version: 4.1.0
 description: >
   Full dev lifecycle ({{provider:invoke:dev}} {ticket}): Context Gathering → Ceremony → Plan → Implement
   → Test → Document → Completion, or a single stage via
@@ -74,6 +74,28 @@ retired — use `{{provider:invoke:dev}} context|ceremony|plan|implement|test|do
 Ticket-tracker activity is entirely `@scrum-master`'s job. Dev only asks it to act
 on a ticket by state name ("transition to In Progress", "transition to Done"); the
 transition IDs live in `@scrum-master`'s own definition, so the two never drift.
+
+---
+
+## Version check — first action
+
+Run once, before anything else:
+
+```sh
+node {{provider:skills_root}}/dev/scripts/version-check.mjs --invoke "{{provider:invoke:implementation-harness}}" --skills-root {{provider:skills_root}}
+```
+
+Ask through `{{provider:skills_root}}/dev/runtime/interaction.md`, once:
+
+- No output → continue.
+- `Harness version unknown` → **Stop, I'll run `patch apply` first** / **Skip**.
+- `Harness update available` → show it, then **Update now** (only with an `Update:` line: run
+  it, then the `Then:` route, then stop and ask to restart the skill) / **I'll run it myself**
+  (show the commands, stop) / **Skip**.
+
+If the sandbox blocks the network, ask once for network approval for this command, otherwise
+continue silently. Never run the printed commands unless **Update now** was chosen. Turn it off
+with `CHECK_ARTISYN_HARNESS_VERSION=false`; allow exactly this command to avoid permission prompts.
 
 ---
 

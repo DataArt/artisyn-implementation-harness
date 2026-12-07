@@ -1,0 +1,24 @@
+diff --git a/references/patch/06-patch-state.md b/references/patch/06-patch-state.md
+index 89b61ad..e453c40 100644
+--- a/references/patch/06-patch-state.md
++++ b/references/patch/06-patch-state.md
+@@ -21,10 +21,18 @@ package changes are written to `package-patch/`; project execution bundles and
+ apply/harvest receipts are written to `project-patch/`.
+ 
+ Commit `state/index.json`, `state/registry.md`, `state/launch/answers.json`,
+-`state/launch/package.json` and `state/patch/APPLIED.md`. Ignore `state/objects/`,
++`state/launch/package.json`, `state/patch/APPLIED.md` and `state/VERSION`. Ignore `state/objects/`,
+ `state/launch/runs/`, `state/launch/reports/` and `state/launch/package.local.json`.
+ Launch writes the ignore entries and never untracks anything.
+ 
++`.harness/state/VERSION` holds one plain semver line: the harness version whose files the project
++last received in full. Launch writes it at a verified finish (`finalize-launch.mjs --write`),
++with or without `--channel`. `patch apply` writes it through `scripts/record-version.mjs` after
++an `applied` run, or a verified no-op, across every installed provider on the current package;
++never for scoped, bundle-argument or `partial` runs. CLI `update` does not write it, because
++the project's files change only with `patch apply`. The `dev` and `design` start-up version
++check compares it with the latest release; the launch record's `version` is not used for that.
++
+ ### Reading a baseline
+ 
+ The bytes of a baseline always come from `state/objects/`; apply makes no network call, and a

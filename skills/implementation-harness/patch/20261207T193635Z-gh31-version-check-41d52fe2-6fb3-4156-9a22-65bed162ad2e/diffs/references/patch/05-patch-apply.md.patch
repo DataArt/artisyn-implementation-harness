@@ -1,0 +1,19 @@
+diff --git a/references/patch/05-patch-apply.md b/references/patch/05-patch-apply.md
+index 9575990..31d4e38 100644
+--- a/references/patch/05-patch-apply.md
++++ b/references/patch/05-patch-apply.md
+@@ -165,6 +165,14 @@ outputs resumable; record the covered providers rather than implying full covera
+ Otherwise retain `partial` or `failed` and resumable per-file results. Purely package-internal changes can complete with zero permanent
+ outputs when the manifest explicitly marks them canonical-only.
+ 
++Record the deployed version after an `applied` run, or a verified no-op, that covers
++**every** installed provider on the current package: run
++`node <package>/scripts/record-version.mjs --root .` (name the real package path). It writes
++this package's version to `.harness/state/VERSION`, which the `dev` and `design`
++start-up version check reads. Never run it for a bundle-argument, named-scope,
++provider-scoped, `partial` or `failed` run, and never edit the launch record's
++`version` for it.
++
+ Report applied/skipped/unresolved items, manifest path, and verification results.
+ Apply the manifest's `deployRenames` when a bundle entry maps to one (e.g.
+ `canonical/docs/.og/gitignore` deploys as `docs/.og/.gitignore`); never leave the

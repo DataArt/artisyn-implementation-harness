@@ -1,7 +1,7 @@
 ---
 name: design
 metadata:
-  version: 7.1.1
+  version: 7.2.0
 description: >
   Full design lifecycle ({{provider:invoke:design}} {ticket}): Context Gathering → Ceremony → Frame
   → Research → Evaluate → Solution → Review Gate → Address Feedback → Publish → Completion, or a
@@ -102,6 +102,28 @@ ever asks it to act on a ticket by state name ("transition to In Progress",
 definition, not here. The tracker transition and branch checkout happen in the
 dedicated Ceremony stage, after Context Gathering has resolved the ticket's
 title/slug.
+
+---
+
+## Version check — first action
+
+Run once, before anything else:
+
+```sh
+node {{provider:skills_root}}/design/scripts/version-check.mjs --invoke "{{provider:invoke:implementation-harness}}" --skills-root {{provider:skills_root}}
+```
+
+Ask through `{{provider:skills_root}}/design/runtime/interaction.md`, once:
+
+- No output → continue.
+- `Harness version unknown` → **Stop, I'll run `patch apply` first** / **Skip**.
+- `Harness update available` → show it, then **Update now** (only with an `Update:` line: run
+  it, then the `Then:` route, then stop and ask to restart the skill) / **I'll run it myself**
+  (show the commands, stop) / **Skip**.
+
+If the sandbox blocks the network, ask once for network approval for this command, otherwise
+continue silently. Never run the printed commands unless **Update now** was chosen. Turn it off
+with `CHECK_ARTISYN_HARNESS_VERSION=false`; allow exactly this command to avoid permission prompts.
 
 ---
 

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { sha256, pruneEmptyAncestors, isWithin } from './lib/fs-safe.mjs';
 import { parseArgs } from './lib/cli.mjs';
 import { RUN_ID_RE, RUNTIME_TOKEN_RE } from './lib/constants.mjs';
-import { STATE_RELATIVE } from './lib/state-root.mjs';
+import { STATE_RELATIVE, readPackageIdentity, writeDeployedVersion } from './lib/state-root.mjs';
 
 /** Resolve `relative` under `root` one path segment at a time, rejecting a
  * traversal segment or a symlink anywhere along the way. Unlike the
@@ -182,6 +182,10 @@ function main() {
       resolveGuardedPath(root, `${STATE_RELATIVE}/launch/runs/${args.run}/verification.json`),
       result
     );
+    // A verified finish is the point the project runs this package's files: record its version
+    // for the dev/design start-up check. A package without a readable identity records nothing.
+    const identity = readPackageIdentity(pkg);
+    if (identity) writeDeployedVersion(root, identity.version);
   }
   console.log(
     JSON.stringify({

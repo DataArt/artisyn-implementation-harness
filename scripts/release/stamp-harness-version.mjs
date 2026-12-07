@@ -3,7 +3,10 @@
  *
  * `skills/implementation-harness/package.json` is the one version source. The stamp writes it into
  * the harness SKILL.md frontmatter, `plugin.json`, and the three marketplace files
- * (their `version` and their `ref`, the release tag). `--check` writes nothing and exits 1 on any
+ * (their `version` and their `ref`, the release tag), and, when the repo has harness state, into
+ * `.harness/state/VERSION`, the deployed version the dev/design start-up check reads: this repo runs
+ * the harness from source and never gets a `patch apply` per stamp, so the stamp keeps it current.
+ * `--check` writes nothing and exits 1 on any
  * mismatch; it is the version gate on every PR. Values are replaced in place, so formatting stays.
  */
 import fs from 'node:fs';
@@ -67,8 +70,21 @@ for (const file of [
   addJson(file, 'plugins[0].source.ref', JSON_REF, tag);
 }
 
+const DEPLOYED_VERSION = '.harness/state/VERSION';
+if (fs.existsSync(path.join(root, '.harness/state')))
+  fields.push({
+    file: DEPLOYED_VERSION,
+    name: 'deployed version',
+    expected: version,
+    optional: true, // created on the first stamp
+    read: (text) => text.trim() || null,
+    write: () => `${version}\n`,
+  });
+
 const files = new Map(); // relative path -> current text, updated as fields are written
-for (const { file } of fields) if (!files.has(file)) files.set(file, read(file));
+for (const { file, optional } of fields)
+  if (!files.has(file))
+    files.set(file, optional && !fs.existsSync(path.join(root, file)) ? '' : read(file));
 const mismatches = fields.filter((field) => field.read(files.get(field.file)) !== field.expected);
 
 if (values.check) {

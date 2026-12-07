@@ -1,0 +1,49 @@
+diff --git a/scripts/lib/state-root.mjs b/scripts/lib/state-root.mjs
+index ffcdd44..a38fbe2 100644
+--- a/scripts/lib/state-root.mjs
++++ b/scripts/lib/state-root.mjs
+@@ -8,7 +8,7 @@ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+ import { spawnSync } from 'node:child_process';
+-import { PROVIDER_NAMES } from './constants.mjs';
++import { PROVIDER_NAMES, VERSION_PATTERN } from './constants.mjs';
+ 
+ export const STATE_RELATIVE = '.harness/state';
+ export const PACKAGE_NAME = '@dataart/artisyn-implementation-harness';
+@@ -71,6 +71,35 @@ export function writePackageRecord(root, { name, version, channel, path: package
+   writeJson(path.join(launch, 'package.local.json'), { path: packagePath });
+ }
+ 
++/** The harness version whose files the project last received in full: one plain semver line,
++ * committed. Launch writes it at a verified finish and `patch apply` after a full applied run
++ * (`scripts/record-version.mjs`); the `dev` and `design` version check reads it.
++ */
++export const DEPLOYED_VERSION_RELATIVE = `${STATE_RELATIVE}/VERSION`;
++const deployedVersionFile = (root) => path.join(root, ...DEPLOYED_VERSION_RELATIVE.split('/'));
++
++export function writeDeployedVersion(root, version) {
++  if (typeof version !== 'string' || !VERSION_PATTERN.test(version))
++    throw new Error(`Not a release version: ${version}`);
++  const file = deployedVersionFile(root);
++  fs.mkdirSync(path.dirname(file), { recursive: true });
++  // Same-folder temp file and rename: a reader never sees a half-written version. Default mode,
++  // because the file is committed.
++  const temporary = `${file}.${process.pid}.tmp`;
++  fs.writeFileSync(temporary, `${version}\n`);
++  fs.renameSync(temporary, file);
++}
++
++/** The deployed version, or null when `.harness/state/VERSION` is missing or invalid. */
++export function readDeployedVersion(root) {
++  try {
++    const text = fs.readFileSync(deployedVersionFile(root), 'utf8').trim();
++    return VERSION_PATTERN.test(text) ? text : null;
++  } catch {
++    return null;
++  }
++}
++
+ /** The name and version of an installed package folder, from its `package.json`. */
+ export function readPackageIdentity(packageDir) {
+   try {

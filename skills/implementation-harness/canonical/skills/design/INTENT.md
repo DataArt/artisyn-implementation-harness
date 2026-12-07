@@ -45,6 +45,7 @@ companion_templates:
   - references/08-address-feedback.md
   - references/09-publish.md
   - references/10-completion.md
+  - scripts/version-check.mjs
 ---
 
 ## Purpose
@@ -59,6 +60,8 @@ real external MR approval state). Replaces the former separate `design-frame`,
 `design-research`, `design-evaluate`, `design-solution`, `design-review-gate`,
 `design-review`, `design-address-feedback`, `design-publish` skills — those
 stages now live under this one skill's `references/`.
+
+At start, before entry or resume detection, the skill runs its own `scripts/version-check.mjs`. It compares `.harness/state/VERSION` with the latest release from the GitHub releases API (`api.github.com/repos/DataArt/artisyn-implementation-harness/releases/latest`), one read-only GET with no token and no project data, 2-second timeout, no cache. When the project is behind or its version is unknown, the agent asks once (update now, run it yourself, skip; or stop for `patch apply` / skip). `CHECK_ARTISYN_HARNESS_VERSION=false` turns it off.
 
 **Context Gathering and Ceremony are separate stages**, mirroring `dev`'s own
 split: Context Gathering resolves the ticket/local ID, fetches tracker
