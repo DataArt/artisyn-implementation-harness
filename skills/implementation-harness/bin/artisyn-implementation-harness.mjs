@@ -24,6 +24,7 @@ import {
   PROVIDER_NAMES,
   command,
   detectProviders,
+  hintProviders,
   launchCommand,
   providerOfPath,
   skillsFolder,
@@ -53,7 +54,7 @@ Commands
 
 Options
   --dir <path>               Project root (default: git top level, else the working directory)
-  --provider <name>          claude, codex or copilot; repeatable (init)
+  --provider <name>          claude, codex, copilot or pi; repeatable (init)
   --channel <npm|zip>        How this package was obtained (init; default npm)
   --version <x.y.z>          Version to update to (update)
   --force                    Replace a different version (init) or allow a downgrade (update)
@@ -124,7 +125,7 @@ function init(root, options) {
   if (providers.length === 0)
     throw new Exit(
       2,
-      'No provider detected. Create .claude/, .agents/ or .github/ in the project, or pass --provider claude|codex|copilot.'
+      'No provider detected. Create .claude/, .pi/, .agents/ or .github/ in the project, or pass --provider claude|codex|copilot|pi.'
     );
   const channel = options.channel ?? 'npm';
   if (!CHANNELS.includes(channel))
@@ -173,7 +174,8 @@ async function update(root, options) {
     say(
       `This install came from ${record.channel}; update it with: ${updateCommand({ ...record, provider })}`
     );
-    say(`Then run \`${command(provider, 'patch apply')}\`.`);
+    for (const name of hintProviders(root, target))
+      say(`Then run \`${command(name, 'patch apply')}\`.`);
     return;
   }
   const wanted = options.version ?? own.version;
@@ -200,7 +202,8 @@ async function update(root, options) {
     path: target,
   });
   say(`Updated ${record.name} ${installed} -> ${wanted} (${record.channel})`);
-  say(`Next: run \`${command(provider, 'patch apply')}\``);
+  for (const name of hintProviders(root, target))
+    say(`Next: run \`${command(name, 'patch apply')}\``);
 }
 
 async function updateFromRelease({ target, wanted, base }) {
@@ -270,9 +273,10 @@ function doctor(root) {
     else if (installs.length === 0) problem('the recorded package cannot be found on this machine');
     const provider = installs[0]?.provider ?? 'claude';
     say(`  update: ${updateCommand({ ...record, provider })}`);
-    say(
-      `  launch: ${record.channel === 'marketplace' ? `${command(provider, 'launch').replace('implementation-harness', 'artisyn:implementation-harness')}` : launchCommand(provider)}`
-    );
+    for (const name of hintProviders(root, located ?? installs[0]?.dir ?? root))
+      say(
+        `  launch: ${record.channel === 'marketplace' ? `${command(name, 'launch').replace('implementation-harness', 'artisyn:implementation-harness')}` : launchCommand(name)}`
+      );
   } else if (installs.length === 0) {
     problem('no installed package and no install record; run `init`');
   } else {
