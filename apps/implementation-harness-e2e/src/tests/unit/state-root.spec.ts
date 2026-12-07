@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'vitest';
-import { git, load, pkgRoot, tmpDir, write, writeAll } from './helpers/harness.ts';
+import { git, load, pkgRoot, runNode, tmpDir, write, writeAll } from './helpers/harness.ts';
 
 const modulePath = path.join(pkgRoot, 'scripts/lib/state-root.mjs');
 
@@ -170,5 +170,40 @@ describe('state-root.mjs: package record', () => {
     });
 
     assert.equal(resolvePackagePath(root, { home: tmpDir() }), null);
+  });
+});
+
+describe('state-root.mjs: deployed version (GH-31 AC-10)', () => {
+  it('writes and reads .harness/state/VERSION as one plain semver line', async () => {
+    const { writeDeployedVersion, readDeployedVersion, DEPLOYED_VERSION_RELATIVE } =
+      await load(modulePath);
+    const root = tmpDir();
+    assert.equal(DEPLOYED_VERSION_RELATIVE, '.harness/state/VERSION');
+    assert.equal(readDeployedVersion(root), null);
+
+    writeDeployedVersion(root, '4.6.0');
+    assert.equal(fs.readFileSync(path.join(root, '.harness/state/VERSION'), 'utf8'), '4.6.0\n');
+    assert.equal(readDeployedVersion(root), '4.6.0');
+
+    assert.throws(() => writeDeployedVersion(root, 'latest'));
+    assert.equal(readDeployedVersion(root), '4.6.0', 'a rejected value changes nothing');
+
+    write(path.join(root, '.harness/state/VERSION'), 'garbage\n');
+    assert.equal(readDeployedVersion(root), null);
+  });
+
+  it('VERSION_PATTERN lives in scripts/lib and the CLI re-exports the same one', async () => {
+    const constants = await load(path.join(pkgRoot, 'scripts/lib/constants.mjs'));
+    const reporter = await load(path.join(pkgRoot, 'bin/lib/reporter.mjs'));
+    assert.ok(constants.VERSION_PATTERN instanceof RegExp);
+    assert.equal(reporter.VERSION_PATTERN, constants.VERSION_PATTERN);
+  });
+
+  it('record-version.mjs writes its own package version into --root', () => {
+    const root = tmpDir();
+    const own = JSON.parse(fs.readFileSync(path.join(pkgRoot, 'package.json'), 'utf8')).version;
+    const result = runNode(path.join(pkgRoot, 'scripts/record-version.mjs'), ['--root', root]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fs.readFileSync(path.join(root, '.harness/state/VERSION'), 'utf8'), `${own}\n`);
   });
 });
