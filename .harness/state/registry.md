@@ -264,3 +264,14 @@ package tooling and travel as canonical-only support changes. Exclude state/ fro
 | dev (claude) | skill | content | `canonical/skills/dev/scripts/plain-english.json`      | `.claude/skills/dev/scripts/plain-english.json`      |
 | dev (codex)  | skill | content | `canonical/skills/dev/scripts/check-plain-english.mjs` | `.agents/skills/dev/scripts/check-plain-english.mjs` |
 | dev (codex)  | skill | content | `canonical/skills/dev/scripts/plain-english.json`      | `.agents/skills/dev/scripts/plain-english.json`      |
+
+### GH-31 version-check companions
+
+| Name            | Kind  | Compare | Canonical                                           | Output                                            |
+| --------------- | ----- | ------- | --------------------------------------------------- | ------------------------------------------------- |
+| dev (claude)    | skill | content | `canonical/skills/dev/scripts/version-check.mjs`    | `.claude/skills/dev/scripts/version-check.mjs`    |
+| dev (codex)     | skill | content | `canonical/skills/dev/scripts/version-check.mjs`    | `.agents/skills/dev/scripts/version-check.mjs`    |
+| dev (pi)        | skill | content | `canonical/skills/dev/scripts/version-check.mjs`    | `.pi/skills/dev/scripts/version-check.mjs`        |
+| design (claude) | skill | content | `canonical/skills/design/scripts/version-check.mjs` | `.claude/skills/design/scripts/version-check.mjs` |
+| design (codex)  | skill | content | `canonical/skills/design/scripts/version-check.mjs` | `.agents/skills/design/scripts/version-check.mjs` |
+| design (pi)     | skill | content | `canonical/skills/design/scripts/version-check.mjs` | `.pi/skills/design/scripts/version-check.mjs`     |

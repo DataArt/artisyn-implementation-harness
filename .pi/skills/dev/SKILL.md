@@ -78,6 +78,28 @@ status labels live in `@scrum-master`'s own definition, so the two never drift.
 
 ---
 
+## Version check — first action
+
+Run once, before anything else:
+
+```sh
+node .pi/skills/dev/scripts/version-check.mjs --invoke "/skill:implementation-harness" --skills-root .pi/skills
+```
+
+Ask through `.pi/skills/dev/runtime/interaction.md`, once:
+
+- No output → continue.
+- `Harness version unknown` → **Stop, I'll run `patch apply` first** / **Skip**.
+- `Harness update available` → show it, then **Update now** (only with an `Update:` line: run
+  it, then the `Then:` route, then stop and ask to restart the skill) / **I'll run it myself**
+  (show the commands, stop) / **Skip**.
+
+If the sandbox blocks the network, ask once for network approval for this command, otherwise
+continue silently. Never run the printed commands unless **Update now** was chosen. Turn it off
+with `CHECK_ARTISYN_HARNESS_VERSION=false`; allow exactly this command to avoid permission prompts.
+
+---
+
 ## Entry check — every entry, full-chain or direct stage
 
 This is the one place that decides fresh vs. resume. Stage references do not repeat it.

@@ -106,6 +106,28 @@ title/slug.
 
 ---
 
+## Version check — first action
+
+Run once, before anything else:
+
+```sh
+node .agents/skills/design/scripts/version-check.mjs --invoke "$implementation-harness" --skills-root .agents/skills
+```
+
+Ask through `.agents/skills/design/runtime/interaction.md`, once:
+
+- No output → continue.
+- `Harness version unknown` → **Stop, I'll run `patch apply` first** / **Skip**.
+- `Harness update available` → show it, then **Update now** (only with an `Update:` line: run
+  it, then the `Then:` route, then stop and ask to restart the skill) / **I'll run it myself**
+  (show the commands, stop) / **Skip**.
+
+If the sandbox blocks the network, ask once for network approval for this command, otherwise
+continue silently. Never run the printed commands unless **Update now** was chosen. Turn it off
+with `CHECK_ARTISYN_HARNESS_VERSION=false`; allow exactly this command to avoid permission prompts.
+
+---
+
 ## Resume Detection (run first, every time)
 
 **Step 1 — Locate the design folder**
