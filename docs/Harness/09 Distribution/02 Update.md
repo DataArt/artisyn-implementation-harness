@@ -2,7 +2,7 @@
 id: a07f6c3d
 type: Product Concept
 title: Update
-description: Describe pinned updates, the 4.2.0 OG schema v1 update, and the 4.5.0 switch of authored edges to TSV.
+description: Pinned updates, per-provider update and doctor hints, the 4.2.0 OG schema v1 update and the 4.5.0 switch of authored edges to TSV.
 tags:
   [
     update,
@@ -18,9 +18,10 @@ tags:
     edges.tsv,
     migrate-edges,
     ogignore,
+    pi,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
+updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
 ---
 
 # Update
@@ -70,7 +71,7 @@ Releases from 4.1.0 are tagged `v<version>`; releases up to 4.0.2 keep the long 
 
 **One-time manual update for ZIP installs on 4.0.2 or earlier.** A ZIP install whose CLI is 4.0.2 or earlier builds the old long-tag URL, so its `update` cannot fetch 4.1.0 or later. Update it once by hand: download `artisyn-implementation-harness-v4.1.0.zip` and its `.sha256` from the `v4.1.0` release on the [releases page](https://github.com/DataArt/artisyn-implementation-harness/releases) and install it as in [Install](./01%20Install.md), or run `npx @dataart/artisyn-implementation-harness@4.1.0 update` from GitHub Packages. After that, `update` works again. The npm, marketplace, `gh skill` and skills.sh channels are unaffected.
 
-After every update, run `/implementation-harness patch apply`. Plugin installs use `/artisyn:implementation-harness patch apply`.
+After every update, run `/implementation-harness patch apply`. Plugin installs use `/artisyn:implementation-harness patch apply`. In pi, run `/skill:implementation-harness patch apply`.
 
 When `patch apply` reports that OG files changed, run `/implementation-harness reindex-graph` (plugin installs: `/artisyn:implementation-harness reindex-graph`). From 4.2.0, which introduces OG schema v1, it also runs any pending docs migration after a dry-run and your confirmation. See [Ops Model → Bootstrap and upgrade wiring](<../07 Operational Graph/01 Ops Model.md#bootstrap-and-upgrade-wiring>). For the 4.5.0 bundle, follow [Cutover](#cutover) instead.
 
@@ -188,13 +189,25 @@ The CLI verifies the new package before it replaces the installed one.
 
 `npx @dataart/artisyn-implementation-harness doctor` reports the health of an install and exits 1 when it finds a problem.
 
-| Reports      | Detail                                                                                                                                                            |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Package      | Location and version per provider                                                                                                                                 |
-| Version skew | Different package versions across providers                                                                                                                       |
-| Record       | The recorded package and whether it can be found on this machine                                                                                                  |
-| State        | Whether `.harness/state/` exists                                                                                                                                  |
-| Commands     | The pinned update command for the recorded channel and the launch command; for a ZIP install, the update hint names the release tag and the asset file separately |
+| Reports      | Detail                                                                                                                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Package      | Location and version per provider                                                                                                                                                                                        |
+| Version skew | Different package versions across providers                                                                                                                                                                              |
+| Record       | The recorded package and whether it can be found on this machine                                                                                                                                                         |
+| State        | Whether `.harness/state/` exists                                                                                                                                                                                         |
+| Commands     | The pinned update command for the recorded channel and one launch command per provider (see [Next-step hints](#next-step-hints)); for a ZIP install, the update hint names the release tag and the asset file separately |
+
+### Next-step hints
+
+`update` and `doctor` print the next command once for each installed provider, in that provider's syntax. `update` prints `patch apply`; `doctor` prints `launch`.
+
+| Case                  | Hints                                                                                                                                                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Verified launch runs  | One per provider that any verified launch run installed, in the order claude, pi, codex, copilot. A run counts when `.harness/state/launch/runs/<id>/` holds both `verification.json` and `materialization.json`; its `providers` list is read |
+| No launch receipt yet | One per host that reads the package's folder. For `.agents/skills/` that is Codex (`$implementation-harness …`) and pi (`/skill:implementation-harness …`)                                                                                     |
+| Marketplace install   | `update` and `doctor` print the `artisyn:` form for Claude, Codex and Copilot. Pi has no marketplace, so it gets the `/skill:` form                                                                                                            |
+
+Malformed runs and runs with an empty `providers` list are skipped. A later launch that adds one host keeps the earlier hosts in the hints.
 
 ## Baselines in patch apply
 

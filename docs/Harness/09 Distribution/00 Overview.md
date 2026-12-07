@@ -21,7 +21,7 @@ tags:
     pi,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:design-publish, at: 2026-12-07T16:00:00Z }
+updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
 ---
 
 # Distribution
@@ -99,19 +99,19 @@ One package carries one name per role.
 | Skill                    | `implementation-harness`                                                                                                                                                               |
 | Plugin                   | `artisyn` in marketplace `dataart`                                                                                                                                                     |
 | Command, plugin installs | `/artisyn:implementation-harness launch` (Codex `$artisyn:implementation-harness launch`; where Codex lists plugin skills without the plugin prefix, `$implementation-harness launch`) |
-| Command, direct installs | `/implementation-harness launch` (Codex `$implementation-harness launch`) — npm CLI, ZIP, skills.sh, `gh skill`                                                                        |
+| Command, direct installs | `/implementation-harness launch` (Codex `$implementation-harness launch`, pi `/skill:implementation-harness launch`) — npm CLI, ZIP, skills.sh, `gh skill`                             |
 
 ## Channels
 
 The harness ships through five channels; only the npm channel needs a token.
 
-| #   | Channel                                                                             | Access                |
-| --- | ----------------------------------------------------------------------------------- | --------------------- |
-| 1   | Plugin marketplace `dataart` in the harness repo — Claude Code, Codex, Copilot CLI  | No token              |
-| 2   | GitHub Packages npm `@dataart/artisyn-implementation-harness`, with the install CLI | `read:packages` token |
-| 3   | skills.sh                                                                           | No token              |
-| 4   | `gh skill`                                                                          | No token              |
-| 5   | GitHub Release ZIP, with `.sha256` and a build attestation                          | No token              |
+| #   | Channel                                                                                     | Access                |
+| --- | ------------------------------------------------------------------------------------------- | --------------------- |
+| 1   | Plugin marketplace `dataart` in the harness repo — Claude Code, Codex, Copilot CLI (not pi) | No token              |
+| 2   | GitHub Packages npm `@dataart/artisyn-implementation-harness`, with the install CLI         | `read:packages` token |
+| 3   | skills.sh                                                                                   | No token              |
+| 4   | `gh skill`                                                                                  | No token              |
+| 5   | GitHub Release ZIP, with `.sha256` and a build attestation                                  | No token              |
 
 The marketplace and `gh skill` channels read the repository at the release tag. skills.sh installs from the default branch and records the commit it resolved at install time. npm and the ZIP are artifacts the release workflow publishes. Codex and Copilot CLI marketplace values follow the official host documentation.
 
@@ -119,28 +119,25 @@ Curated third-party directories are not a channel.
 
 ## Hosts
 
-The package supports three coding-agent hosts today; pi is designed as a fourth host and is not yet released.
+The package supports four coding-agent hosts, all installed from the same package through the same channels.
 
-| Host        | Status                                            |
-| ----------- | ------------------------------------------------- |
-| Claude Code | Supported                                         |
-| Codex       | Supported                                         |
-| Copilot CLI | Supported                                         |
-| pi (pi.dev) | Designed (DESIGN-20261207-0R8A), not yet released |
+| Host        | Status                                           | Launch command, direct install         |
+| ----------- | ------------------------------------------------ | -------------------------------------- |
+| Claude Code | Supported                                        | `/implementation-harness launch`       |
+| Codex       | Supported                                        | `$implementation-harness launch`       |
+| Copilot CLI | Supported                                        | `/implementation-harness launch`       |
+| pi (pi.dev) | Supported from harness 4.6.0, tested on pi 1.8.0 | `/skill:implementation-harness launch` |
 
-Pi install and launch commands are not part of the install docs until the release.
+Pi has its own provider entry in the canonical manifest and its own runtime procedures.
 
-Pi design decisions, recorded in design story DESIGN-20261207-0R8A:
-
-- Pi is a separate fourth provider in the one canonical manifest, with its own runtime procedures.
-- Pi resources live under `.pi/` in the consumer project. Its instructions file is `AGENTS.md`. Pi shares `AGENTS.md` with Codex when both hosts are selected. Claude Code keeps `CLAUDE.md`.
-- Pi runs skills as `/skill:<name>`.
-- Pi users install through the existing channels except the plugin marketplace, which is not available for pi. Channel count, attestation, release lane and install contract do not change.
-- Each pi procedure detects the tools the session exposes and falls back when one is missing. Lifecycles never stall. Self-review is never labelled independent.
-- The package ships no pi extensions. Extensions are optional, user-installed and not verified by the harness.
-- Nothing the harness ships bypasses pi's project trust.
+- Pi resources live under `.pi/` in the consumer project. Its instructions file is `AGENTS.md`, shared with Codex when both hosts are installed. Claude Code keeps `CLAUDE.md`.
+- Pi installs through every channel except the plugin marketplace. Channel count, attestation, release lane and install contract do not change.
+- Pi loads `.pi/` and `.agents/skills` only in a trusted project. Nothing the harness ships bypasses that trust.
+- The package ships no pi extensions. Each pi procedure detects the tools the session exposes and falls back when one is missing.
 - Model credentials never live in the project.
-- Pi becomes a supported host only after deterministic e2e and a live smoke run on a recorded pi version. The claim is re-checked on each pi minor release.
+- The pi claim rests on deterministic tests and a live smoke on pi 1.8.0. It is re-checked on each pi minor release.
+
+The full pi rules are in [AI Coding Tool Compatibility](<../../Engineering Guide/04 AI Coding Tool Compatibility.md#pi>).
 
 ## Pinning
 
@@ -174,8 +171,8 @@ Downstream teams send improvements to the source repository; they come back to e
 
 ## In this section
 
-| Page                                                            | Contents                                                                                                                              |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| [01 Install](<./01 Install.md>)                                 | Install checklist per channel, checking and verifying an install, `init` options, project state                                       |
-| [02 Update](<./02 Update.md>)                                   | Pinned update commands, CLI update rules, `doctor`, baselines in `patch apply`, the `reindex-graph` step, the 4.2.0 and 4.5.0 updates |
-| [03 Versioning and Releases](<./03 Versioning and Releases.md>) | One version, the release workflow and re-runs, integrity, rollback                                                                    |
+| Page                                                            | Contents                                                                                                                                                     |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [01 Install](<./01 Install.md>)                                 | Install checklist per channel, launch per host including pi, checking and verifying an install, `init` options, project state                                |
+| [02 Update](<./02 Update.md>)                                   | Pinned update commands, CLI update rules, `doctor` and per-provider hints, baselines in `patch apply`, the `reindex-graph` step, the 4.2.0 and 4.5.0 updates |
+| [03 Versioning and Releases](<./03 Versioning and Releases.md>) | One version, the release workflow and re-runs, integrity, rollback                                                                                           |

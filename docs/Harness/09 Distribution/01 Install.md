@@ -2,7 +2,7 @@
 id: 5b93d0e8
 type: Product Concept
 title: Install
-description: Install checklist per channel (skills.sh, gh skill, plugin marketplace, npmjs.com, GitHub Packages npm, Release ZIP), where each channel lands, launch commands per host, how to verify a download, and install CLI init options
+description: Install checklist per channel, where each channel lands, launch commands per host including pi, pi project trust, download checks and install CLI init options
 tags:
   [
     install,
@@ -20,9 +20,10 @@ tags:
     doctor,
     attestation,
     launch,
+    pi,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:okf-migration, at: 2026-11-17T20:43:24Z }
+updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
 ---
 
 # Install
@@ -38,7 +39,7 @@ Pick one channel. Every channel installs the same package. The project's state l
 | 5   | GitHub Packages (npm)      | You have a GitHub token with `read:packages`                   |
 | 6   | Release ZIP                | You want verified files and no token                           |
 
-The examples use version `4.1.0`. Put the version you want in its place — `4.0.0` or higher. All released versions are on the [releases page](https://github.com/DataArt/artisyn-implementation-harness/releases).
+The examples use version `4.1.0`. Put the version you want in its place — `4.0.0` or higher. Pi needs `4.6.0` or higher. All released versions are on the [releases page](https://github.com/DataArt/artisyn-implementation-harness/releases).
 
 Run the commands below in the project that installs the harness. Inside the harness source repository, use `yarn` instead of `npm`/`npx`.
 
@@ -46,7 +47,7 @@ Run the commands below in the project that installs the harness. Inside the harn
 
 The harness is not listed on skills.sh yet. skills.sh installs from the default branch; it can include changes that are not in a released version yet. The listing shows only `implementation-harness`; the repository's own lifecycle skills are marked `metadata.internal: true`.
 
-**Lands in:** the provider skills folders the tool detects, e.g. `.claude/skills/implementation-harness/` and `.agents/skills/implementation-harness/`. The installed commit is recorded in `skills-lock.json`.
+**Lands in:** the provider skills folders the tool detects, e.g. `.claude/skills/implementation-harness/` and `.agents/skills/implementation-harness/`. Pi reads `.agents/skills/` too. The installed commit is recorded in `skills-lock.json`.
 
 ```bash
 npx skills add DataArt/artisyn-implementation-harness --skill implementation-harness
@@ -56,7 +57,7 @@ npx skills add DataArt/artisyn-implementation-harness --skill implementation-har
 
 You need the [GitHub CLI](https://cli.github.com/).
 
-**Lands in:** `.github/skills/implementation-harness/`, pinned to the release tag.
+**Lands in:** `.github/skills/implementation-harness/`, pinned to the release tag. Pi never scans this folder; start launch in pi with `pi --skill` (see Launch below).
 
 Pin the release tag with `@`:
 
@@ -68,7 +69,7 @@ Releases from 4.1.0 are tagged `v<version>`; releases up to 4.0.2 use the long t
 
 ## 3. Plugin marketplace
 
-All three hosts read the same marketplace, `dataart`, and install the same plugin, `artisyn`. The
+Claude Code, Codex and Copilot CLI read the same marketplace, `dataart`, and install the same plugin, `artisyn`. Pi has no plugin marketplace; pick another channel. The
 marketplace pins a release tag, so a new version appears only after its release is approved and
 published.
 
@@ -106,7 +107,7 @@ copilot plugin install artisyn@dataart
 
 The package is not published to npmjs.com yet. Once it is, no token or `.npmrc` is needed.
 
-**Lands in:** the first detected provider's skills folder, e.g. `.claude/skills/implementation-harness/` — pass `--provider claude|codex|copilot` to choose. `init` also creates `.harness/state/` and prints the launch command.
+**Lands in:** the first provider's skills folder, e.g. `.claude/skills/implementation-harness/` — pass `--provider claude|codex|copilot|pi` to choose. `--provider pi` places it in `.pi/skills/implementation-harness/`. `init` also creates `.harness/state/` and prints the launch command.
 
 ### Install
 
@@ -119,7 +120,7 @@ npx @dataart/artisyn-implementation-harness@4.1.0 doctor
 
 You need a GitHub token with `read:packages`. Create one under [Settings → Personal access tokens](https://github.com/settings/personal-access-tokens).
 
-**Lands in:** the first detected provider's skills folder, e.g. `.claude/skills/implementation-harness/` — pass `--provider claude|codex|copilot` to choose. `init` also creates `.harness/state/` and prints the launch command.
+**Lands in:** the first provider's skills folder, e.g. `.claude/skills/implementation-harness/` — pass `--provider claude|codex|copilot|pi` to choose. `--provider pi` places it in `.pi/skills/implementation-harness/`. `init` also creates `.harness/state/` and prints the launch command.
 
 ### Install
 
@@ -147,7 +148,7 @@ npx @dataart/artisyn-implementation-harness@4.1.0 doctor
 
 No token needed. The attestation check in step 3 uses the [GitHub CLI](https://cli.github.com/).
 
-**Lands in:** the provider skills folder you unzip into (`.claude/skills/`, `.agents/skills/` or `.github/skills/`). The install CLI path behaves like the npm channels: it picks the folder, creates `.harness/state/` and prints the launch command.
+**Lands in:** the provider skills folder you unzip into (`.claude/skills/`, `.agents/skills/`, `.github/skills/` or `.pi/skills/`). The install CLI path behaves like the npm channels: it picks the folder, creates `.harness/state/` and prints the launch command.
 
 ### Install
 
@@ -161,26 +162,37 @@ No token needed. The attestation check in step 3 uses the [GitHub CLI](https://c
    ```
 
 4. Install one of two ways:
-   - Unzip into the provider skills folder: `.claude/skills/`, `.agents/skills/` or `.github/skills/`. The ZIP's top folder is already `implementation-harness/`.
+   - Unzip into the provider skills folder: `.claude/skills/`, `.agents/skills/`, `.github/skills/` or `.pi/skills/`. The ZIP's top folder is already `implementation-harness/`.
    - Or unzip outside the project and run the bundled install CLI from the project root:
 
      ```bash
      node implementation-harness/bin/artisyn-implementation-harness.mjs init --channel zip
      ```
 
-     `--channel zip` lets `update` fetch later releases as ZIPs.
+     `--channel zip` lets `update` fetch later releases as ZIPs. Add `--provider pi` to place the package in `.pi/skills/`.
 
 ## Launch
 
 Run the launch command once. The command depends on the host and on whether the harness came in as a skill (channels 1, 2, 4, 5, 6) or as the marketplace plugin (channel 3).
 
-| Host        | Skill install                    | Plugin install                           |
-| ----------- | -------------------------------- | ---------------------------------------- |
-| Claude Code | `/implementation-harness launch` | `/artisyn:implementation-harness launch` |
-| Codex       | `$implementation-harness launch` | `$artisyn:implementation-harness launch` |
-| Copilot CLI | `/implementation-harness launch` | `/artisyn:implementation-harness launch` |
+| Host        | Skill install                          | Plugin install                           |
+| ----------- | -------------------------------------- | ---------------------------------------- |
+| Claude Code | `/implementation-harness launch`       | `/artisyn:implementation-harness launch` |
+| Codex       | `$implementation-harness launch`       | `$artisyn:implementation-harness launch` |
+| Copilot CLI | `/implementation-harness launch`       | `/artisyn:implementation-harness launch` |
+| pi          | `/skill:implementation-harness launch` | — (no plugin marketplace)                |
 
 On Codex, if the plugin's skill is listed without a prefix, use `$implementation-harness launch`.
+
+In pi, trust the project first. Pi loads `.pi/` and `.agents/skills` only in a trusted project. Accept the trust prompt, or run `/trust`, then `/reload`. `AGENTS.md` loads without trust.
+
+Pi scans `.pi/skills/` and `.agents/skills/`. For a package in another folder (`gh skill` into `.github/skills/`, or a ZIP unzipped outside the skill folders), start pi with the package path:
+
+```bash
+pi --skill .github/skills/implementation-harness "/skill:implementation-harness launch"
+```
+
+Pi model credentials stay in `~/.pi/agent/auth.json` (`pi auth login <provider>`) or in provider environment variables, never in the project.
 
 To check the install itself, run the install CLI's `doctor` (channels 4–6): it reports the installed packages, their versions and the health of `.harness/state/`, and exits 1 when it finds a problem.
 
@@ -201,13 +213,15 @@ Every release artifact has a build attestation from the release workflow.
 
 The install CLI (`init`, `update`, `doctor`) ships in the npm package and the ZIP. It needs Node 22.2 or newer.
 
-| Option / variable                   | Effect                                                                                                                    |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `--provider claude\|codex\|copilot` | Provider to install for; repeatable. Default: detect `.claude/`, `.agents/`, `.github/` in that order. None found exits 2 |
-| `--channel npm\|zip`                | How the package was obtained. Default `npm`                                                                               |
-| `--force`                           | Replace a different installed version                                                                                     |
-| `--dir <path>`                      | Project root. Default: the git top level, else the working directory                                                      |
-| `ARTISYN_HARNESS_PROJECT_ROOT`      | Environment override for the project root (CI and tests); checked before git                                              |
-| `--release-base-url <url>`          | Release origin for the zip channel's `update`. `https:` or loopback `http:` only                                          |
+| Option / variable                       | Effect                                                                                                                                                                                                               |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--provider claude\|codex\|copilot\|pi` | Provider to install for; repeatable. The first one given decides where the package is placed. Flags win over detection. Default: detect `.claude/`, `.pi/`, `.agents/`, `.github/` in that order. None found exits 2 |
+| `--channel npm\|zip`                    | How the package was obtained. Default `npm`                                                                                                                                                                          |
+| `--force`                               | Replace a different installed version                                                                                                                                                                                |
+| `--dir <path>`                          | Project root. Default: the git top level, else the working directory                                                                                                                                                 |
+| `ARTISYN_HARNESS_PROJECT_ROOT`          | Environment override for the project root (CI and tests); checked before git                                                                                                                                         |
+| `--release-base-url <url>`              | Release origin for the zip channel's `update`. `https:` or loopback `http:` only                                                                                                                                     |
+
+Detection checks `.pi/` before `.agents/`, because `.agents/` is the shared Agent Skills folder, not a Codex-only marker. `init` places one package. Launch then renders every provider selected in Q6 from it.
 
 → Next: [Update](<./02 Update.md>).

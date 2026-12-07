@@ -5,7 +5,7 @@ title: Harness Roadmap
 description: Track how the harness evolves from a copied git template into a distributable, composable platform — distribution implemented, later sections proposed
 tags: [roadmap, registry distribution, implementation-harness, release pipeline, gaps]
 generated: { by: process:okf-migration, at: 2026-09-18T14:47:32Z }
-updated: { by: process:design-publish, at: 2026-12-07T16:00:00Z }
+updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
 ---
 
 # Harness Roadmap
@@ -40,7 +40,7 @@ This is the repository's only release lane. No workflow pushes to `main`, so the
 
 _Positioning the harness relative to emerging AI-native development tools._
 
-**Status:** the harness supports Claude Code, Codex and Copilot CLI through one canonical manifest. Pi is designed as a fourth provider (DESIGN-20261207-0R8A) and is not yet released.
+**Status:** the harness supports Claude Code, Codex, Copilot CLI and pi through one canonical manifest. Pi is the fourth provider (DESIGN-20261207-0R8A), tested on pi 1.8.0.
 
 The AI dev tooling landscape is converging around shared concepts:
 
@@ -227,7 +227,7 @@ These are proposed deliverables, not shipped capabilities or dated commitments. 
 
 **Done when:** each support claim has a tested host/version and recorded results; unavailable capabilities are visible before work begins. Mocked contract tests remain useful but are labeled separately from live compatibility checks.
 
-Pi is the first host whose support claim is gated by this rule from the start. Its live smoke covers context loading, delegation-or-fallback, approval, checks and resumption on a recorded pi version. The claim is re-checked on each pi minor release.
+Pi is the first host whose support claim is gated by this rule from the start. Its live smoke ran on pi 1.8.0 on 2026-12-07 and covered context loading, delegation-or-fallback, approval, checks and resumption. A developer runs it by hand, outside the agent E2E. The claim is re-checked on each pi minor release.
 
 ### 5.13 Aggregate statistics — P2
 
