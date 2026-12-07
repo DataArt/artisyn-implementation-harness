@@ -5,7 +5,7 @@ title: Design Lifecycle — Context Gathering → Ceremony → Frame → Researc
 description: The Design lifecycle's phases, invariants, and patterns for producing an approved architectural design
 tags: [design lifecycle, frame, research, evaluate, solution, publish, two-track design]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
 ---
 
 # Design Lifecycle — Context Gathering → Ceremony → Frame → Research → Evaluate → Solution → Review → Address Feedback → Publish → Completion
@@ -101,6 +101,10 @@ flowchart TD
 | **Address Feedback**  | `/design address-feedback <TICKET>`  | Confirms the outcome; on concerns, reiterates into the traced-to phase and re-approves, or records a decline and routes to Completion |
 | **Publish**           | `/design publish <TICKET>`           | `{dest docs}` updated — skipped entirely for a declined design                                                                        |
 | **Completion**        | `/design complete <TICKET>`          | Implementation tickets optionally published, story archived to `approved/` or `declined/`, tracker synced, commit + PR handed over    |
+
+**Version check first.** Before Resume Detection, every `/design` entry runs the design skill's `scripts/version-check.mjs`. It compares `.harness/state/VERSION` with the latest GitHub release. With no output, the run continues. When the project is behind, the agent asks once: **Update now**, **I'll run it myself** or **Skip**. **Update now** runs only the printed update command, then the printed `patch apply` route, then stops for a restart. When the version is unknown, it asks **Stop, I'll run `patch apply` first** or **Skip**. `CHECK_ARTISYN_HARNESS_VERSION=false` turns the check off. The full contract is in [Update → Version check at start](<../../Harness/09 Distribution/02 Update.md#version-check-at-start>).
+
+**Every question goes through the host's question tool.** Before the first question of a run, usually the resume confirmation, the agent reads the design skill's `runtime/interaction.md`. It asks the version check, the resume confirmation, every sign-off and every mid-phase stop through it. It asks in prose only when that file says the host exposes no question tool.
 
 ---
 

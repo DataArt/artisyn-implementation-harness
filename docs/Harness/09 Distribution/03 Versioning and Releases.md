@@ -2,7 +2,7 @@
 id: e2d58b91
 type: Product Concept
 title: Versioning and Releases
-description: The harness version contract — one stamped semantic version, the v<version> release tag (long tags up to 4.0.2, the v4.0.2 bridge tag), the release workflow (automatic build on merge, publish after approval) and its re-run behaviour, per-channel integrity and attestations, and rollback
+description: The harness version contract — one stamped semantic version, the v<version> release tag (long tags up to 4.0.2, the v4.0.2 bridge tag), the release workflow (automatic build on merge, publish after approval) and its re-run behaviour, per-channel integrity and attestations, and rollback, including the GitHub Release the version check reads
 tags:
   [
     versioning,
@@ -19,9 +19,10 @@ tags:
     version stamping,
     rollback,
     implementation-harness,
+    deployed version,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-03T00:58:32Z }
+updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
 ---
 
 # Versioning and Releases
@@ -68,6 +69,7 @@ flowchart LR
 The harness version is the only version the repository releases; the repository itself is not versioned.
 
 - The single source is `skills/implementation-harness/package.json`. `yarn harness:version` stamps it into the harness `SKILL.md` frontmatter, `skills/.claude-plugin/plugin.json`, and the three marketplace files (version and tag `ref`); a CI gate fails any PR where they disagree.
+- In this repository the stamp also writes `.harness/state/VERSION` when `.harness/state/` exists. This repository runs the harness from source (channel `source`). It gets no `patch apply` per stamp, so the stamp keeps its deployed version current. `stamp-harness-version.mjs --check` fails when the file drifts.
 - Commits that touch the harness use scope `harness`, so harness changes stand apart in history and the changelog.
 - The first release is 4.0.0.
 
@@ -114,10 +116,11 @@ Each channel has its own integrity check.
 
 ## Rollback
 
-Rollback moves npm and the marketplace back to the previous good version.
+Rollback moves npm, the marketplace and the GitHub Release back to the previous good version.
 
-| Channel     | Rollback                                                                                                                                                                                                               |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm         | The bad version is deprecated and the `latest` dist-tag moves back.                                                                                                                                                    |
-| Marketplace | A patch release re-pins the entries to the previous tag.                                                                                                                                                               |
-| Consumers   | Stay on their pinned tag until they choose to move. For the 4.2.0 schema change, restore the pre-migration DB with the old OG code. For 4.5.0, follow [Recovery after cutover](<02 Update.md#recovery-after-cutover>). |
+| Channel        | Rollback                                                                                                                                                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| npm            | The bad version is deprecated and the `latest` dist-tag moves back.                                                                                                                                                                                                |
+| GitHub Release | The bad version's Release is marked as a pre-release or deleted, so `releases/latest` falls back to the previous release. The `dev` and `design` version check reads `releases/latest` ([Update → Version check at start](<02 Update.md#version-check-at-start>)). |
+| Marketplace    | A patch release re-pins the entries to the previous tag.                                                                                                                                                                                                           |
+| Consumers      | Stay on their pinned tag until they choose to move. For the 4.2.0 schema change, restore the pre-migration DB with the old OG code. For 4.5.0, follow [Recovery after cutover](<02 Update.md#recovery-after-cutover>).                                             |

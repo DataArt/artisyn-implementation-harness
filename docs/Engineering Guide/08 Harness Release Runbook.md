@@ -2,7 +2,7 @@
 id: bbd79b2b
 type: Guide
 title: Harness Release Runbook
-description: 'Developer/admin runbook for the harness release lane (deploy-harness.yml): the main ruleset (web deployment, five required checks, the accepted owner bypass) and the 2026-11-17 cutover record, the release environment with required reviewers, the v<version> tag format and the v4.0.2 bridge tag, the per-PR yarn harness:version step, the automatic build on merge, the approval that starts publish, the publish-npmjs stub and its npmjs.com setup, the first 4.0.0 release and the per-channel smoke checklist'
+description: 'Developer/admin runbook for the harness release lane (deploy-harness.yml): the main ruleset (web deployment, five required checks, the accepted owner bypass) and the 2026-11-17 cutover record, the release environment with required reviewers, the v<version> tag format and the v4.0.2 bridge tag, the per-PR yarn harness:version step, the automatic build on merge, the approval that starts publish, the publish-npmjs stub and its npmjs.com setup, the first 4.0.0 release, the per-channel smoke checklist and rollback, including the GitHub Release'
 tags:
   [
     release runbook,
@@ -19,9 +19,11 @@ tags:
     harness release,
     changelog,
     release notes,
+    rollback,
+    deployed version,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
+updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
 ---
 
 # Harness Release Runbook
@@ -139,13 +141,13 @@ git commit -am "chore(harness-release): <version>"
 
 Then push like any other commit. `scripts/release/version-harness.mjs` does the work:
 
-| Step    | What it does                                                                                                                                                                    |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Compute | Latest harness tag reachable from HEAD + the conventional commits after it (Nx Release). A re-run gives the same version                                                        |
-| Guard   | When no commit since that tag touches `skills/implementation-harness/`, the branch releases nothing and Nx is not asked; a stamp left above the released version is reset to it |
-| Stamp   | `skills/implementation-harness/package.json`, then every manifest through `stamp-harness-version.mjs`                                                                           |
-| Log     | Writes or replaces the changelog entry; drops entries for unreleased versions left by earlier runs. Entries link the PR's commits                                               |
-| No bump | When the commits call for no release, it changes nothing and says so                                                                                                            |
+| Step    | What it does                                                                                                                                                                                                       |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Compute | Latest harness tag reachable from HEAD + the conventional commits after it (Nx Release). A re-run gives the same version                                                                                           |
+| Guard   | When no commit since that tag touches `skills/implementation-harness/`, the branch releases nothing and Nx is not asked; a stamp left above the released version is reset to it                                    |
+| Stamp   | `skills/implementation-harness/package.json`, then every manifest through `stamp-harness-version.mjs`. It also writes this repository's `.harness/state/VERSION`, which the `dev` and `design` version check reads |
+| Log     | Writes or replaces the changelog entry; drops entries for unreleased versions left by earlier runs. Entries link the PR's commits                                                                                  |
+| No bump | When the commits call for no release, it changes nothing and says so                                                                                                                                               |
 
 **Why the guard.** Nx counts a `yarn.lock` change as touching every project, so a `feat` commit that only changes the lockfile would raise the harness version. The harness package has no dependencies, so a lockfile change cannot alter what ships. Known limit: when the harness does change on the branch, an unrelated lockfile commit can still raise the bump type (for example, a `feat` lockfile commit next to a `fix(harness)` commit gives a minor release).
 
@@ -246,6 +248,20 @@ In a scratch consumer project (not this repo), after `publish-github-packages` a
 Pi has no plugin marketplace, so it has no marketplace row. The pi rows need a pi login on the developer's machine; credentials stay in `~/.pi/agent/auth.json` or the environment.
 
 The marketplace agent E2E (`yarn nx run implementation-harness-e2e:agent-e2e`) is a guarded command — it spends real agent budget, so the developer starts it; it never runs in CI. Its bootstrap cases need `HARNESS_E2E_AWS_REGION` set to the AWS region they configure `aws-mcp` for; it has no default.
+
+## 9. Rollback
+
+Roll a bad version back on every channel, the GitHub Release included. The `dev` and `design` version check reads GitHub `releases/latest`, so a Release left in place keeps offering the bad version to every project.
+
+| Channel        | Action                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| npm            | Deprecate the bad version on GitHub Packages and move the `latest` dist-tag back                                         |
+| Marketplace    | Ship a patch release that re-pins the entries to the previous tag                                                        |
+| GitHub Release | Mark the bad version's Release as a pre-release, or delete it. `releases/latest` then falls back to the previous release |
+
+Check the result with `gh release view --repo DataArt/artisyn-implementation-harness`: with no tag argument it shows the latest release. The channel rules are in [Versioning and Releases → Rollback](<../Harness/09 Distribution/03 Versioning and Releases.md#rollback>).
+
+A partial publish has the same effect in the other direction. When `publish-github` succeeds and `publish-github-packages` fails, the check offers npm projects a version GitHub Packages does not have yet. Rerun the failed job (step 6).
 
 ## Decision record
 

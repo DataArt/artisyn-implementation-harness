@@ -2,7 +2,7 @@
 id: 5b93d0e8
 type: Product Concept
 title: Install
-description: Install checklist per channel, where each channel lands, launch commands per host including pi, pi project trust, download checks and install CLI init options
+description: Install checklist per channel, where each channel lands, launch commands per host including pi, the .harness/state/VERSION record launch writes, pi project trust, download checks and install CLI init options
 tags:
   [
     install,
@@ -21,9 +21,10 @@ tags:
     attestation,
     launch,
     pi,
+    deployed version,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
+updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
 ---
 
 # Install
@@ -183,6 +184,8 @@ Run the launch command once. The command depends on the host and on whether the 
 | pi          | `/skill:implementation-harness launch` | — (no plugin marketplace)                |
 
 On Codex, if the plugin's skill is listed without a prefix, use `$implementation-harness launch`.
+
+A verified launch finish writes `.harness/state/VERSION`, the harness version the project runs. Launch writes it only when the run covers every installed host. Commit the file with the launch. The `dev` and `design` skills compare it with the latest release at start ([Update → Version check at start](<./02 Update.md#version-check-at-start>)).
 
 In pi, trust the project first. Pi loads `.pi/` and `.agents/skills` only in a trusted project. Accept the trust prompt, or run `/trust`, then `/reload`. `AGENTS.md` loads without trust.
 
