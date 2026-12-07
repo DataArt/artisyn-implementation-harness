@@ -1,0 +1,10 @@
+{
+  "skills": [
+    "!**/.agents/skills/dev/**",
+    "!**/.agents/skills/design/**",
+    "!**/.agents/skills/evolve/**",
+    "!**/.agents/skills/war/**",
+    "!**/.agents/skills/where-we-are/**",
+    "!**/.agents/skills/x-ray/**"
+  ]
+}

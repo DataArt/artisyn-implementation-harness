@@ -33,8 +33,8 @@
     },
     "Q6": {
       "question": "Claude Code/Codex CLI/Cursor/Kiro/Windsurf/multiple; select installation paths and exactly one project instruction destination",
-      "value": "Install Codex only in this run (AGENTS.md, .agents/skills and .codex). Keep the existing Claude installation alongside Codex.",
-      "source": "User launch request and CLAUDE.md",
+      "value": "Install pi only in this run (.pi/skills, .pi/agents, .pi/harness-runtime, .pi/settings.json, .pi/mcp.json; AGENTS.md shared with Codex). Keep existing Claude and Codex installations.",
+      "source": "Developer launch request 2026-12-07",
       "status": "confirmed"
     },
     "Q7": {
