@@ -240,3 +240,39 @@ renderings are written automatically; differing renderings or local edits requir
 reconciliation. Record every provider that uses the shared output. Execute bootstrap
 using the current host's runtime procedures, independent of Q6; install the Copilot
 procedures into Copilot outputs. Verify the capabilities actually available in the session.
+
+## Pi
+
+Select `pi` in Q6, alone or with the other providers. Install the package where pi finds
+it: `.pi/skills/` (install CLI `--provider pi`) or `.agents/skills/` (skills.sh). Then
+invoke `/skill:implementation-harness launch`. For a package in a folder pi never scans,
+start pi with `pi --skill <path-to-package> "/skill:implementation-harness launch"`.
+
+| Artifact     | Destination                               |
+| ------------ | ----------------------------------------- |
+| Skills       | `.pi/skills/<name>/SKILL.md`              |
+| Agents       | `.pi/agents/<name>.md`                    |
+| Instructions | `AGENTS.md` (shared with Codex)           |
+| Settings     | `.pi/settings.json`                       |
+| MCP          | `.pi/mcp.json` (`mcpServers`)             |
+| Runtime      | `.pi/harness-runtime/` from `adaptors/pi` |
+
+Pi agents carry `name`, `description` and `tools` only. Tools map to pi names: Read to
+`read`, Edit to `edit`, Write to `write`, Glob to `find`, Grep to `grep`, Bash to `bash`.
+Launch drops any other tool from the pi agent. List each dropped tool in the launch report.
+The receipt records them per agent as `dropped_tools`. This is the one exception to the rule
+that unsupported fields fail.
+
+Pi also reads `.agents/skills`. So the plan adds one `.pi/settings.json` `skills` entry
+`!**/.agents/skills/<name>/**` for each selected skill already in `.agents/skills`, or
+rendered there by Codex in this plan. It never excludes skills outside the selection. It
+never excludes `implementation-harness`, so the package stays findable.
+
+When Codex and pi are both selected, `AGENTS.md` is one shared output for Codex and pi.
+Its record lists `providers: ["codex", "pi"]`. Write each host's invocation form, skills
+path and agents path, and one docs-writer row per host: `@docs-writer (Codex)` and
+`@docs-writer (pi)`. With pi alone, `AGENTS.md` belongs to pi.
+
+Pi loads `.pi/*` and `.agents/skills` only in a trusted project. `AGENTS.md` needs no
+trust. Next steps in the launch report: trust the project through the prompt or `/trust`,
+then run `/reload`.

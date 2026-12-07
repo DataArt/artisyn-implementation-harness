@@ -31,6 +31,7 @@ Read destinations and runtime procedures from `canonical/manifest.json`.
 Claude installs `.claude/skills/<name>/SKILL.md` and `.claude/agents/<name>.md`;
 Codex installs `.agents/skills/<name>/SKILL.md` and `.codex/agents/<name>.toml`.
 Copilot installs `.github/skills/<name>/SKILL.md` and `.github/agents/<name>.agent.md`.
+Pi installs `.pi/skills/<name>/SKILL.md` and `.pi/agents/<name>.md`.
 Read each canonical INTENT.md directly from the bootstrap package while deriving its
 permanent output. Rename skill TEMPLATE.md, apply the manifest's `deployRenames`
 (e.g. `docs/.og/gitignore` deploys as `docs/.og/.gitignore`), preserve companion names,
@@ -106,9 +107,13 @@ format. A copied agent template is not an adapted agent.
 ## Block C — Provider instruction file and MCP
 
 Generate one root instruction file for each selected provider: CLAUDE.md for Claude,
-AGENTS.md for Codex, and `.github/copilot-instructions.md` for Copilot. Derive shared project facts once and render
+AGENTS.md for Codex and pi, and `.github/copilot-instructions.md` for Copilot. Derive shared project facts once and render
 provider paths/invocations consistently. Reconcile existing guidance; preserve
 unselected provider files and unrelated local configuration.
+
+When Codex and pi are both selected, the plan holds one shared AGENTS.md for pi and Codex.
+Its record lists both providers. Write each host's invocation form, skills path and agents
+path in that one file, and give the Agents table one docs-writer row per host.
 
 Structure root instructions as Why / What / How within the installed Documentation
 Principles budget: purpose, conventions, guarded commands, stack, HLD/NFR pointers,
@@ -117,11 +122,14 @@ Read `canonical/root-instructions/INTERFACE.md` for the required categories and 
 intent, including the "work outside a ticket" rule; render each category in the
 provider's own invocation syntax and register the file with a `structure` row.
 
-`canonical/settings.json` is the native settings source for Claude, Codex, and Copilot.
+`canonical/settings.json` is the native settings source for Claude, Codex, Copilot and pi.
 `canonical/mcp.json` holds the selected shared server declarations (empty by default).
 The adapter renders Claude settings and MCP separately and assembles both into
-Codex config.toml. Existing non-identical configuration is a reserved derivation: the
-materializer does not overwrite it. Reconcile exact changes while preserving existing
+Codex config.toml. For pi it renders `.pi/settings.json` and `.pi/mcp.json` separately.
+Existing non-identical configuration is a reserved derivation: the
+materializer does not overwrite it. An existing `.pi/settings.json` that differs is a
+reserved derivation too. Keep the plan's `skill_exclusions` entries in its `skills` list
+when you reconcile it. Reconcile exact changes while preserving existing
 hooks, permissions, servers and unrelated keys; validate the final syntax. When the
 materializer created a new config, treat that file as the baseline: merge MCP declarations
 into it and preserve every materialized setting. Never replace it with a hand-written
@@ -207,12 +215,12 @@ preserving these relative paths and recording each installed doc in the registry
 Shared docs are generated once for all selected providers, so they carry no literal
 provider paths. Resolve these placeholders during D.1 and verify none survive:
 
-| Placeholder                | Resolve to                                                                                                       |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `{{SKILL_PREFIX}}`         | The invocation prefix from the manifest (`/` Claude/Copilot, `$` Codex). For a multi-provider install use the    |
-|                            | primary provider's prefix and keep the notation note that explains the other.                                    |
-| `{{ROOT_INSTRUCTIONS}}`    | The generated root instruction filename(s) — `CLAUDE.md`, `AGENTS.md`, and/or `.github/copilot-instructions.md`. |
-| `{{provider:skills_root}}` | In the Principles rule-file link, use the primary installed provider's skill root from the manifest.             |
+| Placeholder                | Resolve to                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `{{SKILL_PREFIX}}`         | The invocation prefix from the manifest (`/` Claude/Copilot, `$` Codex, `/skill:` pi). For a multi-provider install use the |
+|                            | primary provider's prefix and keep the notation note that explains the other.                                               |
+| `{{ROOT_INSTRUCTIONS}}`    | The generated root instruction filename(s) — `CLAUDE.md`, `AGENTS.md`, and/or `.github/copilot-instructions.md`.            |
+| `{{provider:skills_root}}` | In the Principles rule-file link, use the primary installed provider's skill root from the manifest.                        |
 
 The Principles rule-file link uses one installed provider. For other shared docs, reference skill
 companions by their path inside the installed bundle (`patterns/…`, `runtime/…`), and
