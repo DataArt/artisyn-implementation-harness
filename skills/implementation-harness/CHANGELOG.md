@@ -8,6 +8,11 @@
 - **harness:** read grouped NFR concerns in war, where-we-are, dev and design ([4a249fe](https://github.com/DataArt/artisyn-implementation-harness/commit/4a249fe2d2c215c5f4e5ec7efe2fa62d02c330f6))
 - **harness:** type nested NFR docs and NFR interfaces in the graph ([ac23321](https://github.com/DataArt/artisyn-implementation-harness/commit/ac23321759c2aaa934bd8003bb3903fd9c4b3114))
 
+### Bug Fixes
+
+- **harness:** keep NFR interfaces in the package and populate concern docs on apply ([3586096](https://github.com/DataArt/artisyn-implementation-harness/commit/3586096a495989991faa61200cc1471d27c24f99))
+- **harness:** tighten the NFR apply step, D.4 rules and package-only interfaces ([e5eda46](https://github.com/DataArt/artisyn-implementation-harness/commit/e5eda46422374ea3bea8ea699a5209d9bd1309e1))
+
 ## [4.7.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.6.0...v4.7.0) (2026-12-07)
 
 ### Features
