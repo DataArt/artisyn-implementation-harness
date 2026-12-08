@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-08T09:22:03Z }
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -61,19 +61,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 9m 14s · Wait: 11m 32s · Unclassified: 17s
+Observed work: 10m 53s · Wait: 12m 49s · Unclassified: 24s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
 | ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
 | context    | 2026-12-08T09:22:12.075Z | 2026-12-08T09:23:27.450Z | 1m 15s      | 18s    | 57s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 | ceremony   | 2026-12-08T09:23:32.044Z | 2026-12-08T09:28:59.948Z | 5m 28s      | 5s     | 5m 23s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 | plan       | 2026-12-08T09:29:08.145Z | 2026-12-08T09:33:28.606Z | 4m 20s      | 54s    | 3m 27s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| implement  | 2026-12-08T09:33:32.635Z | unavailable              | unavailable | 7m 57s | 1m 45s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| test       | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| implement  | 2026-12-08T09:33:32.635Z | 2026-12-08T09:43:21.898Z | 9m 49s      | 8m 4s  | 1m 45s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| test       | 2026-12-08T09:43:28.058Z | unavailable              | unavailable | 1m 32s | 1m 17s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 | document   | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | completion | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written 2 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -82,7 +82,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 9m 14s · Wait: 11m 32s · Unclassified: 17s
+Observed work: 10m 53s · Wait: 12m 49s · Unclassified: 24s
 
 | Step                                                     | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags      |
 | -------------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | ---------- |
@@ -100,6 +100,15 @@ Observed work: 9m 14s · Wait: 11m 32s · Unclassified: 17s
 | --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
+
+**Test review (2026-12-08), inline; no specialist agent owns `apps/web-explorer`.** Covered: the full branch diff against `main` (data, view, CSS, hub, e2e, both lifecycle docs). No findings. Checked:
+
+- The section is server-rendered, with no new client JS (the bundle budget check passed).
+- The docs link is built from `docsUrl`, the same way `workflowUrl` builds it.
+- Classes are scoped `al-pick-*` after the Step 4 collision fix, and the old `.al-flow` diagram rules are untouched.
+- The agent-accessibility and WCAG baseline specs pass.
+
+No architecture audit: the change stays inside one container, with no new integration. The LLD hub row ("sections 01 Concepts, 02 Features and 03 vs") is now stale. It goes to Document, not to this review.
 
 ## Implementation Notes
 
@@ -140,8 +149,9 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 ## Test Results
 
-| Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
-| ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| Project      | Build | Tests                       | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                  |
+| ------------ | ----- | --------------------------- | --------- | ---- | ------- | ------ | ------ | ------- | ------------------------- |
+| web-explorer | ✅    | ✅ unit 44/44 · e2e 238/238 | ✅        | ✅   | 2       | 2      | 0      | 0       | stat.json `test-*-run-01` |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
