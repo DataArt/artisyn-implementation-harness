@@ -5,12 +5,12 @@ title: Design System
 description: 'Design-token targets for Web Explorer and Web Docs: token source, theme parity, raw-value lint'
 tags: [nfr, design system, design tokens, css custom properties, theme, web-explorer, web-docs]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
+updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
 ---
 
 # Design System
 
-Each web container keeps its colours, type and spacing in one token source, and component styles must use tokens, not raw values.
+Each web container keeps its colours, type and spacing in one token source, and component styles must use tokens, not raw values. It follows the [NFR Intent](<../../../../Engineering Guide/Documentation/05 NFR Intent.md>) contract.
 
 ## Scope
 
@@ -23,28 +23,28 @@ These targets govern the styles of Web Explorer and Web Docs.
 | Themes                       | Web Explorer has one dark theme. Web Docs has the VitePress light and dark themes                                                                                                                    |
 | Contrast of token pairs      | Required by NFR-A1 in [Accessibility](Accessibility.md)                                                                                                                                              |
 | Shared components and owners | Web Explorer components live in `apps/web-explorer/src/components/`; `.github/CODEOWNERS` names the owner                                                                                            |
-| How a raw value is caught    | A lint rule in CI (NFR-DS3)                                                                                                                                                                          |
+| How a raw value is caught    | Target: a lint rule in CI (NFR-DS3). No such rule exists today                                                                                                                                       |
 
 ```mermaid
 flowchart LR
     TOKENS["Token source\nCSS custom properties"]:::source
     COMP["Component styles"]:::pages
-    LINT["Raw-value lint rule\n(NFR-DS3)"]:::fail
+    LINT["Raw-value lint rule\ntarget, not in place\n(NFR-DS3)"]:::target
     CONTRAST["Contrast check\n(NFR-A1)"]:::gate
 
     TOKENS --> COMP
     TOKENS --> CONTRAST
-    COMP --> LINT
+    COMP -.-> LINT
 
     classDef source fill:#DBEAFE,stroke:#1D4ED8,color:#172554
     classDef pages fill:#CFFAFE,stroke:#67E8F9,color:#0E7490
     classDef gate fill:#D1FAE5,stroke:#059669,color:#064e3b
-    classDef fail fill:#FFE4E6,stroke:#E11D48,color:#881337
+    classDef target fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```
 
 ## Requirements
 
-Targets confirmed 2026-12-08. Contrast-checked tokens are covered by NFR-A1 and not repeated here.
+Targets [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md). Contrast-checked tokens are covered by NFR-A1 and not repeated here.
 
 | ID      | Target              | Value                                                        | Unit / conditions                            | Source                                                             |
 | ------- | ------------------- | ------------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------------ |

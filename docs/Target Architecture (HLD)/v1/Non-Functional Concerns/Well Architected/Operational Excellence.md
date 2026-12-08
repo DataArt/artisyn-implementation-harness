@@ -5,12 +5,12 @@ title: Operational Excellence
 description: 'Delivery targets for the site and harness release: deploy on merge, DORA metrics, revert rollback, incident review'
 tags: [nfr, operational excellence, well architected, dora, deploy-web, rollback, dead links, ci]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
+updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
 ---
 
 # Operational Excellence
 
-Every merge to `main` deploys the site, and a bad change is undone by reverting it and letting the same pipeline redeploy.
+Every merge to `main` deploys the site, and a bad change is undone by reverting it and letting the same pipeline redeploy. It follows the [NFR Intent](<../../../../Engineering Guide/Documentation/05 NFR Intent.md>) contract.
 
 ## Scope
 
@@ -35,7 +35,7 @@ Carried targets keep their original IDs and wording.
 | NFR-4 | Operations | **Retired.** "All infrastructure as CDK" no longer applies — the Infrastructure container is retired; nothing is provisioned for this site anymore, so there is no infrastructure left to require as code. | —        | Retired — no replacement.                                                                                                                                                                                                                         |
 | NFR-5 | Operations | VitePress build must fail on any dead internal link — `ignoreDeadLinks` must not be set in `config.ts`                                                                                                     | P1       | CI gate: `nx affected --target=build` runs on every pull request (`ci-web.yml`, job `build-and-test`); `apps/web-docs/.vitepress/config.ts` does not set `ignoreDeadLinks`, so VitePress's default dead-link failure is active on every CI build. |
 
-Delivery targets, confirmed 2026-12-08. The DORA rows follow DORA's high-performer band.
+Delivery targets, [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md). The DORA rows follow DORA's high-performer band.
 
 | ID      | Target               | Value                                                 | Unit / conditions                                                         | Source                                                                                                                      |
 | ------- | -------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |

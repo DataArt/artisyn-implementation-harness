@@ -5,12 +5,12 @@ title: Sustainability
 description: 'Sustainability targets for the static site: 90-day artifact retention; compute and footprint targets do not apply'
 tags: [nfr, sustainability, well architected, artifact retention, github-actions, static site]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
+updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
 ---
 
 # Sustainability
 
-The site holds no compute of its own, so its one sustainability target is to keep workflow artifacts no longer than 90 days.
+The site holds no compute of its own, so its one sustainability target is to keep workflow artifacts no longer than 90 days. It follows the [NFR Intent](<../../../../Engineering Guide/Documentation/05 NFR Intent.md>) contract.
 
 ## Scope
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ## Requirements
 
-Pillar target, confirmed 2026-12-08.
+Pillar target, [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md).
 
 | ID      | Target         | Value                                   | Unit / conditions                | Source                                                                                                                    |
 | ------- | -------------- | --------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -39,12 +39,12 @@ Pillar target, confirmed 2026-12-08.
 
 Not applicable:
 
-| Interface target   | Reason                                                     |
-| ------------------ | ---------------------------------------------------------- |
-| Utilization        | No held compute; runners exist only for a job              |
-| Right-sizing       | No long-running service or database to size                |
-| Idle environments  | No environment runs between jobs                           |
-| Footprint estimate | No Software Carbon Intensity estimate is set for this site |
+| Interface target   | Reason                                                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Utilization        | No held compute; runners exist only for a job                                                                                                                                                   |
+| Right-sizing       | No long-running service or database to size                                                                                                                                                     |
+| Idle environments  | No environment runs between jobs                                                                                                                                                                |
+| Footprint estimate | No held compute to measure. GitHub does not report energy or carbon for Pages or hosted runners per page view or per job, so a Software Carbon Intensity per functional unit cannot be measured |
 
 ## Verification
 

@@ -5,12 +5,12 @@ title: Performance Efficiency
 description: Why server-side performance targets do not apply to this static site
 tags: [nfr, performance efficiency, well architected, not applicable, static site, github-pages]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
+updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
 ---
 
 # Performance Efficiency
 
-The site runs no server and no request-time code, so no server-side target applies. Its speed targets are browser-side.
+The site runs no server and no request-time code, so no server-side target applies. Its speed targets are browser-side. It follows the [NFR Intent](<../../../../Engineering Guide/Documentation/05 NFR Intent.md>) contract.
 
 ## Scope
 
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Requirements
 
-No server-side performance target applies. Each interface target is not applicable, confirmed 2026-12-08:
+No server-side performance target applies. Each interface target is not applicable, [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md):
 
 | Interface target    | Reason                                                                       |
 | ------------------- | ---------------------------------------------------------------------------- |

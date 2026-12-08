@@ -14,12 +14,12 @@ tags:
     engagement,
   ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
+updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
 ---
 
 # Cost Optimization
 
-The site runs on free GitHub Pages and GitHub Actions, so it has no budget to set or track.
+The site runs on free GitHub Pages and GitHub Actions, so it has no budget to set or track. It follows the [NFR Intent](<../../../../Engineering Guide/Documentation/05 NFR Intent.md>) contract.
 
 ## Scope
 
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Requirements
 
-No cost target applies. Each interface target is not applicable, confirmed 2026-12-08:
+No cost target applies. Each interface target is not applicable, [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md):
 
 | Interface target | Reason                                        |
 | ---------------- | --------------------------------------------- |
