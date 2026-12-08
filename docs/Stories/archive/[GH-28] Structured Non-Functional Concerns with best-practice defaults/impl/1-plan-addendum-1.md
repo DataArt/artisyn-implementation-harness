@@ -1,4 +1,5 @@
 ---
+id: 20916db3
 type: Implementation Plan Addendum
 title: 'GH-28 — Plan Addendum 1: Populate NFR Concern Docs'
 description: Scope changes agreed during Implement and Test that make the NFR interfaces package-only, have launch and patch apply write populated concern docs, and migrate this repo's v1 NFRs

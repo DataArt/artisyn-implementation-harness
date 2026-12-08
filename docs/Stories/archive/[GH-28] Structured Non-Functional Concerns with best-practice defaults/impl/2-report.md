@@ -16,8 +16,8 @@ updated: { by: process:dev-context, at: 2026-12-07T22:57:49Z }
 | Branch | `feat/gh-28-structured-nfr-concerns`                                                                           |
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
-| Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                    |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 Task tracking: Claude native tasks (`TaskCreate`/`TaskUpdate`), one per stage, mirrored in the Phase row.
 
@@ -67,19 +67,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2h 4m 21s · Wait: 27m 52s · Unclassified: 9m 52s
+Observed work: 2h 5m 41s · Wait: 28m 27s · Unclassified: 10m 0s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------- | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
-| context    | 2026-12-07T22:58:08.359Z | 2026-12-07T23:06:21.395Z | 8m 13s      | 1m 3s   | 7m 10s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| ceremony   | 2026-12-07T23:06:29.412Z | 2026-12-07T23:08:04.902Z | 1m 35s      | 47s     | 49s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| plan       | 2026-12-07T23:08:04.943Z | 2026-12-07T23:24:07.470Z | 16m 3s      | 13m 37s | 2m 25s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| implement  | 2026-12-07T23:24:15.372Z | 2026-12-08T00:14:22.997Z | 50m 8s      | 30m 16s | 10m 22s | unavailable  | unavailable   | from_tracking_start | 1        | 4             | ⚠️ failed check |
-| test       | 2026-12-08T00:14:23.044Z | 2026-12-08T01:19:32.506Z | 1h 5m 9s    | 58m 31s | 6m 38s  | unavailable  | unavailable   | from_tracking_start | 1        | 1             | ⚠️ failed check |
-| document   | 2026-12-08T01:19:32.548Z | unavailable              | unavailable | 20m 7s  | 29s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| completion | unavailable              | unavailable              | unavailable | 0s      | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed  | Work    | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | -------- | ------- | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
+| context    | 2026-12-07T22:58:08.359Z | 2026-12-07T23:06:21.395Z | 8m 13s   | 1m 3s   | 7m 10s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| ceremony   | 2026-12-07T23:06:29.412Z | 2026-12-07T23:08:04.902Z | 1m 35s   | 47s     | 49s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| plan       | 2026-12-07T23:08:04.943Z | 2026-12-07T23:24:07.470Z | 16m 3s   | 13m 37s | 2m 25s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| implement  | 2026-12-07T23:24:15.372Z | 2026-12-08T00:14:22.997Z | 50m 8s   | 30m 16s | 10m 22s | unavailable  | unavailable   | from_tracking_start | 1        | 4             | ⚠️ failed check |
+| test       | 2026-12-08T00:14:23.044Z | 2026-12-08T01:19:32.506Z | 1h 5m 9s | 58m 31s | 6m 38s  | unavailable  | unavailable   | from_tracking_start | 1        | 1             | ⚠️ failed check |
+| document   | 2026-12-08T01:19:32.548Z | 2026-12-08T01:40:15.723Z | 20m 43s  | 20m 15s | 29s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| completion | 2026-12-08T01:40:15.775Z | 2026-12-08T01:42:02.194Z | 1m 46s   | 1m 12s  | 34s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
 
-Quality (recorded inventory): findings 49 · open 0 · PR findings 16 · critical 0 · debt 7 · tests written unavailable · latest failed cases unavailable · failed test runs 4. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 49 · open 0 · PR findings 16 · critical 0 · debt 9 · tests written unavailable · latest failed cases unavailable · failed test runs 4. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -88,7 +88,7 @@ Quality (recorded inventory): findings 49 · open 0 · PR findings 16 · critica
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2h 4m 21s · Wait: 27m 52s · Unclassified: 9m 52s
+Observed work: 2h 5m 41s · Wait: 28m 27s · Unclassified: 10m 0s
 
 | Step                                                                        | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
 | --------------------------------------------------------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
@@ -254,15 +254,17 @@ Deviation audit: the Test-stage `@architect` audit of this same change (HLD and 
 
 ## Tech Debt
 
-| #    | Description                                                                                                                                                                                                             | Type     | Tracker | Finding | Owner     | Next action                                                                   |
-| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | ------- | --------- | ----------------------------------------------------------------------------- |
-| TD-1 | No CodeQL / code scanning on PRs (NFR-PS1 unmet; default setup `not-configured`)                                                                                                                                        | security | —       | RF-30   | Developer | Add a CodeQL workflow or enable default setup; make it a required check       |
-| TD-2 | Secret scanning and push protection disabled (NFR-ES1 unmet)                                                                                                                                                            | security | —       | RF-30   | Developer | Enable both in repo Settings → Code security                                  |
-| TD-3 | No OpenSSF Scorecard run (NFR-PS4 unmet)                                                                                                                                                                                | security | —       | RF-30   | Developer | Add `ossf/scorecard-action` (SHA-pinned) on a weekly schedule                 |
-| TD-4 | `deploy-web.yml` runs only on push to `main`: no manual or tag trigger, so the confirmed restore method (NFR-R1, NFR-R3) is not possible as written                                                                     | cleanup  | —       | RF-30   | Developer | Add `workflow_dispatch` with a ref input, or restate R1/R3 as revert-and-push |
-| TD-5 | No raw-value lint rule; `styles.css` has 50 hex literals outside `:root` (NFR-DS3 unmet)                                                                                                                                | cleanup  | —       | RF-30   | Developer | Add a Stylelint rule for raw colours/sizes in component styles                |
-| TD-6 | `robots.txt` at the origin root is impossible for a GitHub Pages project site (NFR-AR1 unmet as stated)                                                                                                                 | cleanup  | —       | RF-30   | Developer | Restate AR1 for a project site, or accept as N/A                              |
-| TD-7 | Stale mentions of the retired `Requirements.md`: approved GH-42 Story links (body is frozen), `.harness/state/answers.json` and `launch/answers.json`, `apps/web-explorer/src/views/landing/scenarios.ts:234` demo text | cleanup  | —       | RF-30   | Developer | Decide per item; the Story links stay unless the frozen-body rule is waived   |
+| #     | Description                                                                                                                                                                     | Type        | Tracker | Finding | Owner     | Next action                                                                                   |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------- | ------- | --------- | --------------------------------------------------------------------------------------------- |
+| TD-1  | No CodeQL / code scanning on PRs (NFR-PS1 unmet; default setup `not-configured`)                                                                                                | security    | —       | RF-30   | Developer | Add a CodeQL workflow or enable default setup; make it a required check                       |
+| TD-2  | Secret scanning and push protection disabled (NFR-ES1 unmet)                                                                                                                    | security    | —       | RF-30   | Developer | Enable both in repo Settings → Code security                                                  |
+| TD-3  | No OpenSSF Scorecard run (NFR-PS4 unmet)                                                                                                                                        | security    | —       | RF-30   | Developer | Add `ossf/scorecard-action` (SHA-pinned) on a weekly schedule                                 |
+| TD-5  | No raw-value lint rule; `styles.css` has 50 hex literals outside `:root` (NFR-DS3 unmet)                                                                                        | cleanup     | —       | RF-30   | Developer | Add a Stylelint rule for raw colours/sizes in component styles                                |
+| TD-6  | No `robots.txt` published at the site path `<site>/robots.txt` (NFR-AR1, restated in Test, not yet met)                                                                         | cleanup     | —       | RF-40   | Developer | Add a `robots.txt` to the Web Explorer static export and verify it is served at the site path |
+| TD-7  | Stale mentions of the retired `Requirements.md`: approved GH-42 Story links (frozen body) and the Web Explorer demo text `apps/web-explorer/src/views/landing/scenarios.ts:234` | cleanup     | —       | RF-30   | Developer | Update the demo text; leave the frozen Story links unless that rule is waived                 |
+| TD-8  | Web Performance targets NFR-WP1..WP4 have no CI assertion; Lighthouse runs only by hand                                                                                         | performance | —       | RF-44   | Developer | Add Lighthouse CI assertions (`--min-performance` or budgets) on the landing page             |
+| TD-9  | NFR-14 says "no bypass actors" while its verification and NFR-11 record an accepted owner bypass (carried word for word)                                                        | cleanup     | —       | RF-44   | Developer | Decide the NFR-14 wording and update the requirement text                                     |
+| TD-10 | No check enforces SHA pinning when a third-party action is added (NFR-PS3 met today only because none is used)                                                                  | security    | —       | RF-44   | Developer | Add a CI check (e.g. a pinning lint) that fails on unpinned third-party actions               |
 
 ## Test Results
 
@@ -288,6 +290,19 @@ Deviation audit: the Test-stage `@architect` audit of this same change (HLD and 
 | `docs/Harness/09 Distribution/02 Update.md` → release notes                            | Product   | updated   | 4.8.0 upgrade: patch apply writes missing NFR concern docs, carries and retires flat docs, interfaces never installed (RF-30)          | ✅                                          |
 | `docs/Harness/09 Distribution/index.md` → Update bullet                                | Product   | updated   | Mirrors the Update page's new description                                                                                              | ✅                                          |
 | `docs/Engineering Guide/Documentation/07 Terminology.md`                               | Eng Guide | updated   | Adds "NFR concern doc" and "NFR interface"                                                                                             | ✅                                          |
+
+## Completion
+
+| Field            | Value                                                                                                                                                                                                                                                                       |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date             | 2026-12-08                                                                                                                                                                                                                                                                  |
+| Archive          | `docs/Stories/archive/[GH-28] Structured Non-Functional Concerns with best-practice defaults/`                                                                                                                                                                              |
+| PR title         | `feat(harness): structured NFR concerns with sourced defaults, populated by launch and patch apply`                                                                                                                                                                         |
+| External actions | Archive commit approved and made. Tech-debt issues not created (TD-1..TD-3, TD-5..TD-10 stay local). GH-28 stays In Progress (`development`) until the PR is open; then move it to Testing with a PR-link comment via `@scrum-master`, and to Done on merge (`Closes #28`). |
+
+The v1 concern docs' approval links were repointed to the archive path in the same change.
+
+Metrics: all seven stages are complete in `stat.json`, but `timing.mjs complete` refuses because steps 11-15 (addendum 1) stay `pending`. They were added during Test, and the script only starts steps inside Implement. Their work and verification are recorded above. No timing was invented for them, so the ticket-level `completed_at` is left unset.
 
 ## Efforts Spent
 

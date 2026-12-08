@@ -44,7 +44,7 @@ flowchart LR
 
 ## Requirements
 
-Targets [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md). Contrast-checked tokens are covered by NFR-A1 and not repeated here.
+Targets [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/archive/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md). Contrast-checked tokens are covered by NFR-A1 and not repeated here.
 
 | ID      | Target              | Value                                                        | Unit / conditions                            | Source                                                             |
 | ------- | ------------------- | ------------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------------ |
