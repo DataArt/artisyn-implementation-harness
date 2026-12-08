@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-08T09:22:03Z }
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan 🔄 · 🔨 Implement ⏳ · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -42,9 +42,13 @@ sources. -->
 
 ## Progress
 
-| #   | Step         | Status     | Notes | Test | Docs |
-| --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | _Step title_ | ⏳ Pending |       |      |      |
+| #   | Step                                              | Status     | Notes | Test | Docs |
+| --- | ------------------------------------------------- | ---------- | ----- | ---- | ---- |
+| 1   | Tests: the flow section on `/harness/`            | ⏳ Pending |       |      |      |
+| 2   | Web Explorer data: `FLOWS`                        | ⏳ Pending |       |      |      |
+| 3   | Web Explorer view: `Applicability.tsx` and styles | ⏳ Pending |       |      |      |
+| 4   | Web Explorer page: wire the section in            | ⏳ Pending |       |      |      |
+| 5   | Docs: align the lifecycle overview pages          | ⏳ Pending |       |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -57,13 +61,13 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 19s · Wait: 6m 20s · Unclassified: 5s
+Observed work: 1m 15s · Wait: 9m 47s · Unclassified: 13s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
 | ---------- | ------------------------ | ------------------------ | ----------- | ---- | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
 | context    | 2026-12-08T09:22:12.075Z | 2026-12-08T09:23:27.450Z | 1m 15s      | 18s  | 57s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| ceremony   | 2026-12-08T09:23:32.044Z | unavailable              | unavailable | 0s   | 5m 23s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| plan       | unavailable              | unavailable              | unavailable | 0s   | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| ceremony   | 2026-12-08T09:23:32.044Z | 2026-12-08T09:28:59.948Z | 5m 28s      | 5s   | 5m 23s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| plan       | 2026-12-08T09:29:08.145Z | unavailable              | unavailable | 52s  | 3m 27s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 | implement  | unavailable              | unavailable              | unavailable | 0s   | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | test       | unavailable              | unavailable              | unavailable | 0s   | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | document   | unavailable              | unavailable              | unavailable | 0s   | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
@@ -78,7 +82,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 19s · Wait: 6m 20s · Unclassified: 5s
+Observed work: 1m 15s · Wait: 9m 47s · Unclassified: 13s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | ---- | ------------- | --------------- | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
