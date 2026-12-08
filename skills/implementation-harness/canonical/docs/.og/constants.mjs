@@ -84,7 +84,7 @@ export const PRE_TSV_BACKUP_FILE = 'docs/.og/docs-operational-graph.pre-tsv.bak.
 export const TYPE_MAP = Object.freeze({
   HLD: [
     ['**/Containers/*.md', 'Container'],
-    ['**/Non-Functional Concerns/*.md', 'Non-Functional Requirements'],
+    ['**/Non-Functional Concerns/**/*.md', 'Non-Functional Requirements'],
     ['**/System Overview.md', 'System Overview'],
     ['**/System Sizing.md', 'System Sizing'],
     ['README.md', 'Version Router'],

@@ -5,7 +5,7 @@ title: Documentation Index
 description: Root navigation index pointing readers to each documentation area of the repo
 tags: [docs, index, navigation, root]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: process:dev-implement, at: 2026-12-08T01:05:00Z }
 ---
 
 # Documentation Index
@@ -17,6 +17,12 @@ Navigation index for this repository's documentation.
 ## Engineering Guide
 
 → See [Doc Structure](Engineering%20Guide/Documentation/02%20Structure.md) for the full article index and tier placement guide.
+
+---
+
+## Target Architecture (HLD)
+
+→ [Non-Functional Concerns](<Target%20Architecture%20(HLD)/v1/Non-Functional%20Concerns/index.md>) — NFR targets for the active version, grouped as Well Architected, Web and Deployment
 
 ---
 

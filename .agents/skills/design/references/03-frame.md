@@ -39,7 +39,7 @@ These evaluation criteria become the Requirements × Options matrix rows during 
 - Expected users / MAU
 - Request volume
 - Data volume
-- Relevant NFR targets (from the resolved design context or stakeholder requirements)
+- Relevant NFR targets: read the active HLD version's `Non-Functional Concerns/index.md` and the docs it lists (without an index, every file in the folder, subfolders included). Take targets from each concern the design touches: Well Architected always, Web when it touches a front end, Deployment when it touches the pipeline, config or secrets. Add stakeholder requirements on top
 
 **Links**
 

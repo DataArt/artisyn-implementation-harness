@@ -1,0 +1,13 @@
+diff --git a/canonical/skills/dev/patterns/satellite-review.md b/canonical/skills/dev/patterns/satellite-review.md
+index 40c6797..ae81d82 100644
+--- a/canonical/skills/dev/patterns/satellite-review.md
++++ b/canonical/skills/dev/patterns/satellite-review.md
+@@ -20,7 +20,7 @@ Skip for mechanical steps: rename, dependency bump, config value with no structu
+ 
+ 1. Worker completes the step
+ 2. Worker invokes `@architect` with:
+-   > "Read `docs/Target Architecture (HLD)/README.md` to find the active version. Review the implementation of Step N from plan `<1-plan.md path>`. Check: HLD container boundaries and data-flow direction, layer best practices (infrastructure: naming/security rules/IAM least-privilege; backend: p95/N+1; frontend: accessibility), NFRs located through the active architecture documentation index. Do not write or edit files; return findings only. Verdict: **go** or **reiterate** — one finding per line."
++   > "Read `docs/Target Architecture (HLD)/README.md` to find the active version. Review the implementation of Step N from plan `<1-plan.md path>`. Check: HLD container boundaries and data-flow direction, layer best practices (infrastructure: naming/security rules/IAM least-privilege; backend: p95/N+1; frontend: accessibility), and NFRs: read the active version's `Non-Functional Concerns/index.md` and the docs it lists (without an index, every file in the folder, subfolders included). Check against the targets of each concern the change touches: Well Architected always, Web when it touches a front end, Deployment when it touches the pipeline, config or secrets. Cite the concern doc and the target in each NFR finding. Do not write or edit files; return findings only. Verdict: **go** or **reiterate** — one finding per line."
+ 3. If **go**: worker hands off to the orchestrator (never directly to the developer)
+    — see Handoff below.
+ 4. If **reiterate**: return findings to the orchestrator for `patterns/review-gate.md` recording before fixes. The orchestrator owns the report, delegates in-scope fixes, and requests only unresolved human decisions. Repeat relevant review after fixes.

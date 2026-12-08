@@ -5,7 +5,7 @@ title: Documentation Structure
 description: The three-tier documentation model — what each tier is for, its folder layout, and what lives where
 tags: [documentation structure, HLD, LLD, Engineering Guide, Stories, tiers]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: artisyn-harness/4.8, at: 2026-12-08T01:11:01Z }
 ---
 
 # Documentation Structure
@@ -52,8 +52,13 @@ docs/Target Architecture (HLD)/
     Containers/
       <Name>.md                      ← one file per container (no numeric prefix)
     Non-Functional Concerns/
-      Requirements.md                ← NFR targets
-      <Concern>.md                   ← one file per WAF pillar (optional but recommended)
+      index.md                       ← links only, one line per concern doc
+      Well Architected/
+        <Pillar>.md                  ← all six pillars, for every project (cloud or on-prem)
+      Web/
+        <Concern>.md                 ← only when the project has a web front end
+      Deployment/
+        <Concern>.md                 ← when the team confirms the group
   WAR/                               ← audit snapshots, shared across versions
     <Version>/
       <YYYY-MM-DD>-<audit>.md
@@ -73,6 +78,8 @@ docs/Target Architecture (HLD)/
 ```
 
 No numeric prefixes inside a version. The four entries have fixed names — prefixes add noise without value. `System Sizing.md` is required, not optional.
+
+Each NFR concern doc answers its interface. The interfaces ship in the harness package, in the same layout (`package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/`), and are never installed. See `05 NFR Intent.md` for the groups, the interfaces and the defaults rule. There is no combined `Requirements.md`.
 
 **System Architecture (LLD):**
 

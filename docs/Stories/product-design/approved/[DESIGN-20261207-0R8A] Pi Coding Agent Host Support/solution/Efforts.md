@@ -1,4 +1,5 @@
 ---
+id: 57ba3221
 type: Solution Efforts
 title: 'DESIGN-20261207-0R8A — Efforts: Pi Coding Agent Host Support'
 description: Work breakdown, completion evidence and delivery order for adding pi as the fourth harness host

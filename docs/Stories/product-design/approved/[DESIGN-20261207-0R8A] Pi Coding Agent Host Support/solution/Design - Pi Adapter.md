@@ -1,4 +1,5 @@
 ---
+id: 53f75a3f
 type: Solution Design
 title: 'DESIGN-20261207-0R8A — Design: Pi Adapter'
 description: Manifest entry, validator change, runtime procedure contract, role-agent and MCP rendering, launch behaviour and patch rules for the pi provider

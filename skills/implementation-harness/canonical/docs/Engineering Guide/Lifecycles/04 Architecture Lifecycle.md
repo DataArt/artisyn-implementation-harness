@@ -37,6 +37,7 @@ The output is a dated snapshot that becomes the project's health record over tim
 **`{{SKILL_PREFIX}}where-we-are`:**
 
 - Read `docs/Target Architecture (HLD)/README.md` first to find the active version. Do not hardcode a version name.
+- Read the active version's `Non-Functional Concerns/index.md`. Without an index, read every file in the folder, subfolders included.
 - Assess three dimensions per container: Designed (exists in HLD), Implemented (code exists), Documented (LLD folder populated). All three checked independently.
 - Do not judge LLD quality — only presence. A folder with one file counts as "present".
 - Delegate the code scan to the Architect agent — do not scan inline.
@@ -45,13 +46,17 @@ The output is a dated snapshot that becomes the project's health record over tim
 **`{{SKILL_PREFIX}}war design`:**
 
 - Assess HLD documents only — not the codebase.
-- All WAF pillars must be addressed. Present findings before saving.
+- Assess all six WAF pillars, or the one pillar the run is scoped to. Grade each pillar against the targets in its `Well Architected/<Pillar>.md` concern doc. A missing concern doc, or one with no targets, is a finding.
+- Grade the Web and Deployment concern docs in their own "Web and Deployment concerns" section. They are not pillars.
+- Present findings before saving.
 - Save to `WAR/<active version>/` — create the folder if it does not exist. Never overwrite a previous report.
 
 **`{{SKILL_PREFIX}}war implementation`:**
 
 - Delegate code scan to the Architect agent.
-- All WAF pillars must be addressed. Flag any implementation patterns that deviate from HLD without a recorded justification.
+- Assess all six WAF pillars, or the one pillar the run is scoped to. Grade each pillar against the targets in its `Well Architected/<Pillar>.md` concern doc. A missing concern doc, or one with no targets, is a finding.
+- Grade the Web and Deployment concern docs in their own "Web and Deployment concerns" section. They are not pillars.
+- Flag any implementation patterns that deviate from HLD without a recorded justification.
 - Present findings before saving. Save to `WAR/<active version>/` — create the folder if it does not exist. Never overwrite a previous report.
 
 ---

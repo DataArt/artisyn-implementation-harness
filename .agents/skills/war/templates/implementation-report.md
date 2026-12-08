@@ -110,15 +110,35 @@ _Scope: {{all pillars | <pillar name>}}._
 
 ---
 
+## Web and Deployment concerns
+
+One entry per doc under `Non-Functional Concerns/Web/` and `Non-Functional Concerns/Deployment/`. Write "None in this version." when there are none.
+
+| Concern         | Rating   | Headline |
+| --------------- | -------- | -------- |
+| <Group/Concern> | 🟢/🟡/🔴 |          |
+
+### <Group/Concern> — 🟢/🟡/🔴
+
+**Gaps**
+
+**Recommendations**
+
+- P1:
+- P2:
+- P3:
+
+---
+
 ## Top Recommendations
 
-P1 items across all pillars — address before next milestone.
+P1 items across all pillars and concerns — address before next milestone.
 
-| #   | Pillar | Recommendation |
-| --- | ------ | -------------- |
-| 1   |        |                |
-| 2   |        |                |
-| 3   |        |                |
+| #   | Pillar or concern | Recommendation |
+| --- | ----------------- | -------------- |
+| 1   |                   |                |
+| 2   |                   |                |
+| 3   |                   |                |
 
 ---
 

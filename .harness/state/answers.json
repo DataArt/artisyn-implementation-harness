@@ -46,7 +46,7 @@
     "Q8": {
       "question": "Confirmed NFR targets: availability, latency, residency, accessibility, cost, etc.",
       "value": "Already documented: NFR-1..NFR-6 (basic auth on all routes, no hardcoded credentials, region never hardcoded, IaC via CDK, VitePress dead-link build gate, giscus comment-posting permission gating). Constraints: no cost ceiling, small team (~10 internal users), fixed-duration engagement.",
-      "source": "docs/Target Architecture (HLD)/v1/Non-Functional Concerns/Requirements.md",
+      "source": "docs/Target Architecture (HLD)/v1/Non-Functional Concerns/index.md",
       "status": "verified"
     },
     "Q9": {
@@ -77,6 +77,12 @@
       "question": "Azure/AWS/GCP/custom WAF with explicit pillars, or None",
       "value": "AWS Well-Architected Framework, standard pillars (Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability). Matches CLAUDE.md's /war-design description and the all-AWS deployment target.",
       "source": "CLAUDE.md skills table, apps/infra (AWS CDK)",
+      "status": "confirmed"
+    },
+    "Q11b": {
+      "question": "NFR groups beyond Well Architected: Web (when a web front end is detected) and Deployment",
+      "value": "Web and Deployment confirmed (GH-28, developer, 2026-12-08)",
+      "source": "GH-28, developer, 2026-12-08",
       "status": "confirmed"
     }
   }

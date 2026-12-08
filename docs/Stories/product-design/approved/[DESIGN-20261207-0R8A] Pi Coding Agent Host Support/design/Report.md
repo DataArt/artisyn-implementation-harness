@@ -1,4 +1,5 @@
 ---
+id: dfc600b9
 type: Design Report
 title: DESIGN-20261207-0R8A — Pi Coding Agent Host Support
 description: Living design report for adding pi (pi.dev) as a fourth supported host of the implementation-harness package

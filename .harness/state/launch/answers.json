@@ -78,6 +78,12 @@
       "value": "Keep the existing AWS Well-Architected assessment framework for $war; GitHub Pages serves the current production site.",
       "source": "CLAUDE.md and existing Claude harness",
       "status": "verified"
+    },
+    "Q11b": {
+      "question": "NFR groups beyond Well Architected: Web (when a web front end is detected) and Deployment",
+      "value": "Web and Deployment confirmed (GH-28, developer, 2026-12-08)",
+      "source": "GH-28, developer, 2026-12-08",
+      "status": "confirmed"
     }
   }
 }

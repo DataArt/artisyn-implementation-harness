@@ -14,21 +14,22 @@ Apply `{{provider:skills_root}}/war/patterns/scope-resolution.md` (fill the plac
 
 Read all of the following for the target version. Do not ask the developer — read them directly:
 
-**Overview & NFRs:**
+**Overview & sizing:**
 
 - `System Overview.md`
-- `Non-Functional Concerns/Requirements.md`
 - `System Sizing.md`
 
 **Containers (`Containers/`):** read all files.
 
-**Non-Functional Concerns (`Non-Functional Concerns/`):** read all files.
+**Non-Functional Concerns:** read `Non-Functional Concerns/index.md` and every doc it lists. Without an index, read every file in the folder, subfolders included. Note which docs sit under `Web/` and `Deployment/`; Step 4 grades them.
 
 Do not summarise to the developer. Proceed to Step 3.
 
 ## Step 3 — Assess each pillar
 
 Using the architecture documents read in Step 2, assess each pillar in scope. The question for each pillar is: **does the architecture design adequately address this concern?** Flag gaps in the design itself — missing decisions, under-specified failure modes, unresolved trade-offs, or internal contradictions between docs.
+
+Grade each pillar against the targets in its `Well Architected/<Pillar>.md` concern doc under `Non-Functional Concerns/`. File names use the generic pillar name, even when the framework names the pillar differently. A pillar with no concern doc, or a doc with no targets, is a gap: record it as a finding.
 
 ### Pillar definitions
 
@@ -59,11 +60,29 @@ Using the architecture documents read in Step 2, assess each pillar in scope. Th
 - P3: backlog / nice-to-have
 ```
 
-## Step 4 — Present, then save
+## Step 4 — Assess Web and Deployment concerns
+
+Grade each concern doc under `Non-Functional Concerns/Web/` and `Non-Functional Concerns/Deployment/` in its own "Web and Deployment concerns" section. These docs are not pillars, so they never change the pillar list or the pillar scope.
+
+For each doc, ask: **does the design state targets for this concern, and say how they are verified?** Use the RAG rating above and this shape:
+
+```
+### <Group>/<Concern> — <RAG emoji + colour>
+
+**Gaps**
+- Missing or unclear targets, and targets with no verification (reference the doc)
+
+**Recommendations**
+- P1 / P2 / P3, as for pillars
+```
+
+If the version has no docs under `Web/` or `Deployment/`, write "None in this version." If the run is scoped to one pillar, write "Not in scope for this run."
+
+## Step 5 — Present, then save
 
 Apply `{{provider:skills_root}}/war/patterns/present-and-save.md` (fill the placeholders as "Design"/"design"), using `{{provider:skills_root}}/war/templates/design-report.md` as the file structure. Replace all placeholders and fill in all audit content.
 
-## Step 5 — Confirm and close
+## Step 6 — Confirm and close
 
 After saving:
 

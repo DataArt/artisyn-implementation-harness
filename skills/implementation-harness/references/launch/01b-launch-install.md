@@ -10,12 +10,12 @@ materialization in [01a-launch-plan.md](01a-launch-plan.md).
 Use `package:canonical/skills/<name>/TEMPLATE.md` plus its INTENT and companion inventory.
 Install required referenced writing/review helpers even when outside these lifecycles.
 
-| Selection                         | Skills            |
-| --------------------------------- | ----------------- |
-| Always                            | dev               |
-| Design enabled                    | design            |
-| Skill enabled                     | evolve            |
-| Architecture enabled and Q11≠None | war, where-we-are |
+| Selection            | Skills            |
+| -------------------- | ----------------- |
+| Always               | dev               |
+| Design enabled       | design            |
+| Skill enabled        | evolve            |
+| Architecture enabled | war, where-we-are |
 
 When the Skill lifecycle is enabled, deploy `evolve` and its companion inventory.
 During authorized deployment, replace the generated `skill-lifecycle`, `skill-reflect`,
@@ -202,13 +202,16 @@ preserving these relative paths and recording each installed doc in the registry
 | `Documentation/02 Structure.md`           | Always                                           |
 | `Documentation/03 HLD Intent.md`          | Always                                           |
 | `Documentation/04 LLD Intent.md`          | Always                                           |
-| `Documentation/05 NFR Intent.md`          | Selected NFR scope                               |
+| `Documentation/05 NFR Intent.md`          | Always                                           |
 | `Lifecycles/00 Overview.md`               | Always                                           |
 | `Lifecycles/01 Dev Lifecycle.md`          | Always                                           |
 | `Lifecycles/02 Design Lifecycle.md`       | Design enabled                                   |
 | `Lifecycles/03 Evolve Lifecycle.md`       | Skill enabled                                    |
 | `Lifecycles/04 Architecture Lifecycle.md` | Architecture enabled                             |
 | `Lifecycles/05 Documents Flow.md`         | Always                                           |
+
+The twelve NFR interfaces under `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/` are never installed or copied into the
+project. D.4 reads them from the package and writes populated concern docs.
 
 ### Provider placeholders in shared docs
 

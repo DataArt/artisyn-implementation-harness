@@ -59,7 +59,8 @@ Read, without summarising to the developer:
 
 - `System Overview.md` — container list and responsibilities
 - All files in `Containers/` — one per container
-- `Non-Functional Concerns/Requirements.md` — NFR targets
+- `Non-Functional Concerns/index.md` and every doc it lists — NFR targets. Without an
+  index, read every file in the folder, subfolders included
 
 Extract per container:
 

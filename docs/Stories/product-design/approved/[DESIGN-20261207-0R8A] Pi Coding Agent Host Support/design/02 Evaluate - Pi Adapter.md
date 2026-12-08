@@ -1,4 +1,5 @@
 ---
+id: f5e0805c
 type: Design Evaluation
 title: 'DESIGN-20261207-0R8A — Evaluate: Pi Adapter'
 description: Requirements × options matrix, tradeoffs, recommendation and WAF assessment for D1, the pi adapter

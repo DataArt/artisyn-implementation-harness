@@ -1,7 +1,7 @@
 ---
 name: dev
 metadata:
-  version: 4.1.0
+  version: 4.2.0
 description: >
   Full dev lifecycle ({{provider:invoke:dev}} {ticket}): Context Gathering → Ceremony → Plan → Implement
   → Test → Document → Completion, or a single stage via

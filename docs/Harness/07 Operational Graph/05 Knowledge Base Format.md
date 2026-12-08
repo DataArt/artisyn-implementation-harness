@@ -15,7 +15,7 @@ tags:
     operational graph,
   ]
 generated: { by: process:okf-migration, at: 2026-11-18T13:12:59Z }
-updated: { by: process:dev-document, at: 2026-12-03T01:18:07Z }
+updated: { by: process:dev-document, at: 2026-12-08T01:30:03Z }
 ---
 
 # Knowledge Base Format
@@ -105,6 +105,7 @@ A section `index.md` is navigation only: no frontmatter, and only headings, blan
 - The shipped `.ogignore` defaults keep it out of the graph.
 - Each bullet takes the target doc's `title` and `description`.
 - Links are file-relative, with spaces URL-encoded (`00%20Overview.md`).
+- It may list docs in nested subfolders, under one heading per subfolder. `Non-Functional Concerns/index.md` does this: one heading per group folder, one bullet per concern doc (launch D.6 rule 3).
 
 An `index.md` is content-bearing when its body holds anything besides headings, blank lines and link-only bullets (`* [Title](url)`, optionally followed by ` - text`). `migrate` moves the prose of a content-bearing `index.md` to `00 Overview.md` in the same folder. That page keeps the old index page's `id` and authored edges, and takes the bundle's mapped type. The `index.md` gets a first bullet linking `00 Overview`, then one bullet per concept doc in the folder, in file-name order. Fenced code blocks are never navigation: a heading or link-like line inside a fence stays in the `00 Overview.md` prose, unchanged. See [Storage and Build Model → `migrate`](<./02 Storage and Build Model.md#migrate>).
 
@@ -112,13 +113,14 @@ An `index.md` is content-bearing when its body holds anything besides headings, 
 
 Writers keep the folder `index.md` current. Writers are `@docs-writer`, `/design publish` and `/dev document`.
 
-| Writer change                                          | `index.md` edit                                                  |
-| ------------------------------------------------------ | ---------------------------------------------------------------- |
-| Adds a concept doc                                     | Add a bullet in that folder's `index.md`, if the folder has one  |
-| Adds the first doc to a bundle with no root `index.md` | Create the bundle root `index.md`                                |
-| Renames or moves a doc                                 | Update the title and URL. Move the bullet if the folder changed. |
-| Removes a doc                                          | Remove its bullet                                                |
-| Changes a doc's `description`                          | Update the bullet description                                    |
+| Writer change                                          | `index.md` edit                                                                       |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Adds a concept doc                                     | Add a bullet in that folder's `index.md`, if the folder has one                       |
+| Adds an NFR concern doc in a group subfolder           | Add a bullet under its group heading in the parent `Non-Functional Concerns/index.md` |
+| Adds the first doc to a bundle with no root `index.md` | Create the bundle root `index.md`                                                     |
+| Renames or moves a doc                                 | Update the title and URL. Move the bullet if the folder changed.                      |
+| Removes a doc                                          | Remove its bullet                                                                     |
+| Changes a doc's `description`                          | Update the bullet description                                                         |
 
 ## Frontmatter contract
 
@@ -183,31 +185,31 @@ A rejected form never removes a doc from the graph.
 
 OG gives a doc its default `type` from the canonical type map. Patterns are relative to the bundle root. Within a bundle the first match wins.
 
-| Bundle            | Path pattern                      | `type`                        |
-| ----------------- | --------------------------------- | ----------------------------- |
-| HLD               | `**/Containers/*.md`              | `Container`                   |
-| HLD               | `**/Non-Functional Concerns/*.md` | `Non-Functional Requirements` |
-| HLD               | `**/System Overview.md`           | `System Overview`             |
-| HLD               | `**/System Sizing.md`             | `System Sizing`               |
-| HLD               | `README.md`                       | `Version Router`              |
-| HLD               | fallback                          | `HLD`                         |
-| LLD               | `README.md`                       | `Component Registry`          |
-| LLD               | `*/*.md`                          | `Component Design`            |
-| LLD               | fallback                          | `LLD`                         |
-| Engineering Guide | any                               | `Guide`                       |
-| Product           | any                               | `Product Concept`             |
-| Stories           | `**/design/00 Frame.md`           | `Design Frame`                |
-| Stories           | `**/design/01 Research*.md`       | `Design Research`             |
-| Stories           | `**/design/02 Evaluate*.md`       | `Design Evaluation`           |
-| Stories           | `**/design/Report.md`             | `Design Report`               |
-| Stories           | `**/solution/Architecture.md`     | `Solution Architecture`       |
-| Stories           | `**/solution/Design*.md`          | `Solution Design`             |
-| Stories           | `**/solution/Stack.md`            | `Solution Stack`              |
-| Stories           | `**/solution/Efforts.md`          | `Solution Efforts`            |
-| Stories           | `**/impl/0-intent.md`             | `Dev Intent`                  |
-| Stories           | `**/impl/1-plan.md`               | `Implementation Plan`         |
-| Stories           | `**/impl/2-report.md`             | `Implementation Report`       |
-| Stories           | fallback                          | `Story Note`                  |
+| Bundle            | Path pattern                         | `type`                        |
+| ----------------- | ------------------------------------ | ----------------------------- |
+| HLD               | `**/Containers/*.md`                 | `Container`                   |
+| HLD               | `**/Non-Functional Concerns/**/*.md` | `Non-Functional Requirements` |
+| HLD               | `**/System Overview.md`              | `System Overview`             |
+| HLD               | `**/System Sizing.md`                | `System Sizing`               |
+| HLD               | `README.md`                          | `Version Router`              |
+| HLD               | fallback                             | `HLD`                         |
+| LLD               | `README.md`                          | `Component Registry`          |
+| LLD               | `*/*.md`                             | `Component Design`            |
+| LLD               | fallback                             | `LLD`                         |
+| Engineering Guide | any                                  | `Guide`                       |
+| Product           | any                                  | `Product Concept`             |
+| Stories           | `**/design/00 Frame.md`              | `Design Frame`                |
+| Stories           | `**/design/01 Research*.md`          | `Design Research`             |
+| Stories           | `**/design/02 Evaluate*.md`          | `Design Evaluation`           |
+| Stories           | `**/design/Report.md`                | `Design Report`               |
+| Stories           | `**/solution/Architecture.md`        | `Solution Architecture`       |
+| Stories           | `**/solution/Design*.md`             | `Solution Design`             |
+| Stories           | `**/solution/Stack.md`               | `Solution Stack`              |
+| Stories           | `**/solution/Efforts.md`             | `Solution Efforts`            |
+| Stories           | `**/impl/0-intent.md`                | `Dev Intent`                  |
+| Stories           | `**/impl/1-plan.md`                  | `Implementation Plan`         |
+| Stories           | `**/impl/2-report.md`                | `Implementation Report`       |
+| Stories           | fallback                             | `Story Note`                  |
 
 - An untiered doc under `docs/` (for example `docs/README.md`) gets `Reference`.
 - README routers stay concepts: `Version Router` and `Component Registry`.

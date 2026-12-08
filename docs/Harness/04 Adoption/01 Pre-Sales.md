@@ -5,7 +5,7 @@ title: SA Pre-Sales Playbook
 description: Guide Solution Architects on using the harness to compress discovery and de-risk delivery during pre-sales
 tags: [pre-sales, solution architect, early context shaping]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: process:dev-document, at: 2026-12-08T01:22:35Z }
 ---
 
 # SA Pre-Sales Playbook
@@ -108,13 +108,13 @@ flowchart LR
 
 The SA's work product is the repo — not a document that gets filed and forgotten.
 
-| SA artefact            | Harness location                  | Dev team benefit                            |
-| ---------------------- | --------------------------------- | ------------------------------------------- |
-| Architecture decisions | `docs/Target Architecture (HLD)/` | Agent reads before every planning session   |
-| Client constraints     | `CLAUDE.md` conventions section   | Agent enforces them automatically           |
-| Tech stack choices     | `CLAUDE.md` architecture table    | Agent uses correct stack without being told |
-| Open questions         | Memory files (`project/` type)    | Agent flags them during relevant tasks      |
-| NFR targets            | `HLD/Non-Functional Concerns/`    | Agent checks against them in WAR audits     |
+| SA artefact            | Harness location                                                                    | Dev team benefit                                    |
+| ---------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Architecture decisions | `docs/Target Architecture (HLD)/`                                                   | Agent reads before every planning session           |
+| Client constraints     | `CLAUDE.md` conventions section                                                     | Agent enforces them automatically                   |
+| Tech stack choices     | `CLAUDE.md` architecture table                                                      | Agent uses correct stack without being told         |
+| Open questions         | Memory files (`project/` type)                                                      | Agent flags them during relevant tasks              |
+| NFR targets            | `HLD/<version>/Non-Functional Concerns/<Group>/` concern docs, listed in `index.md` | Agent checks against them in WAR audits and reviews |
 
 > Key talking points: <!-- TODO: what makes a "good" pre-sales HLD — level of detail, what to leave TBD intentionally -->
 

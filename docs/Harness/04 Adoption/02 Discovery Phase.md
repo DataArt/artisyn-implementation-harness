@@ -5,7 +5,7 @@ title: Discovery Phase
 description: Explain how the harness compresses client discovery into a working project skeleton
 tags: [discovery phase, project skeleton, context decay, implementation-harness launch]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: process:dev-document, at: 2026-12-08T01:30:03Z }
 ---
 
 # Discovery Phase
@@ -38,7 +38,7 @@ flowchart LR
 
     subgraph DISCOVERY ["SA-led Discovery"]
         FRAME["/design frame\nProblem · ACs · Boundaries\nSizing · Open questions"]:::cmd
-        HLD["📐 HLD scaffold\nTarget Architecture\nContainer stubs · NFR table"]:::doc
+        HLD["📐 HLD scaffold\nTarget Architecture\nContainer stubs"]:::doc
         MEM["🧠 Memory files\nDecisions · Constraints\nOpen questions · Risks"]:::doc
         CLAUDE["⚙️ CLAUDE.md\nStack · Conventions\nNFRs · Guarded commands"]:::doc
         FRAME --> HLD & MEM & CLAUDE
@@ -58,14 +58,14 @@ flowchart LR
 
 ## Discovery Artefacts → Harness Locations
 
-| Discovery output       | Where it lives                    | Who benefits                             |
-| ---------------------- | --------------------------------- | ---------------------------------------- |
-| Architecture decisions | `docs/Target Architecture (HLD)/` | AI reads before every planning session   |
-| Client constraints     | `CLAUDE.md` conventions section   | AI enforces them automatically           |
-| Tech stack choices     | `CLAUDE.md` architecture table    | AI uses correct stack without being told |
-| NFR targets            | `HLD/Non-Functional Concerns/`    | AI checks against them in `/war` audits  |
-| Open questions         | Memory files (`project/` type)    | AI flags them during relevant tasks      |
-| Risk flags             | `/war design` output              | Informs estimation and contingency       |
+| Discovery output       | Where it lives                                                                      | Who benefits                                        |
+| ---------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Architecture decisions | `docs/Target Architecture (HLD)/`                                                   | AI reads before every planning session              |
+| Client constraints     | `CLAUDE.md` conventions section                                                     | AI enforces them automatically                      |
+| Tech stack choices     | `CLAUDE.md` architecture table                                                      | AI uses correct stack without being told            |
+| NFR targets            | `HLD/<version>/Non-Functional Concerns/<Group>/` concern docs, listed in `index.md` | AI checks against them in `/war` audits and reviews |
+| Open questions         | Memory files (`project/` type)                                                      | AI flags them during relevant tasks                 |
+| Risk flags             | `/war design` output                                                                | Informs estimation and contingency                  |
 
 ---
 

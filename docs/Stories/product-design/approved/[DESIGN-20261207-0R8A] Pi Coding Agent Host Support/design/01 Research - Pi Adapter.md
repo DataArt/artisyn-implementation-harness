@@ -1,4 +1,5 @@
 ---
+id: 468a789b
 type: Design Research
 title: 'DESIGN-20261207-0R8A — Research: Pi Adapter'
 description: 'Neutral options research for D1, how the harness maps onto pi: install layout and capability-gap strategy'

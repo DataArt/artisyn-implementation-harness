@@ -5,7 +5,7 @@ title: The Challenges — Diagnoses and Answers
 description: Diagnoses the onboarding-equivalent challenges AI-assisted development faces without context
 tags: [challenges, story, onboarding]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: process:dev-document, at: 2026-12-08T01:22:35Z }
 ---
 
 # The Challenges — Diagnoses and Answers
@@ -151,19 +151,19 @@ flowchart TD
 
 The ARB is not the problem. The gap is one level below it — at the project level, there is no shared skeleton. Every new engineer, every SA scoping a project, every team inheriting a legacy codebase pays the cost of that missing skeleton. There is no portable foundation — only starting over.
 
-**How to address this — the harness (Project Context):** `/implementation-harness launch` generates a consistent project-level skeleton in a single session, from Q1–Q11 answers about the specific project.
+**How to address this — the harness (Project Context):** `/implementation-harness launch` generates a consistent project-level skeleton in a single session, from Q1–Q11 and Q11b answers about the specific project. Q11 sets the WAF vocabulary; Q11b confirms the Web and Deployment NFR groups.
 
 > Bootstrap Once, Own Forever
 
 ```mermaid
 flowchart TD
-    QA["Q1–Q11<br/>project identity · stack · containers<br/>conventions · NFRs · tracker"]
+    QA["Q1–Q11 + Q11b<br/>project identity · stack · containers<br/>conventions · NFRs · tracker"]
 
     A["Block A — Skills<br/>/dev · /design · /war<br/>/where-we-are · /evolve"]
     B["Block B — Agents<br/>@web · @bff · @db<br/>@infra · @architect"]
     C["Block C — Root Context<br/>CLAUDE.md · settings.json<br/>always loaded at session start"]
     D["Block D — Engineering Guide<br/>Conventions · Lifecycles<br/>Doc principles"]
-    E["Block E — HLD Scaffold<br/>System Overview<br/>Container stubs · NFR table"]
+    E["Block E — HLD Scaffold<br/>System Overview · Container stubs<br/>NFR concern docs + index.md"]
 
     QA --> A & B & C & D & E
 

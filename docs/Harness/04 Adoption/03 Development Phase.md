@@ -5,7 +5,7 @@ title: Development Phase
 description: Explain how the harness governs day-to-day delivery to keep AI output consistent and traceable
 tags: [development phase, delivery governance, context decay, consistency]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:dev-document, at: 2026-12-02T01:04:05Z }
+updated: { by: process:dev-document, at: 2026-12-08T01:22:35Z }
 ---
 
 # Development Phase
@@ -107,7 +107,7 @@ Every session reloads the same context: CLAUDE.md + HLD + LLD. Whether it is the
 At any point in the project:
 
 - **`/where-we-are`** — gap matrix: designed vs implemented vs documented
-- **`/war implementation`** — AWS Well-Architected audit of the codebase
+- **`/war implementation`** — Well-Architected audit of the codebase, in the framework vocabulary picked in Q11 (AWS, Azure, GCP, custom, or the generic six pillars)
 - **`/war design`** — WAF audit of the Target Architecture
 
 No retrospective needed to discover drift. No sprint-end scramble to update docs. The project stays legible — to humans and to AI — throughout the delivery.

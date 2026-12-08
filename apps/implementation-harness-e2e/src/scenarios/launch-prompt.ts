@@ -2,7 +2,7 @@ import { PROVIDER_DETAILS } from '../utils/providers.ts';
 import type { FixtureDefinition } from '../../fixtures/_registry.ts';
 import type { Provider } from '../utils/build-launch.ts';
 
-/** Every answer launch's Q&A (references/launch/02-launch-questions.md, Q1-Q11)
+/** Every answer launch's Q&A (references/launch/02-launch-questions.md, Q1-Q11b)
  * would otherwise need to ask for, stated up front so a single non-interactive
  * headless agent turn can resolve them all as "already confirmed" rather than
  * stopping mid-turn to ask a question nobody's there to answer. Scoped to Dev
@@ -46,8 +46,8 @@ Q7 (conventions): Conventional Commits (type(scope): subject); branch format
 type/short-description; no build/check commands are configured yet; no
 guarded commands.
 
-Q8 (NFRs): None targeted. This is a disposable test fixture — skip NFR
-research and record no targets.
+Q8 (NFRs): Accept the Well Architected defaults as proposed. This is a
+disposable test fixture — do no further NFR research.
 
 Q9 (team/constraints): Solo, no fixed pace, no constraints; this is an
 automated test fixture, not a real team.
@@ -57,6 +57,8 @@ lifecycle entirely for this fixture — this does not skip launch's own D-stage
 initial HLD/LLD/agent documentation, only the ongoing design skill install.
 
 Q11 (WAF): None.
+
+Q11b (NFR groups): no Web or Deployment group.
 
 Do not end your turn after creating the initial report, plan, or materialization
 receipt. Those are setup checkpoints, not launch deliverables. Continue with the

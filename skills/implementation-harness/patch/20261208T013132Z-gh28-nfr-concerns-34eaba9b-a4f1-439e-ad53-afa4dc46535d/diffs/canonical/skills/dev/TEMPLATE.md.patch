@@ -1,0 +1,13 @@
+diff --git a/canonical/skills/dev/TEMPLATE.md b/canonical/skills/dev/TEMPLATE.md
+index 33fe6c0..635a64a 100644
+--- a/canonical/skills/dev/TEMPLATE.md
++++ b/canonical/skills/dev/TEMPLATE.md
+@@ -1,7 +1,7 @@
+ ---
+ name: dev
+ metadata:
+-  version: 4.1.0
++  version: 4.2.0
+ description: >
+   Full dev lifecycle ({{provider:invoke:dev}} {ticket}): Context Gathering → Ceremony → Plan → Implement
+   → Test → Document → Completion, or a single stage via

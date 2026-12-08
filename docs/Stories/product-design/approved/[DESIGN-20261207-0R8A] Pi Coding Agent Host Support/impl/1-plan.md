@@ -1,4 +1,5 @@
 ---
+id: f1bf1130
 type: Implementation Plan
 title: DESIGN-20261207-0R8A — Plan: Pi Coding Agent Host Support
 description: How the implementation-harness package gains pi as its fourth host, step by step, with acceptance criteria

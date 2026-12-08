@@ -21,7 +21,10 @@ duplicating already-recorded items.
 
 ## Step 1 — Read architecture context
 
-Read relevant docs under `{source docs}` (across its subfolders) for the
+Read the active HLD version's `Non-Functional Concerns/index.md` and the docs it lists (without an index, every file in the folder, subfolders included). Grade each pillar against its
+Well Architected concern doc. Check against the targets of each concern the design touches: Well Architected always, Web when it touches a front end, Deployment when it touches the pipeline, config or secrets. Cite the concern doc and the target in each NFR finding.
+
+Also read relevant docs under `{source docs}` (across its subfolders) for the
 areas the design touches.
 
 ## Step 2 — Run the assessment

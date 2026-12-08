@@ -153,17 +153,37 @@ older checklists without changing canonical files; record each applied exception
 
 ## D.4/D.5 and E — Finish documentation and review
 
-Unless Q11=None, write one `Non-Functional Concerns/<Pillar>.md` per selected pillar
-under the active HLD version, using installed `Documentation/05 NFR Intent.md`.
-Inspect relevant config/code, confirmed requirements, and selected framework guidance.
-Write complete, testable statements with scope, approved target/control, conditions,
-and verification evidence; distinguish measured current behavior from target obligations.
-Keep unknown targets outside final docs and never adopt arbitrary default numbers.
+Write the NFR concern docs under the active HLD version's `Non-Functional Concerns/`,
+using installed `Documentation/05 NFR Intent.md` and each concern's interface, read from
+the package at `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`. Each doc answers its interface's Must
+answer list with this project's targets. Never copy an interface into the project.
+Never carry interface links into a concern doc: the interfaces are not installed, so
+such a link breaks. Link the installed `05 NFR Intent.md` instead.
+
+- Always write the six `Well Architected/<Pillar>.md`. Each file name uses the
+  generic pillar name, such as `Well Architected/Reliability.md`. Q11's vocabulary
+  is used only in titles and text.
+- Write `Web/<Concern>.md` and `Deployment/<Concern>.md` only for the groups the
+  user confirmed in Q11b.
+
+Reuse the values the user already confirmed or edited in Q8. Present only the defaults
+that are still unresolved, each with its source and conditions, and ask the user to
+confirm or edit it. Publish only confirmed or edited values.
+Unconfirmed targets stay in the external run record, never in the final docs.
+
+Inspect relevant config/code, confirmed requirements, and the framework guidance from
+Q11. Write complete, testable statements with scope, approved target/control,
+conditions, and verification evidence; distinguish measured current behavior from
+target obligations.
+
+Then write `Non-Functional Concerns/index.md` as a links-only section index (D.6
+rule 3): one link bullet per concern doc, under a heading per group folder.
 `@docs-writer` reads NFR Intent before writing; `@architect` reviews applicability and
 requirement coverage. If essential requirements are unresolved, D.4 remains incomplete.
 
 Create/update `project:docs/README.md` as a thin index to actual HLD/LLD/Engineering
-Guide outputs and lifecycle/structure routers. Reconcile meaningful existing content.
+Guide outputs and lifecycle/structure routers. Link the NFR index,
+`Non-Functional Concerns/index.md`, from it. Reconcile meaningful existing content.
 Use link syntax supported by the project's actual Markdown/link checker. Check literal
 destinations with that checker; do not hide failures by stripping or decoding characters
 it treats as part of a filename. Prefer space-free names for new process references.

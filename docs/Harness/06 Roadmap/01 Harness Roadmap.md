@@ -5,7 +5,7 @@ title: Harness Roadmap
 description: Track how the harness evolves from a copied git template into a distributable, composable platform — distribution implemented, later sections proposed
 tags: [roadmap, registry distribution, implementation-harness, release pipeline, gaps]
 generated: { by: process:okf-migration, at: 2026-09-18T14:47:32Z }
-updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
+updated: { by: process:dev-document, at: 2026-12-08T01:22:35Z }
 ---
 
 # Harness Roadmap
@@ -109,7 +109,7 @@ uses bootstrap  Run /where-we-are   /evolve triage
 
 **Validate**
 
-- `/war implementation` — AWS Well-Architected audit of the codebase
+- `/war implementation` — Well-Architected audit of the codebase, in the framework vocabulary picked in Q11 (AWS, Azure, GCP, custom, or the generic six pillars)
 - `/war design` — WAF audit of the HLD
 - `/where-we-are` — gap report surfaces documentation debt
 - PR reviews flag harness deviations

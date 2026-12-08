@@ -1,4 +1,5 @@
 ---
+id: 3e2c0482
 type: Dev Intent
 title: DESIGN-20261207-0R8A — Intent: Pi Coding Agent Host Support
 description: What the pi host support implementation must achieve, for whom, and where its edges are

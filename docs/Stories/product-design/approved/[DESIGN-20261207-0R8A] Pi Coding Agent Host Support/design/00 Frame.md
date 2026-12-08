@@ -1,4 +1,5 @@
 ---
+id: f6336816
 type: Design Frame
 title: DESIGN-20261207-0R8A — Pi Coding Agent Host Support
 description: Frames the problem, success criteria and boundaries for adding pi as a supported host of the implementation-harness package

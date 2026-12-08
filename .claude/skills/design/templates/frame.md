@@ -79,12 +79,12 @@ only exists when that sign-off ran.>
 
 ## Sizing _(omit if not applicable)_
 
-| Dimension           | Estimate | Source          |
-| ------------------- | -------- | --------------- |
-| MAU / users         | ...      | ...             |
-| Request volume      | ...      | ...             |
-| Data volume         | ...      | ...             |
-| Relevant NFR target | ...      | Requirements.md |
+| Dimension           | Estimate | Source                                         |
+| ------------------- | -------- | ---------------------------------------------- |
+| MAU / users         | ...      | ...                                            |
+| Request volume      | ...      | ...                                            |
+| Data volume         | ...      | ...                                            |
+| Relevant NFR target | ...      | `Non-Functional Concerns/<Group>/<Concern>.md` |
 
 ## Links
 

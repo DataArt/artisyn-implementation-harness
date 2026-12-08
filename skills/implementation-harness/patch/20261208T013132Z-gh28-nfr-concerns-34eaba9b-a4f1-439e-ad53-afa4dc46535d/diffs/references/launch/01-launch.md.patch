@@ -1,0 +1,22 @@
+diff --git a/references/launch/01-launch.md b/references/launch/01-launch.md
+index e3d289f..a38a218 100644
+--- a/references/launch/01-launch.md
++++ b/references/launch/01-launch.md
+@@ -44,7 +44,7 @@ resolve them to real task IDs, never pass row numbers as task IDs.
+ | 7   | D.1 — Engineering Guide                 | 6          | Installed documentation contracts                                                                            |
+ | 8   | D.2 — LLD                               | 7          | Verified components or explicit greenfield scaffold                                                          |
+ | 9   | D.3 — HLD                               | 8          | Verified containers and system overview/sizing                                                               |
+-| 10  | D.4 — NFRs                              | 9          | Verified pillar documents, or Complete with skip reason in Notes                                             |
++| 10  | D.4 — NFRs                              | 9          | Verified concern docs and `Non-Functional Concerns/index.md`                                                 |
+ | 11  | D.5 — Indexes                           | 10         | Links to actual verified outputs                                                                             |
+ | 12  | E — Satellite review                    | 11         | Recorded verdict, docs-writer final edits, resolved findings and Mermaid rendering gate passed               |
+ | 13  | Materialize operational graph           | 12         | `docs/.og/*` deployed verbatim (never `cli.test.mjs`), `build()` exit code recorded                          |
+@@ -91,7 +91,7 @@ byte-for-byte exactly one of `⏳ Pending`, `🔄 In progress`, or `✅ Complete
+ else may ever appear in that cell, not `(skip)`, `(recorded skip)`, a stage number, or
+ any other parenthetical. A skipped stage is still `✅ Complete`; its skip reason goes
+ only in the Notes column, e.g.:
+-`| 10 | D.4 — NFRs | ✅ Complete | Q8/Q11 = None — skipped, no pillar docs written |`.
++`| 8 | D.2 — LLD | ✅ Complete | Developer declined LLD this run — skipped, no component docs written |`.
+ On resume, reconcile the task list
+ with recorded IDs and rechecked evidence: recreate missing tasks, rebuild
+ dependencies where available, restore verified statuses from the report, and reopen

@@ -1,0 +1,21 @@
+diff --git a/canonical/skills/design/patterns/design-architect-review.md b/canonical/skills/design/patterns/design-architect-review.md
+index 6a693f7..0affd43 100644
+--- a/canonical/skills/design/patterns/design-architect-review.md
++++ b/canonical/skills/design/patterns/design-architect-review.md
+@@ -8,14 +8,14 @@ After `solution/Architecture.md` is confirmed by the developer, offer to delegat
+ 2. **Scope the prompt correctly** — the `{{DESIGN_DOCS_ROOT}}` docs are NOT yet updated during the Solution phase (that happens in Publish). Do not ask `{{DESIGN_ARCHITECT_AGENT}}` to compare against those docs for currency. Evaluate only:
+    - Structural completeness (components, data flows, integration points)
+    - Security and reliability fit with the existing platform as currently implemented
+-   - Consistency with existing container/domain boundaries and NFRs
++   - Consistency with existing container/domain boundaries and NFRs: the active HLD version's `Non-Functional Concerns/index.md` and the docs it lists (without an index, every file in the folder, subfolders included). Check against the targets of each concern the design touches: Well Architected always, Web when it touches a front end, Deployment when it touches the pipeline, config or secrets. Cite the concern doc and the target in each NFR finding.
+    - Missing integration points or failure modes
+ 3. **Explicitly exclude** — tell `{{DESIGN_ARCHITECT_AGENT}}`: "The `{{DESIGN_DOCS_ROOT}}` docs are not yet updated — that happens in Publish. Do not flag documentation gaps as findings."
+ 4. **Max 2 iterations** — if `{{DESIGN_ARCHITECT_AGENT}}` returns findings, address them and re-delegate once. If still unresolved after 2 passes, escalate to the developer.
+ 
+ ## Prompt template
+ 
+-> "Read `solution/Architecture.md` and the relevant `{{DESIGN_DOCS_ROOT}}` docs for the areas this design touches. Evaluate the architecture solution itself: structural completeness, security, reliability, and fit with the existing platform as currently implemented. Do **not** flag documentation gaps — those docs are intentionally not yet updated (Publish phase handles that). Return: **OK** or a specific list of gaps (one finding per line)."
++> "Read `solution/Architecture.md` and the relevant `{{DESIGN_DOCS_ROOT}}` docs for the areas this design touches. Read the active HLD version's `Non-Functional Concerns/index.md` and the docs it lists (without an index, every file in the folder, subfolders included). Check against the targets of each concern the design touches: Well Architected always, Web when it touches a front end, Deployment when it touches the pipeline, config or secrets. Cite the concern doc and the target in each NFR finding. Evaluate the architecture solution itself: structural completeness, security, reliability, and fit with the existing platform as currently implemented. Do **not** flag documentation gaps — those docs are intentionally not yet updated (Publish phase handles that). Return: **OK** or a specific list of gaps (one finding per line)."
+ 
+ ## Why
+ 
