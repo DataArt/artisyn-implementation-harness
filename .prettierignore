@@ -17,3 +17,7 @@ CLAUDE.md
 .claude/skills/
 .claude/harness-runtime/
 .agents/
+
+# Patch bundles are immutable records. Their manifests pin the SHA-256 of every
+# payload, so reformatting a payload breaks the bundle.
+skills/implementation-harness/patch/
