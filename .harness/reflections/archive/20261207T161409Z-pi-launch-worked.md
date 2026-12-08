@@ -1,5 +1,7 @@
 ---
-status: pending-triage
+status: archived
+archived: 2026-12-08T17:00:00Z
+reason: positive confirmation only; no friction or change requested. Pi host launch worked end to end for the developer. Reconsider only with a reported pi launch failure.
 timestamp: 2026-12-07T16:14:09Z
 ticket: DESIGN-20261207-0R8A
 ---

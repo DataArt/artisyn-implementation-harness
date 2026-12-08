@@ -1,0 +1,13 @@
+diff --git a/apps/implementation-harness-e2e/src/tests/unit/nfr-concerns.spec.ts b/apps/implementation-harness-e2e/src/tests/unit/nfr-concerns.spec.ts
+index dd3e7e4..f9ee680 100644
+--- a/apps/implementation-harness-e2e/src/tests/unit/nfr-concerns.spec.ts
++++ b/apps/implementation-harness-e2e/src/tests/unit/nfr-concerns.spec.ts
+@@ -349,7 +349,7 @@ describe('AC-9: consumers read index.md, else the whole folder', () => {
+ });
+ 
+ describe('AC-10: changed canonical templates bump their minor version', () => {
+-  const EXPECTED = { war: '2.1.0', 'where-we-are': '1.1.0', dev: '4.2.0', design: '7.3.0' };
++  const EXPECTED = { war: '2.1.0', 'where-we-are': '1.1.0', dev: '4.2.0', design: '7.3.1' };
+   for (const [skill, version] of Object.entries(EXPECTED))
+     it(`${skill} TEMPLATE.md is ${version}`, () => {
+       const source = read(path.join(canonical, 'skills', skill, 'TEMPLATE.md'));

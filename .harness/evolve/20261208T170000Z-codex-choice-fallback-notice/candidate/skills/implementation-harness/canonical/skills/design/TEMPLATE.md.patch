@@ -1,0 +1,34 @@
+diff --git a/skills/implementation-harness/canonical/skills/design/TEMPLATE.md b/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
+index 78af6c3..b192b3b 100644
+--- a/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
++++ b/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
+@@ -1,7 +1,7 @@
+ ---
+ name: design
+ metadata:
+-  version: 7.3.1
++  version: 7.3.2
+ description: >
+   Full design lifecycle ({{provider:invoke:design}} {ticket}): Context Gathering → Ceremony → Frame
+   → Research → Evaluate → Solution → Review Gate → Address Feedback → Publish → Completion, or a
+@@ -57,7 +57,8 @@ approving every move of a junior one. So:
+   the run (usually the resume confirmation below), read
+   `{{provider:skills_root}}/design/runtime/interaction.md`. Ask every fixed-choice question
+   through it: the version check, the resume confirmation, every sign-off and every mid-phase stop. Ask in
+-  prose only when that file says no question tool is exposed.
++  prose when that file says to: no tool is exposed, or the host does not allow it
++  for this question.
+ 
+ Commits need the developer's approval, given in the phase sign-off
+ (`patterns/do-report-commit.md`). After a yes, make and verify exactly that
+@@ -184,7 +185,9 @@ the rest `pending`) rather than creating everything as freshly pending.
+ >
+ > `🎯 Context Gathering [status] · 🚀 Ceremony [status] · 📋 Frame [status] · 🔍 Research [status] · 🏗 Evaluate [status] · 📦 Solution [status] · 🔎 Review [status] · 💬 Address Feedback [status] · 📤 Publish [status] · 🏁 Completion [status]`
+ >
+-> Resuming from **Phase N — {Name}**. Type **yes** to continue, or name a specific phase and step to jump to (e.g. 'Evaluate, Step 4')."
++> Resuming from **Phase N — {Name}**.
++>
++> **Continue from Phase N** / **Jump to a phase** (name the phase and step, e.g. 'Evaluate, Step 4')"
+ 
+ Ask it through `runtime/interaction.md` (choices **Continue from Phase N** / **Jump to a
+ phase**, the jump target as free text) and wait for the answer before proceeding. If the developer names a specific phase or phase+step, jump directly to it — do not re-run earlier steps.

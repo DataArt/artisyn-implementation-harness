@@ -1,0 +1,75 @@
+diff --git a/skills/implementation-harness/canonical/skills/design/TEMPLATE.md b/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
+index b8873f9..78af6c3 100644
+--- a/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
++++ b/skills/implementation-harness/canonical/skills/design/TEMPLATE.md
+@@ -1,7 +1,7 @@
+ ---
+ name: design
+ metadata:
+-  version: 7.3.0
++  version: 7.3.1
+ description: >
+   Full design lifecycle ({{provider:invoke:design}} {ticket}): Context Gathering → Ceremony → Frame
+   → Research → Evaluate → Solution → Review Gate → Address Feedback → Publish → Completion, or a
+@@ -277,7 +277,7 @@ transition and branch checkout, once the title/slug is known from Context
+ Gathering. Ends with a phase sign-off (the confirmed branch), then
+ Report → Commit.
+ 
+-Once commit is confirmed, emit a progress announcement
++Once the commit is verified in Git, emit a progress announcement
+ (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
+ `"📋 Remaining: Frame → Research → Evaluate → Solution → Review → Publish → Completion"`
+ — then continue straight into Frame. Direct-stage entry ends here.
+@@ -291,7 +291,7 @@ Once commit is confirmed, emit a progress announcement
+ Follow `references/03-frame.md` exactly. Ends with a phase sign-off, then
+ Report → Commit.
+ 
+-Once commit is confirmed, emit a progress announcement
++Once the commit is verified in Git, emit a progress announcement
+ (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
+ `"📋 Remaining: Research → Evaluate → Solution → Review → Publish → Completion"` — then
+ continue straight into Research. Direct-stage entry ends here.
+@@ -305,7 +305,7 @@ continue straight into Research. Direct-stage entry ends here.
+ Follow `references/04-research.md` exactly. Ends with a phase sign-off, then
+ Report → Commit.
+ 
+-Once commit is confirmed, emit a progress announcement
++Once the commit is verified in Git, emit a progress announcement
+ (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
+ `"📋 Remaining: Evaluate → Solution → Review → Publish → Completion"` — then continue
+ straight into Evaluate. Direct-stage entry ends here.
+@@ -319,7 +319,7 @@ straight into Evaluate. Direct-stage entry ends here.
+ Follow `references/05-evaluate.md` exactly. Ends with a phase sign-off, then
+ Report → Commit.
+ 
+-Once commit is confirmed, emit a progress announcement
++Once the commit is verified in Git, emit a progress announcement
+ (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
+ `"📋 Remaining: Solution → Review → Publish → Completion"` — then continue straight into
+ Solution. Direct-stage entry ends here.
+@@ -333,7 +333,7 @@ Solution. Direct-stage entry ends here.
+ Follow `references/06-solution.md` exactly. Ends with a phase sign-off, then
+ Report → Commit.
+ 
+-Once commit is confirmed, emit a progress announcement
++Once the commit is verified in Git, emit a progress announcement
+ (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
+ `"📋 Remaining: Review → Publish → Completion"` — then continue straight into
+ opening the Review gate. Direct-stage entry ends here.
+@@ -380,7 +380,7 @@ Follow `references/09-publish.md` exactly — doc impact identification, doc
+ updates, `{{DESIGN_ARCHITECT_AGENT}}` review, then a phase sign-off, Report →
+ Commit.
+ 
+-Once commit is confirmed, emit a progress announcement
++Once the commit is verified in Git, emit a progress announcement
+ (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
+ `"📋 Remaining: Completion"` — then continue straight into Completion.
+ Direct-stage entry ends here.
+@@ -393,5 +393,5 @@ Direct-stage entry ends here.
+ 
+ Follow `references/10-completion.md` exactly — publish implementation
+ tickets, archive, tracker sync, then a phase sign-off, Report, and the final
+-commit + PR handover. This is the final phase; the design lifecycle is closed
+-once it completes.
++commit, then the PR text handover. This is the final phase; the design
++lifecycle is closed once it completes.
