@@ -1,4 +1,5 @@
 ---
+id: 8d0a2613
 type: Implementation Plan
 title: DEV-20261208-R5OO: Harness Applicability Guide — Plan
 description: How to add the "which flow" section (none / dev / design then dev) to the Web Explorer /harness/ page and align the lifecycle docs with it
