@@ -1,3 +1,13 @@
+## [4.8.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.7.0...v4.8.0) (2026-12-08)
+
+### Features
+
+- **harness:** add NFR contract, grouped structure and twelve NFR interfaces ([f0888fd](https://github.com/DataArt/artisyn-implementation-harness/commit/f0888fd6283a9d9f8d89b6bfa171b0fc802c15cc))
+- **harness:** ask Q11b and write grouped NFR concern docs at launch ([63dc9db](https://github.com/DataArt/artisyn-implementation-harness/commit/63dc9db916c2b2fccbe4ae724c507d749fc57fa9))
+- **harness:** brief dev and design reviewers with NFR concern docs ([bcfd8f6](https://github.com/DataArt/artisyn-implementation-harness/commit/bcfd8f62cab48cab4f92ddabb8280249f3cf4f40))
+- **harness:** read grouped NFR concerns in war, where-we-are, dev and design ([4a249fe](https://github.com/DataArt/artisyn-implementation-harness/commit/4a249fe2d2c215c5f4e5ec7efe2fa62d02c330f6))
+- **harness:** type nested NFR docs and NFR interfaces in the graph ([ac23321](https://github.com/DataArt/artisyn-implementation-harness/commit/ac23321759c2aaa934bd8003bb3903fd9c4b3114))
+
 ## [4.7.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.6.0...v4.7.0) (2026-12-07)
 
 ### Features
