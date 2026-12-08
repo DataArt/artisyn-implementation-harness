@@ -29,6 +29,8 @@ Do not summarise to the developer. Proceed to Step 3.
 
 Using the architecture documents read in Step 2, assess each pillar in scope. The question for each pillar is: **does the architecture design adequately address this concern?** Flag gaps in the design itself — missing decisions, under-specified failure modes, unresolved trade-offs, or internal contradictions between docs.
 
+Grade each pillar against the targets in its `Well Architected/<Pillar>.md` concern doc under `Non-Functional Concerns/`. File names use the generic pillar name, even when the framework names the pillar differently. A pillar with no concern doc, or a doc with no targets, is a gap: record it as a finding.
+
 ### Pillar definitions
 
 | Pillar                 | Key questions                                                                                                           |

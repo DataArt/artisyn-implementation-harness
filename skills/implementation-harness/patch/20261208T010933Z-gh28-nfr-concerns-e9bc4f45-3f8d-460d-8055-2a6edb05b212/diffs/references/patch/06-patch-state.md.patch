@@ -1,0 +1,26 @@
+diff --git a/references/patch/06-patch-state.md b/references/patch/06-patch-state.md
+index e453c40..181c290 100644
+--- a/references/patch/06-patch-state.md
++++ b/references/patch/06-patch-state.md
+@@ -7,6 +7,10 @@ exception: `canonical-only` entries (the package's own entrypoints, references,
+ changelog, and report template) are package-internal support files outside
+ `canonical/`, addressed by their normal package-root-relative path instead (see
+ "Mappings" below). Permanent paths are relative to the project root.
++
++The NFR interfaces under `canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/**`
++are package-only. They are never mapped or deployed. Launch and apply read them to write
++each project's own concern docs.
+ All local bookkeeping, patch baselines, bundles, and operation receipts live in the
+ project's `.harness/state/`. The package never holds state.
+ 
+@@ -104,7 +108,9 @@ Mappings describe portable output rules and INTENT references. Resolve layer nam
+ conditionals, and project-dependent paths locally; never copy another project's
+ concrete mapping table wholesale. Include companion/INTENT changes as separate
+ entries. Package entrypoints, references, changelog, and report templates may use
+-`deployment: "canonical-only"` with `mapping: null`.
++`deployment: "canonical-only"` with `mapping: null`. `canonical-only` also covers
++package-only canonical docs, such as the NFR interfaces. They live under `canonical/`
++but never deploy.
+ 
+ Exclude `patch/**`, `state/**`, populated reports, and local `registry.md` from payloads.
+ `reports/report.template.md` is portable. Project root context and structure-only doc

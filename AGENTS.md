@@ -35,7 +35,7 @@ See `docs/Target Architecture (HLD)/README.md` for the active version's full des
 
 ### NFRs
 
-Find the active version’s requirements through `docs/Target Architecture (HLD)/README.md`.
+Find the active version through `docs/Target Architecture (HLD)/README.md`, then read its `Non-Functional Concerns/index.md` (grouped concern docs: Well Architected, Web, Deployment).
 
 Key constraint: the site is public — no access gate sits in front of any route.
 

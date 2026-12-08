@@ -1,0 +1,612 @@
+{
+  "schema_version": 2,
+  "id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
+  "created_at": "2026-12-08T01:09:33.969Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "GH-28 structured Non-Functional Concerns, built against release 4.7.0. Replaces three unreleased drafts (ed7b70db, aebd11ea, f4081e7f). Twelve NFR interfaces ship as package-only templates at canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md in three groups: Well Architected (six pillars, every project), Web (Accessibility, Performance, Agent Readiness, Design System) and Deployment (Environment and Secrets, Pipeline Security). They are canonical-only adds: never mapped, never deployed. Launch asks Q11 (vocabulary only), Q11b (groups) and Q8 (defaults from the interfaces); D.4 writes populated concern docs with generic file names, reuses Q8's confirmed values and never carries interface links. NFR Intent and Structure describe the grouped layout and name the interfaces by package path. war grades each pillar against its Well Architected/<Pillar>.md targets and adds a Web and Deployment concerns section; where-we-are, dev and design read Non-Functional Concerns/index.md, else every file in the folder; dev and design reviewer briefs name the groups. docs/.og types nested NFR docs. Patch apply gains the fixed step \"NFR concern docs (4.8.0)\": it skips without an active HLD version, withdraws any HLD-root interface mappings to known-absence, carries targets from flat files, confirms defaults, writes concern docs and the index, widens the nfr-pillar structure row, retires flat files and fixes the root instruction NFR pointer, recorded as shared deployment actions under section 3's status rules. The root-instructions NFR rule names Non-Functional Concerns/index.md. 44 files (20 mapped, 24 canonical-only).",
+  "package_version": "4.8.0",
+  "base_release": "4.7.0",
+  "requires": [
+    "3d4378fc-7081-4cb3-be5d-42c3d668be25",
+    "3eadd281-93a9-4f3f-9176-06b9cd25cd29",
+    "43699e32-dc74-45b2-a0de-fa7f679e66c3",
+    "6546e9dd-b450-408a-9da1-8bb60a684981",
+    "6ceda622-d5e0-4df0-bc91-395f67ead813",
+    "947158e9-9338-4361-976e-de2b8820c448",
+    "c584e156-f112-482b-9c98-40dea1d8b58a",
+    "dfbba699-b8d1-4750-82d9-76e13b8d0400"
+  ],
+  "resolves": [],
+  "supersedes": [
+    "ed7b70db-1a77-4c75-9069-ef3c4b907ae8",
+    "aebd11ea-9d70-4c41-8ec6-ecd96fc7ea22",
+    "f4081e7f-85fb-49df-9371-8adbd636a402"
+  ],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/agents/architect/INTENT.md",
+      "old_path": null,
+      "before_sha256": "4bdd8fe331325845b278a12eb9f7c8ace3ce2b0fe88024a2f53ee095e73dd31c",
+      "after_sha256": "c2e340e34177c89bf1537663654c9b911c8423b5d9132e95b218e3c8120b5a7c",
+      "payload": "diffs/canonical/agents/architect/INTENT.md.patch",
+      "payload_sha256": "dfcadd8d712934dfa9ae1bd13e6354ee27f136489cc4b103a5408a79285b875f",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/cli.test.mjs",
+      "old_path": null,
+      "before_sha256": "c5a87f5faa6dbb1381064efb650f9e10b2f18374f777fea19dfeb519cbe4f5e6",
+      "after_sha256": "4edb9f3853238a9d951aaedb50279e01d4647eaf260ba7e9a736e1f27f159173",
+      "payload": "diffs/canonical/docs/.og/cli.test.mjs.patch",
+      "payload_sha256": "4d15110494f1cf507eb2fd1799c5b8e1f0fcce98094dd471fdc37104dbf28440",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/constants.mjs",
+      "old_path": null,
+      "before_sha256": "c9fea61b2a8df7ef47a72beae87da5af41612c17385e223f3945efc95ecfaee8",
+      "after_sha256": "48760e18d45215ae1ec865ff05029d2fc2c387e199eb55a7078e238e6dcf9f24",
+      "payload": "diffs/canonical/docs/.og/constants.mjs.patch",
+      "payload_sha256": "8867d37ab4325f659a37551f00065a1cb035bbe026012f3813947cb7ec5638b6",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/constants.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Documentation/02 Structure.md",
+      "old_path": null,
+      "before_sha256": "9c2bf93c76f234c8175e3c4f10d714442f420661301b1439207af602617a1d64",
+      "after_sha256": "b745ecf2329c2370957f596cfbcaf129b03d8d0e282fa024cbbbbfedbbe4c5a5",
+      "payload": "diffs/canonical/docs/Engineering Guide/Documentation/02 Structure.md.patch",
+      "payload_sha256": "94406d647cef3bd58c7ef176a7f87b12d16c0028ca14befc3810b65e0eebbef1",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Documentation/02 Structure.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Documentation/05 NFR Intent.md",
+      "old_path": null,
+      "before_sha256": "83147d62579441fddd9887aeff80a8c3c707fdfd06d69e86844f8738047c5eae",
+      "after_sha256": "01ee7c7b654c9d7d7e3d202838ed1793e821562fe0b8f9e48923f15e613c98a0",
+      "payload": "diffs/canonical/docs/Engineering Guide/Documentation/05 NFR Intent.md.patch",
+      "payload_sha256": "989b986e71f7c990b8cbeb25aa81cad614d4bf168a7e5e8e29af09488f908bf9",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Documentation/05 NFR Intent.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+      "old_path": null,
+      "before_sha256": "e932576eb8f73907ce21bc8a27b409a3ff70f8dc0598d4ceeb5c375c3ead2c4c",
+      "after_sha256": "cd43f8ddbd753403fa4f5f8777a68d4951235ffd93c78b3c1bb8c47cdfd9d8cf",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md.patch",
+      "payload_sha256": "4a21a5b76f545996f45cb92d8e3f8435bb8063dcb866467c2365f8ee1f8d962f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/05 Documents Flow.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Deployment/Environment and Secrets.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "e7cb22051cb07c632376ce3e6cf37b3e539f1d2028907dc8b7b2b0d8c0e34242",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Deployment/Environment and Secrets.md",
+      "payload_sha256": "e7cb22051cb07c632376ce3e6cf37b3e539f1d2028907dc8b7b2b0d8c0e34242",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Deployment/Pipeline Security.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "9ee86d71ec22a3643c411d5cae7efc1e7432743b7183c5721c40e00f0d4f6a35",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Deployment/Pipeline Security.md",
+      "payload_sha256": "9ee86d71ec22a3643c411d5cae7efc1e7432743b7183c5721c40e00f0d4f6a35",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Accessibility.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "b7dea4a491980c0b2e91d2e79c1307bed8442ff16b91be70829c550cceb73a13",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Accessibility.md",
+      "payload_sha256": "b7dea4a491980c0b2e91d2e79c1307bed8442ff16b91be70829c550cceb73a13",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Agent Readiness.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "15988cd41a75ad2c2a4fbcdc2d2353316fb6288c307e5b40bb28ecc1886922b6",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Agent Readiness.md",
+      "payload_sha256": "15988cd41a75ad2c2a4fbcdc2d2353316fb6288c307e5b40bb28ecc1886922b6",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Design System.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "599e5c9f7361aeedf3e7847bfea78b543973c3716444fc8cfc4747aded5ac45c",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Design System.md",
+      "payload_sha256": "599e5c9f7361aeedf3e7847bfea78b543973c3716444fc8cfc4747aded5ac45c",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Performance.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "261d1d181626cd5140f7c5483bc76f4adb2d783646ae898823261a338c889ba0",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Performance.md",
+      "payload_sha256": "261d1d181626cd5140f7c5483bc76f4adb2d783646ae898823261a338c889ba0",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Cost Optimization.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "87721040761dc63c8bfaaf9103385833b7641cad642d5b1413794a6b19c92009",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Cost Optimization.md",
+      "payload_sha256": "87721040761dc63c8bfaaf9103385833b7641cad642d5b1413794a6b19c92009",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Operational Excellence.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "47ce1bafbe5785122fa96417eacad36c0e98bc6ba89f0b2b29b4338d7769eec4",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Operational Excellence.md",
+      "payload_sha256": "47ce1bafbe5785122fa96417eacad36c0e98bc6ba89f0b2b29b4338d7769eec4",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Performance Efficiency.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "c10b230929af922e65f639186a867de96a74eb5cac7bcce8377512e76a2c83ff",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Performance Efficiency.md",
+      "payload_sha256": "c10b230929af922e65f639186a867de96a74eb5cac7bcce8377512e76a2c83ff",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "d327d229fa9345303840c2d4e35ab04b424cc63d03b6f3d71ac72996c0a31f11",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md",
+      "payload_sha256": "d327d229fa9345303840c2d4e35ab04b424cc63d03b6f3d71ac72996c0a31f11",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "e355039c94ab8c3a219776b55549a4700210c665abe12e51772392ed1bf978ed",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md",
+      "payload_sha256": "e355039c94ab8c3a219776b55549a4700210c665abe12e51772392ed1bf978ed",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "add",
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Sustainability.md",
+      "old_path": null,
+      "before_sha256": null,
+      "after_sha256": "6126371b26e0ed8e8ea53ff984cd3de5dae31a93bf6075f3127ff18b6fb36a6a",
+      "payload": "files/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Sustainability.md",
+      "payload_sha256": "6126371b26e0ed8e8ea53ff984cd3de5dae31a93bf6075f3127ff18b6fb36a6a",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "old_path": null,
+      "before_sha256": "d43de3cb9b74329a268f5d0275b5b2e762e160270020a0d8f91b80752c6582e2",
+      "after_sha256": "7d22a9c71da1b1ba0db997a4f49f4d90ecea4767d9c22b6c8131389d931730fa",
+      "payload": "diffs/canonical/root-instructions/INTERFACE.md.patch",
+      "payload_sha256": "53573f6d9aeb6b4c88e42287696bcf5c2f246cbcfc0f2935e1e97924eae61498",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/INTENT.md",
+      "old_path": null,
+      "before_sha256": "1eae638f4b75cc35db31d7711b4a413d21db490cdfcf77d3c809f24ac5753517",
+      "after_sha256": "0b01236eba536cbad4fc3beab63fbdcbc458285d081709f647925e9ca9041786",
+      "payload": "diffs/canonical/skills/design/INTENT.md.patch",
+      "payload_sha256": "a8ea13b3982b8ca60f888c3129f545fdf792bfbb22a033a818d5bf901f8cbd48",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "00c9abee747de824e8afb106f6f76fad29abf3750dce39888e85645fbbeea7ad",
+      "after_sha256": "cc460664aac57dc4072d779c9dc232bcf8632a6ae29745b5ab6719c6ce7aa191",
+      "payload": "diffs/canonical/skills/design/TEMPLATE.md.patch",
+      "payload_sha256": "25012d7ba372a2456385d9338a8076fbcee3fc08da72a98443982c4447680462",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/design-architect-review.md",
+      "old_path": null,
+      "before_sha256": "5e7ffaee983df3c5a0159095f0f1d5831ee158d7f3e99340fd97d943a347da85",
+      "after_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
+      "payload": "diffs/canonical/skills/design/patterns/design-architect-review.md.patch",
+      "payload_sha256": "bf2f8779fe57386b9327ebaf276689e9624cdc6027e6dfa305f4671e073b39f5",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/design-architect-review.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/waf-review.md",
+      "old_path": null,
+      "before_sha256": "904b2fcc06d20225082822883c23a0e2fa93779e0f984481a66eeecb5c9b224a",
+      "after_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
+      "payload": "diffs/canonical/skills/design/patterns/waf-review.md.patch",
+      "payload_sha256": "299cde18b113c440ff79f527eaed2c26f20995f2d0124c17aa14f5fa3d4a77b6",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/waf-review.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/03-frame.md",
+      "old_path": null,
+      "before_sha256": "008fa1e788b4590073eeaa3be28e5079af4bbb9c619e03c30da2271a2af48799",
+      "after_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
+      "payload": "diffs/canonical/skills/design/references/03-frame.md.patch",
+      "payload_sha256": "021a71258ed10ba61b794cdcdbbc3d0f807fa3f1347fad0e4ff1ff4ff96b963b",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/03-frame.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/templates/frame.md",
+      "old_path": null,
+      "before_sha256": "c01f90dbc5e7df7a81473af3a52a8164d5a6c4b262f6486e68229e5fbf224ea0",
+      "after_sha256": "62f5231cff46f81309b67cf495119d0cf6f37974cf1f50bd65fa67e2bdb29d47",
+      "payload": "diffs/canonical/skills/design/templates/frame.md.patch",
+      "payload_sha256": "12c514fb9c9570d9ee714221225c085c041f50c05e8c654828158a6bb8c64caa",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/templates/frame.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "84c0290225f1d80921409c34b43d3ea9fa11c9698be303d5b722476bf11ff488",
+      "after_sha256": "1057ffa2b603936e12172ff53fae61204752cd9c1098563ac66197c9ea40c031",
+      "payload": "diffs/canonical/skills/dev/TEMPLATE.md.patch",
+      "payload_sha256": "65d4bbbd35f2704046cdf178cb9a13657813f2a00ff39f5fb1992ed736ef0157",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/patterns/satellite-review.md",
+      "old_path": null,
+      "before_sha256": "76e6712baeec0630bfcf887047fe81814cb9bfcbdd48eb8d8871457877b18be8",
+      "after_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
+      "payload": "diffs/canonical/skills/dev/patterns/satellite-review.md.patch",
+      "payload_sha256": "580040d80151336c51395fa9c71f8141e3d43cbd117380a1f6623b7ab76de446",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/satellite-review.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/03-plan.md",
+      "old_path": null,
+      "before_sha256": "943c39f7f7bfe7d2e90fdd94b84c0ee95340dbb68160ba06cebfb284effdb89a",
+      "after_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
+      "payload": "diffs/canonical/skills/dev/references/03-plan.md.patch",
+      "payload_sha256": "60c43f0c66614de4f9dc563ed120c11f9265c937e5c5802dc7f92afaa44c5cd6",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/03-plan.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/05-test.md",
+      "old_path": null,
+      "before_sha256": "e92df17652c22d6f374ecaf6b663f15ac655ed3e066dd5909bba6f1a353a9d3a",
+      "after_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
+      "payload": "diffs/canonical/skills/dev/references/05-test.md.patch",
+      "payload_sha256": "3c801fbf67b532a01d9a479f297fca7c2e120aeca091b07fc8b5a105df8a4104",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/05-test.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/06-document.md",
+      "old_path": null,
+      "before_sha256": "12ba50eb7ddcf9ce99dfe8cd9873bebff2622efa6cc19b127ab82b61b3d1d692",
+      "after_sha256": "58547305087a8650ebc94156cc2a1f7c901b597ac13b067188d178ab4c67de3a",
+      "payload": "diffs/canonical/skills/dev/references/06-document.md.patch",
+      "payload_sha256": "c1bb6d5270893cdd3057f329705154eaf7f55a037a5de0dc1fd7ec849b30c81a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/06-document.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/war/INTENT.md",
+      "old_path": null,
+      "before_sha256": "c0438afe06bf269ac0f9de419f14319a973122abb19914153493bef59c29390b",
+      "after_sha256": "c46eed4c4997bca1d25d5b3a50316e208ddbe8f875ed762bce11e0ebff97603c",
+      "payload": "diffs/canonical/skills/war/INTENT.md.patch",
+      "payload_sha256": "57b6309abc6033b2431f130f0407c1b94bb4dfed60857cb9e4f1476c27536a55",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/war/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "7efc2ac9fb5303b0ccc47a326141fa667a635b815ba9ec3455562cfc6a863fd4",
+      "after_sha256": "a2bf233f5595a18ca3d92e3653bd96ba8f47450585d1ebf87abf5731f66caa2a",
+      "payload": "diffs/canonical/skills/war/TEMPLATE.md.patch",
+      "payload_sha256": "f96d080081e56aabc73f949f136eb32505440b1c64767b482d4e64e851162e10",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/war/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/war/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/war/references/01-design.md",
+      "old_path": null,
+      "before_sha256": "277d24cade3dd8230a4e5e1142fd4e1ed78ccf2bdb96969bf1028b4176a68232",
+      "after_sha256": "9c1e5658ee20fb0e8403f147f9fd2b64da24bbe2edd366d04773bc3afe329cc0",
+      "payload": "diffs/canonical/skills/war/references/01-design.md.patch",
+      "payload_sha256": "18a6d99e8d07e8bb0fd6d0355d6daea943167fea9c4694cbdeea397e3c981000",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/war/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/war/references/01-design.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/war/references/02-implementation.md",
+      "old_path": null,
+      "before_sha256": "2917387a77cf02b52d92b85304dc22a93aa3ebe8a173e110ad812f65685e8dfe",
+      "after_sha256": "c8deef0253d0b8716be9f284e7f94199d6d7e0402399c96df5709f2b1f3a9a92",
+      "payload": "diffs/canonical/skills/war/references/02-implementation.md.patch",
+      "payload_sha256": "9bcd56c71d0a5106d928840bfb8c0e8c92f1b12cfe8af075a1c87cff7bf35743",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/war/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/war/references/02-implementation.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/war/templates/design-report.md",
+      "old_path": null,
+      "before_sha256": "e8fd0686265abde2da1ce8038c9fcd4d246923d3f5926297e82b03f3376b524f",
+      "after_sha256": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
+      "payload": "diffs/canonical/skills/war/templates/design-report.md.patch",
+      "payload_sha256": "7d5d003ec09e78f2baf978c1751634743d23da9b6c7e776b6ea9c54c3c2ce4c8",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/war/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/war/templates/design-report.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/war/templates/implementation-report.md",
+      "old_path": null,
+      "before_sha256": "8508cb3038cefebd3e774ca0201cc92bc6fac6953160d97f14621b79ad41c0a5",
+      "after_sha256": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
+      "payload": "diffs/canonical/skills/war/templates/implementation-report.md.patch",
+      "payload_sha256": "7a0fba59acb202d3109ca6420f6bd3e6be108857871d4c67f58e31e99f77f815",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/war/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/war/templates/implementation-report.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/where-we-are/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "7afa959f583636cf0f9886f8d8298da4b212e5b193f4c1a13310031f4e1acbe4",
+      "after_sha256": "56849f44b3256292ae7c4fda16430bdb0fb44efb2412b9415581a710901d157d",
+      "payload": "diffs/canonical/skills/where-we-are/TEMPLATE.md.patch",
+      "payload_sha256": "6c1c7d82439be85d3b14fecaec98d86fbfad524bbb59c91de94e4b63ccb474c8",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/where-we-are/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/where-we-are/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/01-launch.md",
+      "old_path": null,
+      "before_sha256": "ab3068a67f8a049332957bdc12357c48dd07b9dbf5dce6755164777f7a53f6ef",
+      "after_sha256": "8c9b0e879a369542f4e3379c19226d843152e51b459569c148cc1f83c2e89ec6",
+      "payload": "diffs/references/launch/01-launch.md.patch",
+      "payload_sha256": "68dd707277f3ecca3e3f08d82f125265f919677c4a14b3ea6dbbc24ac05277f4",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/01b-launch-install.md",
+      "old_path": null,
+      "before_sha256": "5fe1d1020db968132d2494d47284c81fc9e07e47fd17b9a98f735a433f0ce0c5",
+      "after_sha256": "41283cfe05a9683f50466f7902cf30657b2b36141183ae4c382cd2e61333e4dc",
+      "payload": "diffs/references/launch/01b-launch-install.md.patch",
+      "payload_sha256": "1e785a1fc616d08be7b8044a065bfbd35a2af7cf77146e923d3a9ee38e015703",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/01c-launch-docs.md",
+      "old_path": null,
+      "before_sha256": "478d832d7dc3d11a3b074b02c46138e0a80a07e6b9063f96ebc52d68dce8f2b0",
+      "after_sha256": "03f669ee7f117732333bed7eea96b833e4343c269689df4204619dae69b96227",
+      "payload": "diffs/references/launch/01c-launch-docs.md.patch",
+      "payload_sha256": "16a6a9d020c290c4b1e2082025704791aedf88798b6ca1b950108c0b1ac4d43b",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/02-launch-questions.md",
+      "old_path": null,
+      "before_sha256": "a1a3828f45f573cde0c1f2edd365126aae0b3972fd08f7423b983af1a249c1d3",
+      "after_sha256": "d415ff2f2ceeb4e989015ca90d8fd945e98f49d36a99430db11bceb295bd7e3f",
+      "payload": "diffs/references/launch/02-launch-questions.md.patch",
+      "payload_sha256": "d8eb0f3633b2e764635312fdcf01b5dc300996a56893f7793f15c35e282712bc",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/05-patch-apply.md",
+      "old_path": null,
+      "before_sha256": "f9e56293002d92f1c5a26d51e9ddf8251b4f006956591dedef23e8c7a0696934",
+      "after_sha256": "45deba41c7fe98b2bca4c937f414ddb46577bc12d46204e583c1db242ce51b72",
+      "payload": "diffs/references/patch/05-patch-apply.md.patch",
+      "payload_sha256": "610b5c3c3ac7f92e9b0a53805cfada2a57ae5e3d87d0743e9cb4bda69fd31b1d",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/06-patch-state.md",
+      "old_path": null,
+      "before_sha256": "e9526b0ac564633a357032d56c3ddd8755318f077599084be3a76fe528ce6653",
+      "after_sha256": "374ce09ce7b5b91b5462abd266c083a7474b9f1e6219ec665cf819b1bf4fb386",
+      "payload": "diffs/references/patch/06-patch-state.md.patch",
+      "payload_sha256": "56f47ef883d18eea693a1946350a8687d2685e52583e0d28d204b859e7f47a9d",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/07-patch-prepare.md",
+      "old_path": null,
+      "before_sha256": "c1458e544b344bb83d7839632925c94b1129b662c9633aa48f7cd0ea28a474e3",
+      "after_sha256": "aa392ffa2b7645a0a2706a644671e5a36254662dbeff1b173eb80f6ca6ce218f",
+      "payload": "diffs/references/patch/07-patch-prepare.md.patch",
+      "payload_sha256": "f34b654cb7bf81a3a5b1de93ecfd62a5e08f1f22fa845ad58889b90c103173d8",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}

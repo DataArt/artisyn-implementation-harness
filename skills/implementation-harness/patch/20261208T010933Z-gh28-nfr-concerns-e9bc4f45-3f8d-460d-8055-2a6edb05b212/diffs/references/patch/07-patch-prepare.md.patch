@@ -1,0 +1,16 @@
+diff --git a/references/patch/07-patch-prepare.md b/references/patch/07-patch-prepare.md
+index 76e264a..5eb020c 100644
+--- a/references/patch/07-patch-prepare.md
++++ b/references/patch/07-patch-prepare.md
+@@ -50,7 +50,10 @@ Write bundle-level `operation: "prepare"`. Per-file entries follow the same sche
+ as harvest/apply (`add`/`update`/`rename`/`copy`/`delete`, diff-only updates, full
+ content only for adds). Set `deployment: "mapped"` with the file's registry mapping
+ when one exists; `"canonical-only"` with `mapping: null` for package-internal files
+-(entrypoints, references, changelog, report templates) that never deploy.
++(entrypoints, references, changelog, report templates) that never deploy. The NFR
++interfaces under `canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/**`
++are package-only: they are never mapped or deployed, so their entries are always
++`"canonical-only"`, even though they live under `canonical/`.
+ 
+ Do not generalize, substitute, or otherwise rewrite the content while bundling —
+ that already happened (or didn't need to) before the canonical edit was made. Prepare

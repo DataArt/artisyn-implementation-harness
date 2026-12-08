@@ -48,6 +48,8 @@ Invoke `@architect` with the following research prompt (do not deviate from this
 
 Using the architecture docs (Step 2) and the architect's findings (Step 3), assess each pillar in scope.
 
+Grade each pillar against the targets in its `Well Architected/<Pillar>.md` concern doc under `Non-Functional Concerns/`. File names use the generic pillar name, even when the framework names the pillar differently. A pillar with no concern doc, or a doc with no targets, is a gap: record it as a finding.
+
 ### Pillar definitions
 
 | Pillar                 | Key questions                                                                                                           |
