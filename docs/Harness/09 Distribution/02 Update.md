@@ -2,7 +2,7 @@
 id: a07f6c3d
 type: Product Concept
 title: Update
-description: Pinned updates, the dev and design version check at start and .harness/state/VERSION, per-provider update and doctor hints, the 4.2.0 OG schema v1 update and the 4.5.0 switch of authored edges to TSV.
+description: Pinned updates, the dev and design version check at start and .harness/state/VERSION, per-provider update and doctor hints, the 4.2.0 OG schema v1 update, the 4.5.0 switch of authored edges to TSV and the 4.8.0 NFR concern docs.
 tags:
   [
     update,
@@ -22,9 +22,10 @@ tags:
     version check,
     deployed version,
     CHECK_ARTISYN_HARNESS_VERSION,
+    nfr concern docs,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
+updated: { by: process:dev-document, at: 2026-12-08T01:30:03Z }
 ---
 
 # Update
@@ -271,6 +272,45 @@ node <implementation-harness package>/scripts/migrate-edges.mjs --dir .
 On a downgrade after the switch, restore the legacy SQLite from the backup and reconcile any `edges.tsv` edits made since.
 
 The 4.5.0 release notes in the package `CHANGELOG.md` cover the same steps. [Storage and Build Model](<../07 Operational Graph/02 Storage and Build Model.md#edge-file>)
+
+## Updating to 4.8.0: NFR concern docs
+
+Release 4.8.0 gives every project grouped, populated NFR concern docs. `patch apply` writes them in its "NFR concern docs" step. The step runs after the bundle's other outputs are verified.
+
+```mermaid
+flowchart LR
+    PKG[("Package interfaces<br/>12 concerns, never installed")]:::store --> STEP["patch apply<br/>NFR concern docs step"]:::primary
+    FLAT[("Flat NFR docs<br/>Requirements.md · top-level pillar files")]:::store -.->|"targets carried in"| STEP
+    STEP --> CONF["Team confirms<br/>or edits defaults"]:::primary
+    CONF --> OUT[("&lt;active version&gt;/Non-Functional Concerns/<br/>&lt;Group&gt;/&lt;Concern&gt;.md + index.md")]:::store
+    STEP -.->|"retired once nothing is lost"| FLAT
+    classDef primary fill:#4A90D9,stroke:#2C5F8A,color:#fff
+    classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
+```
+
+The twelve NFR interfaces ship in the package at `canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`. Launch D.4 and `patch apply` read them from the package and never copy them into the project.
+
+| Group            | Applies when                                       | Concerns                                                                                                 |
+| ---------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Well Architected | Every project, cloud or on-prem                    | Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability |
+| Web              | The project has a web front end, confirmed in Q11b | Performance, Accessibility, Design System, Agent Readiness                                               |
+| Deployment       | Proposed for every project, confirmed in Q11b      | Pipeline Security, Environment and Secrets                                                               |
+
+Q11 sets only the framework vocabulary: AWS, Azure, GCP, a custom framework, or None for the generic six pillars. File names stay generic, such as `Well Architected/Reliability.md`.
+
+| Step               | What `patch apply` does                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Find the version   | Reads the active version from `docs/Target Architecture (HLD)/README.md`. With no README or no active version, it skips the step, reports why and leaves it incomplete.                                                                                                                                                                                                                                                  |
+| Remove copies      | Deletes interface copies an earlier apply left at the HLD root, when their hash matches the recorded output. On a mismatch, it asks. It withdraws their registry rows and `index.json` mappings even when no copy is on disk.                                                                                                                                                                                            |
+| Resolve groups     | Well Architected always. Web and Deployment from Q11b in `.harness/state/launch/answers.json`. It asks Q11b when the answer is missing.                                                                                                                                                                                                                                                                                  |
+| Carry flat targets | A flat doc is a Markdown file directly in `Non-Functional Concerns/`, such as `Requirements.md` or a top-level pillar file. `index.md`, `log.md` and `00 Overview.md` are not flat docs, and a file in any subfolder is never flat. Maps each target in a flat doc to the concern doc that owns it. It keeps the ID, wording, numbers and verification. A target with no owner goes to the closest Well Architected doc. |
+| Confirm defaults   | Shows carried targets and the interface's sourced defaults. The team confirms or edits each default before it is written.                                                                                                                                                                                                                                                                                                |
+| Write              | Writes each missing concern doc and the links-only `Non-Functional Concerns/index.md`. Widens the project's `nfr-pillar` structure row in `.harness/state/registry.md` from `*.md` to `**/*.md`, so it covers the group subfolders.                                                                                                                                                                                      |
+| Retire flat docs   | Deletes a flat doc only after every target in it appears in a concern doc. It fixes links to it and the root instruction file's NFR pointer.                                                                                                                                                                                                                                                                             |
+
+An unfinished step leaves the run `partial`, so `record-version` does not run. A later apply runs the step again while the active version still lacks a confirmed concern doc. A concern the team declined is recorded in `answers.json` and is not asked again.
+
+Consumers read `Non-Functional Concerns/index.md`, or the whole folder, subfolders included, when there is no index. They include `war`, `where-we-are`, `/dev document`, `/design frame` and the dev and design reviewer briefs. [Architecture Lifecycle](<../03 Lifecycles/04 Architecture Lifecycle.md>)
 
 ## CLI update rules
 
