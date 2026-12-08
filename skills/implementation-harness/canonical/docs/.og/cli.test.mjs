@@ -11,7 +11,7 @@ import * as utils from './utils.mjs';
 import * as constants from './constants.mjs';
 import * as tsv from './tsv.mjs';
 import * as graph from './graph.mjs';
-import { DocsStore } from './docs.mjs';
+import { DocsStore, typeFor } from './docs.mjs';
 import {
   EDGES_FILE,
   CACHE_FILE,
@@ -2635,4 +2635,19 @@ test('a changed tool module makes the next read rebuild the cache', async () => 
     assert.equal(read().status, 0);
     assert.equal(fingerprint(), second, 'test files do not count');
   });
+});
+
+test('typeFor() types nested and flat Non-Functional Concerns docs as Non-Functional Requirements, not a Containers near-miss', () => {
+  const hld = 'docs/Target Architecture (HLD)/v1';
+  const NFR = 'Non-Functional Requirements';
+  assert.equal(typeFor(`${hld}/Non-Functional Concerns/Well Architected/Reliability.md`), NFR);
+  assert.equal(typeFor(`${hld}/Non-Functional Concerns/Web/Accessibility.md`), NFR);
+  assert.equal(
+    typeFor(`${hld}/Non-Functional Concerns/Requirements.md`),
+    NFR,
+    'flat legacy layout'
+  );
+  assert.notEqual(typeFor(`${hld}/Containers/Non-Functional Concerns.md`), NFR);
+  const root = 'docs/Target Architecture (HLD)/Non-Functional Concerns';
+  assert.equal(typeFor(`${root}/Web/Accessibility.md`), 'NFR Interface', 'unversioned interface');
 });
