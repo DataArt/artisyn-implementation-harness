@@ -5,7 +5,7 @@ title: Implementation Harness — Lifecycle Overview
 description: The four harness lifecycles, how they interact, and when to use each one
 tags: [lifecycle overview, dev, design, evolve, architecture, orchestrators]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: process:dev-implement, at: 2026-12-08T09:39:58Z }
 ---
 
 # Implementation Harness — Lifecycle Overview
@@ -32,17 +32,20 @@ Each orchestrator runs its phases in order. Dev stops once per phase, at its end
 
 ## When to use which lifecycle
 
-| Situation                                     | Use                                            |
-| --------------------------------------------- | ---------------------------------------------- |
-| Any ticket — feature, bug fix, chore          | Dev lifecycle always                           |
-| Ticket is large, novel, or crosses containers | Design lifecycle first, then Dev               |
-| Something surprised you during a ticket       | Evolve lifecycle (Reflect)                     |
-| Observed harness friction                     | Evolve lifecycle (Triage)                      |
-| End of sprint / before planning               | Architecture lifecycle (`/where-we-are`)       |
-| After major HLD changes                       | Architecture lifecycle (`/war design`)         |
-| Before a major release                        | Architecture lifecycle (`/war implementation`) |
+| Situation                                                                        | Use                                            |
+| -------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Small change you can check at a glance — typo, rename, config value, quick spike | No lifecycle: just ask                         |
+| Ticket-sized change with a known approach — feature, bug fix, chore              | Dev lifecycle                                  |
+| Ticket is large, novel, or crosses containers                                    | Design lifecycle first, then Dev               |
+| Something surprised you during a ticket                                          | Evolve lifecycle (Reflect)                     |
+| Observed harness friction                                                        | Evolve lifecycle (Triage)                      |
+| End of sprint / before planning                                                  | Architecture lifecycle (`/where-we-are`)       |
+| After major HLD changes                                                          | Architecture lifecycle (`/war design`)         |
+| Before a major release                                                           | Architecture lifecycle (`/war implementation`) |
 
 **Design is optional.** Small, well-understood changes within a single container that introduce no new integrations or architecture decisions — skip Design, go straight to Dev.
+
+**No lifecycle is fine for small changes.** If the work takes minutes in one place, is easy to check and undo, and needs no review, just ask the assistant. The project's conventions still apply. The docs are aligned after the change (see the root instruction "Work outside a ticket").
 
 ---
 
