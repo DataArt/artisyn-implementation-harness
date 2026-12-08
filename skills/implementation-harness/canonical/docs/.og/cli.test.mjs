@@ -2648,6 +2648,4 @@ test('typeFor() types nested and flat Non-Functional Concerns docs as Non-Functi
     'flat legacy layout'
   );
   assert.notEqual(typeFor(`${hld}/Containers/Non-Functional Concerns.md`), NFR);
-  const root = 'docs/Target Architecture (HLD)/Non-Functional Concerns';
-  assert.equal(typeFor(`${root}/Web/Accessibility.md`), 'NFR Interface', 'unversioned interface');
 });

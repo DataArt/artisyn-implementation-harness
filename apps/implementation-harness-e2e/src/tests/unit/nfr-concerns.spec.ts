@@ -1,7 +1,8 @@
 /** GH-28: structured Non-Functional Concerns with sourced defaults. Checks the
  * canonical NFR interfaces, the shared NFR Intent contract, the launch flow
  * (questions, install table, D.4/D.5 output), the consumer skills that read the
- * NFR folder, the WAF INTENT rules and the template versions, all by reading the
+ * NFR folder, the WAF INTENT rules, the template versions and patch apply's NFR
+ * population step, all by reading the
  * canonical files directly. AC-8 (graph type) lives in the package's og-test.
  * Pages wrap lines, so phrases are matched on whitespace-collapsed text.
  * Run via `nx run implementation-harness-e2e:unit`.
@@ -17,7 +18,7 @@ import { buildScratchLaunchPrompt } from '../../scenarios/launch-prompt.ts';
 const pkg = fileURLToPath(new URL('../../../../../skills/implementation-harness', import.meta.url));
 const canonical = path.join(pkg, 'canonical');
 const docsDir = path.join(canonical, 'docs/Engineering Guide/Documentation');
-/** NFR interfaces mirror the target layout: HLD root, outside any version. */
+/** NFR interfaces mirror the project's NFR layout and ship in the package only. */
 const interfacesDir = path.join(
   canonical,
   'docs/Target Architecture (HLD)/Non-Functional Concerns'
@@ -235,6 +236,14 @@ describe('AC-6: launch D.4/D.5 output and report row 10', () => {
     expect(page).toMatch(/interface/);
   });
 
+  it('D.4 reads each interface from the package and writes a populated doc, never a copy', () => {
+    const page = docs();
+    expect(page).toContain(
+      'package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/'
+    );
+    expect(page).toMatch(/never copy an interface/i);
+  });
+
   it('D.4 writes a links-only index.md and presents defaults for confirmation first', () => {
     const page = docs();
     expect(page).toMatch(/Non-Functional Concerns\/index\.md/);
@@ -255,16 +264,16 @@ describe('AC-6: launch D.4/D.5 output and report row 10', () => {
 describe('AC-7: launch install table', () => {
   const install = () => read(path.join(launchDir, '01b-launch-install.md'));
 
-  it('installs 05 NFR Intent.md and every NFR interface file with the condition "Always"', () => {
+  it('installs 05 NFR Intent.md with the condition "Always" and never installs the interfaces', () => {
     const source = install();
     expect(collapse(tableRow(source, '`Documentation/05 NFR Intent.md`') ?? '')).toMatch(
       /\|\s*Always\s*\|/
     );
     const rows = source
       .split('\n')
-      .filter((line) => /^\|[^|]*Target Architecture \(HLD\)\/Non-Functional Concerns/.test(line));
-    expect(rows.length, 'NFR interfaces install row').toBeGreaterThan(0);
-    for (const row of rows) expect(row).toMatch(/\|\s*Always\s*\|\s*$/);
+      .filter((line) => /^\|[^|]*Non-Functional Concerns\/\*\*/.test(line));
+    expect(rows, 'no install row copies the interfaces').toEqual([]);
+    expect(collapse(source)).toMatch(/interfaces[^.]*never (installed|copied)/i);
   });
 
   it('installs war and where-we-are when Architecture is enabled, with no Q11 condition', () => {
@@ -398,4 +407,45 @@ describe('AC-16: dev and design reviewers are briefed with the NFR concern docs'
       expect(page).toMatch(/\bWeb\b[^.]*front end/i);
       expect(page).toMatch(/\bDeployment\b[^.]*(pipeline|secrets)/i);
     });
+});
+
+describe('AC-17: patch apply populates missing NFR concern docs', () => {
+  const apply = () => collapse(read(path.join(pkg, 'references/patch/05-patch-apply.md')));
+
+  it('has a fixed NFR concern docs step that reads the interfaces from the package', () => {
+    const page = apply();
+    expect(page).toMatch(/NFR concern docs/);
+    expect(page).toContain(
+      'package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/'
+    );
+    expect(page).toMatch(/never copy an interface/i);
+  });
+
+  it('writes each missing concern doc in the active version after the defaults are confirmed', () => {
+    const page = apply();
+    expect(page).toMatch(/active (HLD )?version/i);
+    expect(page).toMatch(/missing/i);
+    expect(page).toMatch(/Q11b/);
+    expect(page).toMatch(/defaults?\b[^.]*\bconfirm|confirm[^.]*\bdefaults?\b/i);
+    expect(page).toMatch(/Non-Functional Concerns\/index\.md/);
+  });
+
+  it('carries targets from flat NFR docs into the concern docs, then retires the flat files', () => {
+    const page = apply();
+    expect(page).toMatch(/flat/i);
+    expect(page).toMatch(/carr(y|ies)[^.]*target/i);
+    expect(page).toMatch(/retire/i);
+    expect(page).toMatch(/nothing (is )?lost|every target/i);
+  });
+
+  it('removes interface copies an earlier apply installed at the HLD root', () => {
+    expect(apply()).toMatch(/HLD root[^.]*(remove|delete)|(remove|delete)[^.]*HLD root/i);
+  });
+});
+
+describe('Structure: interfaces ship in the package only', () => {
+  it('02 Structure does not show installed interfaces at the HLD root', () => {
+    const page = collapse(read(path.join(docsDir, '02 Structure.md')));
+    expect(page).not.toMatch(/NFR interfaces, installed by the harness/i);
+  });
 });
