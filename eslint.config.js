@@ -25,6 +25,9 @@ export default tseslint.config(
       '**/next-env.d.ts',
       '.nx/**',
       '.yarn/**',
+      // Patch bundles are immutable records: their manifests pin the SHA-256 of every
+      // payload, so a lint autofix would break the bundle.
+      'skills/implementation-harness/patch/**',
       // Workflow DSL files: the implementation-harness runtime injects pipeline()/agent()
       // and other bindings as globals at execution time, so standard no-undef checks
       // don't apply.
