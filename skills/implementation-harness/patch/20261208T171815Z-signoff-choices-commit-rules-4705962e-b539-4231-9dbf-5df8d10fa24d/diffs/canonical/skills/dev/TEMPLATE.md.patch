@@ -1,0 +1,23 @@
+diff --git a/canonical/skills/dev/TEMPLATE.md b/canonical/skills/dev/TEMPLATE.md
+index 635a64a..666af05 100644
+--- a/canonical/skills/dev/TEMPLATE.md
++++ b/canonical/skills/dev/TEMPLATE.md
+@@ -1,7 +1,7 @@
+ ---
+ name: dev
+ metadata:
+-  version: 4.2.0
++  version: 4.2.1
+ description: >
+   Full dev lifecycle ({{provider:invoke:dev}} {ticket}): Context Gathering → Ceremony → Plan → Implement
+   → Test → Document → Completion, or a single stage via
+@@ -48,7 +48,8 @@ approving every move of a junior one. So:
+   the run (usually the entry check below), read
+   `{{provider:skills_root}}/dev/runtime/interaction.md`. Ask every fixed-choice question
+   through it: the version check, the entry check, every sign-off and every mid-phase stop. Ask in
+-  prose only when that file says no question tool is exposed.
++  prose when that file says to: no tool is exposed, or the host does not allow it
++  for this question.
+ 
+ Commits need the developer's approval, given in the phase sign-off
+ (`patterns/do-report-commit.md`). After a yes, make and verify exactly those

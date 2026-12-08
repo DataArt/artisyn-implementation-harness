@@ -18,7 +18,7 @@ phase boundary.
 
 - After an intelligent checkpoint auto-approves (one line: what was checked, why
   it qualified)
-- At every phase handoff, after `do-report-commit.md`'s commit is confirmed
+- At every phase handoff, after `do-report-commit.md`'s commit is verified in Git
 
 ## Why
 

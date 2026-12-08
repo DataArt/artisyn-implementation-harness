@@ -74,10 +74,10 @@
       "note": "prepare GH-39: worker briefs and component search scope"
     },
     "canonical/adaptors/codex/interaction.md": {
-      "recorded_sha256": "bb71fd240a4b348459bce5c571c287339f0be298dd6d0fca62dfbb91036eeaaf",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "6c7df9535ac75178b670c814b472aebfcc8aa3f20783ab44a95a587c0c60b6c7",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/adaptors/codex/planning.md": {
       "recorded_sha256": "092ce683b3f842e3c82124248a72b3f8bdde481c01b8d180939d54438a03b881",
@@ -218,16 +218,16 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md": {
-      "recorded_sha256": "e91ef007323da5a9535003557d5fb096c2608bf4ed6fc67db286645388695252",
-      "snapshot": "bundle:43699e32-dc74-45b2-a0de-fa7f679e66c3",
-      "bundle_id": "43699e32-dc74-45b2-a0de-fa7f679e66c3",
-      "note": "prepare GH-31: lifecycle guides (Document stage)"
+      "recorded_sha256": "431c91e69b626fbbe1d0b6c98bd858481eae1763a473f0f9fc57887175c58cbd",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md": {
-      "recorded_sha256": "059e0466b3dd3061b09f3bdc26c9c2e4b30f756b566b82bf346284a1d553e5f6",
-      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
-      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
+      "recorded_sha256": "a75c3a595f451bbafc26d08194cca6ba9c14ef4ed9e936ebb8de977aa7c80a95",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md": {
       "recorded_sha256": "3f05c5acc922d67df671508ec84b7ae5ca55d4ea143d11b35a17b4a5cf057f12",
@@ -270,10 +270,10 @@
       "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/design/TEMPLATE.md": {
-      "recorded_sha256": "cc460664aac57dc4072d779c9dc232bcf8632a6ae29745b5ab6719c6ce7aa191",
-      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
-      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
+      "recorded_sha256": "1ac14ea157c542fb88fbcde37eba2a52313716efeedfa87aaf18abce5583b819",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/skills/design/interfaces/architecture.md": {
       "recorded_sha256": "9cf39916c24401ca61d5f64193e79c5dc9b26c3a2065845139a8221bb7ffbb1e",
@@ -296,8 +296,10 @@
       "snapshot": "git:HEAD (unchanged by this bundle)"
     },
     "canonical/skills/design/patterns/announce-progress.md": {
-      "recorded_sha256": "819c43f4db20b0c78441f62c5bfba3bba74ee7da1b5880714cbb3bbb9a16041f",
-      "snapshot": "bundle:991523ee-2a51-4f30-90f4-678ab0e95243"
+      "recorded_sha256": "6576ef7727259a645d7a825db500d96ff161b8da0d152d812b548027c7572dbb",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/skills/design/patterns/approval-intelligent.md": {
       "recorded_sha256": "b903ff3aecd61d67277780cd64a1df7f78ca55cd58253e6cbf345f03cee4d5cb",
@@ -424,16 +426,16 @@
       "snapshot": "bundle:991523ee-2a51-4f30-90f4-678ab0e95243"
     },
     "canonical/skills/dev/INTENT.md": {
-      "recorded_sha256": "864af0c26383b97b92a4ea4b6826252a4a555a66f8023277b0d1bf1828909427",
-      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "note": "prepare GH-31: start-up version check"
+      "recorded_sha256": "3a2bf92bc9b7017942e04e888b63b385a30f0574ed7b3d2eabd2d889659d1774",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/skills/dev/TEMPLATE.md": {
-      "recorded_sha256": "1057ffa2b603936e12172ff53fae61204752cd9c1098563ac66197c9ea40c031",
-      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
-      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
+      "recorded_sha256": "fc2f6fafe9fc5fb596c87e945185165ba9d1cd80887fcfa381f51e991ce74991",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/skills/dev/interfaces/intent.md": {
       "recorded_sha256": "40f70d18d19c97ea5f0d2f806613b4bd9d01376726524c74d0dff0a6f681b7de",
@@ -468,10 +470,10 @@
       "snapshot": "bundle:fe0b575a-b784-4792-9cbb-d39b3cc902d4"
     },
     "canonical/skills/dev/patterns/phase-sign-off.md": {
-      "recorded_sha256": "fe36f6de7f8e3efb105260fbd1346c2f7c9c45773f584841939f6c0bf1711b5c",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "5e8cffaaf8856345243f9b4eef30d74392b6570c2d0c21935ea99d8974d96d44",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/skills/dev/patterns/review-gate.md": {
       "recorded_sha256": "3576a303dc0094273740a8dc96701d92c5b06ec0ad91c940b7613f5ded9876d7",
@@ -810,10 +812,10 @@
       "note": "prepare 4.2.0: OKF knowledge base"
     },
     "canonical/skills/design/patterns/phase-sign-off.md": {
-      "recorded_sha256": "a51511f307f21712bb200f635671f83e419f9edd2474b961e84f0cdcb809f123",
-      "snapshot": "bundle:6546e9dd-b450-408a-9da1-8bb60a684981",
-      "bundle_id": "6546e9dd-b450-408a-9da1-8bb60a684981",
-      "note": "prepare: sign-off single stop, commit approval, native choices"
+      "recorded_sha256": "c1dbacc759e7d2ac08dd9069354536a8e27d0871e7c4c70c11bb4475cb80fbce",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/skills/design/references/00-decision-router.md": {
       "recorded_sha256": "9d71026318e69eb5821dfb5d3115e89973a42faed969459b4dba05bdf3afa61e",
@@ -874,10 +876,10 @@
       "note": "prepare 4.5.0: OG edges.tsv and .ogignore defaults (GH-42)"
     },
     "canonical/skills/design/references/10-completion.md": {
-      "recorded_sha256": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
-      "snapshot": "bundle:e8639697-9ceb-46be-affc-f48809e59f8d",
-      "bundle_id": "e8639697-9ceb-46be-affc-f48809e59f8d",
-      "note": "prepare: design Completion tracker sign-off"
+      "recorded_sha256": "553d73a86d3014123ce4348e97ba97272f995b2f9f7b28714024a57d4ed18e16",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "references/launch/01d-launch-graph-verify.md": {
       "recorded_sha256": "4684f415b0a866ae8f1aaec56982784ef4d297c6fe9cfdf42df5538317ae0c2c",
@@ -1065,10 +1067,10 @@
       "note": "release ZIP v3.2.0 (first observed support-file baseline)"
     },
     "canonical/root-instructions/INTERFACE.md": {
-      "recorded_sha256": "7d22a9c71da1b1ba0db997a4f49f4d90ecea4767d9c22b6c8131389d931730fa",
-      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
-      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
+      "recorded_sha256": "60c1b13929686b60010f5648fefb6c9c6db37a98afa012a9b5ed4af9e9970951",
+      "snapshot": "bundle:4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+      "note": "prepare: sign-off choices and commit rules (Codex required questions, root commit rule, design completion wording)"
     },
     "canonical/docs/.og/gitignore": {
       "recorded_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
@@ -2537,7 +2539,7 @@
       "canonical_sha256": "821e0fa6653a1bf06f680ea5b36a3b54630e5fb99f11856abe7ccbc6428bb23c",
       "deployed_sha256": "d48a9f429a560628ccc6acdcf8d888104fa4d3a0ec87fe58d1b2a6678a8839b2",
       "rendered_base": null,
-      "note": "retained local customization — canonical not deployed (contradicts verified project MCP config)",
+      "note": "retained local customization \u2014 canonical not deployed (contradicts verified project MCP config)",
       "provider": "shared"
     },
     "docs/Engineering Guide/Documentation/01 Principles.md": {

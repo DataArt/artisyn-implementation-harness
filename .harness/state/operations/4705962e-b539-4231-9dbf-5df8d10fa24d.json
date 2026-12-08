@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "bundle_id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+  "mode": "prepare",
+  "status": "applied",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-08T17:18:15.529966Z",
+  "decisions": [
+    "Direct canonical edits adopted by /evolve on 2026-12-08 (three candidates under .harness/evolve/). All 11 recorded checkpoints equalled HEAD, so no requires.",
+    "canonical/skills/design/patterns/announce-progress.md had no earlier bundle mapping; mapped like its sibling design patterns ({{provider:skills_root}}/design/patterns/announce-progress.md).",
+    "Installed .claude/.agents/.pi copies were already updated by the evolve Adopt step (exact text replacement); prepare reads and writes no permanent file. A later patch apply should find them current.",
+    "Package version not bumped here; the PR stamps it with yarn harness:version."
+  ],
+  "files": [
+    {
+      "path": "canonical/adaptors/codex/interaction.md",
+      "operation": "update",
+      "canonical_before": "bb71fd240a4b348459bce5c571c287339f0be298dd6d0fca62dfbb91036eeaaf",
+      "canonical_after": "6c7df9535ac75178b670c814b472aebfcc8aa3f20783ab44a95a587c0c60b6c7",
+      "payload_sha256": "f3f05eac0af65ded0d0316bdd87ce5e3c5a2837244d7cb2451c825c307d76f8a",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+      "operation": "update",
+      "canonical_before": "e91ef007323da5a9535003557d5fb096c2608bf4ed6fc67db286645388695252",
+      "canonical_after": "431c91e69b626fbbe1d0b6c98bd858481eae1763a473f0f9fc57887175c58cbd",
+      "payload_sha256": "7adb730867bd5e7d8ed808ac5ae37247971af74e479e01e886c2264a8b594bbe",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "operation": "update",
+      "canonical_before": "059e0466b3dd3061b09f3bdc26c9c2e4b30f756b566b82bf346284a1d553e5f6",
+      "canonical_after": "a75c3a595f451bbafc26d08194cca6ba9c14ef4ed9e936ebb8de977aa7c80a95",
+      "payload_sha256": "7627ffcf514b58a886663b82a316accd3c2822f55cc1a5349a3a7a9d72c1a196",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "operation": "update",
+      "canonical_before": "7d22a9c71da1b1ba0db997a4f49f4d90ecea4767d9c22b6c8131389d931730fa",
+      "canonical_after": "60c1b13929686b60010f5648fefb6c9c6db37a98afa012a9b5ed4af9e9970951",
+      "payload_sha256": "aa7359ac15d87e1d7f2e55249348f24ebc477ba13ed2f6f1e333cec82fc3597e",
+      "deployment": "canonical-only",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "operation": "update",
+      "canonical_before": "cc460664aac57dc4072d779c9dc232bcf8632a6ae29745b5ab6719c6ce7aa191",
+      "canonical_after": "1ac14ea157c542fb88fbcde37eba2a52313716efeedfa87aaf18abce5583b819",
+      "payload_sha256": "f77cbb87971fd90c43b9d23d8dbfe2933b51bf878ef39bb059c4a7a9f706da39",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/skills/design/patterns/announce-progress.md",
+      "operation": "update",
+      "canonical_before": "819c43f4db20b0c78441f62c5bfba3bba74ee7da1b5880714cbb3bbb9a16041f",
+      "canonical_after": "6576ef7727259a645d7a825db500d96ff161b8da0d152d812b548027c7572dbb",
+      "payload_sha256": "3df75fa0a114e3ec69d82065cd492711eacbea6fc9d5d72e0121537d99a1de2c",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/skills/design/patterns/phase-sign-off.md",
+      "operation": "update",
+      "canonical_before": "a51511f307f21712bb200f635671f83e419f9edd2474b961e84f0cdcb809f123",
+      "canonical_after": "c1dbacc759e7d2ac08dd9069354536a8e27d0871e7c4c70c11bb4475cb80fbce",
+      "payload_sha256": "c0b59edf92c50e87ed77cf3b9666c9f6244ad8bbdfc8c4076235eb76dfd5973c",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/skills/design/references/10-completion.md",
+      "operation": "update",
+      "canonical_before": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
+      "canonical_after": "553d73a86d3014123ce4348e97ba97272f995b2f9f7b28714024a57d4ed18e16",
+      "payload_sha256": "eb35110ee28813ac8ba19a927b531b0a4ada90dbc94a8389889b06eea2807ff3",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/skills/dev/INTENT.md",
+      "operation": "update",
+      "canonical_before": "864af0c26383b97b92a4ea4b6826252a4a555a66f8023277b0d1bf1828909427",
+      "canonical_after": "3a2bf92bc9b7017942e04e888b63b385a30f0574ed7b3d2eabd2d889659d1774",
+      "payload_sha256": "2557000dedc348ff9fe44f6345f1eebc451150667778ca4f0782b41434c63ab6",
+      "deployment": "canonical-only",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/skills/dev/TEMPLATE.md",
+      "operation": "update",
+      "canonical_before": "1057ffa2b603936e12172ff53fae61204752cd9c1098563ac66197c9ea40c031",
+      "canonical_after": "fc2f6fafe9fc5fb596c87e945185165ba9d1cd80887fcfa381f51e991ce74991",
+      "payload_sha256": "71f03a503381077fa91af61cb3786ed1eb63d95a2118207f6ae0c76a7ab2244f",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    },
+    {
+      "path": "canonical/skills/dev/patterns/phase-sign-off.md",
+      "operation": "update",
+      "canonical_before": "fe36f6de7f8e3efb105260fbd1346c2f7c9c45773f584841939f6c0bf1711b5c",
+      "canonical_after": "5e8cffaaf8856345243f9b4eef30d74392b6570c2d0c21935ea99d8974d96d44",
+      "payload_sha256": "ae3d551301116c0918031edb2ebe946d7fe0e7c9fb76a3e6944940393b282f6f",
+      "deployment": "mapped",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from HEAD bytes",
+      "result": "verified"
+    }
+  ]
+}

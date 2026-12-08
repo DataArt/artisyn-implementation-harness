@@ -1,7 +1,7 @@
 ---
 name: design
 metadata:
-  version: 7.3.0
+  version: 7.3.2
 description: >
   Full design lifecycle ({{provider:invoke:design}} {ticket}): Context Gathering → Ceremony → Frame
   → Research → Evaluate → Solution → Review Gate → Address Feedback → Publish → Completion, or a
@@ -57,7 +57,8 @@ approving every move of a junior one. So:
   the run (usually the resume confirmation below), read
   `{{provider:skills_root}}/design/runtime/interaction.md`. Ask every fixed-choice question
   through it: the version check, the resume confirmation, every sign-off and every mid-phase stop. Ask in
-  prose only when that file says no question tool is exposed.
+  prose when that file says to: no tool is exposed, or the host does not allow it
+  for this question.
 
 Commits need the developer's approval, given in the phase sign-off
 (`patterns/do-report-commit.md`). After a yes, make and verify exactly that
@@ -184,7 +185,9 @@ the rest `pending`) rather than creating everything as freshly pending.
 >
 > `🎯 Context Gathering [status] · 🚀 Ceremony [status] · 📋 Frame [status] · 🔍 Research [status] · 🏗 Evaluate [status] · 📦 Solution [status] · 🔎 Review [status] · 💬 Address Feedback [status] · 📤 Publish [status] · 🏁 Completion [status]`
 >
-> Resuming from **Phase N — {Name}**. Type **yes** to continue, or name a specific phase and step to jump to (e.g. 'Evaluate, Step 4')."
+> Resuming from **Phase N — {Name}**.
+>
+> **Continue from Phase N** / **Jump to a phase** (name the phase and step, e.g. 'Evaluate, Step 4')"
 
 Ask it through `runtime/interaction.md` (choices **Continue from Phase N** / **Jump to a
 phase**, the jump target as free text) and wait for the answer before proceeding. If the developer names a specific phase or phase+step, jump directly to it — do not re-run earlier steps.
@@ -277,7 +280,7 @@ transition and branch checkout, once the title/slug is known from Context
 Gathering. Ends with a phase sign-off (the confirmed branch), then
 Report → Commit.
 
-Once commit is confirmed, emit a progress announcement
+Once the commit is verified in Git, emit a progress announcement
 (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
 `"📋 Remaining: Frame → Research → Evaluate → Solution → Review → Publish → Completion"`
 — then continue straight into Frame. Direct-stage entry ends here.
@@ -291,7 +294,7 @@ Once commit is confirmed, emit a progress announcement
 Follow `references/03-frame.md` exactly. Ends with a phase sign-off, then
 Report → Commit.
 
-Once commit is confirmed, emit a progress announcement
+Once the commit is verified in Git, emit a progress announcement
 (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
 `"📋 Remaining: Research → Evaluate → Solution → Review → Publish → Completion"` — then
 continue straight into Research. Direct-stage entry ends here.
@@ -305,7 +308,7 @@ continue straight into Research. Direct-stage entry ends here.
 Follow `references/04-research.md` exactly. Ends with a phase sign-off, then
 Report → Commit.
 
-Once commit is confirmed, emit a progress announcement
+Once the commit is verified in Git, emit a progress announcement
 (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
 `"📋 Remaining: Evaluate → Solution → Review → Publish → Completion"` — then continue
 straight into Evaluate. Direct-stage entry ends here.
@@ -319,7 +322,7 @@ straight into Evaluate. Direct-stage entry ends here.
 Follow `references/05-evaluate.md` exactly. Ends with a phase sign-off, then
 Report → Commit.
 
-Once commit is confirmed, emit a progress announcement
+Once the commit is verified in Git, emit a progress announcement
 (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
 `"📋 Remaining: Solution → Review → Publish → Completion"` — then continue straight into
 Solution. Direct-stage entry ends here.
@@ -333,7 +336,7 @@ Solution. Direct-stage entry ends here.
 Follow `references/06-solution.md` exactly. Ends with a phase sign-off, then
 Report → Commit.
 
-Once commit is confirmed, emit a progress announcement
+Once the commit is verified in Git, emit a progress announcement
 (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
 `"📋 Remaining: Review → Publish → Completion"` — then continue straight into
 opening the Review gate. Direct-stage entry ends here.
@@ -380,7 +383,7 @@ Follow `references/09-publish.md` exactly — doc impact identification, doc
 updates, `{{DESIGN_ARCHITECT_AGENT}}` review, then a phase sign-off, Report →
 Commit.
 
-Once commit is confirmed, emit a progress announcement
+Once the commit is verified in Git, emit a progress announcement
 (`{{provider:skills_root}}/design/patterns/announce-progress.md`):
 `"📋 Remaining: Completion"` — then continue straight into Completion.
 Direct-stage entry ends here.
@@ -393,5 +396,5 @@ Direct-stage entry ends here.
 
 Follow `references/10-completion.md` exactly — publish implementation
 tickets, archive, tracker sync, then a phase sign-off, Report, and the final
-commit + PR handover. This is the final phase; the design lifecycle is closed
-once it completes.
+commit, then the PR text handover. This is the final phase; the design
+lifecycle is closed once it completes.
