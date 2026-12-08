@@ -49,7 +49,8 @@ approving every move of a junior one. So:
   the run (usually the entry check below), read
   `.pi/skills/dev/runtime/interaction.md`. Ask every fixed-choice question
   through it: the version check, the entry check, every sign-off and every mid-phase stop. Ask in
-  prose only when that file says no question tool is exposed.
+  prose when that file says to: no tool is exposed, or the host does not allow it
+  for this question.
 
 Commits need the developer's approval, given in the phase sign-off
 (`patterns/do-report-commit.md`). After a yes, make and verify exactly those

@@ -21,6 +21,12 @@ are hard stops and must be visible without a read: guarded commands the assistan
 never runs itself, values that must never be hardcoded, commit and branch format,
 package manager. Keep the inline list short; the article holds the rest.
 
+When the dev or design lifecycle is installed, the hard stops also state the commit
+rule in one line. A phase sign-off lists the commits. The developer's yes approves
+exactly those commits, and the assistant makes them. Anything different needs a
+new yes. Never push. Host reviewers trust the root file but not skill text, so the
+rule must be visible here.
+
 **What: architecture.** The containers with role and stack, one table. The data
 flow in one or two lines. A pointer to the active HLD version via its README, never
 a hardcoded version name.

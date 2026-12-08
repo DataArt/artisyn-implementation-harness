@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "id": "4705962e-b539-4231-9dbf-5df8d10fa24d",
+  "created_at": "2026-12-08T17:18:15.529966Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "Sign-off choices and commit rules (evolve candidates 20261208T170000Z-codex-choice-fallback-notice, 20261208T175000Z-signoff-commit-root-rule, 20261208T175100Z-design-completion-commit-wording). Codex adaptor: request_user_input is available but Codex Default-mode instructions allow it only for optional, non-permission questions and outrank the adaptor, so every required question (sign-offs, mid-phase stops, entry/resume and version checks) goes to conversation as a numbered list, with one reason sentence per case once per session; a required question that closes without a choice has no answer. dev/design TEMPLATE, both phase-sign-off patterns and the Dev/Design Lifecycle guides allow prose when runtime/interaction.md says so, not only when no tool is exposed. Root-instructions interface requires the commit-on-sign-off rule (yes approves exactly the listed commits; anything different needs a new yes; never push) because host reviewers trust the root file, not skill text. Design Completion asks Yes, commit it / No, I'll explain what to change and names branch and files; 'commit is confirmed' becomes 'verified in Git'; resume prompt shows Continue from Phase N / Jump to a phase instead of 'Type yes'; dev INTENT says the assistant makes the approved commit. dev 4.2.1, design 7.3.2. 11 files updated (9 mapped, 2 canonical-only).",
+  "package_version": "4.8.0",
+  "base_release": "4.8.0",
+  "requires": [],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/adaptors/codex/interaction.md",
+      "old_path": null,
+      "before_sha256": "bb71fd240a4b348459bce5c571c287339f0be298dd6d0fca62dfbb91036eeaaf",
+      "after_sha256": "6c7df9535ac75178b670c814b472aebfcc8aa3f20783ab44a95a587c0c60b6c7",
+      "payload": "diffs/canonical/adaptors/codex/interaction.md.patch",
+      "payload_sha256": "f3f05eac0af65ded0d0316bdd87ce5e3c5a2837244d7cb2451c825c307d76f8a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "runtime",
+        "intent": null,
+        "output_rule": "Resolve runtimeSource, agentRuntime and skill runtime companions through canonical/manifest.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "e91ef007323da5a9535003557d5fb096c2608bf4ed6fc67db286645388695252",
+      "after_sha256": "431c91e69b626fbbe1d0b6c98bd858481eae1763a473f0f9fc57887175c58cbd",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md.patch",
+      "payload_sha256": "7adb730867bd5e7d8ed808ac5ae37247971af74e479e01e886c2264a8b594bbe",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "059e0466b3dd3061b09f3bdc26c9c2e4b30f756b566b82bf346284a1d553e5f6",
+      "after_sha256": "a75c3a595f451bbafc26d08194cca6ba9c14ef4ed9e936ebb8de977aa7c80a95",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md.patch",
+      "payload_sha256": "7627ffcf514b58a886663b82a316accd3c2822f55cc1a5349a3a7a9d72c1a196",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "old_path": null,
+      "before_sha256": "7d22a9c71da1b1ba0db997a4f49f4d90ecea4767d9c22b6c8131389d931730fa",
+      "after_sha256": "60c1b13929686b60010f5648fefb6c9c6db37a98afa012a9b5ed4af9e9970951",
+      "payload": "diffs/canonical/root-instructions/INTERFACE.md.patch",
+      "payload_sha256": "aa7359ac15d87e1d7f2e55249348f24ebc477ba13ed2f6f1e333cec82fc3597e",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "cc460664aac57dc4072d779c9dc232bcf8632a6ae29745b5ab6719c6ce7aa191",
+      "after_sha256": "1ac14ea157c542fb88fbcde37eba2a52313716efeedfa87aaf18abce5583b819",
+      "payload": "diffs/canonical/skills/design/TEMPLATE.md.patch",
+      "payload_sha256": "f77cbb87971fd90c43b9d23d8dbfe2933b51bf878ef39bb059c4a7a9f706da39",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/announce-progress.md",
+      "old_path": null,
+      "before_sha256": "819c43f4db20b0c78441f62c5bfba3bba74ee7da1b5880714cbb3bbb9a16041f",
+      "after_sha256": "6576ef7727259a645d7a825db500d96ff161b8da0d152d812b548027c7572dbb",
+      "payload": "diffs/canonical/skills/design/patterns/announce-progress.md.patch",
+      "payload_sha256": "3df75fa0a114e3ec69d82065cd492711eacbea6fc9d5d72e0121537d99a1de2c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/announce-progress.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/phase-sign-off.md",
+      "old_path": null,
+      "before_sha256": "a51511f307f21712bb200f635671f83e419f9edd2474b961e84f0cdcb809f123",
+      "after_sha256": "c1dbacc759e7d2ac08dd9069354536a8e27d0871e7c4c70c11bb4475cb80fbce",
+      "payload": "diffs/canonical/skills/design/patterns/phase-sign-off.md.patch",
+      "payload_sha256": "c0b59edf92c50e87ed77cf3b9666c9f6244ad8bbdfc8c4076235eb76dfd5973c",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/phase-sign-off.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/10-completion.md",
+      "old_path": null,
+      "before_sha256": "e6ecafc7eb4b54746764ece5bc7b0c55a83fa7c9d30a28f7add25f27f877bb0a",
+      "after_sha256": "553d73a86d3014123ce4348e97ba97272f995b2f9f7b28714024a57d4ed18e16",
+      "payload": "diffs/canonical/skills/design/references/10-completion.md.patch",
+      "payload_sha256": "eb35110ee28813ac8ba19a927b531b0a4ada90dbc94a8389889b06eea2807ff3",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/10-completion.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/INTENT.md",
+      "old_path": null,
+      "before_sha256": "864af0c26383b97b92a4ea4b6826252a4a555a66f8023277b0d1bf1828909427",
+      "after_sha256": "3a2bf92bc9b7017942e04e888b63b385a30f0574ed7b3d2eabd2d889659d1774",
+      "payload": "diffs/canonical/skills/dev/INTENT.md.patch",
+      "payload_sha256": "2557000dedc348ff9fe44f6345f1eebc451150667778ca4f0782b41434c63ab6",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "1057ffa2b603936e12172ff53fae61204752cd9c1098563ac66197c9ea40c031",
+      "after_sha256": "fc2f6fafe9fc5fb596c87e945185165ba9d1cd80887fcfa381f51e991ce74991",
+      "payload": "diffs/canonical/skills/dev/TEMPLATE.md.patch",
+      "payload_sha256": "71f03a503381077fa91af61cb3786ed1eb63d95a2118207f6ae0c76a7ab2244f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/patterns/phase-sign-off.md",
+      "old_path": null,
+      "before_sha256": "fe36f6de7f8e3efb105260fbd1346c2f7c9c45773f584841939f6c0bf1711b5c",
+      "after_sha256": "5e8cffaaf8856345243f9b4eef30d74392b6570c2d0c21935ea99d8974d96d44",
+      "payload": "diffs/canonical/skills/dev/patterns/phase-sign-off.md.patch",
+      "payload_sha256": "ae3d551301116c0918031edb2ebe946d7fe0e7c9fb76a3e6944940393b282f6f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/phase-sign-off.md",
+        "compare": "content"
+      }
+    }
+  ]
+}

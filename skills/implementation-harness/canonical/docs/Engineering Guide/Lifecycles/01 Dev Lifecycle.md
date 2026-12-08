@@ -161,7 +161,7 @@ The dev skill's `patterns/phase-sign-off.md` and `patterns/approval-intelligent.
 
 Inside a phase the agent keeps going. Routine reads, reversible local edits, self-run checks, report updates and stage transitions are authorised for the whole ticket. Steps use intelligent checkpoints: the auto-approval conditions are stated before looking at the content, met means continue with a one-line record, anything else means ask. It pauses mid-phase only for something only a human can do or decide: a check needing their eyes or access, a guarded command, a material scope or architecture choice, accepting a real risk, or an external mutation. It prepares the content first and asks once. Where the host offers a native planning mode, its approval is the Plan sign-off, not an extra stop.
 
-Every fixed-choice question goes through the host's question tool. Before the first question of a run, usually the entry check, the agent reads the dev skill's `runtime/interaction.md`. It asks the version check, the entry check, every sign-off and every mid-phase stop through it. It asks in prose only when that file says the host exposes no question tool.
+Every fixed-choice question goes through the host's question tool. Before the first question of a run, usually the entry check, the agent reads the dev skill's `runtime/interaction.md`. It asks the version check, the entry check, every sign-off and every mid-phase stop through it. It asks in prose when that file says to: the host exposes no question tool, or does not allow it for that question.
 
 ---
 

@@ -77,6 +77,6 @@ Short, scannable, honest. Lead with what the developer must decide.
 - The proposed commits, from the stage's Commit step: the branch and, per commit,
   its exact message and files. Include the report files the Report step updates.
 - The question, asked once through `.pi/skills/dev/runtime/interaction.md` with two
-  choices: **Yes, commit it** or **No, I'll explain what to change**. Without a
-  choice tool, ask the same in conversation. A stage with no commit offers
+  choices: **Yes, commit it** or **No, I'll explain what to change**. When that file
+  says to ask in conversation, ask the same there. A stage with no commit offers
   **Yes, continue** instead.

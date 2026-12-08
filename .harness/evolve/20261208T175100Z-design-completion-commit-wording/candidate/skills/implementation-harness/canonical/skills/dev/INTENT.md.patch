@@ -1,0 +1,15 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/INTENT.md b/skills/implementation-harness/canonical/skills/dev/INTENT.md
+index 32a3de6..99d00e7 100644
+--- a/skills/implementation-harness/canonical/skills/dev/INTENT.md
++++ b/skills/implementation-harness/canonical/skills/dev/INTENT.md
+@@ -112,8 +112,8 @@ resolves the ID from its own definition. Keeping that mapping in one place
+ - [ ] Every phase sign-off step carries its own `wait start` + **Stop and wait** line and records a `<Stage> sign-off` acceptance check; `scripts/timing.mjs` refuses `stage complete` without one in the current attempt (covered by its tests)
+ - [ ] Every stage reference names marking the stage's native task `in_progress` and then
+       `stage start` as its first actions, and ends with the same three steps — Sign-off (rework
+-      if any) → Report (`2-report.md`, metrics `report`) → Commit (proposed, developer runs it,
+-      verified in Git, then `stage complete`; Implement by step/block) — with every stop preceded
++      if any) → Report (`2-report.md`, metrics `report`) → Commit (approved in the sign-off, made by the
++      assistant, verified in Git, then `stage complete`; Implement by step/block) — with every stop preceded
+       by `report` + `wait start`. Context Gathering is the one exception: it ends with Report →
+       Close (`stage complete`, no commit); its files ride in Ceremony's first commit after checkout.
+ - [ ] Quality summary preserves unknown counts and distinguishes failed runs from cases.

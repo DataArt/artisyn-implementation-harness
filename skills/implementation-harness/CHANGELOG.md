@@ -1,3 +1,9 @@
+## [4.8.1](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.8.0...v4.8.1) (2026-12-08)
+
+### Bug Fixes
+
+- **harness:** send required Codex questions to chat and state the commit-on-sign-off rule ([0eee2a5](https://github.com/DataArt/artisyn-implementation-harness/commit/0eee2a510dd77cc2337a13e55405f6aa17d95ca5))
+
 ## [4.8.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.7.0...v4.8.0) (2026-12-08)
 
 ### Features
