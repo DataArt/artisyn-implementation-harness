@@ -1,0 +1,11 @@
+diff --git a/canonical/docs/.og/cli.test.mjs b/canonical/docs/.og/cli.test.mjs
+index e350070..4fb2f2e 100644
+--- a/canonical/docs/.og/cli.test.mjs
++++ b/canonical/docs/.og/cli.test.mjs
+@@ -2648,6 +2648,4 @@ test('typeFor() types nested and flat Non-Functional Concerns docs as Non-Functi
+     'flat legacy layout'
+   );
+   assert.notEqual(typeFor(`${hld}/Containers/Non-Functional Concerns.md`), NFR);
+-  const root = 'docs/Target Architecture (HLD)/Non-Functional Concerns';
+-  assert.equal(typeFor(`${root}/Web/Accessibility.md`), 'NFR Interface', 'unversioned interface');
+ });

@@ -1,0 +1,27 @@
+diff --git a/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md b/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md
+index ffbe966..9b533eb 100644
+--- a/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md	
++++ b/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md	
+@@ -26,14 +26,14 @@ Every default is a proposal. Confirm or edit each one for the workload before
+ publishing. A platform SLA is not the application SLO. The application objective
+ covers the whole request path.
+ 
+-| Target                | Default                                          | Unit / conditions                                           | Source                                                                                                |
+-| --------------------- | ------------------------------------------------ | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+-| Availability SLO      | 99.9% of good requests                           | Critical journeys, rolling 30 days, measured at the edge    | [Google SRE: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)         |
+-| Error budget          | 0.1% of requests (about 43 minutes of full outage) | Same window, with a written policy for when it runs out    | [Google SRE: Embracing Risk](https://sre.google/sre-book/embracing-risk/), [Error budget policy](https://sre.google/workbook/error-budget-policy/) |
+-| Recovery time (RTO)   | 4 hours                                          | From declared outage to service restored                    | [Azure reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics) |
+-| Recovery point (RPO)  | 1 hour                                           | Maximum data loss, measured from the last good backup       | [Azure reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics) |
+-| Restore test          | A full restore at least every quarter            | Into an isolated environment, timed against RTO             | [AWS Reliability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html) |
+-| Failure isolation     | No single host or site failure stops a critical journey | Within the stated availability target                 | [AWS Reliability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html) |
++| Target               | Default                                                 | Unit / conditions                                        | Source                                                                                                                                             |
++| -------------------- | ------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
++| Availability SLO     | 99.9% of good requests                                  | Critical journeys, rolling 30 days, measured at the edge | [Google SRE: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)                                                      |
++| Error budget         | 0.1% of requests (about 43 minutes of full outage)      | Same window, with a written policy for when it runs out  | [Google SRE: Embracing Risk](https://sre.google/sre-book/embracing-risk/), [Error budget policy](https://sre.google/workbook/error-budget-policy/) |
++| Recovery time (RTO)  | 4 hours                                                 | From declared outage to service restored                 | [Azure reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics)                                          |
++| Recovery point (RPO) | 1 hour                                                  | Maximum data loss, measured from the last good backup    | [Azure reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics)                                          |
++| Restore test         | A full restore at least every quarter                   | Into an isolated environment, timed against RTO          | [AWS Reliability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)                                              |
++| Failure isolation    | No single host or site failure stops a critical journey | Within the stated availability target                    | [AWS Reliability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)                                              |
+ 
+ RTO and RPO here are starting points for a business system. A team with an internal
+ tool may relax them. A team handling payments may tighten them.

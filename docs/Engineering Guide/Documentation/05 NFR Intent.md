@@ -2,7 +2,7 @@
 id: afdcc32a
 type: Guide
 title: NFR Intent
-description: Shared contract for NFR concern docs — the three concern groups, the interfaces at the HLD root, required coverage, sourced defaults and acceptance evidence
+description: Shared contract for NFR concern docs — the three concern groups, the package-only interfaces, required coverage, sourced defaults and acceptance evidence
 tags:
   [
     NFR intent,
@@ -14,7 +14,7 @@ tags:
     acceptance evidence,
   ]
 generated: { by: process:okf-migration, at: 2026-09-14T23:13:59Z }
-updated: { by: artisyn-harness/4.7, at: 2026-12-08T00:01:22Z }
+updated: { by: artisyn-harness/4.8, at: 2026-12-08T00:25:56Z }
 ---
 
 # NFR Intent
@@ -43,8 +43,10 @@ links change with the framework (see Framework vocabulary below).
 
 ## Interfaces
 
-The interfaces live at the HLD root, in `Target Architecture (HLD)/Non-Functional Concerns/<Group>/`,
-outside any version. Each version's concern docs follow them.
+The interfaces ship in the harness package at
+`canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/`, the same layout
+as the project's concern docs. They are never installed. Launch and patch apply read them
+and write populated concern docs into the active HLD version.
 
 An interface is not a template. It fixes what the concern document must answer, not
 its headings or length. Every interface has the same six sections:
@@ -56,11 +58,11 @@ its headings or length. Every interface has the same six sections:
 - **Verification:** how each target is shown to be met.
 - **Tradeoffs:** what a team gives up when it tightens or relaxes a target.
 
-| Group            | Interface                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Well Architected | [Operational Excellence](<../../Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Operational Excellence.md>) · [Security](<../../Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md>) · [Reliability](<../../Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md>) · [Performance Efficiency](<../../Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Performance Efficiency.md>) · [Cost Optimization](<../../Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Cost Optimization.md>) · [Sustainability](<../../Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Sustainability.md>) |
-| Web              | [Accessibility](<../../Target Architecture (HLD)/Non-Functional Concerns/Web/Accessibility.md>) · [Performance](<../../Target Architecture (HLD)/Non-Functional Concerns/Web/Performance.md>) · [Agent Readiness](<../../Target Architecture (HLD)/Non-Functional Concerns/Web/Agent Readiness.md>) · [Design System](<../../Target Architecture (HLD)/Non-Functional Concerns/Web/Design System.md>)                                                                                                                                                                                                                                                                                                                   |
-| Deployment       | [Environment and Secrets](<../../Target Architecture (HLD)/Non-Functional Concerns/Deployment/Environment and Secrets.md>) · [Pipeline Security](<../../Target Architecture (HLD)/Non-Functional Concerns/Deployment/Pipeline Security.md>)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Group            | Interface                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Well Architected | `Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Operational Excellence.md` · `Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md` · `Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md` · `Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Performance Efficiency.md` · `Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Cost Optimization.md` · `Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Sustainability.md` |
+| Web              | `Target Architecture (HLD)/Non-Functional Concerns/Web/Accessibility.md` · `Target Architecture (HLD)/Non-Functional Concerns/Web/Performance.md` · `Target Architecture (HLD)/Non-Functional Concerns/Web/Agent Readiness.md` · `Target Architecture (HLD)/Non-Functional Concerns/Web/Design System.md`                                                                                                                                                                                                                                                     |
+| Deployment       | `Target Architecture (HLD)/Non-Functional Concerns/Deployment/Environment and Secrets.md` · `Target Architecture (HLD)/Non-Functional Concerns/Deployment/Pipeline Security.md`                                                                                                                                                                                                                                                                                                                                                                               |
 
 ## Required semantic coverage
 

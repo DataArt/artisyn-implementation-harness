@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "bundle_id": "f4081e7f-85fb-49df-9371-8adbd636a402",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-08T00:24:51.494Z",
+  "files": [
+    {
+      "path": "canonical/docs/.og/cli.test.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "4ed47a5a20c7aa79884fa66044e9a76d1f834dfb3eaf3c770c2a110c3fc55f86",
+      "canonical_post_sha256": "4edb9f3853238a9d951aaedb50279e01d4647eaf260ba7e9a736e1f27f159173",
+      "base_source": "HEAD (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/.og/constants.mjs",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "0026a11864b4130c7e8f756aea8af5af7daa699bc5a203c8d75cac3c42d54ace",
+      "canonical_post_sha256": "48760e18d45215ae1ec865ff05029d2fc2c387e199eb55a7078e238e6dcf9f24",
+      "base_source": "HEAD (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Documentation/02 Structure.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "558bca40f1a8b07f3a6e7a30596745cd243c92bac434e242ac97951b49732868",
+      "canonical_post_sha256": "d30813406b5a2c5f01f051fedecd687656aaf506a8efe19580a2f5bbc2ccbb33",
+      "base_source": "HEAD (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Documentation/05 NFR Intent.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "11c36d8a3d7fa171b4345da0161c84469559a580a221b47b7bdbc56e0bbded7c",
+      "canonical_post_sha256": "04dd6c03a638e7f32ccff34a1d6e1ece2ae6a1dd5222f820b40c9c47c7ce8b82",
+      "base_source": "HEAD (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Accessibility.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "dd055b72cc348f8e50839f3b8d1f906bb9164738c054202f87e8419cb030c37c",
+      "canonical_post_sha256": "b7dea4a491980c0b2e91d2e79c1307bed8442ff16b91be70829c550cceb73a13",
+      "base_source": "state/objects/3d7773859a651b6e1888b9fa2ee53e08f448ee3b94cd1e91f3b32a0b70148810 minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Agent Readiness.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "48a09f9df7870765c45c80a67b055d0b315119135bd737f9d672625da0180566",
+      "canonical_post_sha256": "15988cd41a75ad2c2a4fbcdc2d2353316fb6288c307e5b40bb28ecc1886922b6",
+      "base_source": "state/objects/14ba61dada53a90b32e1ffeed133eee8ab05828b50a4a51e6830ff07f5130d44 minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Design System.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "16608313a0a32efb5383acd539fe44e32a1730fbf8d672801b12393554d8bd47",
+      "canonical_post_sha256": "599e5c9f7361aeedf3e7847bfea78b543973c3716444fc8cfc4747aded5ac45c",
+      "base_source": "state/objects/f959f65d578b50e1f9e02235c1df5f17c4dfe435d1f84455738710ebe862e4c9 minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Performance.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "7d11dc7d1be4be015b32a499656fe9692d5a10fbfb129adfa83f0257e924f654",
+      "canonical_post_sha256": "261d1d181626cd5140f7c5483bc76f4adb2d783646ae898823261a338c889ba0",
+      "base_source": "state/objects/cb4332b5378646de3a8bb4587ff7c8efd32fc4d8ac5d9732e36323ac5d5ba824 minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Cost Optimization.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "7ca4e63241ab7a615acc50264cb6d7960052cf436adb8b716b70e4ac445200a2",
+      "canonical_post_sha256": "87721040761dc63c8bfaaf9103385833b7641cad642d5b1413794a6b19c92009",
+      "base_source": "state/objects/7db69821cb9f82462e6644ec0f84e8c534aed0120412c50ac71390981e513d6d minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Operational Excellence.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "58fef71e418fad8d5cfb4c7d9ea8055c8788eb9071561ba0e89925eb7e5f94f9",
+      "canonical_post_sha256": "47ce1bafbe5785122fa96417eacad36c0e98bc6ba89f0b2b29b4338d7769eec4",
+      "base_source": "state/objects/b0666a67f087db6638f1f18b56d604a0abc210a20d32219e75b02e66983d3007 minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Performance Efficiency.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "5aab40a3d4bc0474747d9ba7e82dee07bc1e4f38745f99b5fcb3a4dc18bba5d9",
+      "canonical_post_sha256": "c10b230929af922e65f639186a867de96a74eb5cac7bcce8377512e76a2c83ff",
+      "base_source": "state/objects/147bfe6c596c15fd8251539d4ff669ddd95cf3c247cf7904bb8c4f9134bbcd2f minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "bfd5b057007b8838610322cbe0f51177e2e90233d00d4a4db083812683405759",
+      "canonical_post_sha256": "d327d229fa9345303840c2d4e35ab04b424cc63d03b6f3d71ac72996c0a31f11",
+      "base_source": "state/objects/6dc8f0f7b25f9a37ad9cc7e5369b9b48f9f91e630505dde0bb8c045caf157f55 minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "355651b67849947f07d4b017ccbaa1179b3650b641711d7c28894d0924ebbd0f",
+      "canonical_post_sha256": "e355039c94ab8c3a219776b55549a4700210c665abe12e51772392ed1bf978ed",
+      "base_source": "state/objects/76d275ef918357695b4185305ec051d6261a1599415c56ec26ffc521c0fa7a03 minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Sustainability.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "850a31bf82c8eea4d1586f0f7bda016f51c02c9e4ac95db2954959dadaa15618",
+      "canonical_post_sha256": "6126371b26e0ed8e8ea53ff984cd3de5dae31a93bf6075f3127ff18b6fb36a6a",
+      "base_source": "state/objects/246bd86f6d2c8f3ce9915620f7d506dbb798a35ac41e4d6f171149345c6a4462 minus frontmatter (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "references/launch/01b-launch-install.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "a2005867f908e81ce6692b3d4ffcaa80840fac786ec66341a65db6fdd53a71c1",
+      "canonical_post_sha256": "41283cfe05a9683f50466f7902cf30657b2b36141183ae4c382cd2e61333e4dc",
+      "base_source": "HEAD (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "references/launch/01c-launch-docs.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "99066a84a0953d96aeee213e0f08a7a383ebcbe19887737d647cde8b025d05d3",
+      "canonical_post_sha256": "2f6ed65c4044404522983fc278b62d9110a3b53d9288c6ca18eec65470ac57a4",
+      "base_source": "HEAD (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    },
+    {
+      "path": "references/patch/05-patch-apply.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "f9e56293002d92f1c5a26d51e9ddf8251b4f006956591dedef23e8c7a0696934",
+      "canonical_post_sha256": "7bcd8d636a9ff3c303e98172d32e80544d581403dae9d5237cdb17096e436174",
+      "base_source": "HEAD (equals recorded checkpoint)",
+      "verification": "diff reconstructs after_sha256 from the recorded base"
+    }
+  ],
+  "decisions": [
+    "GH-28 design fix on branch feat/gh-28-structured-nfr-concerns; base HEAD 28642b5 (release 4.8.0). Direct canonical edits: launch 01b/01c, patch 05-patch-apply, NFR Intent, Structure, docs/.og constants.mjs and cli.test.mjs.",
+    "Clean-base check: every changed path's recorded checkpoint equals its HEAD bytes, except ten NFR interfaces whose recorded checkpoints (ed7b70db after_sha256) predate the Prettier pass that lint-staged ran when f0888fd was committed. Their exact base bytes were rebuilt from the deployed baseline objects in state/objects (frontmatter removed) and verified against the recorded checkpoint hash.",
+    "The ten interface updates are Prettier table alignment only; deployment canonical-only, mapping null. The manifest schema has no entry that withdraws a mapping for an unchanged file, so Deployment/Environment and Secrets and Deployment/Pipeline Security carry no entry; patch apply step 2 of \"NFR concern docs (4.8.0)\" removes all twelve deployed copies and their mappings.",
+    "Found during prepare: bundle ed7b70db's files/ payloads for the same ten interfaces were reformatted by lint-staged when 5ac191f was committed; their bytes no longer match the manifest payload_sha256/after_sha256. The bundle is immutable and was not edited. CHANGELOG.md and SKILL.md differ from their checkpoints only by release stamps and are not packaged (release pipeline owns them).",
+    "No template version bump: no TEMPLATE.md changed. Package version not bumped; CHANGELOG.md not edited."
+  ],
+  "unresolved": []
+}

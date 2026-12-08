@@ -1,0 +1,18 @@
+diff --git a/references/launch/01c-launch-docs.md b/references/launch/01c-launch-docs.md
+index 7f23ba0..bcc3740 100644
+--- a/references/launch/01c-launch-docs.md
++++ b/references/launch/01c-launch-docs.md
+@@ -154,10 +154,9 @@ older checklists without changing canonical files; record each applied exception
+ ## D.4/D.5 and E — Finish documentation and review
+ 
+ Write the NFR concern docs under the active HLD version's `Non-Functional Concerns/`,
+-using installed `Documentation/05 NFR Intent.md` and each concern's interface,
+-installed at the HLD root as
+-`Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`. Each doc answers its interface's
+-Must answer list.
++using installed `Documentation/05 NFR Intent.md` and each concern's interface, read from
++the package at `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`. Each doc answers its interface's Must
++answer list with this project's targets. Never copy an interface into the project.
+ 
+ - Always write the six `Well Architected/<Pillar>.md`, named in Q11's vocabulary.
+   When Q11 is None, use the generic pillar names.

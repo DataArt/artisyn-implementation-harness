@@ -25,13 +25,13 @@ Every default is a proposal. Confirm or edit each one for the front end before
 publishing. The Core Web Vitals thresholds are Google's "good" bands. They are
 widely used, not a legal standard.
 
-| Target                          | Default  | Unit / conditions                                        | Source                                                                                                     |
-| ------------------------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Largest Contentful Paint (LCP)  | ≤ 2.5 s  | Field, p75 of page loads, mobile and desktop apart       | [web.dev: LCP](https://web.dev/articles/lcp), [Core Web Vitals](https://web.dev/articles/vitals)           |
-| Interaction to Next Paint (INP) | ≤ 200 ms | Field, p75 of page visits, mobile and desktop apart      | [web.dev: INP](https://web.dev/articles/inp)                                                               |
-| Cumulative Layout Shift (CLS)   | ≤ 0.1    | Field, p75 of page visits, mobile and desktop apart      | [web.dev: CLS](https://web.dev/articles/cls)                                                               |
-| Total Blocking Time (TBT)       | ≤ 200 ms | Lab, Lighthouse default mobile profile, median of 3 runs | [Lighthouse: TBT](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time) |
-| Script budget                   | ≤ 200 KB | Compressed JavaScript on first load of a key page        | [web.dev: Performance budgets](https://web.dev/articles/performance-budgets-101)                           |
+| Target                         | Default   | Unit / conditions                                              | Source                                                                                                           |
+| ------------------------------ | --------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Largest Contentful Paint (LCP) | ≤ 2.5 s   | Field, p75 of page loads, mobile and desktop apart             | [web.dev: LCP](https://web.dev/articles/lcp), [Core Web Vitals](https://web.dev/articles/vitals)                |
+| Interaction to Next Paint (INP) | ≤ 200 ms | Field, p75 of page visits, mobile and desktop apart            | [web.dev: INP](https://web.dev/articles/inp)                                                                    |
+| Cumulative Layout Shift (CLS)  | ≤ 0.1     | Field, p75 of page visits, mobile and desktop apart            | [web.dev: CLS](https://web.dev/articles/cls)                                                                    |
+| Total Blocking Time (TBT)      | ≤ 200 ms  | Lab, Lighthouse default mobile profile, median of 3 runs       | [Lighthouse: TBT](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time)       |
+| Script budget                  | ≤ 200 KB  | Compressed JavaScript on first load of a key page              | [web.dev: Performance budgets](https://web.dev/articles/performance-budgets-101)                                 |
 
 TBT is a lab stand-in for INP. It helps catch regressions in CI, where there are no
 real users. The script budget is a starting point. Set it from the current size and

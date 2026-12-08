@@ -1,0 +1,29 @@
+diff --git a/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md b/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md
+index 52208b8..3ec4215 100644
+--- a/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md	
++++ b/canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md	
+@@ -29,15 +29,15 @@ Always. Every system, cloud or on-prem, has identities, data and trust boundarie
+ Every default is a proposal. Confirm or edit each one for the workload and its
+ compliance duties before publishing.
+ 
+-| Target                  | Default                                                    | Unit / conditions                                     | Source                                                                                                         |
+-| ----------------------- | ---------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+-| Least privilege         | No wildcard permissions on production resources           | Every role and service identity, reviewed quarterly   | [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)                        |
+-| Encryption in transit   | TLS 1.2 or later on every external and internal hop       | All network traffic that carries data                 | [NIST SP 800-52 Rev. 2](https://csrc.nist.gov/pubs/sp/800/52/r2/final)                                         |
+-| Encryption at rest      | All stored sensitive data encrypted, keys managed apart    | Databases, files, backups and logs                    | [OWASP Cryptographic Storage](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html) |
+-| Strong authentication   | MFA for every human with production access                | Admin consoles, source control, deploy tooling        | [OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)         |
+-| Auditable access        | Access to sensitive data and admin actions logged          | Tamper-evident, kept at least one year                | [OWASP Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)                       |
+-| Vulnerability fix time  | Critical within 7 days, high within 30 days                | From disclosure, CVSS severity                        | [CVSS v3.1 severity scale](https://www.first.org/cvss/v3.1/specification-document#Qualitative-Severity-Rating-Scale) |
+-| Application baseline    | OWASP ASVS Level 2                                         | Apps that handle personal or business data            | [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)                        |
++| Target                 | Default                                                 | Unit / conditions                                   | Source                                                                                                               |
++| ---------------------- | ------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
++| Least privilege        | No wildcard permissions on production resources         | Every role and service identity, reviewed quarterly | [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)                              |
++| Encryption in transit  | TLS 1.2 or later on every external and internal hop     | All network traffic that carries data               | [NIST SP 800-52 Rev. 2](https://csrc.nist.gov/pubs/sp/800/52/r2/final)                                               |
++| Encryption at rest     | All stored sensitive data encrypted, keys managed apart | Databases, files, backups and logs                  | [OWASP Cryptographic Storage](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html) |
++| Strong authentication  | MFA for every human with production access              | Admin consoles, source control, deploy tooling      | [OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)               |
++| Auditable access       | Access to sensitive data and admin actions logged       | Tamper-evident, kept at least one year              | [OWASP Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)                             |
++| Vulnerability fix time | Critical within 7 days, high within 30 days             | From disclosure, CVSS severity                      | [CVSS v3.1 severity scale](https://www.first.org/cvss/v3.1/specification-document#Qualitative-Severity-Rating-Scale) |
++| Application baseline   | OWASP ASVS Level 2                                      | Apps that handle personal or business data          | [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)                              |
+ 
+ The fix times are common practice, not set by CVSS. Replace them with any
+ contractual or regulatory deadline the project has.

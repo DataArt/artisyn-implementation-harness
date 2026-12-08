@@ -27,15 +27,15 @@ publishing. The delivery rows follow DORA's high-performer band. Check the curre
 [DORA report](https://dora.dev/research/) for the latest bands. They describe what
 strong teams reach, not a contract.
 
-| Target               | Default                                    | Unit / conditions                                           | Source                                                                                                                      |
-| -------------------- | ------------------------------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Deployment frequency | On demand, at least weekly                 | Production deploys per service, over a rolling 30 days      | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
-| Change lead time     | Under one week                             | Commit to running in production, median                     | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
-| Change failure rate  | 20% or lower                               | Deploys that need a fix or rollback, over a rolling 90 days | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
-| Time to restore      | Under one day                              | From detection to service restored, median per incident     | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
-| Rollback             | One documented step, tested before release | Per deployable unit                                         | [AWS Operational Excellence](https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html) |
-| Alerting             | Every SLO has an alert with a named owner  | Alerts fire on user-facing symptoms, not only causes        | [Google SRE: Monitoring](https://sre.google/sre-book/monitoring-distributed-systems/)                                       |
-| Incident review      | Blameless review for each major incident   | Actions tracked to closure                                  | [Google SRE: Postmortem culture](https://sre.google/sre-book/postmortem-culture/)                                           |
+| Target               | Default                                     | Unit / conditions                                        | Source                                                                    |
+| -------------------- | ------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Deployment frequency | On demand, at least weekly                  | Production deploys per service, over a rolling 30 days   | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)           |
+| Change lead time     | Under one week                              | Commit to running in production, median                  | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)           |
+| Change failure rate  | 20% or lower                                | Deploys that need a fix or rollback, over a rolling 90 days | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)        |
+| Time to restore      | Under one day                               | From detection to service restored, median per incident  | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)           |
+| Rollback             | One documented step, tested before release  | Per deployable unit                                      | [AWS Operational Excellence](https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html) |
+| Alerting             | Every SLO has an alert with a named owner   | Alerts fire on user-facing symptoms, not only causes      | [Google SRE: Monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) |
+| Incident review      | Blameless review for each major incident    | Actions tracked to closure                               | [Google SRE: Postmortem culture](https://sre.google/sre-book/postmortem-culture/) |
 
 Framework vocabulary:
 [Azure Operational Excellence](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/),
