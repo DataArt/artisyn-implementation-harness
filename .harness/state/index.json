@@ -93,9 +93,9 @@
     },
     "canonical/agents/architect/INTENT.md": {
       "recorded_sha256": "c2e340e34177c89bf1537663654c9b911c8423b5d9132e95b218e3c8120b5a7c",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/agents/architect/TEMPLATE.md": {
       "recorded_sha256": "dd5f42fd3656c971481dd730498de757ee7459dc829dc613002abbaf292bc99b",
@@ -188,9 +188,9 @@
     },
     "canonical/docs/Engineering Guide/Documentation/02 Structure.md": {
       "recorded_sha256": "b745ecf2329c2370957f596cfbcaf129b03d8d0e282fa024cbbbbfedbbe4c5a5",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Engineering Guide/Documentation/03 HLD Intent.md": {
       "recorded_sha256": "b713f794c823d6d0342ad8b5b23025984096e1a10ed8d975f5c20eb481888850",
@@ -202,9 +202,9 @@
     },
     "canonical/docs/Engineering Guide/Documentation/05 NFR Intent.md": {
       "recorded_sha256": "01ee7c7b654c9d7d7e3d202838ed1793e821562fe0b8f9e48923f15e613c98a0",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Engineering Guide/Documentation/07 Terminology.md": {
       "recorded_sha256": "02455b967b9116b1e3ff7038e7ed50ee626de2cf82c16f43f8f1b9297ed32356",
@@ -224,10 +224,10 @@
       "note": "prepare GH-31: lifecycle guides (Document stage)"
     },
     "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md": {
-      "recorded_sha256": "4ef9e72afd1935db48d2a3cec9b26242164a5c3ce0e4076e1306e3fe59483dd1",
-      "snapshot": "bundle:43699e32-dc74-45b2-a0de-fa7f679e66c3",
-      "bundle_id": "43699e32-dc74-45b2-a0de-fa7f679e66c3",
-      "note": "prepare GH-31: lifecycle guides (Document stage)"
+      "recorded_sha256": "059e0466b3dd3061b09f3bdc26c9c2e4b30f756b566b82bf346284a1d553e5f6",
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md": {
       "recorded_sha256": "3f05c5acc922d67df671508ec84b7ae5ca55d4ea143d11b35a17b4a5cf057f12",
@@ -236,14 +236,16 @@
       "note": "prepare: sign-off single stop, commit approval, native choices"
     },
     "canonical/docs/Engineering Guide/Lifecycles/04 Architecture Lifecycle.md": {
-      "recorded_sha256": "0eeeab2871344ea3062b447309b5d22a6d4b14aff211e141336fc337d3cb2969",
-      "snapshot": "bundle:63cc5487-12a1-4dc8-9841-6752e0372404"
+      "recorded_sha256": "9c60fc7b9d519c082ec6373a9f26754750a22269753913e65fa535dfa365173c",
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Engineering Guide/Lifecycles/05 Documents Flow.md": {
       "recorded_sha256": "cd43f8ddbd753403fa4f5f8777a68d4951235ffd93c78b3c1bb8c47cdfd9d8cf",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/manifest.json": {
       "recorded_sha256": "3b4f42ad9deb0de725a1d0d2e31dc9705584a323de6144c5a68e963d36f37f34",
@@ -263,15 +265,15 @@
     },
     "canonical/skills/design/INTENT.md": {
       "recorded_sha256": "0b01236eba536cbad4fc3beab63fbdcbc458285d081709f647925e9ca9041786",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/design/TEMPLATE.md": {
       "recorded_sha256": "cc460664aac57dc4072d779c9dc232bcf8632a6ae29745b5ab6719c6ce7aa191",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/design/interfaces/architecture.md": {
       "recorded_sha256": "9cf39916c24401ca61d5f64193e79c5dc9b26c3a2065845139a8221bb7ffbb1e",
@@ -317,9 +319,9 @@
     },
     "canonical/skills/design/patterns/design-architect-review.md": {
       "recorded_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/design/patterns/design-oq-triage.md": {
       "recorded_sha256": "64334c6ad7b6efc1c551bd6ba7971239dde822c3d6ac1730fd60195ec7b3fbf4",
@@ -361,9 +363,9 @@
     },
     "canonical/skills/design/patterns/waf-review.md": {
       "recorded_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/design/patterns/write-confirm.md": {
       "recorded_sha256": "07fb32e905308834eef6c1eff84bb07543831ed28c935b4576b1745f263ee09b",
@@ -397,9 +399,9 @@
     },
     "canonical/skills/design/templates/frame.md": {
       "recorded_sha256": "62f5231cff46f81309b67cf495119d0cf6f37974cf1f50bd65fa67e2bdb29d47",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/design/templates/report.md": {
       "recorded_sha256": "3592bb58775790ccd70626ee97f4fe52ff0d54030b5e3519b029593363b03ff9",
@@ -429,9 +431,9 @@
     },
     "canonical/skills/dev/TEMPLATE.md": {
       "recorded_sha256": "1057ffa2b603936e12172ff53fae61204752cd9c1098563ac66197c9ea40c031",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/dev/interfaces/intent.md": {
       "recorded_sha256": "40f70d18d19c97ea5f0d2f806613b4bd9d01376726524c74d0dff0a6f681b7de",
@@ -479,9 +481,9 @@
     },
     "canonical/skills/dev/patterns/satellite-review.md": {
       "recorded_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/dev/patterns/session-continuity.md": {
       "recorded_sha256": "7e2a7c6e597127da093fc229e613b8d02283bd56ceb18f9c87dfd84015571f49",
@@ -513,9 +515,9 @@
     },
     "canonical/skills/dev/references/03-plan.md": {
       "recorded_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/dev/references/04-implement.md": {
       "recorded_sha256": "aef783b6797bf34c885a1f33e8908c23960a08231cfb66760b0f5a77fe9c310e",
@@ -525,15 +527,15 @@
     },
     "canonical/skills/dev/references/05-test.md": {
       "recorded_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/dev/references/06-document.md": {
       "recorded_sha256": "58547305087a8650ebc94156cc2a1f7c901b597ac13b067188d178ab4c67de3a",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/dev/references/07-completion.md": {
       "recorded_sha256": "ef5291f83b76abeaeed81526979829dd23f46390f6ede0d126565918d1da784a",
@@ -654,15 +656,15 @@
     },
     "canonical/skills/war/INTENT.md": {
       "recorded_sha256": "c46eed4c4997bca1d25d5b3a50316e208ddbe8f875ed762bce11e0ebff97603c",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/war/TEMPLATE.md": {
       "recorded_sha256": "a2bf233f5595a18ca3d92e3653bd96ba8f47450585d1ebf87abf5731f66caa2a",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/war/patterns/present-and-save.md": {
       "recorded_sha256": "3dea0176d3a884556b232fd4d92026a6addc18435b870c016df3e516f4090235",
@@ -674,27 +676,27 @@
     },
     "canonical/skills/war/references/01-design.md": {
       "recorded_sha256": "9c1e5658ee20fb0e8403f147f9fd2b64da24bbe2edd366d04773bc3afe329cc0",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/war/references/02-implementation.md": {
       "recorded_sha256": "c8deef0253d0b8716be9f284e7f94199d6d7e0402399c96df5709f2b1f3a9a92",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/war/templates/design-report.md": {
       "recorded_sha256": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/war/templates/implementation-report.md": {
       "recorded_sha256": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/where-we-are/INTENT.md": {
       "recorded_sha256": "30916347f2820931a8c3884efc20208b63f4e5ab9a68d367b7638432aceda831",
@@ -702,9 +704,9 @@
     },
     "canonical/skills/where-we-are/TEMPLATE.md": {
       "recorded_sha256": "56849f44b3256292ae7c4fda16430bdb0fb44efb2412b9415581a710901d157d",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/where-we-are/report-template.md": {
       "recorded_sha256": "2b793d9d52164822fa062a035f9ffe60b27cd50e996e12dfedc75d9767edd10e",
@@ -732,9 +734,9 @@
     },
     "references/launch/01-launch.md": {
       "recorded_sha256": "8c9b0e879a369542f4e3379c19226d843152e51b459569c148cc1f83c2e89ec6",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "references/launch/01a-launch-plan.md": {
       "recorded_sha256": "aeaee8190a7ffe7b610889cdaed85a7bec04e98b02201dc7905b8e6cd15bb707",
@@ -744,21 +746,21 @@
     },
     "references/launch/01b-launch-install.md": {
       "recorded_sha256": "41283cfe05a9683f50466f7902cf30657b2b36141183ae4c382cd2e61333e4dc",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "references/launch/01c-launch-docs.md": {
       "recorded_sha256": "03f669ee7f117732333bed7eea96b833e4343c269689df4204619dae69b96227",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "references/launch/02-launch-questions.md": {
       "recorded_sha256": "d415ff2f2ceeb4e989015ca90d8fd945e98f49d36a99430db11bceb295bd7e3f",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "references/launch/08-provider-launch.md": {
       "recorded_sha256": "d5b58a12b4c46432f5ef011e5a218e1db83d7b20afd28a4be73d5381248f3256",
@@ -779,22 +781,22 @@
       "note": "prepare 4.6.0: pi host support"
     },
     "references/patch/05-patch-apply.md": {
-      "recorded_sha256": "45deba41c7fe98b2bca4c937f414ddb46577bc12d46204e583c1db242ce51b72",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "recorded_sha256": "02b5c5a737b6e351e456c86de5e8d9e501c17796b22bc42180071c5fa0ba3c14",
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "references/patch/06-patch-state.md": {
       "recorded_sha256": "374ce09ce7b5b91b5462abd266c083a7474b9f1e6219ec665cf819b1bf4fb386",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "references/patch/07-patch-prepare.md": {
       "recorded_sha256": "aa392ffa2b7645a0a2706a644671e5a36254662dbeff1b173eb80f6ca6ce218f",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "registry.md": {
       "recorded_sha256": "a180ce376d349f38ecfcba35fdef6ed88262a4a8495a37ab5f8274084f8746fb",
@@ -831,9 +833,9 @@
     },
     "canonical/skills/design/references/03-frame.md": {
       "recorded_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/skills/design/references/04-research.md": {
       "recorded_sha256": "6bc7fe95fcfd3a47b9065cb079c4042432b32bb635c0f343ce8f60a22208d3bf",
@@ -897,15 +899,15 @@
     },
     "canonical/docs/.og/cli.test.mjs": {
       "recorded_sha256": "4edb9f3853238a9d951aaedb50279e01d4647eaf260ba7e9a736e1f27f159173",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/.og/constants.mjs": {
       "recorded_sha256": "48760e18d45215ae1ec865ff05029d2fc2c387e199eb55a7078e238e6dcf9f24",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/.og/docs-operational-graph.sqlite": {
       "recorded_sha256": null,
@@ -1064,9 +1066,9 @@
     },
     "canonical/root-instructions/INTERFACE.md": {
       "recorded_sha256": "7d22a9c71da1b1ba0db997a4f49f4d90ecea4767d9c22b6c8131389d931730fa",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/.og/gitignore": {
       "recorded_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
@@ -1224,75 +1226,75 @@
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Deployment/Environment and Secrets.md": {
       "recorded_sha256": "e7cb22051cb07c632376ce3e6cf37b3e539f1d2028907dc8b7b2b0d8c0e34242",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Deployment/Pipeline Security.md": {
       "recorded_sha256": "9ee86d71ec22a3643c411d5cae7efc1e7432743b7183c5721c40e00f0d4f6a35",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Accessibility.md": {
       "recorded_sha256": "b7dea4a491980c0b2e91d2e79c1307bed8442ff16b91be70829c550cceb73a13",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Agent Readiness.md": {
       "recorded_sha256": "15988cd41a75ad2c2a4fbcdc2d2353316fb6288c307e5b40bb28ecc1886922b6",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Design System.md": {
       "recorded_sha256": "599e5c9f7361aeedf3e7847bfea78b543973c3716444fc8cfc4747aded5ac45c",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Web/Performance.md": {
       "recorded_sha256": "261d1d181626cd5140f7c5483bc76f4adb2d783646ae898823261a338c889ba0",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Cost Optimization.md": {
       "recorded_sha256": "87721040761dc63c8bfaaf9103385833b7641cad642d5b1413794a6b19c92009",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Operational Excellence.md": {
       "recorded_sha256": "47ce1bafbe5785122fa96417eacad36c0e98bc6ba89f0b2b29b4338d7769eec4",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Performance Efficiency.md": {
       "recorded_sha256": "c10b230929af922e65f639186a867de96a74eb5cac7bcce8377512e76a2c83ff",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Reliability.md": {
       "recorded_sha256": "d327d229fa9345303840c2d4e35ab04b424cc63d03b6f3d71ac72996c0a31f11",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Security.md": {
       "recorded_sha256": "e355039c94ab8c3a219776b55549a4700210c665abe12e51772392ed1bf978ed",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     },
     "canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/Well Architected/Sustainability.md": {
       "recorded_sha256": "6126371b26e0ed8e8ea53ff984cd3de5dae31a93bf6075f3127ff18b6fb36a6a",
-      "snapshot": "bundle:e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces ed7b70db, aebd11ea, f4081e7f)"
+      "snapshot": "bundle:34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+      "note": "prepare GH-28: structured NFR concerns (consolidated against 4.7.0; replaces e9bc4f45, which replaced ed7b70db, aebd11ea, f4081e7f)"
     }
   },
   "mappings": {
@@ -1383,7 +1385,7 @@
       "canonical_sha256": "cc460664aac57dc4072d779c9dc232bcf8632a6ae29745b5ab6719c6ce7aa191",
       "deployed_sha256": "4cb8714e328d0e60a80ef3b88b9ea0e4f5398a3661a16446a028b4b1bceea324",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly",
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "d109cc6a392cd9aa611b03d4aa2f2d7f86d7cb37e2a4b0bfb027d65d51505798",
@@ -1470,7 +1472,7 @@
       "canonical_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
       "deployed_sha256": "14d016e043a6221ba9fd2c769e4cffaa68f4dee3744d74fc75c4c90fcf17182f",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}",
+      "note": "apply 34eaba9b (GH-28): incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}",
       "provider": "claude"
     },
     ".claude/skills/design/patterns/design-oq-triage.md": {
@@ -1550,7 +1552,7 @@
       "canonical_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
       "deployed_sha256": "af42b00b1bc0bf53f0bfa5b9a2d57a718968cd370a8c49632e9d8084dbd3d88e",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}",
+      "note": "apply 34eaba9b (GH-28): incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}",
       "provider": "claude"
     },
     ".claude/skills/design/patterns/write-confirm.md": {
@@ -1678,7 +1680,7 @@
       "canonical_sha256": "62f5231cff46f81309b67cf495119d0cf6f37974cf1f50bd65fa67e2bdb29d47",
       "deployed_sha256": "c75890313f3323e194bc05ee977a950eb763b4e6e4f38f4599db3e9c8e9729dd",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28): clean three-way merge",
       "provider": "claude"
     },
     ".claude/skills/design/templates/report.md": {
@@ -1718,7 +1720,7 @@
       "canonical_sha256": "1057ffa2b603936e12172ff53fae61204752cd9c1098563ac66197c9ea40c031",
       "deployed_sha256": "ec285c2e08bd91ee58ea632a1076098347b0ddbb211758546e3633d51b2a986f",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly",
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "cb7a4d58aa333b12a8dcf0af53f2d029b750341f78e4b84e7293d758770385e8",
@@ -1797,7 +1799,7 @@
       "canonical_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
       "deployed_sha256": "6bb569d7eb3c101aee84e3785f8d4ba180d055d8037affb4d837d55f7380b5cd",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28): clean three-way merge",
       "provider": "claude"
     },
     ".claude/skills/dev/patterns/session-continuity.md": {
@@ -1867,7 +1869,7 @@
       "canonical_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
       "deployed_sha256": "ad336f6027d9fb9e5c73eefb94779c1169b2aa3209b313d53bc88bd4c4cfc088",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28): clean three-way merge",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "6479508402f0ee55dc45b7c97f41f4a259d5474d58d42502066d83c3d01fb646",
@@ -1897,7 +1899,7 @@
       "canonical_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
       "deployed_sha256": "6721d0048dc355c987aeae79d100dbc4699867eb6f9f14274c2e3a6d58dafa81",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28): clean three-way merge",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "316bb944c55b5f2492b985df556178a2fc3a5d19e087c45017d2100a198940e0",
@@ -1912,7 +1914,7 @@
       "canonical_sha256": "58547305087a8650ebc94156cc2a1f7c901b597ac13b067188d178ab4c67de3a",
       "deployed_sha256": "a95d4811a28d41ac82938eac3dfde0d488a315d5e79f59e1d3bb014ab4ec67c5",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28): clean three-way merge",
       "provider": "claude",
       "harvest_receipt": {
         "observed_permanent_sha256": "a2bbe94c072d722aba48058d3262bb5a2205ec4440b483f4cc8e6371762b1e44",
@@ -2238,7 +2240,7 @@
       "canonical_sha256": "a2bf233f5595a18ca3d92e3653bd96ba8f47450585d1ebf87abf5731f66caa2a",
       "deployed_sha256": "b07845bc7d7a817cc205f5e7818ad5283bdc95f969ae177b0b6d4dd7bd9574c6",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly",
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly",
       "provider": "claude"
     },
     ".claude/skills/war/patterns/present-and-save.md": {
@@ -2262,7 +2264,7 @@
       "canonical_sha256": "9c1e5658ee20fb0e8403f147f9fd2b64da24bbe2edd366d04773bc3afe329cc0",
       "deployed_sha256": "b588cef1d367de455bd01749ab88d1696e67ab8e7a61e6ca5af7b1c00454b7d2",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28 consolidated): clean three-way merge of the pillar-grading rule",
+      "note": "apply 34eaba9b (GH-28 consolidated): clean three-way merge of the pillar-grading rule",
       "provider": "claude"
     },
     ".claude/skills/war/references/02-implementation.md": {
@@ -2270,7 +2272,7 @@
       "canonical_sha256": "c8deef0253d0b8716be9f284e7f94199d6d7e0402399c96df5709f2b1f3a9a92",
       "deployed_sha256": "352859d234ee20857b92e3c0f6a4c8d1495edaad5906d43ca3af1aaecc031f51",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28 consolidated): clean three-way merge of the pillar-grading rule",
+      "note": "apply 34eaba9b (GH-28 consolidated): clean three-way merge of the pillar-grading rule",
       "provider": "claude"
     },
     ".claude/skills/war/runtime/browser.md": {
@@ -2342,7 +2344,7 @@
       "canonical_sha256": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
       "deployed_sha256": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28): clean three-way merge",
       "provider": "claude"
     },
     ".claude/skills/war/templates/implementation-report.md": {
@@ -2350,7 +2352,7 @@
       "canonical_sha256": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
       "deployed_sha256": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28): clean three-way merge",
       "provider": "claude"
     },
     ".claude/skills/where-we-are/SKILL.md": {
@@ -2358,7 +2360,7 @@
       "canonical_sha256": "56849f44b3256292ae7c4fda16430bdb0fb44efb2412b9415581a710901d157d",
       "deployed_sha256": "4041e87052948b20b6642a203c8ccde9476eb4a28aca03a05b800770a1a5d8c7",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly",
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly",
       "provider": "claude"
     },
     ".claude/skills/where-we-are/report-template.md": {
@@ -2574,7 +2576,7 @@
       "canonical_sha256": "b745ecf2329c2370957f596cfbcaf129b03d8d0e282fa024cbbbbfedbbe4c5a5",
       "deployed_sha256": "fe30a699a4537bb054c7b7c78ba4ae30a6df8d8a7b27d08b0611ebcfd7c6a5b8",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28 consolidated): clean three-way merge; interface code span names its package path; updated.at refreshed",
+      "note": "apply 34eaba9b (GH-28 consolidated): clean three-way merge; interface code span names its package path; updated.at refreshed",
       "provider": "shared",
       "providers": ["claude", "codex", "pi"]
     },
@@ -2599,7 +2601,7 @@
       "canonical_sha256": "01ee7c7b654c9d7d7e3d202838ed1793e821562fe0b8f9e48923f15e613c98a0",
       "deployed_sha256": "d0782cb7512acfff4a85233b322b8122660d9a9673fe30cd36817aa1946fcece",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28 consolidated): clean three-way merge; interface code spans name their package path; generic file names rule; updated.at refreshed",
+      "note": "apply 34eaba9b (GH-28 consolidated): clean three-way merge; interface code spans name their package path; generic file names rule; updated.at refreshed",
       "provider": "shared",
       "providers": ["claude", "codex", "pi"]
     },
@@ -2622,10 +2624,10 @@
     },
     "docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
-      "canonical_sha256": "4ef9e72afd1935db48d2a3cec9b26242164a5c3ce0e4076e1306e3fe59483dd1",
-      "deployed_sha256": "4174bba6017eeec8e0e98e1fac047a652f3ba372139784bc5d858449a4cacf4b",
-      "rendered_base": "047d88bc6c70545cc68ece5638cd1ff535469f93032fe9181b62971a634afc20",
-      "note": "GH-31 Document stage (bundle 43699e32); project copy written by @docs-writer alongside the canonical copy",
+      "canonical_sha256": "059e0466b3dd3061b09f3bdc26c9c2e4b30f756b566b82bf346284a1d553e5f6",
+      "deployed_sha256": "badbf682d26811f79fa261ee70ca3deb81ee27b06ab5d17ba6feb08842a6aed5",
+      "rendered_base": null,
+      "note": "apply 34eaba9b (GH-28 Document stage): clean three-way merge (installed, rendered canonical v4.7.0, rendered canonical after); updated set to artisyn-harness/4.8",
       "provider": "claude"
     },
     "docs/Engineering Guide/Lifecycles/03 Evolve Lifecycle.md": {
@@ -2638,10 +2640,10 @@
     },
     "docs/Engineering Guide/Lifecycles/04 Architecture Lifecycle.md": {
       "canonical_source": "canonical/docs/Engineering Guide/Lifecycles/04 Architecture Lifecycle.md",
-      "canonical_sha256": "0eeeab2871344ea3062b447309b5d22a6d4b14aff211e141336fc337d3cb2969",
-      "deployed_sha256": "00b7b0f36f064a3f4606351f6f8cf7191298d6af6d20faa075bea0ba264dac03",
+      "canonical_sha256": "9c60fc7b9d519c082ec6373a9f26754750a22269753913e65fa535dfa365173c",
+      "deployed_sha256": "2e97371a9a64a758249043b9d70159d2762d803c8adaf32ff89191c6810d1a2a",
       "rendered_base": null,
-      "note": "baseline initialized by apply 59753801; deployed bytes are the project prettier formatting of the canonical copy (table padding shifts after token substitution)",
+      "note": "apply 34eaba9b (GH-28 Document stage): clean three-way merge (installed, rendered canonical v4.7.0, rendered canonical after); updated set to artisyn-harness/4.8; installed bytes before this apply (e5869490e31f) already differed from the recorded deployed hash 00b7b0f36f06, so the merge kept them",
       "provider": "shared"
     },
     "docs/Engineering Guide/Lifecycles/05 Documents Flow.md": {
@@ -2649,7 +2651,7 @@
       "canonical_sha256": "cd43f8ddbd753403fa4f5f8777a68d4951235ffd93c78b3c1bb8c47cdfd9d8cf",
       "deployed_sha256": "7bbe9b199e1e150d7d4cfcb334291c7e12d4907528a8709bf50647bfbf1a65ba",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): kept rendered local table (/ prefix, docs/Harness, {resolved architect agent}); applied incoming cell change Non-Functional Concerns/ -> Non-Functional Concerns/<Group>/; table realigned by prettier",
+      "note": "apply 34eaba9b (GH-28): kept rendered local table (/ prefix, docs/Harness, {resolved architect agent}); applied incoming cell change Non-Functional Concerns/ -> Non-Functional Concerns/<Group>/; table realigned by prettier",
       "provider": "shared",
       "retained_customization": "kept local table layout, frontmatter and the rendered Project-track row; App README row taken from canonical; Navigation sentence already carries the harvested .ogignore wording",
       "providers": ["claude", "codex"],
@@ -2712,7 +2714,7 @@
       "canonical_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
       "deployed_sha256": "49c13cf9e725a05856e415078ec0aa9669a855ae56908d48d10619303f498738",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28): clean three-way merge",
       "provider": "claude"
     },
     ".claude/skills/design/references/04-research.md": {
@@ -2798,7 +2800,7 @@
       "canonical_sha256": "48760e18d45215ae1ec865ff05029d2fc2c387e199eb55a7078e238e6dcf9f24",
       "deployed_sha256": "48760e18d45215ae1ec865ff05029d2fc2c387e199eb55a7078e238e6dcf9f24",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28 interfaces package-only): clean three-way merge",
+      "note": "apply 34eaba9b (GH-28 interfaces package-only): clean three-way merge",
       "provider": "shared",
       "providers": ["claude", "codex", "pi"]
     },
@@ -2905,7 +2907,7 @@
       "canonical_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
       "rendered_base": "509098cf603f199750647701a8ace8c55bb58f01ddd667b0a274e1378dbf204d",
       "deployed_sha256": "509098cf603f199750647701a8ace8c55bb58f01ddd667b0a274e1378dbf204d",
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".agents/skills/dev/patterns/session-continuity.md": {
       "provider": "codex",
@@ -2961,7 +2963,7 @@
       "canonical_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
       "rendered_base": null,
       "deployed_sha256": "bde2879960ff4360adb8c7dddfe49b8a7ba5e10909c31f17ad8d78bc72855209",
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".agents/skills/dev/references/04-implement.md": {
       "provider": "codex",
@@ -2977,7 +2979,7 @@
       "canonical_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
       "rendered_base": "b6296039a9d7f1b02104cd3d5502d236842711c812bffed9fda91b67a01a5456",
       "deployed_sha256": "b6296039a9d7f1b02104cd3d5502d236842711c812bffed9fda91b67a01a5456",
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".agents/skills/dev/references/06-document.md": {
       "provider": "codex",
@@ -2985,7 +2987,7 @@
       "canonical_sha256": "58547305087a8650ebc94156cc2a1f7c901b597ac13b067188d178ab4c67de3a",
       "rendered_base": null,
       "deployed_sha256": "00d86f679497592ec6e2c4cc9e736abfb378b73d8487a05a0165dd89730873c5",
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".agents/skills/dev/references/07-completion.md": {
       "provider": "codex",
@@ -3049,7 +3051,7 @@
       "canonical_sha256": "1057ffa2b603936e12172ff53fae61204752cd9c1098563ac66197c9ea40c031",
       "rendered_base": null,
       "deployed_sha256": "295146fdcb5aa5c900d665312a2590cd2a810b89abb0a2b81cca830a10e2c2c6",
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
     },
     ".agents/skills/dev/templates/plan.md": {
       "provider": "codex",
@@ -3225,7 +3227,7 @@
       "canonical_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
       "rendered_base": null,
       "deployed_sha256": "14d016e043a6221ba9fd2c769e4cffaa68f4dee3744d74fc75c4c90fcf17182f",
-      "note": "apply e9bc4f45 (GH-28): incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}"
+      "note": "apply 34eaba9b (GH-28): incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}"
     },
     ".agents/skills/design/patterns/design-oq-triage.md": {
       "provider": "codex",
@@ -3313,7 +3315,7 @@
       "canonical_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
       "rendered_base": null,
       "deployed_sha256": "a7da3b1c404ffbc989d0d37792b8e966c55193b2c1d7108c98bb4804d99aaee3",
-      "note": "apply e9bc4f45 (GH-28): incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}"
+      "note": "apply 34eaba9b (GH-28): incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}"
     },
     ".agents/skills/design/patterns/write-confirm.md": {
       "provider": "codex",
@@ -3361,7 +3363,7 @@
       "canonical_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
       "rendered_base": "c63cd29e5041c10de4ef1e8dc1ee92c497758f15f311b3f73b151671a3215187",
       "deployed_sha256": "c63cd29e5041c10de4ef1e8dc1ee92c497758f15f311b3f73b151671a3215187",
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".agents/skills/design/references/04-research.md": {
       "provider": "codex",
@@ -3457,7 +3459,7 @@
       "canonical_sha256": "cc460664aac57dc4072d779c9dc232bcf8632a6ae29745b5ab6719c6ce7aa191",
       "rendered_base": null,
       "deployed_sha256": "38635fe751ec5652a192e42ea8da0c3ce6df50d4538b0999cf06dc9dcae14aee",
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
     },
     ".agents/skills/design/templates/evaluate.md": {
       "provider": "codex",
@@ -3473,7 +3475,7 @@
       "canonical_sha256": "62f5231cff46f81309b67cf495119d0cf6f37974cf1f50bd65fa67e2bdb29d47",
       "rendered_base": "fa991ced63e6505ea6481c1c6b5681aa152495a54a145a7d7431e442a75409f0",
       "deployed_sha256": "fa991ced63e6505ea6481c1c6b5681aa152495a54a145a7d7431e442a75409f0",
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".agents/skills/design/templates/report.md": {
       "provider": "codex",
@@ -3745,7 +3747,7 @@
       "canonical_sha256": "9c1e5658ee20fb0e8403f147f9fd2b64da24bbe2edd366d04773bc3afe329cc0",
       "rendered_base": "2be21d4b3b187b6f39c3e703f546f370aad609b2624651ad4d93a685a68d2969",
       "deployed_sha256": "2be21d4b3b187b6f39c3e703f546f370aad609b2624651ad4d93a685a68d2969",
-      "note": "apply e9bc4f45 (GH-28 consolidated): clean three-way merge of the pillar-grading rule"
+      "note": "apply 34eaba9b (GH-28 consolidated): clean three-way merge of the pillar-grading rule"
     },
     ".agents/skills/war/references/02-implementation.md": {
       "provider": "codex",
@@ -3753,7 +3755,7 @@
       "canonical_sha256": "c8deef0253d0b8716be9f284e7f94199d6d7e0402399c96df5709f2b1f3a9a92",
       "rendered_base": "eca534ba271a38cdde98f34f72bf4bb094a745133fbb41e545edfc0048c9dc77",
       "deployed_sha256": "eca534ba271a38cdde98f34f72bf4bb094a745133fbb41e545edfc0048c9dc77",
-      "note": "apply e9bc4f45 (GH-28 consolidated): clean three-way merge of the pillar-grading rule"
+      "note": "apply 34eaba9b (GH-28 consolidated): clean three-way merge of the pillar-grading rule"
     },
     ".agents/skills/war/SKILL.md": {
       "provider": "codex",
@@ -3761,7 +3763,7 @@
       "canonical_sha256": "a2bf233f5595a18ca3d92e3653bd96ba8f47450585d1ebf87abf5731f66caa2a",
       "rendered_base": "9fe358726c697fb50abd827c494745a2175065ac805d4f599ffe431059d9bddc",
       "deployed_sha256": "9fe358726c697fb50abd827c494745a2175065ac805d4f599ffe431059d9bddc",
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
     },
     ".agents/skills/war/templates/design-report.md": {
       "provider": "codex",
@@ -3769,7 +3771,7 @@
       "canonical_sha256": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
       "rendered_base": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
       "deployed_sha256": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".agents/skills/war/templates/implementation-report.md": {
       "provider": "codex",
@@ -3777,7 +3779,7 @@
       "canonical_sha256": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
       "rendered_base": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
       "deployed_sha256": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".agents/skills/war/runtime/planning.md": {
       "provider": "codex",
@@ -3857,7 +3859,7 @@
       "canonical_sha256": "56849f44b3256292ae7c4fda16430bdb0fb44efb2412b9415581a710901d157d",
       "rendered_base": null,
       "deployed_sha256": "1e7e24ad1e931a17f3ff24e419a20727b51b0fe75c76caec8ac7d10490c66f6e",
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
     },
     ".agents/skills/where-we-are/runtime/planning.md": {
       "provider": "codex",
@@ -4074,7 +4076,7 @@
       "canonical_sha256": "7d22a9c71da1b1ba0db997a4f49f4d90ecea4767d9c22b6c8131389d931730fa",
       "rendered_base": "5fb0b30a8a117cdd4163d3913863522368926755f0402f4f2ba375ce6c04e88e",
       "deployed_sha256": "5fb0b30a8a117cdd4163d3913863522368926755f0402f4f2ba375ce6c04e88e",
-      "note": "apply e9bc4f45 (GH-28 consolidated): structure row; scoped edit of the NFR pointer to name Non-Functional Concerns/index.md (NFR concern docs step 8)"
+      "note": "apply 34eaba9b (GH-28 consolidated): structure row; scoped edit of the NFR pointer to name Non-Functional Concerns/index.md (NFR concern docs step 8)"
     },
     ".claude/skills/dev/scripts/check-plain-english.mjs": {
       "provider": "claude",
@@ -4098,7 +4100,7 @@
       "canonical_sha256": "7d22a9c71da1b1ba0db997a4f49f4d90ecea4767d9c22b6c8131389d931730fa",
       "rendered_base": "ddc2160b7200e41627ee27da513aba30e17277dc15e36f510669285327cc2fc8",
       "deployed_sha256": "ddc2160b7200e41627ee27da513aba30e17277dc15e36f510669285327cc2fc8",
-      "note": "apply e9bc4f45 (GH-28 consolidated): structure row; NFR pointer already names Non-Functional Concerns/index.md, no edit"
+      "note": "apply 34eaba9b (GH-28 consolidated): structure row; NFR pointer already names Non-Functional Concerns/index.md, no edit"
     },
     ".claude/skills/dev/scripts/plain-english.json": {
       "provider": "claude",
@@ -4187,7 +4189,7 @@
       "provider": "pi",
       "canonical_sha256": "1057ffa2b603936e12172ff53fae61204752cd9c1098563ac66197c9ea40c031",
       "deployed_sha256": "b1f09abd08fefd45662138d4e5adbc80d70b4efffb0cb91215bb4d693cc8d705",
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
     },
     ".pi/skills/dev/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/dev/scripts/version-check.mjs",
@@ -4203,7 +4205,7 @@
       "provider": "pi",
       "canonical_sha256": "cc460664aac57dc4072d779c9dc232bcf8632a6ae29745b5ab6719c6ce7aa191",
       "deployed_sha256": "5f6e960db9478d979c73a1236e152257fa8c846a392d5a8466e2a286d39ea929",
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
     },
     ".pi/skills/design/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/design/scripts/version-check.mjs",
@@ -4219,7 +4221,7 @@
       "canonical_sha256": "62f5231cff46f81309b67cf495119d0cf6f37974cf1f50bd65fa67e2bdb29d47",
       "deployed_sha256": "fa991ced63e6505ea6481c1c6b5681aa152495a54a145a7d7431e442a75409f0",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".pi/skills/dev/references/06-document.md": {
       "canonical_source": "canonical/skills/dev/references/06-document.md",
@@ -4227,7 +4229,7 @@
       "canonical_sha256": "58547305087a8650ebc94156cc2a1f7c901b597ac13b067188d178ab4c67de3a",
       "deployed_sha256": "190f73f65b9d6d54950d8633c704123d6fd141754a7239c1843bd4e568b92065",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".pi/skills/war/SKILL.md": {
       "canonical_source": "canonical/skills/war/TEMPLATE.md",
@@ -4235,7 +4237,7 @@
       "canonical_sha256": "a2bf233f5595a18ca3d92e3653bd96ba8f47450585d1ebf87abf5731f66caa2a",
       "deployed_sha256": "e92a463ae2a790d9d2ea81e6cba6e0a561215864bf3d22188b440e7b169563e4",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
     },
     ".pi/skills/war/references/01-design.md": {
       "canonical_source": "canonical/skills/war/references/01-design.md",
@@ -4243,7 +4245,7 @@
       "canonical_sha256": "9c1e5658ee20fb0e8403f147f9fd2b64da24bbe2edd366d04773bc3afe329cc0",
       "deployed_sha256": "d3f45e0c9293a3f3c04e50c50f97726c3ad5e70a7dabbd47a3d1967142f1a262",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28 consolidated): clean three-way merge of the pillar-grading rule"
+      "note": "apply 34eaba9b (GH-28 consolidated): clean three-way merge of the pillar-grading rule"
     },
     ".pi/skills/war/references/02-implementation.md": {
       "canonical_source": "canonical/skills/war/references/02-implementation.md",
@@ -4251,7 +4253,7 @@
       "canonical_sha256": "c8deef0253d0b8716be9f284e7f94199d6d7e0402399c96df5709f2b1f3a9a92",
       "deployed_sha256": "5e5e9cb5c24dd06f90884c3f89260fa6c98f8b926e1abcfa918e825bca7bcdb5",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28 consolidated): clean three-way merge of the pillar-grading rule"
+      "note": "apply 34eaba9b (GH-28 consolidated): clean three-way merge of the pillar-grading rule"
     },
     ".pi/skills/war/templates/design-report.md": {
       "canonical_source": "canonical/skills/war/templates/design-report.md",
@@ -4259,7 +4261,7 @@
       "canonical_sha256": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
       "deployed_sha256": "6b7b4da3003bb318eb825dfce7dedfbfda48000f62af8349cb866a2f9040bb60",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".pi/skills/war/templates/implementation-report.md": {
       "canonical_source": "canonical/skills/war/templates/implementation-report.md",
@@ -4267,7 +4269,7 @@
       "canonical_sha256": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
       "deployed_sha256": "1cb92e06db793ee5584d1f57c6d08afccf7e36277e1fe894d710555a28202509",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".pi/skills/where-we-are/SKILL.md": {
       "canonical_source": "canonical/skills/where-we-are/TEMPLATE.md",
@@ -4275,7 +4277,7 @@
       "canonical_sha256": "56849f44b3256292ae7c4fda16430bdb0fb44efb2412b9415581a710901d157d",
       "deployed_sha256": "8b5c7d8724b7ac9b0cb478d4b1ee98427646b346698125f894ec9622ceb87569",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
+      "note": "apply 34eaba9b (GH-28): kept project-local frontmatter (metadata.version, internal: true, rendered description); body merged cleanly"
     },
     ".pi/skills/design/patterns/design-architect-review.md": {
       "canonical_source": "canonical/skills/design/patterns/design-architect-review.md",
@@ -4283,7 +4285,7 @@
       "canonical_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
       "deployed_sha256": "14d016e043a6221ba9fd2c769e4cffaa68f4dee3744d74fc75c4c90fcf17182f",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}"
+      "note": "apply 34eaba9b (GH-28): incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}"
     },
     ".pi/skills/design/patterns/waf-review.md": {
       "canonical_source": "canonical/skills/design/patterns/waf-review.md",
@@ -4291,7 +4293,7 @@
       "canonical_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
       "deployed_sha256": "eb54e42b3d2d8e174753de7493f9ef46d2931325453e764be4e2ad64ad2b960c",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}"
+      "note": "apply 34eaba9b (GH-28): incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}"
     },
     ".pi/skills/design/references/03-frame.md": {
       "canonical_source": "canonical/skills/design/references/03-frame.md",
@@ -4299,7 +4301,7 @@
       "canonical_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
       "deployed_sha256": "8b6af9ba8e9b29a41ea7818417122d6940567f1854fb70d85576a753d552bf10",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".pi/skills/dev/patterns/satellite-review.md": {
       "canonical_source": "canonical/skills/dev/patterns/satellite-review.md",
@@ -4307,7 +4309,7 @@
       "canonical_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
       "deployed_sha256": "f78d71044b8b2aa6ef45c3adbb16edfe8e466ec095eb481a78bc11f58f371508",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".pi/skills/dev/references/03-plan.md": {
       "canonical_source": "canonical/skills/dev/references/03-plan.md",
@@ -4315,7 +4317,7 @@
       "canonical_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
       "deployed_sha256": "853f61329ef6e83d6f9f89d4d225d1a189524c9fcafd52c97e652cf57f6acba5",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     },
     ".pi/skills/dev/references/05-test.md": {
       "canonical_source": "canonical/skills/dev/references/05-test.md",
@@ -4323,7 +4325,7 @@
       "canonical_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
       "deployed_sha256": "dcfe932dd3f6645bf5ee2f05f1865b37e53d27fe2357eadb006e0752f88435b2",
       "rendered_base": null,
-      "note": "apply e9bc4f45 (GH-28): clean three-way merge"
+      "note": "apply 34eaba9b (GH-28): clean three-way merge"
     }
   }
 }

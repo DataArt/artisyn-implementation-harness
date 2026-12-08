@@ -72,7 +72,8 @@ Interface article of its own.
 Structure rows' Template Path points at the relevant Interface article as a whole (the
 required-categories contract), not a specific heading anchor within it — several rows
 legitimately share the same Interface article (e.g. hld-container, hld-router,
-hld-system-overview, hld-system-sizing, and nfr-pillar all point at 03 HLD Intent.md).
+hld-system-overview and hld-system-sizing all point at 03 HLD Intent.md). nfr-pillar
+points at 05 NFR Intent.md.
 -->
 
 | evolve | skill | content | `canonical/skills/evolve/TEMPLATE.md` | `.claude/skills/evolve/SKILL.md` |

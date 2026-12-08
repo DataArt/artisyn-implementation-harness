@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
-  "created_at": "2026-12-08T01:09:33.969Z",
+  "id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
+  "created_at": "2026-12-08T01:31:32.794Z",
   "origin": "artisyn-harness",
   "operation": "prepare",
-  "summary": "GH-28 structured Non-Functional Concerns, built against release 4.7.0. Replaces three unreleased drafts (ed7b70db, aebd11ea, f4081e7f). Twelve NFR interfaces ship as package-only templates at canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md in three groups: Well Architected (six pillars, every project), Web (Accessibility, Performance, Agent Readiness, Design System) and Deployment (Environment and Secrets, Pipeline Security). They are canonical-only adds: never mapped, never deployed. Launch asks Q11 (vocabulary only), Q11b (groups) and Q8 (defaults from the interfaces); D.4 writes populated concern docs with generic file names, reuses Q8's confirmed values and never carries interface links. NFR Intent and Structure describe the grouped layout and name the interfaces by package path. war grades each pillar against its Well Architected/<Pillar>.md targets and adds a Web and Deployment concerns section; where-we-are, dev and design read Non-Functional Concerns/index.md, else every file in the folder; dev and design reviewer briefs name the groups. docs/.og types nested NFR docs. Patch apply gains the fixed step \"NFR concern docs (4.8.0)\": it skips without an active HLD version, withdraws any HLD-root interface mappings to known-absence, carries targets from flat files, confirms defaults, writes concern docs and the index, widens the nfr-pillar structure row, retires flat files and fixes the root instruction NFR pointer, recorded as shared deployment actions under section 3's status rules. The root-instructions NFR rule names Non-Functional Concerns/index.md. 44 files (20 mapped, 24 canonical-only).",
+  "summary": "GH-28 structured Non-Functional Concerns, built against release 4.7.0. Replaces the unreleased consolidated bundle e9bc4f45, which replaced the drafts ed7b70db, aebd11ea and f4081e7f. Twelve package-only NFR interfaces ship at canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md in three groups: Well Architected (six pillars, every project), Web (Accessibility, Performance, Agent Readiness, Design System) and Deployment (Environment and Secrets, Pipeline Security). They are canonical-only adds: never mapped, never deployed. Launch asks Q11 (vocabulary only), Q11b (groups) and Q8 (defaults from the interfaces); D.4 writes populated concern docs with generic file names, reuses Q8's confirmed values and never carries interface links. NFR Intent and Structure describe the grouped layout and name the interfaces by package path. war grades each pillar against its Well Architected/<Pillar>.md targets and adds a Web and Deployment concerns section; where-we-are, dev and design read Non-Functional Concerns/index.md, else every file in the folder; dev and design reviewer briefs name the groups. docs/.og types nested NFR docs. Patch apply gains the fixed step \"NFR concern docs (4.8.0)\": it skips without an active HLD version, withdraws any HLD-root interface mappings to known-absence, carries targets from flat files, confirms defaults, writes concern docs and the index, widens the nfr-pillar structure row, retires flat files and fixes the root instruction NFR pointer, recorded as shared deployment actions under section 3's status rules. The root-instructions NFR rule names Non-Functional Concerns/index.md. The Design Lifecycle guide says waf-review grades six pillars against their NFR concern docs plus the Web and Deployment targets the design touches; the Architecture Lifecycle guide states the war pillar grading, the separate Web and Deployment concerns section and the where-we-are NFR read. 46 files (22 mapped, 24 canonical-only).",
   "package_version": "4.8.0",
   "base_release": "4.7.0",
   "requires": [
@@ -19,6 +19,7 @@
   ],
   "resolves": [],
   "supersedes": [
+    "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
     "ed7b70db-1a77-4c75-9069-ef3c4b907ae8",
     "aebd11ea-9d70-4c41-8ec6-ecd96fc7ea22",
     "f4081e7f-85fb-49df-9371-8adbd636a402"
@@ -91,6 +92,38 @@
         "kind": "doc",
         "intent": null,
         "output_rule": "docs/Engineering Guide/Documentation/05 NFR Intent.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "4ef9e72afd1935db48d2a3cec9b26242164a5c3ce0e4076e1306e3fe59483dd1",
+      "after_sha256": "059e0466b3dd3061b09f3bdc26c9c2e4b30f756b566b82bf346284a1d553e5f6",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md.patch",
+      "payload_sha256": "d09399dc1796e3f560475e67c1febacc205c295337aec21389d453588c8c77bb",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/04 Architecture Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "0eeeab2871344ea3062b447309b5d22a6d4b14aff211e141336fc337d3cb2969",
+      "after_sha256": "9c60fc7b9d519c082ec6373a9f26754750a22269753913e65fa535dfa365173c",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/04 Architecture Lifecycle.md.patch",
+      "payload_sha256": "dfd6e80ccc9dd7ca0aa4156f41d2c0f77e43eddd821e1941ed2aaf48aab2c89a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/04 Architecture Lifecycle.md",
         "compare": "content"
       }
     },
@@ -580,9 +613,9 @@
       "path": "references/patch/05-patch-apply.md",
       "old_path": null,
       "before_sha256": "f9e56293002d92f1c5a26d51e9ddf8251b4f006956591dedef23e8c7a0696934",
-      "after_sha256": "45deba41c7fe98b2bca4c937f414ddb46577bc12d46204e583c1db242ce51b72",
+      "after_sha256": "02b5c5a737b6e351e456c86de5e8d9e501c17796b22bc42180071c5fa0ba3c14",
       "payload": "diffs/references/patch/05-patch-apply.md.patch",
-      "payload_sha256": "610b5c3c3ac7f92e9b0a53805cfada2a57ae5e3d87d0743e9cb4bda69fd31b1d",
+      "payload_sha256": "ec28e997e37c82c42a6f9ce1fb2e15f1ab85dcec9fe254bb77e54330fda21490",
       "deployment": "canonical-only",
       "mapping": null
     },

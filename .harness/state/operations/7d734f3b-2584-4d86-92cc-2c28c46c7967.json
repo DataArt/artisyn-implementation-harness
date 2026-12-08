@@ -1,15 +1,16 @@
 {
   "schema_version": 2,
-  "bundle_id": "e9bc4f45-3f8d-460d-8055-2a6edb05b212",
+  "bundle_id": "34eaba9b-a4f1-439e-ad53-afa4dc46535d",
   "mode": "apply",
   "status": "applied",
   "providers": ["claude", "codex", "pi"],
   "execution_host": "claude",
-  "created_at": "2026-12-08T01:12:43Z",
+  "created_at": "2026-12-08T01:32:40Z",
   "decisions": [
-    "Re-points this repo's state from the superseded drafts ed7b70db, aebd11ea and f4081e7f to the consolidated bundle e9bc4f45. Their operation records (prepare ed7b70db, aebd11ea, f4081e7f; apply d39fa7bc, c3126921, 665ff82a) were removed, following the GH-43 precedent; they remain in git history. Outputs those applies deployed and that this bundle does not change are verified no-ops: canonical_sha256 equals the bundle's after_sha256 and the installed bytes equal the recorded deployed hash.",
+    "Re-points this repo's state from the superseded consolidated bundle e9bc4f45 to 34eaba9b. Its operation records (prepare e9bc4f45, apply 59cbf713) were removed, following the GH-43 precedent; they remain in git history. e9bc4f45 had itself replaced the drafts ed7b70db, aebd11ea and f4081e7f, whose records were removed earlier. Outputs e9bc4f45's apply deployed and that this bundle does not change are verified no-ops: canonical_sha256 equals the bundle's after_sha256 and the installed bytes equal the recorded deployed hash.",
     "Provider scope claude, codex, pi from canonical/manifest.json and installed outputs. Copilot is not installed.",
     "Redeployed by three-way merge (git merge-file: installed, canonical HEAD, canonical after), all clean: war references 01-design and 02-implementation for claude, codex and pi (pillar grading against Well Architected/<Pillar>.md targets); shared docs 02 Structure.md and 05 NFR Intent.md (package-path interface spans, generic file names rule; updated.at refreshed). Nothing already correct was redeployed.",
+    "Document-stage delta deployed by three-way merge (git merge-file: installed, rendered canonical v4.7.0, rendered canonical after; placeholders rendered as installed, then Prettier), both clean: shared docs 02 Design Lifecycle.md and 04 Architecture Lifecycle.md; updated set to artisyn-harness/4.8. 05-patch-apply is canonical-only. The 04 Architecture Lifecycle installed bytes already differed from the recorded deployed hash before this apply (Prettier-clean, differences are placeholder rendering and frontmatter); the merge kept them.",
     "NFR concern docs (4.8.0): active version v1. Step 2: no interface copies and no HLD-root mappings exist; under this bundle no entry ever mapped them, so there is nothing to withdraw and no known-absence entry was added. The draft applies' earlier deletions of the twelve HLD-root copies are history of the superseded drafts. Step 3: Q11b recorded. Steps 4-6, 8 (flat file retirement) and the v1 concern docs and index were done by the v1 migration (commit 2ca68e1), outside this record. Step 7: nfr-pillar row widened. Step 8: CLAUDE.md already pointed at Non-Functional Concerns/index.md; AGENTS.md (codex, pi) got a scoped edit to name it.",
     "Canonical-only entries (24) deploy nothing; the twelve interfaces are among them.",
     "record-version.mjs not run: this is a state re-pointing, not an unscoped current-source apply; .harness/state/VERSION already reads 4.8.0."
@@ -733,7 +734,7 @@
       "provider": null,
       "result": "canonical-only",
       "canonical_pre_sha256": "f9e56293002d92f1c5a26d51e9ddf8251b4f006956591dedef23e8c7a0696934",
-      "canonical_post_sha256": "45deba41c7fe98b2bca4c937f414ddb46577bc12d46204e583c1db242ce51b72"
+      "canonical_post_sha256": "02b5c5a737b6e351e456c86de5e8d9e501c17796b22bc42180071c5fa0ba3c14"
     },
     {
       "path": "references/patch/06-patch-state.md",
@@ -777,6 +778,26 @@
       "action": "NFR concern docs step 3: recorded Q11b (Web and Deployment confirmed, GH-28, developer, 2026-12-08); Q8 source now names Non-Functional Concerns/index.md",
       "permanent_pre_sha256": "0c663af335827972924d163abb2bbd967dd8d7e95da00d128ab58b34ff4a504a",
       "permanent_post_sha256": "853beda00dc7e971dce02facaacf8f7bae582d6b3278e29cdb06c3c307db17ed"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "output": "docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "provider": "claude",
+      "result": "applied",
+      "canonical_pre_sha256": "4ef9e72afd1935db48d2a3cec9b26242164a5c3ce0e4076e1306e3fe59483dd1",
+      "canonical_post_sha256": "059e0466b3dd3061b09f3bdc26c9c2e4b30f756b566b82bf346284a1d553e5f6",
+      "permanent_pre_sha256": "4174bba6017eeec8e0e98e1fac047a652f3ba372139784bc5d858449a4cacf4b",
+      "permanent_post_sha256": "badbf682d26811f79fa261ee70ca3deb81ee27b06ab5d17ba6feb08842a6aed5"
+    },
+    {
+      "path": "canonical/docs/Engineering Guide/Lifecycles/04 Architecture Lifecycle.md",
+      "output": "docs/Engineering Guide/Lifecycles/04 Architecture Lifecycle.md",
+      "provider": "shared",
+      "result": "applied",
+      "canonical_pre_sha256": "0eeeab2871344ea3062b447309b5d22a6d4b14aff211e141336fc337d3cb2969",
+      "canonical_post_sha256": "9c60fc7b9d519c082ec6373a9f26754750a22269753913e65fa535dfa365173c",
+      "permanent_pre_sha256": "e5869490e31f7acd1481e62293515f14fe8dd71e24febefbe5f90473dbac91d8",
+      "permanent_post_sha256": "2e97371a9a64a758249043b9d70159d2762d803c8adaf32ff89191c6810d1a2a"
     }
   ],
   "unresolved": [],

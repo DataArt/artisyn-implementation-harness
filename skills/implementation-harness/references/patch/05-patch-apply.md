@@ -150,8 +150,8 @@ are fixed recipe steps, not commands taken from a manifest.
 
 ### NFR concern docs (4.8.0)
 
-From 4.8.0 every project has grouped, populated NFR concern docs. The twelve NFR
-interfaces ship as package templates at `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`.
+From 4.8.0 every project has grouped, populated NFR concern docs. The twelve
+package-only NFR interfaces ship at `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`.
 They are never deployed. Never copy an interface into the project: each concern doc
 states this project's own targets. These are fixed recipe steps, not commands taken
 from a manifest. They follow section 3's status rules:
