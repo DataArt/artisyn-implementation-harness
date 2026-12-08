@@ -83,6 +83,7 @@ Use the installed roles through the available delegation mechanism: Codex roles 
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | `@onboarding`             | All (read-only guide)                                                                                             | Read-only                                          |
 | `@web`                    | Web Docs (`apps/web-docs/`, `docs/`)                                                                              | Workspace write                                    |
+| `@web-explorer`           | Web Explorer (`apps/web-explorer/`)                                                                               | Workspace write                                    |
 | `@architect`              | All (reviewer + doc author)                                                                                       | Workspace write                                    |
 | `@docs-writer (Codex)`    | `docs/` (content authoring)                                                                                       | Workspace write                                    |
 | `@docs-writer (pi)`       | `docs/` (content authoring)                                                                                       | read, write, edit, find, grep, bash                |
