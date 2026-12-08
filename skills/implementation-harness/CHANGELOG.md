@@ -10,6 +10,7 @@
 
 ### Bug Fixes
 
+- **harness:** align lifecycle guides with NFR concern grading and re-cut the GH-28 bundle ([dcd6551](https://github.com/DataArt/artisyn-implementation-harness/commit/dcd6551aea9e5249f06fb64927d0c3f1d6800463))
 - **harness:** keep NFR interfaces in the package and populate concern docs on apply ([3586096](https://github.com/DataArt/artisyn-implementation-harness/commit/3586096a495989991faa61200cc1471d27c24f99))
 - **harness:** tighten the NFR apply step, D.4 rules and package-only interfaces ([e5eda46](https://github.com/DataArt/artisyn-implementation-harness/commit/e5eda46422374ea3bea8ea699a5209d9bd1309e1))
 
