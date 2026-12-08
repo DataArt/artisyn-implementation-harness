@@ -86,3 +86,46 @@ test('the SDLC readings switch by tab, each on the stage, harness and organisati
   await expect(stagePanel).not.toContainText('/dev');
   await expect(concepts.locator('.sl-dro small')).toHaveCount(3);
 });
+
+test('the hub ends on the first decision: which flow fits the task', async ({ page }) => {
+  await page.goto(url('/harness/'));
+  const blocks = page.locator('main section.mc-block');
+  const flow = page.locator('section', { has: page.locator('#al-flow') });
+
+  // Picking a flow closes the page, after the comparisons, and the kickers count up to it.
+  await expect(blocks.last().locator('#al-flow')).toHaveText(/pick a flow/i);
+  await expect(blocks.locator('.mc-kicker-num')).toHaveText(['01', '02', '03', '04']);
+  await expect(blocks.locator('h2')).toHaveText([
+    /ideas behind it/,
+    /What the harness does/,
+    /How it compares/,
+    /pick a flow/i,
+  ]);
+
+  // Three flows, lightest first, each with its command, signals and example tasks.
+  const cards = flow.getByRole('list', { name: 'Flows' }).locator(':scope > li');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.locator('h3')).toHaveText([/No lifecycle/, /^Dev$/, /Design, then Dev/]);
+  await expect(cards.nth(1)).toContainText('/dev');
+  await expect(cards.nth(2)).toContainText('/design');
+  for (let i = 0; i < 3; i++) {
+    await expect(cards.nth(i).locator('.al-pick-signals li').first()).toBeVisible();
+    expect(await cards.nth(i).locator('.al-pick-examples li').count()).toBeGreaterThanOrEqual(2);
+  }
+
+  // The lifecycle overview in the docs holds the longer version.
+  await expect(flow.locator('a[href*="03%20Lifecycles"]')).toBeVisible();
+});
+
+test('the flow cards stack on a phone without a sideways scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url('/harness/'));
+  const cards = page.getByRole('list', { name: 'Flows' }).locator(':scope > li');
+  await expect(cards).toHaveCount(3);
+  const [a, b] = await Promise.all([cards.nth(0).boundingBox(), cards.nth(1).boundingBox()]);
+  expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
