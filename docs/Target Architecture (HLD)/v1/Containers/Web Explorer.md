@@ -6,7 +6,7 @@ description: 'Design intent for the Web Explorer container: the promotional mult
 tags:
   [web-explorer, nextjs, static-export, csp, seo, webmcp, llms-txt, agent-index, lighthouse, hld]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: artisyn-harness/4.5, at: 2026-12-04T22:00:00Z }
+updated: { by: process:dev-document, at: 2026-12-08T09:52:36Z }
 ---
 
 # Web Explorer Container
@@ -53,7 +53,7 @@ Any gate failure stops `web-explorer:build`, so Web Portal never assembles or de
 - Render the Dogfood page: the delivery loop, a worked release, the 4.x release log and repo counts, fully server-rendered.
 - Render the Migration case page: the measured record of the Vite → Next.js migration, server-rendered except for one client component, the lifecycle explorer.
 - Render the Onboarding section: a hub and six ordered step pages. A step page stays `noindex` until its guide is written.
-- Render the Harness section: its concepts and a visual feature overview of the harness in ten feature groups, each with its own diagram, and one comparison page per engineering harness. Its agentic stack page places each compared tool on one of four shelves: engineering harness, coding agent, model access, model. A comparison page stays `noindex` while it is a stub. A comparison cites the other tool's own docs and the date it was checked.
+- Render the Harness section: its concepts and a visual feature overview of the harness in ten feature groups, each with its own diagram, and one comparison page per engineering harness. The hub ends with a pick-a-flow section: no lifecycle, Dev, or Design then Dev. Its agentic stack page places each compared tool on one of four shelves: engineering harness, coding agent, model access, model. A comparison page stays `noindex` while it is a stub. A comparison cites the other tool's own docs and the date it was checked.
 - Render the Adoption case page: an enterprise team's stage-by-stage adoption of the harness, from published results and team telemetry, fully server-rendered.
 - Keep the first-load JavaScript and CSS of `/` within a gzip budget (NFR-19).
 

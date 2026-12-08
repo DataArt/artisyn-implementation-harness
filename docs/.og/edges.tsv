@@ -177,6 +177,11 @@ from_id	to_id	edge_type
 808ed797	34ee6f89	references
 808ed797	7176f666	references
 808ed797	afdcc32a	references
+8d0a2613	3a7c9e1d	impl-to-hld
+8d0a2613	56bd9608	impl-to-lld
+8d0a2613	7914ab7f	impl-to-engineering-guide
+8d0a2613	ae3ceb7b	impl-to-engineering-guide
+8d0a2613	bfa8e058	impl-to-lld
 92155727	04bbbf49	references
 973fed9c	eab1759b	references
 99394f45	028f0622	references
