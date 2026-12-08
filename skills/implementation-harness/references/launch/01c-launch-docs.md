@@ -157,14 +157,18 @@ Write the NFR concern docs under the active HLD version's `Non-Functional Concer
 using installed `Documentation/05 NFR Intent.md` and each concern's interface, read from
 the package at `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`. Each doc answers its interface's Must
 answer list with this project's targets. Never copy an interface into the project.
+Never carry interface links into a concern doc: the interfaces are not installed, so
+such a link breaks. Link the installed `05 NFR Intent.md` instead.
 
-- Always write the six `Well Architected/<Pillar>.md`, named in Q11's vocabulary.
-  When Q11 is None, use the generic pillar names.
+- Always write the six `Well Architected/<Pillar>.md`. Each file name uses the
+  generic pillar name, such as `Well Architected/Reliability.md`. Q11's vocabulary
+  is used only in titles and text.
 - Write `Web/<Concern>.md` and `Deployment/<Concern>.md` only for the groups the
   user confirmed in Q11b.
 
-Before writing, present each proposed default with its source and conditions, and
-ask the user to confirm or edit it. Publish only confirmed or edited values.
+Reuse the values the user already confirmed or edited in Q8. Present only the defaults
+that are still unresolved, each with its source and conditions, and ask the user to
+confirm or edit it. Publish only confirmed or edited values.
 Unconfirmed targets stay in the external run record, never in the final docs.
 
 Inspect relevant config/code, confirmed requirements, and the framework guidance from

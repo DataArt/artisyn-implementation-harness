@@ -25,8 +25,9 @@ package manager. Keep the inline list short; the article holds the rest.
 flow in one or two lines. A pointer to the active HLD version via its README, never
 a hardcoded version name.
 
-**What: NFRs.** A pointer to the active NFR requirements plus the one or two
-constraints that change everyday decisions.
+**What: NFRs.** A pointer to the active version's `Non-Functional Concerns/index.md`,
+found through the HLD README, plus the one or two constraints that change everyday
+decisions.
 
 **How: lifecycles.** The installed skills with one-line purposes, and the stage
 commands for each selected lifecycle in order. Use the provider's invocation prefix.

@@ -68,7 +68,7 @@ docs/Target Architecture (HLD)/
 
 No numeric prefixes inside a version. The four entries have fixed names — prefixes add noise without value. `System Sizing.md` is required, not optional.
 
-Each NFR concern doc answers its interface. The interfaces ship in the harness package, in the same layout (`Target Architecture (HLD)/Non-Functional Concerns/<Group>/`), and are never installed. See `05 NFR Intent.md` for the groups, the interfaces and the defaults rule. There is no combined `Requirements.md`.
+Each NFR concern doc answers its interface. The interfaces ship in the harness package, in the same layout (`package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/`), and are never installed. See `05 NFR Intent.md` for the groups, the interfaces and the defaults rule. There is no combined `Requirements.md`.
 
 **System Architecture (LLD):**
 

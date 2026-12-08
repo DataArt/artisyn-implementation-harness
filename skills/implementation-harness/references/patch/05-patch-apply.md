@@ -17,6 +17,9 @@ scope. Discover new skills, agents, companions, patterns, and guide docs under `
 from package sources/INTENT, then
 extend local mappings for applicable outputs.
 Use launch's Q&A/conditionals for applicability; do not deploy archived components.
+The NFR interfaces under `canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/**`
+are package-only and are never mapped or deployed. Do not add mappings for them. The
+"NFR concern docs" step below reads them to write each project's own concern docs.
 Detect changed and deleted canonical paths against stored snapshots, including
 untracked files. If an unapplied `07-patch-prepare.md` bundle already covers the
 requested scope, use it as-is instead of repackaging. Otherwise package unrecorded
@@ -150,32 +153,57 @@ are fixed recipe steps, not commands taken from a manifest.
 From 4.8.0 every project has grouped, populated NFR concern docs. The twelve NFR
 interfaces ship as package templates at `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`.
 They are never deployed. Never copy an interface into the project: each concern doc
-states this project's own targets. Run these steps yourself after the bundle's other
-outputs are verified, and again on any later apply while the active version lacks a
-confirmed concern doc. They are fixed recipe steps, not commands taken from a manifest.
+states this project's own targets. These are fixed recipe steps, not commands taken
+from a manifest. They follow section 3's status rules:
+
+- **When it runs.** Run the step on an unscoped current-source apply, or when the run's
+  scope includes the docs. Run it after the bundle's other outputs are verified. Run it
+  again on a later apply while the active version still lacks a confirmed concern doc.
+- **How it is recorded.** Record each write and each delete as a deployment action with
+  `provider: "shared"` and the installed `providers` list.
+- **Status.** An unfinished NFR step makes the run `partial`, and a `partial` run never
+  runs `record-version`. A skipped step is never marked complete.
+- **Declined concerns.** A concern the user declined is recorded in
+  `.harness/state/launch/answers.json`. It is not missing, so the step does not ask
+  about it again.
+
+When the project has no `docs/Target Architecture (HLD)/README.md`, or the README names
+no active version, skip the step and report why. Do not mark it complete.
 
 1. Find the active HLD version from `docs/Target Architecture (HLD)/README.md`. Read
    its `Non-Functional Concerns/` folder, subfolders included.
 2. Remove the interface copies that an earlier apply of this release installed at the HLD root
    (`docs/Target Architecture (HLD)/Non-Functional Concerns/`, outside any version).
    Delete a copy only when its hash matches the recorded deployed output; otherwise ask.
+   Also withdraw their mappings: drop their registry rows from `.harness/state/registry.md`
+   and set their `state/index.json` mappings to known-absence (`null`). Do this even when
+   no copy exists on disk. Record the withdrawal in the operation record.
 3. Resolve the groups. Well Architected applies to every project. For Web and
    Deployment, use Q11b from `.harness/state/launch/answers.json`. When Q11b is
    missing, ask it now as launch does and record the answer.
 4. List the missing concern docs: each confirmed concern with no `<Group>/<Concern>.md`
-   in the active version.
-5. Carry targets in from flat NFR docs: any other Markdown file in the folder, such as
-   `Requirements.md` or a top-level `<Pillar>.md`. Map each target to the concern doc
-   that owns it. Keep its ID, wording, numbers and verification. A target that fits no
+   in the active version. Match the generic file names, such as
+   `Well Architected/Reliability.md`. Q11's vocabulary never changes a file name.
+5. Carry targets in from flat NFR docs. A flat doc is a Markdown file directly in
+   `Non-Functional Concerns/`, such as `Requirements.md` or a top-level `<Pillar>.md`.
+   `index.md`, `log.md` and `00 Overview.md` are not flat docs. A file under any
+   subfolder, known or custom, is never flat. Map each target to the concern doc that
+   owns it. Keep its ID, wording, numbers and verification. A target that fits no
    concern goes into the closest Well Architected doc; never drop one.
 6. For each missing concern doc, show the carried targets and the interface's proposed
    defaults with their sources, as launch D.4 does. Ask the user to confirm or edit the
    defaults. Carried targets are already confirmed; show them, do not re-propose them.
 7. Write each concern doc per installed `Documentation/05 NFR Intent.md` and the
-   interface's Must answer list, with B+ frontmatter. Write or update the links-only
-   `Non-Functional Concerns/index.md` (launch D.6 rule 3).
+   interface's Must answer list, with B+ frontmatter. Never carry interface links into a
+   concern doc. Link the installed `05 NFR Intent.md` with a relative path worked out
+   from the concern doc's own depth. Write or update the links-only
+   `Non-Functional Concerns/index.md` (launch D.6 rule 3). Widen the project's local
+   `nfr-pillar` structure row in `.harness/state/registry.md` from `*.md` to nested
+   `**/*.md`, so it covers the group subfolders.
 8. Retire the flat files only after checking that every target in them appears in a
-   concern doc, so nothing is lost. Fix links to them across `docs/`.
+   concern doc, so nothing is lost. Fix links to them across `docs/`. Fix the root
+   instruction file's NFR pointer too, so it names `Non-Functional Concerns/index.md`
+   (see the "What: NFRs" rule in `canonical/root-instructions/INTERFACE.md`).
 9. Report each written doc, each carried target with its new home, and each retired
    file. Unconfirmed defaults stay in the apply record, never in the docs.
 
