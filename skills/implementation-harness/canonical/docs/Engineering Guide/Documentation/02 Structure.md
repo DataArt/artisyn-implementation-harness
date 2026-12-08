@@ -35,9 +35,6 @@ Length budgets per tier live in `{{DOC_PRINCIPLES_ARTICLE}}`.
 ```
 docs/Target Architecture (HLD)/
   README.md                          ← router: "Active version: <v>" (see format below)
-  Non-Functional Concerns/           ← NFR interfaces, installed by the harness, outside any version
-    Well Architected/ · Web/ · Deployment/
-      <Concern>.md                   ← what each concern doc must answer, with sourced defaults
   <Version>/
     System Overview.md               ← container list, data flows (Mermaid), tech stack
     System Sizing.md                 ← capacity targets, scale assumptions, growth envelope
@@ -71,7 +68,7 @@ docs/Target Architecture (HLD)/
 
 No numeric prefixes inside a version. The four entries have fixed names — prefixes add noise without value. `System Sizing.md` is required, not optional.
 
-Each versioned NFR concern doc follows its interface at the HLD root, `Non-Functional Concerns/<Group>/<Concern>.md`. See `05 NFR Intent.md` for the groups, the interfaces and the defaults rule. There is no combined `Requirements.md`.
+Each NFR concern doc answers its interface. The interfaces ship in the harness package, in the same layout (`Target Architecture (HLD)/Non-Functional Concerns/<Group>/`), and are never installed. See `05 NFR Intent.md` for the groups, the interfaces and the defaults rule. There is no combined `Requirements.md`.
 
 **System Architecture (LLD):**
 

@@ -210,12 +210,8 @@ preserving these relative paths and recording each installed doc in the registry
 | `Lifecycles/04 Architecture Lifecycle.md` | Architecture enabled                             |
 | `Lifecycles/05 Documents Flow.md`         | Always                                           |
 
-Also copy the twelve NFR interfaces to the HLD root, outside any version. The versioned
-concern docs D.4 writes follow them.
-
-| Source and destination                                                             | Condition |
-| ---------------------------------------------------------------------------------- | --------- |
-| `Target Architecture (HLD)/Non-Functional Concerns/**` (all twelve NFR interfaces) | Always    |
+The twelve NFR interfaces under `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/` are never installed or copied into the
+project. D.4 reads them from the package and writes populated concern docs.
 
 ### Provider placeholders in shared docs
 

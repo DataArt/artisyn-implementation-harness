@@ -145,6 +145,40 @@ are fixed recipe steps, not commands taken from a manifest.
   They differ in every project, so no bundle entry can delete them by hash.
   `migrate-edges` removes them itself, after it has verified and recorded the switch.
 
+### NFR concern docs (4.8.0)
+
+From 4.8.0 every project has grouped, populated NFR concern docs. The twelve NFR
+interfaces ship as package templates at `package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`.
+They are never deployed. Never copy an interface into the project: each concern doc
+states this project's own targets. Run these steps yourself after the bundle's other
+outputs are verified, and again on any later apply while the active version lacks a
+confirmed concern doc. They are fixed recipe steps, not commands taken from a manifest.
+
+1. Find the active HLD version from `docs/Target Architecture (HLD)/README.md`. Read
+   its `Non-Functional Concerns/` folder, subfolders included.
+2. Remove the interface copies that an earlier apply of this release installed at the HLD root
+   (`docs/Target Architecture (HLD)/Non-Functional Concerns/`, outside any version).
+   Delete a copy only when its hash matches the recorded deployed output; otherwise ask.
+3. Resolve the groups. Well Architected applies to every project. For Web and
+   Deployment, use Q11b from `.harness/state/launch/answers.json`. When Q11b is
+   missing, ask it now as launch does and record the answer.
+4. List the missing concern docs: each confirmed concern with no `<Group>/<Concern>.md`
+   in the active version.
+5. Carry targets in from flat NFR docs: any other Markdown file in the folder, such as
+   `Requirements.md` or a top-level `<Pillar>.md`. Map each target to the concern doc
+   that owns it. Keep its ID, wording, numbers and verification. A target that fits no
+   concern goes into the closest Well Architected doc; never drop one.
+6. For each missing concern doc, show the carried targets and the interface's proposed
+   defaults with their sources, as launch D.4 does. Ask the user to confirm or edit the
+   defaults. Carried targets are already confirmed; show them, do not re-propose them.
+7. Write each concern doc per installed `Documentation/05 NFR Intent.md` and the
+   interface's Must answer list, with B+ frontmatter. Write or update the links-only
+   `Non-Functional Concerns/index.md` (launch D.6 rule 3).
+8. Retire the flat files only after checking that every target in them appears in a
+   concern doc, so nothing is lost. Fix links to them across `docs/`.
+9. Report each written doc, each carried target with its new home, and each retired
+   file. Unconfirmed defaults stay in the apply record, never in the docs.
+
 ## 3 — Verify and record
 
 Verify every affected INTENT checklist, references, substitutions/conditionals,
