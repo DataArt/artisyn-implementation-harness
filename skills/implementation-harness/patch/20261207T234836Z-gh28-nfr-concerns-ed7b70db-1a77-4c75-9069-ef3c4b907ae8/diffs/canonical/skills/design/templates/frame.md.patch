@@ -1,0 +1,23 @@
+diff --git a/canonical/skills/design/templates/frame.md b/canonical/skills/design/templates/frame.md
+index 78add37..5d5f78c 100644
+--- a/canonical/skills/design/templates/frame.md
++++ b/canonical/skills/design/templates/frame.md
+@@ -79,12 +79,12 @@ only exists when that sign-off ran.>
+ 
+ ## Sizing _(omit if not applicable)_
+ 
+-| Dimension           | Estimate | Source          |
+-| ------------------- | -------- | --------------- |
+-| MAU / users         | ...      | ...             |
+-| Request volume      | ...      | ...             |
+-| Data volume         | ...      | ...             |
+-| Relevant NFR target | ...      | Requirements.md |
++| Dimension           | Estimate | Source                                         |
++| ------------------- | -------- | ---------------------------------------------- |
++| MAU / users         | ...      | ...                                            |
++| Request volume      | ...      | ...                                            |
++| Data volume         | ...      | ...                                            |
++| Relevant NFR target | ...      | `Non-Functional Concerns/<Group>/<Concern>.md` |
+ 
+ ## Links
+ 

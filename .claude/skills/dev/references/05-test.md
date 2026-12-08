@@ -64,7 +64,9 @@ On a green build:
 2. **Architecture audit**, only when the change moves infrastructure boundaries,
    adds a cross-layer integration, or spans more than one container: spawn
    `@architect` with the files from the plan, read-only, one finding per line against
-   HLD boundaries, data flow, NFRs and layer practices.
+   HLD boundaries, data flow, NFRs and layer practices. For NFRs, brief it to read
+   the active version's `Non-Functional Concerns/index.md` and the docs it lists (without an index, every file in the folder, subfolders included).
+   Check against the targets of each concern the change touches: Well Architected always, Web when it touches a front end, Deployment when it touches the pipeline, config or secrets. Cite the concern doc and the target in each NFR finding.
 3. **Record** every finding in `## Review Findings` (`patterns/review-gate.md`,
    origin `pr-review`, stage `test`). Coverage and verdict in prose even with none.
 4. **Fix** in-scope regressions and routine convention findings, rerun the affected

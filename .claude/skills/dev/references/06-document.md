@@ -41,7 +41,7 @@ Set the `Phase` row to
 
 Does what was built match what the architecture says? Ask `@architect`, read-only:
 
-> "Read `docs/Target Architecture (HLD)/README.md` to find the active version. Compare the implementation of `<ticket>` (plan: `<1-plan.md path>`, changed files: `<list>`) against that version's container docs and `Non-Functional Concerns/Requirements.md`. Report only evidence-backed deviations, one per line, each tagged `contradiction` (built differently from a settled decision), `extension` (built something the HLD does not describe) or `omission` (an HLD or NFR requirement the change should have met and did not), with severity by impact and the file/section as evidence. LLD being out of date is not a deviation. Do not write or edit any files."
+> "Read `docs/Target Architecture (HLD)/README.md` to find the active version. Compare the implementation of `<ticket>` (plan: `<1-plan.md path>`, changed files: `<list>`) against that version's container docs and its NFR concern docs: `Non-Functional Concerns/index.md` and every doc it lists, or, without an index, every file in the folder, subfolders included. Report only evidence-backed deviations, one per line, each tagged `contradiction` (built differently from a settled decision), `extension` (built something the HLD does not describe) or `omission` (an HLD or NFR requirement the change should have met and did not), with severity by impact and the file/section as evidence. LLD being out of date is not a deviation. Do not write or edit any files."
 
 Record every line as an RF row (`patterns/review-gate.md`: origin `hld-audit`, kind
 `deviation`, its type, its severity), reusing the ID when an earlier review already

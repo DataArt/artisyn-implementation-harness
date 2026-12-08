@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "bundle_id": "aebd11ea-9d70-4c41-8ec6-ecd96fc7ea22",
+  "mode": "prepare",
+  "status": "prepared",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-07T23:57:20.054Z",
+  "decisions": [
+    "GH-28 Step 7b delta on branch feat/gh-28-structured-nfr-concerns; base HEAD 9298fe0. Only these six canonical paths differed from their recorded checkpoints (all six checkpoints equal HEAD bytes); the 34 paths of ed7b70db already match their advanced checkpoints. SKILL.md and CHANGELOG.md differ from their checkpoints only by release version stamping already in HEAD; prepare never bumps or edits them, so they are not packaged. No TEMPLATE.md changed here; dev 4.2.0 and design 7.3.0 already hold this unreleased branch's minor bump. Requires ed7b70db (the concern docs these briefs read) plus the bundles that produced each base."
+  ],
+  "files": [
+    {
+      "path": "canonical/skills/design/patterns/design-architect-review.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "5e7ffaee983df3c5a0159095f0f1d5831ee158d7f3e99340fd97d943a347da85",
+      "canonical_post_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
+      "verification": "diff reconstructs after_sha256 from base HEAD (recorded checkpoint)"
+    },
+    {
+      "path": "canonical/skills/design/patterns/waf-review.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "904b2fcc06d20225082822883c23a0e2fa93779e0f984481a66eeecb5c9b224a",
+      "canonical_post_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
+      "verification": "diff reconstructs after_sha256 from base HEAD (recorded checkpoint)"
+    },
+    {
+      "path": "canonical/skills/design/references/03-frame.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "008fa1e788b4590073eeaa3be28e5079af4bbb9c619e03c30da2271a2af48799",
+      "canonical_post_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
+      "verification": "diff reconstructs after_sha256 from base HEAD (recorded checkpoint)"
+    },
+    {
+      "path": "canonical/skills/dev/patterns/satellite-review.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "76e6712baeec0630bfcf887047fe81814cb9bfcbdd48eb8d8871457877b18be8",
+      "canonical_post_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
+      "verification": "diff reconstructs after_sha256 from base HEAD (recorded checkpoint)"
+    },
+    {
+      "path": "canonical/skills/dev/references/03-plan.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "943c39f7f7bfe7d2e90fdd94b84c0ee95340dbb68160ba06cebfb284effdb89a",
+      "canonical_post_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
+      "verification": "diff reconstructs after_sha256 from base HEAD (recorded checkpoint)"
+    },
+    {
+      "path": "canonical/skills/dev/references/05-test.md",
+      "provider": null,
+      "result": "prepared",
+      "canonical_pre_sha256": "e92df17652c22d6f374ecaf6b663f15ac655ed3e066dd5909bba6f1a353a9d3a",
+      "canonical_post_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
+      "verification": "diff reconstructs after_sha256 from base HEAD (recorded checkpoint)"
+    }
+  ],
+  "unresolved": []
+}

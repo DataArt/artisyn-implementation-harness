@@ -5,7 +5,7 @@ title: Documents Flow
 description: How documentation is born in Stories, refined, and graduates to its permanent home
 tags: [documents flow, graduation rules, Stories, permanent docs]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:dev-document, at: 2026-12-03T00:58:32Z }
+updated: { by: artisyn-harness/4.7, at: 2026-12-08T00:01:22Z }
 ---
 
 # Documents Flow
@@ -62,22 +62,22 @@ flowchart LR
 
 ## Graduation rules
 
-| Lifecycle phase                   | Produces                                                        | Lives in                                                                       | Mutability                                            |
-| --------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| `/dev context`                    | `0-intent.md`                                                   | `Stories/[TICKET] name/impl/`                                                  | Confirmed proto-spec — open questions may be appended |
-| `/dev plan`                       | `1-plan.md`                                                     | `Stories/[TICKET] name/impl/`                                                  | Immutable after approval                              |
-| `/dev context`                    | `2-report.md` (skeleton)                                        | `Stories/[TICKET] name/impl/`                                                  | Living through the ticket                             |
-| `/dev implement`                  | Code commits                                                    | Codebase                                                                       | —                                                     |
-| `/dev document`                   | LLD updates                                                     | `System Architecture (LLD)/`                                                   | Living                                                |
-| `/dev document`                   | Engineering Guide entries                                       | `Engineering Guide/`                                                           | Living                                                |
-| `/dev document`                   | App README updates (recorded in `2-report.md`; no graph edge)   | `apps/*/README.md`                                                             | Living                                                |
-| `/dev document` (deviation path)  | Container or NFR updates within the active version              | `Target Architecture (HLD)/<active>/Containers/` or `Non-Functional Concerns/` | Living                                                |
-| `/design evaluate`                | Recommendation + WAF assessment                                 | `Stories/[TICKET] name/design/02 Evaluate.md` + `Report.md`                    | Immutable in Story                                    |
-| `/design solution`                | Certainty artifacts                                             | `Stories/[TICKET] name/solution/`                                              | Immutable after Publish gate                          |
-| `/design publish` (Product track) | Product architecture content                                    | `docs/Harness/<resolved subfolder>`                                            | Living — accumulates over the product lifetime        |
-| `/design publish` (Project track) | Updates reviewed by `{resolved architect agent}` (max 2 passes) | `docs/Target Architecture (HLD)/<resolved subfolder>`                          | Living post-merge                                     |
-| `/dev complete` (archive)         | Full Story folder                                               | `Stories/archive/`                                                             | Archived — no further edits                           |
-| `/where-we-are` · `/war-*`        | Architecture audit snapshots                                    | `LLD/where-we-are/` or `HLD/WAR/<version>/`                                    | Append-only — see Architecture Lifecycle invariants   |
+| Lifecycle phase                   | Produces                                                        | Lives in                                                                               | Mutability                                            |
+| --------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `/dev context`                    | `0-intent.md`                                                   | `Stories/[TICKET] name/impl/`                                                          | Confirmed proto-spec — open questions may be appended |
+| `/dev plan`                       | `1-plan.md`                                                     | `Stories/[TICKET] name/impl/`                                                          | Immutable after approval                              |
+| `/dev context`                    | `2-report.md` (skeleton)                                        | `Stories/[TICKET] name/impl/`                                                          | Living through the ticket                             |
+| `/dev implement`                  | Code commits                                                    | Codebase                                                                               | —                                                     |
+| `/dev document`                   | LLD updates                                                     | `System Architecture (LLD)/`                                                           | Living                                                |
+| `/dev document`                   | Engineering Guide entries                                       | `Engineering Guide/`                                                                   | Living                                                |
+| `/dev document`                   | App README updates (recorded in `2-report.md`; no graph edge)   | `apps/*/README.md`                                                                     | Living                                                |
+| `/dev document` (deviation path)  | Container or NFR updates within the active version              | `Target Architecture (HLD)/<active>/Containers/` or `Non-Functional Concerns/<Group>/` | Living                                                |
+| `/design evaluate`                | Recommendation + WAF assessment                                 | `Stories/[TICKET] name/design/02 Evaluate.md` + `Report.md`                            | Immutable in Story                                    |
+| `/design solution`                | Certainty artifacts                                             | `Stories/[TICKET] name/solution/`                                                      | Immutable after Publish gate                          |
+| `/design publish` (Product track) | Product architecture content                                    | `docs/Harness/<resolved subfolder>`                                                    | Living — accumulates over the product lifetime        |
+| `/design publish` (Project track) | Updates reviewed by `{resolved architect agent}` (max 2 passes) | `docs/Target Architecture (HLD)/<resolved subfolder>`                                  | Living post-merge                                     |
+| `/dev complete` (archive)         | Full Story folder                                               | `Stories/archive/`                                                                     | Archived — no further edits                           |
+| `/where-we-are` · `/war-*`        | Architecture audit snapshots                                    | `LLD/where-we-are/` or `HLD/WAR/<version>/`                                            | Append-only — see Architecture Lifecycle invariants   |
 
 ---
 

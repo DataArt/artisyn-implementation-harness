@@ -1,0 +1,225 @@
+{
+  "schema_version": 2,
+  "bundle_id": "aebd11ea-9d70-4c41-8ec6-ecd96fc7ea22",
+  "mode": "apply",
+  "status": "applied",
+  "providers": ["claude", "codex", "pi"],
+  "execution_host": "claude",
+  "created_at": "2026-12-08T00:01:22Z",
+  "files": [
+    {
+      "path": ".claude/skills/design/patterns/design-architect-review.md",
+      "canonical_source": "canonical/skills/design/patterns/design-architect-review.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "49f1f489af5a2912cc5a7d65139830b2e54be267089b980302b44403389feb6a",
+      "permanent_post_sha256": "14d016e043a6221ba9fd2c769e4cffaa68f4dee3744d74fc75c4c90fcf17182f",
+      "canonical_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
+      "resolution": "incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".claude/skills/design/patterns/waf-review.md",
+      "canonical_source": "canonical/skills/design/patterns/waf-review.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "51971f9362cb078a3c4c767fed728a5dc2499119ded9b6048273ee1b75a7439b",
+      "permanent_post_sha256": "af42b00b1bc0bf53f0bfa5b9a2d57a718968cd370a8c49632e9d8084dbd3d88e",
+      "canonical_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
+      "resolution": "incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".claude/skills/design/references/03-frame.md",
+      "canonical_source": "canonical/skills/design/references/03-frame.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "2c53b1ffe9d165e51eaefd9d2c1f6bf3b3c324d359f51dc435ce24601ffda117",
+      "permanent_post_sha256": "49c13cf9e725a05856e415078ec0aa9669a855ae56908d48d10619303f498738",
+      "canonical_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".claude/skills/dev/patterns/satellite-review.md",
+      "canonical_source": "canonical/skills/dev/patterns/satellite-review.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "12f721aaa3601410d71dc6dbd9c22055cc1f57250be1b66a30404fe21d9b3da8",
+      "permanent_post_sha256": "6bb569d7eb3c101aee84e3785f8d4ba180d055d8037affb4d837d55f7380b5cd",
+      "canonical_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".claude/skills/dev/references/03-plan.md",
+      "canonical_source": "canonical/skills/dev/references/03-plan.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "6775a047016739e8e91b9205269be865b0e2e00834031b3122274dc6c18bfff7",
+      "permanent_post_sha256": "ad336f6027d9fb9e5c73eefb94779c1169b2aa3209b313d53bc88bd4c4cfc088",
+      "canonical_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".claude/skills/dev/references/05-test.md",
+      "canonical_source": "canonical/skills/dev/references/05-test.md",
+      "provider": "claude",
+      "result": "applied",
+      "permanent_pre_sha256": "25e0aa439bffc7d9266f8f83e26a5c2546d8b5fd457e487fbd0f02bc31a8b16f",
+      "permanent_post_sha256": "6721d0048dc355c987aeae79d100dbc4699867eb6f9f14274c2e3a6d58dafa81",
+      "canonical_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".agents/skills/design/patterns/design-architect-review.md",
+      "canonical_source": "canonical/skills/design/patterns/design-architect-review.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "49f1f489af5a2912cc5a7d65139830b2e54be267089b980302b44403389feb6a",
+      "permanent_post_sha256": "14d016e043a6221ba9fd2c769e4cffaa68f4dee3744d74fc75c4c90fcf17182f",
+      "canonical_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
+      "resolution": "incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".agents/skills/design/patterns/waf-review.md",
+      "canonical_source": "canonical/skills/design/patterns/waf-review.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "7bd67152dd3b54d8f9bf60bb02b21d3d2d3ba85c1442e8078cc42b852aeb8737",
+      "permanent_post_sha256": "a7da3b1c404ffbc989d0d37792b8e966c55193b2c1d7108c98bb4804d99aaee3",
+      "canonical_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
+      "resolution": "incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".agents/skills/design/references/03-frame.md",
+      "canonical_source": "canonical/skills/design/references/03-frame.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "4560226b1ee7d7f2bac024539b4939c7152019b538f7d217d5ae21ae382ea8dd",
+      "permanent_post_sha256": "c63cd29e5041c10de4ef1e8dc1ee92c497758f15f311b3f73b151671a3215187",
+      "canonical_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".agents/skills/dev/patterns/satellite-review.md",
+      "canonical_source": "canonical/skills/dev/patterns/satellite-review.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "a896910ba8e029b620b5d2acf4043097d9c657999da9cf9237ef00a2f6b2b96a",
+      "permanent_post_sha256": "509098cf603f199750647701a8ace8c55bb58f01ddd667b0a274e1378dbf204d",
+      "canonical_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".agents/skills/dev/references/03-plan.md",
+      "canonical_source": "canonical/skills/dev/references/03-plan.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "66f99fb1be7d60a1017f497875d7ffa9ac7e522fbf5ef4a9720ccc5a292f77ed",
+      "permanent_post_sha256": "bde2879960ff4360adb8c7dddfe49b8a7ba5e10909c31f17ad8d78bc72855209",
+      "canonical_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".agents/skills/dev/references/05-test.md",
+      "canonical_source": "canonical/skills/dev/references/05-test.md",
+      "provider": "codex",
+      "result": "applied",
+      "permanent_pre_sha256": "201dfc0ab1a01232c46a294b75abb606f31fbe4233bb91443ca477b42aba1292",
+      "permanent_post_sha256": "b6296039a9d7f1b02104cd3d5502d236842711c812bffed9fda91b67a01a5456",
+      "canonical_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".pi/skills/design/patterns/design-architect-review.md",
+      "canonical_source": "canonical/skills/design/patterns/design-architect-review.md",
+      "provider": "pi",
+      "result": "applied",
+      "permanent_pre_sha256": "49f1f489af5a2912cc5a7d65139830b2e54be267089b980302b44403389feb6a",
+      "permanent_post_sha256": "14d016e043a6221ba9fd2c769e4cffaa68f4dee3744d74fc75c4c90fcf17182f",
+      "canonical_sha256": "08afc772a6796ff0a4409a2f3971b25d2be092210508414f11e6a274fd57e562",
+      "resolution": "incoming prompt, DESIGN_DOCS_ROOT rendered as installed {dest docs}",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".pi/skills/design/patterns/waf-review.md",
+      "canonical_source": "canonical/skills/design/patterns/waf-review.md",
+      "provider": "pi",
+      "result": "applied",
+      "permanent_pre_sha256": "1ddf1b3ba4bc1a1b49f77ac648bbbd1e8fb73d064cdbf3362e42352439a58ae4",
+      "permanent_post_sha256": "eb54e42b3d2d8e174753de7493f9ef46d2931325453e764be4e2ad64ad2b960c",
+      "canonical_sha256": "291c451b36759aa9e6e48438d2c9883ef87142f6cf1ade5f16c8a7644399aa15",
+      "resolution": "incoming Step 1, DESIGN_DOCS_ROOT rendered as installed {source docs}",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".pi/skills/design/references/03-frame.md",
+      "canonical_source": "canonical/skills/design/references/03-frame.md",
+      "provider": "pi",
+      "result": "applied",
+      "permanent_pre_sha256": "e033ac6f9cfe7938234b7cd1874292919684b2a41ea240cc1f6df3e76f1838f1",
+      "permanent_post_sha256": "8b6af9ba8e9b29a41ea7818417122d6940567f1854fb70d85576a753d552bf10",
+      "canonical_sha256": "dae949778bedceeba90c829919f8a715ef135531ecba4f3d125acbb0891b409b",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".pi/skills/dev/patterns/satellite-review.md",
+      "canonical_source": "canonical/skills/dev/patterns/satellite-review.md",
+      "provider": "pi",
+      "result": "applied",
+      "permanent_pre_sha256": "5ab75679b9c80b8481875830ebe46be9c0e0aa664d96566b416b31dfc35a412d",
+      "permanent_post_sha256": "f78d71044b8b2aa6ef45c3adbb16edfe8e466ec095eb481a78bc11f58f371508",
+      "canonical_sha256": "3e01330e6ea99b570be81f5000dc1c1a90f129e9c3b60a59037f9b88e7026567",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".pi/skills/dev/references/03-plan.md",
+      "canonical_source": "canonical/skills/dev/references/03-plan.md",
+      "provider": "pi",
+      "result": "applied",
+      "permanent_pre_sha256": "ea8637d38c203094a1e1f7493aa6336894e3a04ad917a773b48b1f76b2690b17",
+      "permanent_post_sha256": "853f61329ef6e83d6f9f89d4d225d1a189524c9fcafd52c97e652cf57f6acba5",
+      "canonical_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    },
+    {
+      "path": ".pi/skills/dev/references/05-test.md",
+      "canonical_source": "canonical/skills/dev/references/05-test.md",
+      "provider": "pi",
+      "result": "applied",
+      "permanent_pre_sha256": "8999e21481f8d90a97fff6fa3809e52b8a4aa4310c080c336969ce05571deba1",
+      "permanent_post_sha256": "dcfe932dd3f6645bf5ee2f05f1865b37e53d27fe2357eadb006e0752f88435b2",
+      "canonical_sha256": "ad32fea63d9c6d7f7c938b029a67d1fca64c643fc84a29628bbb3d67970d6b6e",
+      "resolution": "clean three-way merge",
+      "verification": "hash re-read after write; inserted phrases grep-verified; no unrendered {{...}} placeholders"
+    }
+  ],
+  "decisions": [
+    "Bundles applied in dependency order: ed7b70db, then aebd11ea. Canonical writes are no-ops in this repo (package canonical already equals every after_sha256).",
+    "Provider scope claude, codex, pi from canonical/manifest.json and installed outputs (.claude, .agents/.codex, .pi). Copilot not installed: .github/skills only holds a dev symlink to the package, and .github/agents is absent.",
+    "Method: three-way merge (git merge-file) per output: installed file, canonical before (HEAD 9298fe0), canonical after. Clean merges deployed as merged; conflicts resolved as recorded per file.",
+    "SKILL.md frontmatter (metadata.version, internal: true, rendered description) kept project-local per earlier applies; the bundles only changed the version line in design/dev/war TEMPLATE.md, so those 9 outputs are verified no-ops.",
+    "pi companion outputs (patterns, references, templates) had no index mapping although installed; this apply added provider pi mappings for them.",
+    "Bundle-argument run: scripts/record-version.mjs not run, per 05-patch-apply.md."
+  ],
+  "unresolved": [],
+  "verification": {
+    "og_check": "all counts 0",
+    "og_search_well_architected": "12 hits incl. 7 installed interfaces",
+    "web_docs_build": "passed, no dead links",
+    "implementation_harness_e2e_unit": "40 files, 499 tests passed",
+    "v1_nfr_untouched": "git diff --stat main empty"
+  }
+}

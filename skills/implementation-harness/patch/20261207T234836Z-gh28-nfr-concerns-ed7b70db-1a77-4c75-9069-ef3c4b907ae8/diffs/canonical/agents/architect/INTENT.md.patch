@@ -1,0 +1,28 @@
+diff --git a/canonical/agents/architect/INTENT.md b/canonical/agents/architect/INTENT.md
+index ea888ad..3cf1f0c 100644
+--- a/canonical/agents/architect/INTENT.md
++++ b/canonical/agents/architect/INTENT.md
+@@ -9,16 +9,16 @@ Senior architecture agent for review and authoring. Dual-mode: (1) audits existi
+ 
+ ## Substitutions
+ 
+-| Placeholder                        | Source                  | Notes                                                                                                                          |
+-| ---------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+-| `{{PROJECT_NAME}}`                 | Q1 — project name       | Used in agent persona line                                                                                                     |
+-| `{{LAYER_MAP_TABLE}}`              | Q — architecture layers | Markdown table: Layer \| Architecture doc path \| Code path(s). One row per HLD container. Doc paths use `<VERSION>` token.    |
+-| `{{CROSS_LAYER_INTEGRITY_CHECKS}}` | Q — layer boundaries    | Bash one-liners that grep for illegal cross-layer imports. One check per boundary direction. Include comments explaining each. |
+-| `{{WAF_PILLARS_TABLE}}`            | Q11 — WAF framework     | Markdown table: Pillar \| Key questions. One row per WAF pillar for the chosen framework.                                      |
++| Placeholder                        | Source                  | Notes                                                                                                                                                                                                                                                                               |
++| ---------------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| `{{PROJECT_NAME}}`                 | Q1 — project name       | Used in agent persona line                                                                                                                                                                                                                                                          |
++| `{{LAYER_MAP_TABLE}}`              | Q — architecture layers | Markdown table: Layer \| Architecture doc path \| Code path(s). One row per HLD container. Doc paths use `<VERSION>` token.                                                                                                                                                         |
++| `{{CROSS_LAYER_INTEGRITY_CHECKS}}` | Q — layer boundaries    | Bash one-liners that grep for illegal cross-layer imports. One check per boundary direction. Include comments explaining each.                                                                                                                                                      |
++| `{{WAF_PILLARS_TABLE}}`            | Q11 — WAF framework     | Markdown table: Pillar \| Key questions. Always six pillars, one row each: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability. Azure lists six too; its Sustainability row draws on Azure's sustainability workload guidance. |
+ 
+ ## Conditionals
+ 
+-- If Q11 is "None": remove Step 4 (Well-Architected assessment) and the WAF section from the output report template
++- Q11 only sets the pillar vocabulary. With no framework picked, `{{WAF_PILLARS_TABLE}}` holds the generic six pillars; Step 4 (Well-Architected assessment) and the WAF section of the report template always stay
+ - If the project has no layer boundary rules: remove Step 3 (cross-layer integrity checks)
+ 
+ ## Verify checklist

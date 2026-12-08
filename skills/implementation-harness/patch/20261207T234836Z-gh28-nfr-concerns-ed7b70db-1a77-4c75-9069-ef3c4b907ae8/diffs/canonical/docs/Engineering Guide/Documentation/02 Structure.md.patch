@@ -1,0 +1,37 @@
+diff --git a/canonical/docs/Engineering Guide/Documentation/02 Structure.md b/canonical/docs/Engineering Guide/Documentation/02 Structure.md
+index d6ebe1c..9e5cf0e 100644
+--- a/canonical/docs/Engineering Guide/Documentation/02 Structure.md	
++++ b/canonical/docs/Engineering Guide/Documentation/02 Structure.md	
+@@ -35,13 +35,22 @@ Length budgets per tier live in `{{DOC_PRINCIPLES_ARTICLE}}`.
+ ```
+ docs/Target Architecture (HLD)/
+   README.md                          ← router: "Active version: <v>" (see format below)
++  Non-Functional Concerns/           ← NFR interfaces, installed by the harness, outside any version
++    Well Architected/ · Web/ · Deployment/
++      <Concern>.md                   ← what each concern doc must answer, with sourced defaults
+   <Version>/
+     System Overview.md               ← container list, data flows (Mermaid), tech stack
+     System Sizing.md                 ← capacity targets, scale assumptions, growth envelope
+     Containers/
+       <Name>.md                      ← one file per container (no numeric prefix)
+     Non-Functional Concerns/
+-      <Concern>.md                   ← one file per WAF pillar, no combined Requirements.md
++      index.md                       ← links only, one line per concern doc
++      Well Architected/
++        <Pillar>.md                  ← all six pillars, for every project (cloud or on-prem)
++      Web/
++        <Concern>.md                 ← only when the project has a web front end
++      Deployment/
++        <Concern>.md                 ← when the team confirms the group
+   WAR/                               ← audit snapshots, shared across versions
+     <Version>/
+       <YYYY-MM-DD>-<audit>.md
+@@ -62,6 +71,8 @@ docs/Target Architecture (HLD)/
+ 
+ No numeric prefixes inside a version. The four entries have fixed names — prefixes add noise without value. `System Sizing.md` is required, not optional.
+ 
++Each versioned NFR concern doc follows its interface at the HLD root, `Non-Functional Concerns/<Group>/<Concern>.md`. See `05 NFR Intent.md` for the groups, the interfaces and the defaults rule. There is no combined `Requirements.md`.
++
+ **System Architecture (LLD):**
+ 
+ ```

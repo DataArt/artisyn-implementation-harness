@@ -1,0 +1,15 @@
+diff --git a/canonical/skills/design/INTENT.md b/canonical/skills/design/INTENT.md
+index 0edf9be..6835d9a 100644
+--- a/canonical/skills/design/INTENT.md
++++ b/canonical/skills/design/INTENT.md
+@@ -153,8 +153,8 @@ resolves the ID from its own definition. Keeping that mapping in one place
+     - `{{DESIGN_LIFECYCLE_SCOPE_NOTE}}` resolves to: `> 🗂 **Two-track design** — Product (`docs/{{PRODUCT_CONTEXT_DIR}}/`) or Project (`docs/Target Architecture (HLD)/`). Resolved once in Context Gathering Step 3 (`patterns/context-resolution.md`) and recorded in `design/Report.md`'s `## Context` section; every later phase reads it from there.`
+ 
+ - If Q5 is "none" (no issue tracker): remove every tracker reference across `TEMPLATE.md`, `references/01-context-gathering.md` (the tracker-fetch step), and `references/02-ceremony.md` (the tracker-transition step), plus Completion's Step 4 tracker-sync section; use free-text ticket titles instead.
+-- If Q11 is "None" (no WAF framework): omit `patterns/waf-review.md` entirely, remove Solution's Step 7, and remove Evaluate's Step 5 (closing WAF assessment) — keep only Integration Complexity and Vendor Lock-in columns in Evaluate's tradeoffs table.
+-- If Q11 is AWS WAF: 6 pillars (Security, Reliability, Cost Optimisation, Operational Excellence, Performance Efficiency, Sustainability). If Q11 is Azure WAF: 5 pillars (Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency). Adjust `{{WAF_PILLAR_SHORTNAMES}}` to match.
++- Q11 only sets the pillar vocabulary and reference links. `patterns/waf-review.md`, Solution's Step 7 and Evaluate's Step 5 always ship.
++- Every framework uses six pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability. AWS and GCP use their own names and links. Azure lists six too; its Sustainability row draws on Azure's sustainability workload guidance. With no framework picked, fill the generic six pillars and set `{{WAF_FRAMEWORK}}` to "Well-Architected". Make `{{WAF_PILLAR_SHORTNAMES}}`, `{{WAF_PILLAR_COLUMNS}}`, `{{WAF_PILLAR_ROWS}}` and `{{WAF_PILLAR_SUMMARY_ROWS}}` match.
+ 
+ ## Verify checklist
+ 
