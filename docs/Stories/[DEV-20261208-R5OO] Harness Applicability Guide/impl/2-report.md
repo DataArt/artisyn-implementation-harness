@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-08T09:22:03Z }
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -42,13 +42,13 @@ sources. -->
 
 ## Progress
 
-| #   | Step                                              | Status     | Notes | Test | Docs |
-| --- | ------------------------------------------------- | ---------- | ----- | ---- | ---- |
-| 1   | Tests: the flow section on `/harness/`            | ⏳ Pending |       |      |      |
-| 2   | Web Explorer data: `FLOWS`                        | ⏳ Pending |       |      |      |
-| 3   | Web Explorer view: `Applicability.tsx` and styles | ⏳ Pending |       |      |      |
-| 4   | Web Explorer page: wire the section in            | ⏳ Pending |       |      |      |
-| 5   | Docs: align the lifecycle overview pages          | ⏳ Pending |       |      |      |
+| #   | Step                                              | Status  | Notes                                                                                              | Test | Docs |
+| --- | ------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- | ---- | ---- |
+| 1   | Tests: the flow section on `/harness/`            | ✅ Done | Two Playwright cases in `e2e/harness.spec.ts`; red on the old build (no `#al-flow`, no Flows list) | ✅   |      |
+| 2   | Web Explorer data: `FLOWS`                        | ✅ Done | `Flow` type and `FLOWS` in `data.ts`; typecheck passed                                             | ✅   |      |
+| 3   | Web Explorer view: `Applicability.tsx` and styles | ✅ Done | `Applicability.tsx` + `al-pick-*` styles; lint and typecheck passed                                | ✅   |      |
+| 4   | Web Explorer page: wire the section in            | ✅ Done | Section wired in; moved to the bottom on developer request (addendum A1); build, lint, e2e 238/238 | ✅   |      |
+| 5   | Docs: align the lifecycle overview pages          | ✅ Done | Both lifecycle overviews aligned by @docs-writer; grep and og index checked                        | —    |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -61,17 +61,17 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 15s · Wait: 9m 47s · Unclassified: 13s
+Observed work: 9m 14s · Wait: 11m 32s · Unclassified: 17s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
-| ---------- | ------------------------ | ------------------------ | ----------- | ---- | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
-| context    | 2026-12-08T09:22:12.075Z | 2026-12-08T09:23:27.450Z | 1m 15s      | 18s  | 57s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| ceremony   | 2026-12-08T09:23:32.044Z | 2026-12-08T09:28:59.948Z | 5m 28s      | 5s   | 5m 23s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| plan       | 2026-12-08T09:29:08.145Z | unavailable              | unavailable | 52s  | 3m 27s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| implement  | unavailable              | unavailable              | unavailable | 0s   | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| test       | unavailable              | unavailable              | unavailable | 0s   | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| document   | unavailable              | unavailable              | unavailable | 0s   | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
-| completion | unavailable              | unavailable              | unavailable | 0s   | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
+| ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
+| context    | 2026-12-08T09:22:12.075Z | 2026-12-08T09:23:27.450Z | 1m 15s      | 18s    | 57s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| ceremony   | 2026-12-08T09:23:32.044Z | 2026-12-08T09:28:59.948Z | 5m 28s      | 5s     | 5m 23s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| plan       | 2026-12-08T09:29:08.145Z | 2026-12-08T09:33:28.606Z | 4m 20s      | 54s    | 3m 27s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| implement  | 2026-12-08T09:33:32.635Z | unavailable              | unavailable | 7m 57s | 1m 45s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| test       | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| document   | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| completion | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 
 Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -82,10 +82,15 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 15s · Wait: 9m 47s · Unclassified: 13s
+Observed work: 9m 14s · Wait: 11m 32s · Unclassified: 17s
 
-| Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
-| ---- | ------------- | --------------- | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
+| Step                                                     | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags      |
+| -------------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | ---------- |
+| step-01: Tests: the flow section on /harness/            | 2026-12-08T09:33:55.740Z | 2026-12-08T09:34:19.315Z | 24s     | 24s    | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —          |
+| step-02: Web Explorer data: FLOWS                        | 2026-12-08T09:34:19.373Z | 2026-12-08T09:34:48.804Z | 29s     | 29s    | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —          |
+| step-03: Web Explorer view: Applicability.tsx and styles | 2026-12-08T09:34:48.847Z | 2026-12-08T09:35:38.597Z | 50s     | 50s    | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —          |
+| step-04: Web Explorer page: wire the section in          | 2026-12-08T09:35:38.645Z | 2026-12-08T09:39:51.303Z | 4m 13s  | 4m 13s | 0s   | unavailable  | unavailable   | from_tracking_start | 2        | 0             | 🔁 retried |
+| step-05: Docs: align the lifecycle overview pages        | 2026-12-08T09:39:51.367Z | 2026-12-08T09:41:30.238Z | 1m 39s  | 1m 39s | 0s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —          |
 
 <!-- dev-metrics-step:end -->
 
@@ -98,7 +103,29 @@ Observed work: 1m 15s · Wait: 9m 47s · Unclassified: 13s
 
 ## Implementation Notes
 
-_Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+### Plan addendum A1 — section moves to the bottom (2026-12-08)
+
+Asked by the developer during Implement: "decision section lets move to the bottom of the page". The section is now the last block (04), after Concepts (01), Features (02) and vs (03). This replaces the placement in AC-1 ("first `mc-block`, above Concepts") and the order in AC-4. Test checks: `#al-flow` is in the last `mc-block`; kickers read 01 to 04 as Concepts, Features, vs, pick a flow. `1-plan.md` stays unchanged.
+
+### Step 1 — Tests: the flow section on `/harness/`
+
+As planned. Two cases: section content and order, and phone stacking with no sideways scroll. Red on the existing `out/` (Flows list resolved to 0 elements); the two existing harness cases passed.
+
+### Step 2 — Web Explorer data: `FLOWS`
+
+As planned. Typecheck passed.
+
+### Step 3 — Web Explorer view: `Applicability.tsx` and styles
+
+As planned, with one fix found in Step 4: the classes were first named `al-flow*`.
+
+### Step 4 — Web Explorer page: wire the section in
+
+Build and the first full e2e run passed (238). A screenshot then showed the cards broken: boxed list items, arrows between them and a green last item. Cause: `alternatives.css` already has an `.al-flow` rule set for the docs-flow diagram (around line 1179), and the new card class shared the name. Fix: rename the new classes to `al-pick*` (the section id `al-flow` stays). Rebuilt; screenshots at 1440px and 390px look right. Then the developer asked to move the section to the bottom (addendum A1); kickers renumbered, test updated. Lint, build and e2e (238 passed) rerun green.
+
+### Step 5 — Docs: align the lifecycle overview pages
+
+Delegated to @docs-writer. Both overviews swap "Dev lifecycle always" for a "No lifecycle: just ask" row and a "Dev lifecycle" row, plus a short "No lifecycle is fine for small changes" paragraph. og index ran clean for both. Pre-existing plain-English warnings on one unrelated sentence per file were left alone.
 
 ## Tech Debt
 
