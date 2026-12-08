@@ -17,6 +17,8 @@ See `docs/Engineering Guide/01 Conventions.md`.
 
 Commit format: `<type>(<scope>): <what>` (Conventional Commits). Branch format: `<type>/short-description`. Package manager: `yarn` — never `npm` or `npx`.
 
+Lifecycle commits: a phase sign-off lists the commits; the developer's yes to it approves exactly those commits, and the assistant makes them. Anything different needs a new yes. Never push.
+
 ### Architecture
 
 | Container                  | Role                                                                                                                                                                                                                                                                        | Stack                                             |

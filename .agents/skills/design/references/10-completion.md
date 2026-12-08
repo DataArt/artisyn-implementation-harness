@@ -121,7 +121,9 @@ path, and the tracker sync outcome.
 
 > "Design {outcome}. Story archived to `{stories root}{approved|declined}/[{TICKET}] {name}`;
 > implementation tickets: {created keys / skipped}; {TICKET} synced ({worklog}, {new status}).
-> Good to go, or anything to fix before I hand over the commit{ and PR, if approved}?"
+> I'll commit the archived story folder on `{branch}` as `docs({TICKET}): complete, archive design folder ({outcome}), sync tracker`{ and then hand over the PR text}.
+>
+> **Yes, commit it** / **No, I'll explain what to change**"
 
 `report`, then `wait start --reason approval --detail "Awaiting completion sign-off"`.
 **Stop and wait.** On approval, record the acceptance check
@@ -150,8 +152,8 @@ again.
 
 Before either closing message, mark Completion complete in the durable report and mirror it in the native plan when available. Check there are no pending stages for this design.
 
-**Approved** — once confirmed, hand over the PR text (do not open it
-yourself — that is a guarded command the developer runs):
+**Approved** — once the commit is verified in Git, hand over the PR text. Do not
+open the PR yourself. Opening it is a guarded command the developer runs:
 
 > "Suggested PR title: `Design: {TICKET} — <short title>`
 >
