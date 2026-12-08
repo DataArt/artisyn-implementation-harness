@@ -15,8 +15,8 @@ updated: { by: process:dev-context, at: 2026-12-08T09:22:03Z }
 | Branch | `docs/harness-applicability`                                                                                   |
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
-| Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                    |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Context Sources
 
@@ -61,17 +61,17 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 19m 17s · Wait: 19m 49s · Unclassified: 1m 9s
+Observed work: 20m 8s · Wait: 21m 45s · Unclassified: 43s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
-| context    | 2026-12-08T09:22:12.075Z | 2026-12-08T09:23:27.450Z | 1m 15s      | 18s    | 57s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| ceremony   | 2026-12-08T09:23:32.044Z | 2026-12-08T09:28:59.948Z | 5m 28s      | 5s     | 5m 23s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| plan       | 2026-12-08T09:29:08.145Z | 2026-12-08T09:33:28.606Z | 4m 20s      | 54s    | 3m 27s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| implement  | 2026-12-08T09:33:32.635Z | 2026-12-08T09:43:21.898Z | 9m 49s      | 8m 4s  | 1m 45s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| test       | 2026-12-08T09:43:28.058Z | 2026-12-08T09:46:17.913Z | 2m 50s      | 1m 33s | 1m 17s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| document   | 2026-12-08T09:46:31.847Z | unavailable              | unavailable | 8m 23s | 6m 59s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| completion | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
+| ---------- | ------------------------ | ------------------------ | ------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
+| context    | 2026-12-08T09:22:12.075Z | 2026-12-08T09:23:27.450Z | 1m 15s  | 18s    | 57s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| ceremony   | 2026-12-08T09:23:32.044Z | 2026-12-08T09:28:59.948Z | 5m 28s  | 5s     | 5m 23s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| plan       | 2026-12-08T09:29:08.145Z | 2026-12-08T09:33:28.606Z | 4m 20s  | 54s    | 3m 27s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| implement  | 2026-12-08T09:33:32.635Z | 2026-12-08T09:43:21.898Z | 9m 49s  | 8m 4s  | 1m 45s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| test       | 2026-12-08T09:43:28.058Z | 2026-12-08T09:46:17.913Z | 2m 50s  | 1m 33s | 1m 17s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| document   | 2026-12-08T09:46:31.847Z | 2026-12-08T10:02:28.723Z | 15m 57s | 8m 57s | 6m 59s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| completion | 2026-12-08T10:02:34.726Z | 2026-12-08T10:04:48.559Z | 2m 14s  | 17s    | 1m 56s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 
 Quality (recorded inventory): findings 4 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written 2 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -82,7 +82,7 @@ Quality (recorded inventory): findings 4 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 19m 17s · Wait: 19m 49s · Unclassified: 1m 9s
+Observed work: 20m 8s · Wait: 21m 45s · Unclassified: 43s
 
 | Step                                                     | Started (UTC)            | Completed (UTC)          | Elapsed | Work   | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags      |
 | -------------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------ | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | ---------- |
@@ -187,6 +187,15 @@ is touched; Done is ticked as @docs-writer returns each row. Tier is one from
 Documentation/02 Structure.md. Action: new · updated · retired. Why points at the
 plan Solution, an implementation note or an RF row. Empty means no doc impact was
 identified, not that docs were skipped; say so in a line below the table. -->
+
+## Completion
+
+- **Date:** 2026-12-08
+- **Archive:** `docs/Stories/archive/[DEV-20261208-R5OO] Harness Applicability Guide/`
+- **PR title:** `feat(web-explorer): add a pick-a-flow section to the harness hub`
+- **Tracker:** skipped. This is a local story ID with no tracker record.
+- **Tech debt tickets:** none. There are no tech debt rows.
+- **Version gate:** `version-harness --check`: no harness release on this branch (stays 4.8.0)
 
 ## Efforts Spent
 
