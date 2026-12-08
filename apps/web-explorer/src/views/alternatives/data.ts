@@ -69,6 +69,59 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   },
 ];
 
+export type Flow = {
+  id: 'none' | 'dev' | 'design';
+  name: string;
+  command: string;
+  when: string;
+  signals: string[];
+  examples: string[];
+};
+
+/**
+ * The first decision, lightest flow first: no lifecycle, /dev, or /design then /dev. From
+ * docs/Harness/03 Lifecycles (the overview table and the Design lifecycle's "When to use it")
+ * and the shipped root instruction for work outside a ticket.
+ */
+export const FLOWS: Flow[] = [
+  {
+    id: 'none',
+    name: 'No lifecycle',
+    command: 'just ask',
+    when: 'A small change you can check at a glance.',
+    signals: [
+      'Minutes of work, in one place',
+      'Easy to check and easy to undo',
+      'No decision anyone needs to review',
+    ],
+    examples: ['Typo or copy fix', 'Rename or config value', 'A quick spike or question'],
+  },
+  {
+    id: 'dev',
+    name: 'Dev',
+    command: '/dev',
+    when: 'A ticket-sized change with a known approach.',
+    signals: [
+      'Stays inside one container',
+      'Needs a plan, tests, docs or review',
+      'No new integration or architecture decision',
+    ],
+    examples: ['Feature or bug fix', 'Refactor across files', 'Upgrade that changes code'],
+  },
+  {
+    id: 'design',
+    name: 'Design, then Dev',
+    command: '/design → /dev',
+    when: 'A change that shapes the architecture.',
+    signals: [
+      'New container or integration, or crosses containers',
+      'Changes security, reliability or cost',
+      'The approach is unclear, or it spans sprints',
+    ],
+    examples: ['New service', 'Change to the auth model', 'Data migration'],
+  },
+];
+
 /** The level the architecture is kept at, from narrowest to widest. */
 export const SCOPES = [
   {

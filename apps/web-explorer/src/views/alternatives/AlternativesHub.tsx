@@ -4,13 +4,14 @@ import Footer from '../../components/Footer';
 import { ALTERNATIVES, ROUTE_PATHS, vsPath } from '../../paths';
 import { FEATURE_GROUPS, STATS } from './data';
 import { VISUALS } from './visuals';
+import Applicability from './Applicability';
 import Concepts from './Concepts';
 import '../cookbook/case/migration/migration-case.css';
 import './alternatives.css';
 
 /**
- * The Harness hub: what the harness does, group by group, then the tools it is compared
- * with. Each comparison page reuses the groups as its rows.
+ * The Harness hub: what the harness does, group by group, the tools it is compared with,
+ * then which flow fits a task. Each comparison page reuses the groups as its rows.
  */
 export default function AlternativesHub() {
   return (
@@ -87,6 +88,17 @@ export default function AlternativesHub() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="mc-block" aria-labelledby="al-flow">
+          <span className="mc-kicker">
+            <b className="mc-kicker-num">04</b> First decision
+          </span>
+          <h2 id="al-flow">Before you start: pick a flow</h2>
+          <p className="mc-lead">
+            Not every task needs a lifecycle. Match the flow to how complex the task is.
+          </p>
+          <Applicability />
         </section>
       </main>
       <Footer />

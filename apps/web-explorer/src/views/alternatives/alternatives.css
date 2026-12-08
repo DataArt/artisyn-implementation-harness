@@ -61,6 +61,123 @@
   color: var(--muted);
 }
 
+/* ---------- Pick a flow ---------- */
+
+/* Three flows, lightest first; the accent deepens with the weight of the flow. */
+.al-picks {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.al-pick {
+  --al-pick-accent: var(--muted);
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid #293541;
+  border-top: 3px solid var(--al-pick-accent);
+  border-radius: 12px;
+  background: #111821;
+}
+
+.al-pick.is-dev {
+  --al-pick-accent: #2dd4bf;
+}
+
+.al-pick.is-design {
+  --al-pick-accent: #a99ff7;
+}
+
+.al-pick-command {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid #293541;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--al-pick-accent);
+}
+
+.al-pick h3 {
+  margin: 12px 0 4px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.al-pick-when {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.al-pick-signals,
+.al-pick-examples {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.al-pick-signals li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.al-pick-signals svg {
+  flex: none;
+  color: var(--al-pick-accent);
+  transform: translateY(2px);
+}
+
+.al-pick-label {
+  margin: 16px 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.al-pick-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.al-pick-examples li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #18212c;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.al-pick-rule {
+  margin: 16px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.al-pick-rule strong {
+  color: var(--ink);
+}
+
+.al-pick-rule a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #a99ff7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Concepts ---------- */
 
 .al-concepts {
@@ -1778,6 +1895,7 @@
   .al-concept.is-layers .al-layers {
     grid-template-columns: 1fr;
   }
+  .al-picks,
   .al-concepts,
   .al-ownership {
     grid-template-columns: 1fr;
