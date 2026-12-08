@@ -36,8 +36,8 @@ export default function Applicability() {
         ))}
       </ol>
       <p className="al-pick-rule">
-        Does it change the architecture? <strong>Design.</strong> Does it need a plan, tests or
-        review? <strong>Dev.</strong> Neither? <strong>Just ask.</strong> The project&apos;s
+        Does it change the architecture? <strong>Design.</strong> Does it need a plan, tests, docs
+        or review? <strong>Dev.</strong> Neither? <strong>Just ask.</strong> The project&apos;s
         conventions still apply, and the docs are brought in line after the change.{' '}
         <a href={LIFECYCLES_URL} target="_blank" rel="noopener noreferrer">
           The lifecycles in the docs

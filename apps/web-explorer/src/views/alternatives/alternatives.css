@@ -84,7 +84,7 @@
 }
 
 .al-pick.is-dev {
-  --al-pick-accent: #2dd4bf;
+  --al-pick-accent: var(--accent2);
 }
 
 .al-pick.is-design {
@@ -153,7 +153,7 @@
 .al-pick-examples li {
   padding: 3px 9px;
   border-radius: 999px;
-  background: #18212c;
+  background: var(--surface2);
   font-size: 13px;
   color: var(--ink);
 }
