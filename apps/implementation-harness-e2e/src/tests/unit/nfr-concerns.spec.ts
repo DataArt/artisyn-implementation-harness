@@ -48,8 +48,11 @@ const SECTIONS = [
   'Tradeoffs',
 ] as const;
 
-/** Cloud region identifiers (NFR-3): AWS `us-east-1`, GCP `europe-west1`, Azure
- * `westeurope` / `uksouth` / `eastus2`. */
+/** Cloud region identifiers (NFR-3), described by shape so no real identifier
+ * appears here: an AWS-style code (area, optional `gov`, compass direction, digit,
+ * joined by hyphens), a GCP-style code (continent, hyphen, direction fused with a
+ * digit) and Azure-style names (a direction fused with a continent or a country,
+ * with an optional digit). */
 const REGION_PATTERNS = [
   /\b(us|eu|ap|ca|sa|me|af|il|mx|cn)-(gov-)?(east|west|north|south|central|northeast|southeast|northwest|southwest)-\d\b/,
   /\b(us|europe|asia|australia|northamerica|southamerica|me|africa)-(east|west|north|south|central|northeast|southeast|northwest|southwest)\d\b/,
@@ -98,7 +101,8 @@ function expectInterface(source: string) {
 
 /** The table row whose first cell is exactly `key`. */
 function tableRow(source: string, key: string): string | undefined {
-  return source.split('\n').find((line) => new RegExp(`^\\|\\s*${key}\\s*\\|`).test(line));
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return source.split('\n').find((line) => new RegExp(`^\\|\\s*${escaped}\\s*\\|`).test(line));
 }
 
 describe('AC-1: Well Architected interfaces', () => {
@@ -220,7 +224,30 @@ describe('AC-5: launch questions Q11, Q11b and Q8', () => {
 });
 
 describe('AC-6: launch D.4/D.5 output and report row 10', () => {
-  const docs = () => collapse(read(path.join(launchDir, '01c-launch-docs.md')));
+  /** Only the "D.4/D.5 and E" section, so a phrase elsewhere on the page cannot pass. */
+  const docs = () => {
+    const body = section(read(path.join(launchDir, '01c-launch-docs.md')), 'D.4/D.5 and E');
+    expect(body, 'D.4/D.5 and E section').toBeDefined();
+    return collapse(body ?? '');
+  };
+
+  it('D.4 keeps file names generic; Q11 vocabulary goes only in titles and text', () => {
+    const page = docs();
+    expect(page).toMatch(/generic pillar name/i);
+    expect(page).toMatch(/Q11[^.]*vocabulary[^.]*(only )?(in )?(the )?titles? and (body )?text/i);
+    expect(page).not.toMatch(/named in Q11's vocabulary/i);
+  });
+
+  it('D.4 reuses the values confirmed in Q8 and presents only the unresolved ones', () => {
+    const page = docs();
+    expect(page).toMatch(/Q8/);
+    expect(page).toMatch(/reuse/i);
+    expect(page).toMatch(/only[^.]*(unresolved|still open)|(unresolved|still open)[^.]*only/i);
+  });
+
+  it('D.4 never carries interface links into a concern doc', () => {
+    expect(docs()).toMatch(/never carry[^.]*interface links?/i);
+  });
 
   it('D.4 always writes the six Well Architected pillar docs, with no Q11 = None gate', () => {
     const page = docs();
@@ -269,9 +296,7 @@ describe('AC-7: launch install table', () => {
     expect(collapse(tableRow(source, '`Documentation/05 NFR Intent.md`') ?? '')).toMatch(
       /\|\s*Always\s*\|/
     );
-    const rows = source
-      .split('\n')
-      .filter((line) => /^\|[^|]*Non-Functional Concerns\/\*\*/.test(line));
+    const rows = source.split('\n').filter((line) => /^\|.*Non-Functional Concerns\//.test(line));
     expect(rows, 'no install row copies the interfaces').toEqual([]);
     expect(collapse(source)).toMatch(/interfaces[^.]*never (installed|copied)/i);
   });
@@ -410,11 +435,22 @@ describe('AC-16: dev and design reviewers are briefed with the NFR concern docs'
 });
 
 describe('AC-17: patch apply populates missing NFR concern docs', () => {
-  const apply = () => collapse(read(path.join(pkg, 'references/patch/05-patch-apply.md')));
+  const applySource = () => read(path.join(pkg, 'references/patch/05-patch-apply.md'));
+  /** Only the "NFR concern docs" section, so a phrase elsewhere on the page cannot pass. */
+  const apply = () => {
+    const body = section(applySource(), 'NFR concern docs');
+    expect(body, 'NFR concern docs section').toBeDefined();
+    return collapse(body ?? '');
+  };
+  /** One numbered step of the section, from `n.` up to the next step. */
+  const step = (n: number) => {
+    const match = new RegExp(`(?:^|\\s)${n}\\. (.*?)(?=\\s${n + 1}\\. |$)`).exec(apply());
+    expect(match, `step ${n}`).not.toBeNull();
+    return match?.[1] ?? '';
+  };
 
   it('has a fixed NFR concern docs step that reads the interfaces from the package', () => {
     const page = apply();
-    expect(page).toMatch(/NFR concern docs/);
     expect(page).toContain(
       'package:canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/'
     );
@@ -439,7 +475,115 @@ describe('AC-17: patch apply populates missing NFR concern docs', () => {
   });
 
   it('removes interface copies an earlier apply installed at the HLD root', () => {
-    expect(apply()).toMatch(/HLD root[^.]*(remove|delete)|(remove|delete)[^.]*HLD root/i);
+    expect(step(2)).toMatch(/HLD root[^.]*(remove|delete)|(remove|delete)[^.]*HLD root/i);
+  });
+
+  it('step 2 withdraws the copies’ mappings even when no copy exists, and records it', () => {
+    const text = step(2);
+    expect(text).toMatch(/registry rows?/i);
+    expect(text).toMatch(/state\/index\.json/);
+    expect(text).toMatch(/known[- ]absence/i);
+    expect(text).toMatch(/even when no copy (exists|is on disk)/i);
+    expect(text).toMatch(/operation record/i);
+  });
+
+  it('flat files are Markdown directly in the folder, minus index.md, log.md and 00 Overview.md', () => {
+    const text = step(5);
+    expect(text).toMatch(/directly in `?Non-Functional Concerns\/`?/i);
+    for (const excluded of ['index.md', 'log.md', '00 Overview.md'])
+      expect(text).toContain(excluded);
+    expect(text).toMatch(/subfolder[^.]*never flat/i);
+  });
+
+  it('skips the step when there is no HLD README or no active version, without marking it complete', () => {
+    const page = apply();
+    expect(page).toMatch(/no `docs\/Target Architecture \(HLD\)\/README\.md`/);
+    expect(page).toMatch(/no active version/i);
+    expect(page).toMatch(/skip the step/i);
+    expect(page).toMatch(/report why/i);
+    expect(page).toMatch(/(do not|never) mark it complete/i);
+  });
+
+  it('follows section 3: shared deployment actions, partial status and scope', () => {
+    const page = apply();
+    expect(page).toMatch(/provider: "shared"/);
+    expect(page).toMatch(/deployment actions?/i);
+    expect(page).toMatch(/unfinished[^.]*partial/i);
+    expect(page).toMatch(/record-version/);
+    expect(page).toMatch(/unscoped current-source/i);
+    expect(page).toMatch(/scope includes the docs/i);
+    expect(page).toMatch(/declined[^.]*record/i);
+  });
+
+  it('step 4 matches generic file names', () => {
+    expect(step(4)).toMatch(/generic (file )?names?/i);
+  });
+
+  it('never carries interface links into a concern doc and links NFR Intent from the doc’s depth', () => {
+    const page = apply();
+    expect(page).toMatch(/never carry[^.]*interface links?/i);
+    expect(page).toMatch(/05 NFR Intent\.md[^.]*(own )?depth|depth[^.]*05 NFR Intent\.md/i);
+  });
+
+  it('step 7 widens the nfr-pillar structure row to nested Markdown', () => {
+    const text = step(7);
+    expect(text).toContain('nfr-pillar');
+    expect(text).toContain('.harness/state/registry.md');
+    expect(text).toContain('**/*.md');
+  });
+
+  it('step 8 fixes the root instruction file’s NFR pointer', () => {
+    expect(step(8)).toMatch(/root instruction file[^.]*NFR pointer/i);
+  });
+
+  it('step 1 of apply keeps the interfaces package-only, never mapped or deployed', () => {
+    const first = collapse(section(applySource(), '1 — Select') ?? '');
+    expect(first).toContain('canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/**');
+    expect(first).toMatch(/package-only[^.]*never (mapped|map)/i);
+  });
+});
+
+describe('Patch contracts: the NFR interfaces are package-only', () => {
+  const GLOB = 'canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/**';
+  for (const contract of ['06-patch-state.md', '07-patch-prepare.md'])
+    it(`${contract} says the interfaces are never mapped or deployed`, () => {
+      const page = collapse(read(path.join(pkg, 'references/patch', contract)));
+      expect(page).toContain(GLOB);
+      expect(page).toMatch(/never mapped or deployed/i);
+    });
+
+  it('06 lets canonical-only cover these package-only canonical docs', () => {
+    const page = collapse(read(path.join(pkg, 'references/patch/06-patch-state.md')));
+    expect(page).toMatch(/canonical-only[^.]*package-only canonical docs?/i);
+  });
+});
+
+describe('Guides name the interfaces with their package path', () => {
+  for (const guide of ['05 NFR Intent.md', '02 Structure.md'])
+    it(`${guide} prefixes every interface code span with package:canonical/docs/`, () => {
+      const source = read(path.join(docsDir, guide));
+      const spans = source.match(
+        /`[^`]*Target Architecture \(HLD\)\/Non-Functional Concerns\/[^`]*`/g
+      );
+      expect(spans, 'interface code spans').not.toBeNull();
+      for (const span of spans ?? []) expect(span).toMatch(/^`package:canonical\/docs\//);
+    });
+});
+
+describe('war grades each pillar against its concern doc', () => {
+  for (const reference of ['01-design.md', '02-implementation.md'])
+    it(`war/references/${reference} grades against Well Architected/<Pillar>.md targets`, () => {
+      const page = collapse(read(path.join(canonical, 'skills/war/references', reference)));
+      expect(page).toMatch(/Well Architected\/<Pillar>\.md/);
+      expect(page).toMatch(/grade[^.]*pillar[^.]*targets|targets[^.]*grade/i);
+    });
+});
+
+describe('Root instructions point at the NFR index', () => {
+  it('the What: NFRs rule names Non-Functional Concerns/index.md', () => {
+    const source = read(path.join(canonical, 'root-instructions/INTERFACE.md'));
+    const rule = collapse(/\*\*What: NFRs\.\*\*[\s\S]*?(?=\n\n)/.exec(source)?.[0] ?? '');
+    expect(rule).toContain('Non-Functional Concerns/index.md');
   });
 });
 
