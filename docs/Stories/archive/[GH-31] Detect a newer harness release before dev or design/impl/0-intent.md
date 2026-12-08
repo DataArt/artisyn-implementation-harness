@@ -1,4 +1,5 @@
 ---
+id: d83f6d02
 type: Dev Intent
 title: GH-31 intent — Detect a newer harness release before dev or design
 description: What GH-31 asks for, who it affects, its edges and its open questions, in the originator's words

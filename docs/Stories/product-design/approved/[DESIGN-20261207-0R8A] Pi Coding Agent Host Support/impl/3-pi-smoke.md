@@ -1,4 +1,5 @@
 ---
+id: f22a0426
 type: Smoke Runbook
 title: DESIGN-20261207-0R8A — Pi Live Smoke Runbook
 description: Manual steps the developer runs to prove the harness works in pi, with a result table to fill in

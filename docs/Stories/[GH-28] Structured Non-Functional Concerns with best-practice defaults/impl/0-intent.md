@@ -1,4 +1,5 @@
 ---
+id: 9b5b6d5e
 type: Dev Intent
 title: 'GH-28: Structured Non-Functional Concerns with best-practice defaults — Intent'
 description: What GH-28 asks for, who it affects, its edges and what is still open

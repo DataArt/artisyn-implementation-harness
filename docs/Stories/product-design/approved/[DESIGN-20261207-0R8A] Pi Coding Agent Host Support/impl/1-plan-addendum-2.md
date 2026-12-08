@@ -1,4 +1,5 @@
 ---
+id: 34473de2
 type: Implementation Plan Addendum
 title: DESIGN-20261207-0R8A — Plan Addendum 2: Incremental Launches
 description: Fix agreed at the Document deviation audit so shared AGENTS.md planning and next-step hints see every installed provider

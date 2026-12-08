@@ -1,4 +1,5 @@
 ---
+id: 7984e419
 type: Implementation Plan Addendum
 title: DESIGN-20261207-0R8A — Plan Addendum 3: Web Explorer Stack Page
 description: Developer request during Document to show pi as a supported coding agent on the Web Explorer stack page

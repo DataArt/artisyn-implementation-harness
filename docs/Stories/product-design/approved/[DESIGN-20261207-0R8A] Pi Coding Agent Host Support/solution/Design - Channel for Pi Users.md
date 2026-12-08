@@ -1,4 +1,5 @@
 ---
+id: 1e5bab93
 type: Solution Design
 title: 'DESIGN-20261207-0R8A — Design: Channel for Pi Users'
 description: Install CLI pi provider, detection order, first-provider placement, recorded-provider command hints and per-channel install paths for pi users

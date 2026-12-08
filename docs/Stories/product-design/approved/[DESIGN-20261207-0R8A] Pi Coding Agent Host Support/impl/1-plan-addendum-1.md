@@ -1,4 +1,5 @@
 ---
+id: c7cb0e5f
 type: Implementation Plan Addendum
 title: DESIGN-20261207-0R8A — Plan Addendum 1: Drop Skill Exclusions
 description: Scope change agreed at the Test sign-off that removes the pi skill exclusion entries from the harness

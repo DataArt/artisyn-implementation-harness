@@ -1,4 +1,5 @@
 ---
+id: c0f0ad50
 type: Design Research
 title: DESIGN-20261207-0R8A — Research: Channel for Pi Users
 description: Neutral options research for D2, how pi users get the implementation-harness package

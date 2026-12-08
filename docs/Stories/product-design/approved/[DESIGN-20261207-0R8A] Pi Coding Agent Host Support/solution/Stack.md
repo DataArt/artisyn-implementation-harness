@@ -1,4 +1,5 @@
 ---
+id: d66437ee
 type: Solution Stack
 title: 'DESIGN-20261207-0R8A — Stack: Pi Coding Agent Host Support'
 description: New and changed technology for pi host support in the implementation-harness package

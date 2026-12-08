@@ -1,4 +1,5 @@
 ---
+id: 7707a8d4
 type: Design Evaluation
 title: DESIGN-20261207-0R8A — Evaluate: Channel for Pi Users
 description: Requirements × options matrix, tradeoffs, recommendation and WAF assessment for D2, the channel pi users install from

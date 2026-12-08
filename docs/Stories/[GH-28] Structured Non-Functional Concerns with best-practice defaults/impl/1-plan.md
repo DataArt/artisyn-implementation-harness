@@ -1,4 +1,5 @@
 ---
+id: 78a3b5f1
 type: Implementation Plan
 title: 'GH-28: Structured Non-Functional Concerns with best-practice defaults — Plan'
 description: How the canonical harness gains upfront NFR interfaces (Well Architected, Web, Deployment) with sourced defaults that launch proposes and the team confirms

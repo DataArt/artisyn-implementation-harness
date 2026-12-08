@@ -1,4 +1,5 @@
 ---
+id: 47ab7a47
 type: Implementation Plan
 title: GH-31 Detect a newer harness release before dev or design — Plan
 description: How dev and design each run their own version-check script at start and show update commands when a newer release exists.
