@@ -35,7 +35,7 @@ See `docs/Target Architecture (HLD)/README.md` for the active version's full des
 
 ### NFRs
 
-See `docs/Target Architecture (HLD)/v1/Non-Functional Concerns/Requirements.md`.
+See `docs/Target Architecture (HLD)/v1/Non-Functional Concerns/index.md` (grouped concern docs: Well Architected, Web, Deployment).
 
 Key constraint: the site is public — no access gate sits in front of any route.
 

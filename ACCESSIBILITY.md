@@ -13,7 +13,7 @@ This document explains our accessibility commitment, how contributors can help u
 - **Motion and reflow.** Non-essential animation respects `prefers-reduced-motion`, auto-playing animation can be paused, and pages reflow at high zoom and narrow widths.
 - **Plain language in the harness.** Skill output, prompts, and generated documents are written in short sentences so they work with screen readers, translation, and plain terminals.
 
-The architecture-level requirements behind these priorities live in `docs/Target Architecture (HLD)/v1/Non-Functional Concerns/Accessibility.md`. That document is what the next round of website work is built against.
+The architecture-level requirements behind these priorities live in `docs/Target Architecture (HLD)/v1/Non-Functional Concerns/Web/Accessibility.md`. That document is what the next round of website work is built against.
 
 ## Contributor expectations
 
