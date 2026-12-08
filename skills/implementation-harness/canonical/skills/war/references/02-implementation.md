@@ -15,10 +15,9 @@ Apply `{{provider:skills_root}}/war/patterns/scope-resolution.md` (fill the plac
 Read the following docs for the target version. Do not ask the developer — read them directly:
 
 - `System Overview.md`
-- `Non-Functional Concerns/Requirements.md`
 - `System Sizing.md`
 - All files in `Containers/`
-- All files in `Non-Functional Concerns/`
+- `Non-Functional Concerns/index.md` and every doc it lists. Without an index, every file in the folder, subfolders included. Note which docs sit under `Web/` and `Deployment/`; Step 5 grades them.
 
 Extract per container:
 
@@ -78,11 +77,29 @@ Using the architecture docs (Step 2) and the architect's findings (Step 3), asse
 - P3: backlog
 ```
 
-## Step 5 — Present, then save
+## Step 5 — Assess Web and Deployment concerns
+
+Grade each concern doc under `Non-Functional Concerns/Web/` and `Non-Functional Concerns/Deployment/` in its own "Web and Deployment concerns" section. These docs are not pillars, so they never change the pillar list or the pillar scope.
+
+For each doc, ask: **does the code meet the doc's targets, and does the stated verification run?** Use the architect's findings (Step 3) and the RAG rating above, in this shape:
+
+```
+### <Group>/<Concern> — <RAG emoji + colour>
+
+**Gaps**
+- Targets not met or not verified (reference the app/file/config)
+
+**Recommendations**
+- P1 / P2 / P3, as for pillars
+```
+
+If the version has no docs under `Web/` or `Deployment/`, write "None in this version." If the run is scoped to one pillar, write "Not in scope for this run."
+
+## Step 6 — Present, then save
 
 Apply `{{provider:skills_root}}/war/patterns/present-and-save.md` (fill the placeholders as "" / "implementation"), using `{{provider:skills_root}}/war/templates/implementation-report.md` as the file structure. Replace all `{{VERSION}}`, `{{YYYY-MM-DD}}`, and `{{all pillars | <pillar name>}}` placeholders with actual values, and fill in all audit content.
 
-## Step 6 — Confirm and close
+## Step 7 — Confirm and close
 
 After saving:
 
