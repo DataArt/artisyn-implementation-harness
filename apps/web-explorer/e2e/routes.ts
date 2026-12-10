@@ -1,4 +1,4 @@
-/** The 36 routes the export must contain, written independently of src/routes.ts. */
+/** The 38 routes the export must contain, written independently of src/routes.ts. */
 export const TEAM_ADOPTION_PATH_SLUGS = [
   'requirements',
   'context',
@@ -47,6 +47,7 @@ export const ROUTES: string[] = [
   '/harness/',
   '/harness/stack/',
   '/harness/sdlc/',
+  '/harness/cloud-agents/',
   ...ALTERNATIVE_SLUGS.map((slug) => `/harness/vs/${slug}/`),
   '/onboarding/',
   ...ONBOARDING_SLUGS.map((slug) => `/onboarding/${slug}/`),

@@ -1,0 +1,358 @@
+/* Adoption path — ap- prefix: autonomy along an S-curve, four stages you step through.
+   Card and line tokens come from stack.css (as-). */
+
+.ff-page {
+  --ap-design: #a99ff7;
+}
+
+/* Links in the lead and the caption: underlined, the external one with its arrow. */
+.ap-ext,
+.ff-page .mc-lead a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #4a5a6c;
+  text-underline-offset: 3px;
+}
+
+/* Preflight makes svg a block; keep the arrow on the line. */
+.ap-ext svg {
+  display: inline;
+  margin-left: 4px;
+  vertical-align: -1px;
+}
+
+.ap-ext:hover,
+.ff-page .mc-lead a:hover {
+  text-decoration-color: var(--ap-design);
+}
+
+.ap-ext:focus-visible,
+.ff-page .mc-lead a:focus-visible {
+  outline: 2px solid var(--ap-design);
+  outline-offset: 2px;
+}
+
+.ap-scurve {
+  margin: 0 0 16px;
+  padding: 16px 16px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--as-line);
+  background: var(--as-deep);
+}
+
+.ap-scurve > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ap-axis {
+  stroke: var(--as-line);
+  stroke-width: 2;
+}
+
+.ap-axis-label {
+  fill: var(--muted);
+  font-size: 15px;
+}
+
+.ap-curve,
+.ap-curve-base {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.ap-curve-base {
+  stroke: var(--as-line);
+}
+
+/* The coloured curve shows up to the chosen stage; the clip grows to it. */
+.ap-curve {
+  stroke: url(#ap-curve-grad);
+}
+
+.ap-reach {
+  transition: width 0.6s ease;
+}
+
+.ap-stop {
+  cursor: pointer;
+}
+
+.ap-stop .ap-dot {
+  transition: r 0.2s ease;
+}
+
+.ap-stop.is-active .ap-dot {
+  r: 16px;
+}
+
+.ap-stop.is-active .ap-stage-name {
+  fill: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.ap-drop {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+  opacity: 0.6;
+}
+
+.ap-dot {
+  r: 11px;
+  fill: var(--as-card);
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+/* The tempting shortcut from a pilot straight to the factory. */
+.ap-jump {
+  fill: none;
+  stroke: #f87171;
+  stroke-width: 3;
+  stroke-dasharray: 9 9;
+}
+
+.ap-jump-head {
+  stroke: #f87171;
+  stroke-width: 1.6;
+}
+
+.ap-jump-label {
+  fill: #f87171;
+  font-size: 20px;
+  font-style: italic;
+}
+
+.ap-stage-name {
+  fill: var(--ink);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.ap-stage-mode {
+  fill: var(--muted);
+  font-size: 18px;
+  font-style: italic;
+}
+
+.ap-here-ring {
+  r: 24px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.ap-here-label {
+  fill: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ap-here {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Stage buttons under the chart, and the panel for the chosen one. */
+.ap-steps {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ap-step {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--as-line);
+  border-top: 3px solid var(--ap-step);
+  background: var(--as-card);
+}
+
+.ap-step:hover {
+  border-color: #3a4a5c;
+  border-top-color: var(--ap-step);
+}
+
+.ap-step:focus-visible {
+  outline: 2px solid var(--ap-design);
+  outline-offset: 2px;
+}
+
+.ap-step.is-active {
+  border-color: var(--ap-step);
+  background: #151d2a;
+}
+
+.ap-step-num {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--ap-step);
+}
+
+.ap-step b {
+  font-size: 14px;
+}
+
+.ap-step > span:last-child {
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.ap-step-panel {
+  margin-top: 10px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--ap-step);
+  background: var(--as-card);
+}
+
+.ap-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+
+.ap-step-head b {
+  font-size: 18px;
+}
+
+.ap-step-panel p {
+  margin: 6px 0 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.ap-step-to {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-step);
+}
+
+.ap-step-to b {
+  font-size: inherit;
+}
+
+.ap-step-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.ap-step-to.is-now {
+  color: var(--muted);
+}
+
+.ap-actions,
+.ap-looks {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ap-looks li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ap-looks li::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ap-step);
+}
+
+.ap-actions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ap-actions svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--ap-step);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-reach,
+  .ap-stop .ap-dot {
+    transition: none;
+  }
+}
+
+.ap-adopt-mode {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.ap-scurve figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .ap-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ap-step-cols {
+    grid-template-columns: 1fr;
+  }
+  /* The chart scales down to a third, so its text and dots scale up to stay readable. */
+  .ap-axis-label {
+    font-size: 40px;
+  }
+  .ap-dot {
+    r: 20px;
+  }
+  .ap-jump-label,
+  .ap-here-label {
+    font-size: 34px;
+  }
+  .ap-here-ring {
+    r: 38px;
+  }
+  .ap-stop.is-active .ap-dot {
+    r: 26px;
+  }
+  .ap-stage-name {
+    font-size: 34px;
+  }
+  /* Room for the bigger name above it. */
+  .ap-stage-mode {
+    font-size: 28px;
+    transform: translateY(14px);
+  }
+}

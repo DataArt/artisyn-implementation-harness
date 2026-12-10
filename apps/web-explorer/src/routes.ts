@@ -264,6 +264,21 @@ export const routes: RouteEntry[] = [
     ],
     sources: ['src/views/alternatives/sdlc'],
   },
+  {
+    path: ROUTE_PATHS.cloudAgents,
+    title: 'From the ground to cloud agents',
+    description:
+      'Add complexity when the work asks for it: the seven levels of system design, the adoption path from pilot to software factory, and six levels from one local agent to cloud agents that run validated SDLC flows on their own.',
+    index: true,
+    keywords: [
+      'cloud-agents',
+      'fit-for-purpose',
+      'system-design',
+      'ai-adoption',
+      'change-management',
+    ],
+    sources: ['src/views/alternatives/cloud-agents'],
+  },
   // Comparison pages are stubs until each one is researched; they stay out of search till then.
   ...ALTERNATIVES.map((alt): RouteEntry => ({
     path: vsPath(alt.slug),

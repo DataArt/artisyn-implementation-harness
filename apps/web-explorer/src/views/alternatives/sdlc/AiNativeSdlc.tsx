@@ -2,27 +2,16 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import Footer from '../../../components/Footer';
 import { ROUTE_PATHS } from '../../../paths';
-import { ADOPTION, AGREEMENTS, AS_OF, DRO, TERMS } from './data';
-import AdoptionPath from './AdoptionPath';
+import { AGREEMENTS, AS_OF, DRO, TERMS } from './data';
 import SdlcExplorer from './SdlcExplorer';
 import '../../cookbook/case/migration/migration-case.css';
 import '../stack/stack.css';
 import './sdlc.css';
 
-function ExtLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="sl-ext">
-      {children}
-      <ArrowUpRight size={14} aria-hidden="true" />
-      <span className="as-sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
-
 /**
  * The AI-native SDLC: the names in circulation, the traditional cycle, four readings and a merged
- * one over the six stages, the few stages the Implementation Harness covers, the core concepts
- * and the adoption path.
+ * one over the six stages, the few stages the Implementation Harness covers, and the core
+ * concepts. The adoption path lives on the Fit for purpose page.
  */
 export default function AiNativeSdlc() {
   return (
@@ -124,31 +113,9 @@ export default function AiNativeSdlc() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="mc-block" aria-labelledby="sl-adopt">
-          <span className="mc-kicker">
-            <b className="mc-kicker-num">04</b> Adoption path
-          </span>
-          <h2 id="sl-adopt">From where we are to the factory</h2>
-          <p className="mc-lead">
-            Architecture matches the stage of evolution, and AI capabilities grow the same way. Many
-            teams today have the tools and a pilot or two. The readings above describe governed
-            workflows and the software factory. The route there runs stage by stage, with no jump.
-          </p>
-          <AdoptionPath
-            caption={
-              <>
-                Architecture matches the stage of evolution, as in{' '}
-                <ExtLink href={ADOPTION.shoup.url}>{ADOPTION.shoup.label}</ExtLink>. The same
-                engineering principle applies to AI transformation. Pick a stage to see what moves a
-                team to the next one.
-              </>
-            }
-          />
           <p className="as-back">
-            <Link href={ROUTE_PATHS.agenticStack}>
-              Next: which tool sits on which shelf of the agentic stack{' '}
+            <Link href={ROUTE_PATHS.cloudAgents}>
+              Next: from where we are to the factory, stage by stage{' '}
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </p>

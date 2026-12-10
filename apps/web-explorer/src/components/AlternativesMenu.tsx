@@ -18,6 +18,11 @@ const OVERVIEW: NavEntry[] = [
     label: 'AI-native SDLC',
     description: 'Four vendor lifecycles, one merged reading, where the harness fits',
   },
+  {
+    href: ROUTE_PATHS.cloudAgents,
+    label: 'Ground to cloud',
+    description: 'From one local agent to cloud agents, one level at a time',
+  },
 ];
 
 const COMPARISONS: NavEntry[] = ALTERNATIVES.map((alt) => ({
@@ -27,8 +32,8 @@ const COMPARISONS: NavEntry[] = ALTERNATIVES.map((alt) => ({
 }));
 
 /**
- * Harness entry of the main navigation: the feature overview, the agentic stack and the AI-native
- * SDLC, then each comparison under "vs".
+ * Harness entry of the main navigation: the feature overview, the agentic stack, the AI-native
+ * SDLC and ground to cloud, then each comparison under "vs".
  */
 export default function AlternativesMenu() {
   return (

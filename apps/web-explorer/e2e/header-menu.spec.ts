@@ -18,14 +18,14 @@ test('the main navigation has seven entries with three disclosures', async ({ pa
     await expect(main.getByRole('button', { name })).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Harness lists the overview, the agentic stack, the AI-native SDLC and six comparisons under vs', async ({
+test('Harness lists the overview, the agentic stack, the AI-native SDLC, ground to cloud and six comparisons under vs', async ({
   page,
 }) => {
   await page.goto(url('/'));
   const alternatives = nav(page).getByRole('button', { name: 'Harness' });
   await alternatives.click();
   const panel = page.locator(`#${await alternatives.getAttribute('aria-controls')}`);
-  await expect(panel.getByRole('link')).toHaveCount(9);
+  await expect(panel.getByRole('link')).toHaveCount(10);
   await expect(panel.getByRole('list', { name: 'vs' }).getByRole('link')).toHaveCount(6);
   await panel.getByRole('link', { name: /^Feature overview/ }).click();
   await expect(page).toHaveURL(url('/harness/'));

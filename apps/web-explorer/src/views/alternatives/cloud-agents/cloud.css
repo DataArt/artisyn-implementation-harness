@@ -1,0 +1,237 @@
+/* Cloud ladder — ca- prefix; the facts panel and its buttons come from fit.css (ff-). */
+
+.ff-page {
+  --ca-cloud: #a99ff7;
+}
+
+/* ---------- Steps ---------- */
+
+.ca-steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+}
+
+.ca-step {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* The bar under each name rises a step at a time, like the levels it stands for. */
+.ca-step-bar {
+  display: block;
+  margin-top: 6px;
+  height: calc(24px + var(--ca-rise) * 20px);
+  border-radius: 8px 8px 0 0;
+  border: 1px solid var(--as-line);
+  border-bottom: 0;
+  background: var(--as-card);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.ca-step-num {
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.ca-step-name {
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.ca-step:hover .ca-step-bar {
+  border-color: #3a4a5c;
+}
+
+.ca-step:focus-visible {
+  outline: 2px solid var(--ff-new);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.ca-step.is-done .ca-step-num {
+  color: var(--ff-on);
+}
+
+.ca-step.is-done .ca-step-bar {
+  border-color: rgba(94, 234, 212, 0.45);
+  background: rgba(94, 234, 212, 0.08);
+}
+
+.ca-step.is-active .ca-step-num {
+  color: var(--ff-new);
+}
+
+.ca-step.is-active .ca-step-bar {
+  border-color: var(--ff-new);
+  background: rgba(252, 211, 77, 0.14);
+}
+
+/* The cloud step stands past a dashed line and keeps its own colour. */
+.ca-step.is-cloud {
+  padding-left: 10px;
+  border-left: 1.5px dashed var(--ca-cloud);
+}
+
+.ca-step.is-cloud .ca-step-bar {
+  border-style: dashed;
+  border-color: var(--ca-cloud);
+}
+
+.ca-step.is-cloud.is-active .ca-step-bar {
+  border-style: solid;
+  border-color: var(--ff-new);
+}
+
+/* ---------- Ground and cloud zones under the steps ---------- */
+
+.ca-zones {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ca-zones span {
+  padding-top: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ca-zones .is-ground {
+  grid-column: 1 / 6;
+  border-top: 2px solid var(--ff-on);
+  color: var(--ff-on);
+}
+
+.ca-zones .is-cloud {
+  grid-column: 6;
+  border-top: 2px dashed var(--ca-cloud);
+  color: var(--ca-cloud);
+}
+
+/* ---------- Panel ---------- */
+
+.ca-ladder .ff-panel {
+  margin-top: 16px;
+}
+
+.ca-panel-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ca-panel-title b {
+  color: var(--ff-new);
+}
+
+.ca-where {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--ff-on);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--ff-on);
+}
+
+.ca-where.is-cloud {
+  border-color: var(--ca-cloud);
+  color: var(--ca-cloud);
+}
+
+/* ---------- Conclusion ---------- */
+
+.ca-takeaways {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ca-takeaways li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--as-line);
+  background: var(--as-card);
+}
+
+.ca-takeaways .as-rule-num {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--ff-new);
+}
+
+.ca-takeaways b {
+  color: var(--ink);
+}
+
+.ca-takeaways span:last-child {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-step-bar {
+    transition: none;
+  }
+}
+
+/* Too narrow for stairs: the steps become a two-column list and the zones a tag on each. */
+@media (max-width: 760px) {
+  .ca-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .ca-step {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--as-line);
+    background: var(--as-card);
+  }
+
+  .ca-step.is-active {
+    border-color: var(--ff-new);
+  }
+
+  .ca-step.is-cloud {
+    padding-left: 12px;
+    border: 1px dashed var(--ca-cloud);
+  }
+
+  .ca-step-bar,
+  .ca-zones {
+    display: none;
+  }
+
+  .ca-takeaways {
+    grid-template-columns: 1fr;
+  }
+}

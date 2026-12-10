@@ -6,17 +6,17 @@ description: 'Design intent for the Web Explorer container: the promotional mult
 tags:
   [web-explorer, nextjs, static-export, csp, seo, webmcp, llms-txt, agent-index, lighthouse, hld]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: artisyn-harness/4.5, at: 2026-12-04T22:00:00Z }
+updated: { by: artisyn-harness/4.5, at: 2026-12-10T14:00:00Z }
 ---
 
 # Web Explorer Container
 
-Promotional multi-route site at `apps/web-explorer`: a Next.js 16.4 App Router app exported to static files, one `<route>/index.html` per route at a trailing-slash path URL. It has 36 routes and the root `404.html`. The routes are `/`, `/get-started/`, `/comic/` and three sections:
+Promotional multi-route site at `apps/web-explorer`: a Next.js 16.4 App Router app exported to static files, one `<route>/index.html` per route at a trailing-slash path URL. It has 38 routes and the root `404.html`. The routes are `/`, `/get-started/`, `/comic/` and three sections:
 
 | Section    | Routes                                                                                                                                                                                                                                                                           |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Onboarding | `/onboarding/` plus 6 step pages                                                                                                                                                                                                                                                 |
-| Harness    | `/harness/`, the agentic stack `/harness/stack/`, the AI-native SDLC `/harness/sdlc/` plus 6 comparison pages                                                                                                                                                                    |
+| Harness    | `/harness/`, the agentic stack `/harness/stack/`, the AI-native SDLC `/harness/sdlc/`, Ground to cloud `/harness/cloud-agents/` plus 6 comparison pages                                                                                                                          |
 | Cookbook   | `/cookbook/context-topology/`, `/cookbook/team-adoption-path/` plus 10 topic pages, `/cookbook/knowledge-flow/`, `/cookbook/operational-graph/`, `/cookbook/agents/`, and the case studies `/cookbook/case/dogfood/`, `/cookbook/case/migration/` and `/cookbook/case/adoption/` |
 
 Route paths mirror the header's Onboarding, Cookbook and Harness menus. All routes are indexable except `/comic/`, the Onboarding hub, the Onboarding steps without a written guide and the 6 comparison pages. One Onboarding step, the Solution Design Protocol, has a written guide; the other five and the comparison pages are stubs. `404.html` is `noindex`. Each of the 15 pre-Cookbook paths (`/inside-the-loop/` and its 10 topics, `/docs-flow/`, `/agents/`, `/dogfood/`, `/migration-case/`) is a `noindex, follow` redirect page to its new path, so published links keep working. The retired comparison paths `/harness/vs/pi/` and `/harness/vs/glean/` redirect the same way to `/harness/stack/`. Implementation: [LLD Overview](<../../../System Architecture (LLD)/Web Explorer/00. Overview.md>).

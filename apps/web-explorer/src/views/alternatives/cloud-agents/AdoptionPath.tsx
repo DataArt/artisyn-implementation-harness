@@ -21,17 +21,17 @@ export default function AdoptionPath({ caption }: { caption: ReactNode }) {
   const next = STEPS[active + 1];
 
   return (
-    <div className="sl-path">
-      <figure className="sl-scurve">
-        <svg viewBox="0 0 1000 350" role="img" aria-labelledby="sl-scurve-desc">
-          <desc id="sl-scurve-desc">
+    <div className="ap-path">
+      <figure className="ap-scurve">
+        <svg viewBox="0 0 1000 350" role="img" aria-labelledby="ap-scurve-desc">
+          <desc id="ap-scurve-desc">
             An S-curve of capability through four stages: Ideation (experiment), Assisted (pilot),
             Governed (scale) and Factory (optimize). You are here: Assisted. A dashed arrow jumps
             from Assisted straight to Factory, marked Skipping stages.
           </desc>
           <defs>
             <linearGradient
-              id="sl-curve-grad"
+              id="ap-curve-grad"
               gradientUnits="userSpaceOnUse"
               x1={X0}
               x2={X1}
@@ -42,11 +42,11 @@ export default function AdoptionPath({ caption }: { caption: ReactNode }) {
                 <stop key={s.name} offset={(s.at[0] - X0) / (X1 - X0)} stopColor={s.color} />
               ))}
             </linearGradient>
-            <clipPath id="sl-curve-reach">
-              <rect x="0" y="0" height="350" className="sl-reach" style={{ width: step.at[0] }} />
+            <clipPath id="ap-curve-reach">
+              <rect x="0" y="0" height="350" className="ap-reach" style={{ width: step.at[0] }} />
             </clipPath>
             <marker
-              id="sl-arrow"
+              id="ap-arrow"
               viewBox="0 0 10 10"
               refX="8"
               refY="5"
@@ -54,12 +54,12 @@ export default function AdoptionPath({ caption }: { caption: ReactNode }) {
               markerHeight="7"
               orient="auto-start-reverse"
             >
-              <path d="M0,0 L10,5 L0,10" fill="none" className="sl-jump-head" />
+              <path d="M0,0 L10,5 L0,10" fill="none" className="ap-jump-head" />
             </marker>
           </defs>
-          <line x1="60" y1="270" x2="960" y2="270" className="sl-axis" />
-          <line x1="60" y1="270" x2="60" y2="14" className="sl-axis" />
-          <text x="76" y="14" dominantBaseline="hanging" className="sl-axis-label">
+          <line x1="60" y1="270" x2="960" y2="270" className="ap-axis" />
+          <line x1="60" y1="270" x2="60" y2="14" className="ap-axis" />
+          <text x="76" y="14" dominantBaseline="hanging" className="ap-axis-label">
             Capability
           </text>
           {STEPS.map((s) => (
@@ -69,39 +69,39 @@ export default function AdoptionPath({ caption }: { caption: ReactNode }) {
               y1={s.at[1]}
               x2={s.at[0]}
               y2="270"
-              className="sl-drop"
+              className="ap-drop"
             />
           ))}
-          <path d="M60,250 C400,250 520,60 960,55" className="sl-curve-base" />
+          <path d="M60,250 C400,250 520,60 960,55" className="ap-curve-base" />
           <path
             d="M60,250 C400,250 520,60 960,55"
-            className="sl-curve"
-            clipPath="url(#sl-curve-reach)"
+            className="ap-curve"
+            clipPath="url(#ap-curve-reach)"
           />
-          <path d="M321,209 C350,70 600,10 805,48" className="sl-jump" markerEnd="url(#sl-arrow)" />
-          <text x="560" y="34" textAnchor="middle" className="sl-jump-label">
+          <path d="M321,209 C350,70 600,10 805,48" className="ap-jump" markerEnd="url(#ap-arrow)" />
+          <text x="560" y="34" textAnchor="middle" className="ap-jump-label">
             Skipping stages
           </text>
-          <circle cx={STEPS[START].at[0]} cy={STEPS[START].at[1]} className="sl-here-ring" />
-          <text x={STEPS[START].at[0] + 30} y={STEPS[START].at[1] + 34} className="sl-here-label">
+          <circle cx={STEPS[START].at[0]} cy={STEPS[START].at[1]} className="ap-here-ring" />
+          <text x={STEPS[START].at[0] + 30} y={STEPS[START].at[1] + 34} className="ap-here-label">
             You are here
           </text>
           {STEPS.map((s, i) => (
             <g
               key={s.name}
-              className={i === active ? 'sl-stop is-active' : 'sl-stop'}
+              className={i === active ? 'ap-stop is-active' : 'ap-stop'}
               onClick={() => setActive(i)}
             >
               <circle
                 cx={s.at[0]}
                 cy={s.at[1]}
-                className="sl-dot"
+                className="ap-dot"
                 style={{ fill: i <= active ? s.color : undefined }}
               />
-              <text x={s.at[0]} y="304" textAnchor="middle" className="sl-stage-name">
+              <text x={s.at[0]} y="304" textAnchor="middle" className="ap-stage-name">
                 {s.name}
               </text>
-              <text x={s.at[0]} y="334" textAnchor="middle" className="sl-stage-mode">
+              <text x={s.at[0]} y="334" textAnchor="middle" className="ap-stage-mode">
                 {s.mode}
               </text>
             </g>
@@ -110,18 +110,18 @@ export default function AdoptionPath({ caption }: { caption: ReactNode }) {
         <figcaption>{caption}</figcaption>
       </figure>
 
-      <div className="sl-steps" role="group" aria-label="Adoption stages">
+      <div className="ap-steps" role="group" aria-label="Adoption stages">
         {STEPS.map((s, i) => (
           <button
             key={s.name}
             type="button"
-            className={i === active ? 'sl-step is-active' : 'sl-step'}
-            style={{ '--sl-step': s.color } as React.CSSProperties}
+            className={i === active ? 'ap-step is-active' : 'ap-step'}
+            style={{ '--ap-step': s.color } as React.CSSProperties}
             aria-pressed={i === active}
-            aria-controls="sl-step-panel"
+            aria-controls="ap-step-panel"
             onClick={() => setActive(i)}
           >
-            <span className="sl-step-num">{String(i + 1).padStart(2, '0')}</span>
+            <span className="ap-step-num">{String(i + 1).padStart(2, '0')}</span>
             <b>{s.title}</b>
             <span>{s.mode}</span>
           </button>
@@ -129,28 +129,28 @@ export default function AdoptionPath({ caption }: { caption: ReactNode }) {
       </div>
 
       <div
-        id="sl-step-panel"
-        className="sl-step-panel"
-        style={{ '--sl-step': step.color } as React.CSSProperties}
+        id="ap-step-panel"
+        className="ap-step-panel"
+        style={{ '--ap-step': step.color } as React.CSSProperties}
         aria-live="polite"
       >
-        <div className="sl-step-head">
+        <div className="ap-step-head">
           <b>{step.title}</b>
-          <span className="sl-adopt-mode">{step.mode}</span>
-          {step.here && <span className="sl-here">You are here</span>}
+          <span className="ap-adopt-mode">{step.mode}</span>
+          {step.here && <span className="ap-here">You are here</span>}
         </div>
         <p>{step.body}</p>
-        <div className="sl-step-cols">
+        <div className="ap-step-cols">
           <div>
-            <span className="sl-step-to is-now">What it looks like</span>
-            <ul className="sl-looks">
+            <span className="ap-step-to is-now">What it looks like</span>
+            <ul className="ap-looks">
               {step.looksLike.map((l) => (
                 <li key={l}>{l}</li>
               ))}
             </ul>
           </div>
           <div>
-            <span className="sl-step-to">
+            <span className="ap-step-to">
               {next ? (
                 <>
                   To reach <b>{next.title}</b>
@@ -159,7 +159,7 @@ export default function AdoptionPath({ caption }: { caption: ReactNode }) {
                 'To keep improving'
               )}
             </span>
-            <ul className="sl-actions">
+            <ul className="ap-actions">
               {step.actions.map((a) => (
                 <li key={a}>
                   <ArrowRight size={14} aria-hidden="true" />
