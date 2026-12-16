@@ -1,0 +1,159 @@
+{
+  "schema_version": 2,
+  "lifecycle": "design",
+  "design_revision": 0,
+  "ticket": "GH-38",
+  "tracking_started_at": "2026-12-16T19:44:21.286Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-16T19:44:21.825Z",
+  "completed_at": null,
+  "coverage": "partial",
+  "stages": [
+    {
+      "id": "context-gathering",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "a60c9848-1f46-496c-83a6-a05560907527",
+          "started_at": "2026-12-16T19:44:21.825Z",
+          "ended_at": "2026-12-16T19:44:22.927Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "ceremony",
+      "status": "active",
+      "attempts": [
+        {
+          "id": "fc0649be-81f4-4ad6-8737-9c68280b6d81",
+          "started_at": "2026-12-16T19:44:23.546Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "research",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "evaluate",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "solution",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "review-gate",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "address-feedback",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "publish",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "completion",
+      "status": "pending",
+      "attempts": []
+    }
+  ],
+  "steps": [],
+  "intervals": [
+    {
+      "id": "d7fb79f4-5b6b-4a1a-809a-698e96173fc3",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "a60c9848-1f46-496c-83a6-a05560907527",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-16T19:44:21.825Z",
+      "ended_at": "2026-12-16T19:44:22.927Z",
+      "last_observed_at": "2026-12-16T19:44:22.927Z"
+    },
+    {
+      "id": "4a9f108b-31db-43d2-96b4-3c22108119e8",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "fc0649be-81f4-4ad6-8737-9c68280b6d81",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-16T19:44:23.546Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-16T19:44:23.546Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-gathering-signoff-01",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "a60c9848-1f46-496c-83a6-a05560907527",
+      "step": null,
+      "design_revision": 0,
+      "name": "Context Gathering sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-16T19:44:22.313Z",
+      "ended_at": "2026-12-16T19:44:22.313Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved the gathered context and chose option A: the viewer application is a container in this repo reading local story files, not a separate repository. They also asked that the work stay on its own branch.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "fc0649be-81f4-4ad6-8737-9c68280b6d81",
+      "step": null,
+      "design_revision": 0,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-16T19:51:17.510Z",
+      "ended_at": "2026-12-16T19:51:17.510Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed the feature branch docs/gh-38-delivery-statistics-format and approved the first commit of the story folder. They also chose priority: medium and area: harness for the tracker transition.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-16T19:52:29.914Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": null,
+    "observed_work_seconds": 1.102,
+    "observed_wait_seconds": 0,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0,
+    "wait_seconds_to_date": 0,
+    "unclassified_seconds": 487.526,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 0,
+    "failed_checks": 0,
+    "first_pass_verification_rate": 1,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  }
+}
