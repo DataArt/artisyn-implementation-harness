@@ -38,21 +38,29 @@
     },
     {
       "id": "frame",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
           "started_at": "2026-12-16T20:08:46.931Z",
-          "ended_at": null,
+          "ended_at": "2026-12-17T07:27:14.993Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "research",
-      "status": "pending",
-      "attempts": []
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
+          "started_at": "2026-12-17T07:28:07.314Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "evaluate",
@@ -141,8 +149,31 @@
       "reason": "approval",
       "detail": "Awaiting frame sign-off",
       "started_at": "2026-12-17T07:25:40.161Z",
+      "ended_at": "2026-12-17T07:27:14.993Z",
+      "last_observed_at": "2026-12-17T07:27:14.993Z"
+    },
+    {
+      "id": "8d23f2de-e775-4467-8661-9dfaf9aeff87",
+      "stage_id": "research",
+      "stage_attempt_id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-17T07:28:07.314Z",
+      "ended_at": "2026-12-17T07:50:15.940Z",
+      "last_observed_at": "2026-12-17T07:50:15.940Z"
+    },
+    {
+      "id": "386dbce4-aef9-42e1-9368-a942afd17711",
+      "stage_id": "research",
+      "stage_attempt_id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting research sign-off",
+      "started_at": "2026-12-17T07:50:15.940Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-17T07:25:40.161Z"
+      "last_observed_at": "2026-12-17T07:50:15.940Z"
     }
   ],
   "checks": [
@@ -209,22 +240,38 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "research-signoff-01",
+      "stage_id": "research",
+      "stage_attempt_id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
+      "step": null,
+      "design_revision": 0,
+      "name": "Research sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T07:51:50.119Z",
+      "ended_at": "2026-12-17T07:51:50.119Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed all three option sets are complete and the V/E classification of the 36 open questions is correct, and approved moving to Evaluate.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-17T07:27:07.738Z",
+    "as_of": "2026-12-17T07:51:50.568Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 1243.3809999999999,
-    "observed_wait_seconds": 39883.993,
+    "observed_work_seconds": 2572.0069999999996,
+    "observed_wait_seconds": 39978.825000000004,
     "open_work_seconds": 0,
-    "open_wait_seconds": 87.577,
-    "wait_seconds_to_date": 39971.57,
-    "unclassified_seconds": 951.5009999999941,
+    "open_wait_seconds": 94.628,
+    "wait_seconds_to_date": 40073.453,
+    "unclassified_seconds": 1003.821999999997,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 39883.993,
+    "approval_wait_seconds": 39978.825000000004,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
