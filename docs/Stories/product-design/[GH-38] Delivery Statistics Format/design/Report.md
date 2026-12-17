@@ -1,10 +1,11 @@
 ---
+id: 6d1843cd
 type: Design Report
 title: GH-38 Delivery Statistics Format
 description: Record the design of what the harness emits as delivery statistics, and the consent and coverage questions that come with it.
 tags: [delivery statistics, stat.json, lifecycle metrics, schema, consent]
 generated: { by: process:design-context, at: 2026-12-16T19:40:08Z }
-updated: { by: process:design-context, at: 2026-12-16T19:40:08Z }
+updated: { by: process:design-evaluate, at: 2026-12-17T08:47:27Z }
 ---
 
 # Design Report — GH-38 Delivery Statistics Format
@@ -30,10 +31,10 @@ The ticket's own framing is partly out of date: it states the format "does not e
 ## State
 
 ```yaml
-current_stage: evaluate
-completed_stages: [context-gathering, ceremony, frame, research]
+current_stage: solution
+completed_stages: [context-gathering, ceremony, frame, research, evaluate]
 selected_artifacts: []
-next_action: 'Evaluate: resolve the 20 viability questions, then build a matrix per decision.'
+next_action: 'Solution: settle the architecture for the three recommendations and the cost reader contract.'
 context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-consent
 ```
 
@@ -60,7 +61,7 @@ context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-
 | Ticket | GH-38                                                                                                                                                                               |
 | Branch | `docs/gh-38-delivery-statistics-format`                                                                                                                                             |
 | Status | 🔄 In Progress                                                                                                                                                                      |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate 🔄 · 📦 Solution ⏳ · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution 🔄 · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
 
 **Tracker state.** Ceremony could not transition GH-38. The authenticated GitHub token grants read-only access to issues, so adding `priority: medium`, `area: harness` and `design`, removing `idea`, and assigning the developer all failed with `Resource not accessible by personal access token`. The issue is still `enhancement` + `idea`, unassigned and open. The design proceeds on the branch regardless; the tracker does not reflect this work until the token gains `Issues: Read and write` and the transition is re-run.
 ---
@@ -71,71 +72,95 @@ context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 42m 52s · Wait to date: 11h 7m 53s (closed 11h 6m 19s + current 1m 35s) · Unclassified: 16m 44s
+Observed work: 1h 3m 4s · Wait to date: 11h 19m 39s (closed 11h 13m 23s + current 6m 16s) · Unclassified: 51m 11s
 
-| Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait       | Input tokens | Output tokens | Coverage | Attempts | Failed checks |
-| ----------------------------- | ------------------------ | ------------------------ | ----------- | ------ | ---------- | ------------ | ------------- | -------- | -------- | ------------- |
-| context-gathering (completed) | 2026-12-16T19:44:21.825Z | 2026-12-16T19:44:22.927Z | 1s          | 1s     | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
-| ceremony (completed)          | 2026-12-16T19:44:23.546Z | 2026-12-16T19:52:56.588Z | 8m 33s      | 8m 33s | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
-| frame (completed)             | 2026-12-16T20:08:46.931Z | 2026-12-17T07:27:14.993Z | 11h 18m 28s | 12m 9s | 11h 6m 19s | unavailable  | unavailable   | partial  | 1        | 0             |
-| research (waiting)            | 2026-12-17T07:28:07.314Z | unavailable              | unavailable | 22m 9s | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
-| evaluate (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-| solution (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-| publish (pending)             | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-| completion (pending)          | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage | Attempts | Failed checks |
+| ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | -------- | -------- | ------------- |
+| context-gathering (completed) | 2026-12-16T19:44:21.825Z | 2026-12-16T19:44:22.927Z | 1s          | 1s      | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
+| ceremony (completed)          | 2026-12-16T19:44:23.546Z | 2026-12-16T19:52:56.588Z | 8m 33s      | 8m 33s  | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
+| frame (completed)             | 2026-12-16T20:08:46.931Z | 2026-12-17T07:27:14.993Z | 11h 18m 28s | 12m 9s  | 11h 6m 19s | unavailable  | unavailable   | partial  | 1        | 0             |
+| research (completed)          | 2026-12-17T07:28:07.314Z | 2026-12-17T07:52:15.892Z | 24m 9s      | 22m 9s  | 2m 0s      | unavailable  | unavailable   | partial  | 1        | 0             |
+| evaluate (waiting)            | 2026-12-17T08:26:42.588Z | unavailable              | unavailable | 20m 12s | 5m 4s      | unavailable  | unavailable   | partial  | 1        | 0             |
+| solution (pending)            | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| publish (pending)             | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
 
 <!-- design-metrics:end -->
 
 ## Assumptions
 
-_From Research OQ triage (2026-12-17). Classification proposed by the orchestrator, confirmed at the Research sign-off. V questions are resolved at Evaluate Step 1b before any matrix is built._
+_From Research OQ triage (2026-12-17), resolved at Evaluate Step 1b (2026-12-17). Fifteen of the twenty viability questions are answered: five from repository evidence, six from orchestrator proposals the developer accepted, four by the developer directly. The five still open are marked Conditional and carry into Solution as named risks._
 
-| #     | Open question                                                                                 | V/E | Answer / status |
-| ----- | --------------------------------------------------------------------------------------------- | --- | --------------- |
-| D1-1  | Does cost mean token counts, or a currency amount?                                            | (V) | Open            |
-| D1-2  | Must a project with no Log Hub and no Docker be able to produce a complete record?            | (V) | Open            |
-| D1-3  | Does any supported host expose per-session token usage to a dependency-free local script?     | (V) | Open            |
-| D1-4  | Can a session be attributed to one ticket well enough for the existing non-overlap rule?      | (V) | Open            |
-| D1-5  | What is a design finding: a WAF recommendation, a review-gate concern, or a feedback item?    | (V) | Open            |
-| D1-6  | Is adding a canonical findings table to the design report template in scope?                  | (V) | Open            |
-| D1-7  | Is the committed harness-version file present and current at record-write time everywhere?    | (V) | Open            |
-| D1-8  | Does closing the person gap belong to decision 1, or only whether the field slot changes?     | (V) | Open            |
-| D1-9  | Does widening an existing value set count as backward-readable under EC7?                     | (E) | Open            |
-| D1-10 | What inputs feed the fitness judgement beyond the unclassified share?                         | (E) | Open            |
-| D1-11 | Who sets the fitness threshold, and is it stored in the record or applied by the reader?      | (E) | Open            |
-| D1-12 | Is there a size budget per record, given every added field is permanent weight?               | (E) | Open            |
-| D1-13 | Must the viewer tolerate every record shape, or may it assume fields exist?                   | (E) | Open            |
-| D2-1  | Does a record in EC6 mean the JSON file, or the story folder?                                 | (V) | Open            |
-| D2-2  | Is grouping a project records by the same individual required by any named consumer?          | (V) | Open            |
-| D2-3  | If a configurable mode is chosen, what is the shipped default and who may change it?          | (V) | Open            |
-| D2-4  | Who is the controller of delivery records written into a client repository?                   | (V) | Open            |
-| D2-5  | Do target engagements sit in jurisdictions where a named-by-default record is untenable?      | (V) | Open            |
-| D2-6  | Does the planned viewer scope include per-contributor breakdowns?                             | (V) | Open            |
-| D2-7  | What is the stated position on the fourteen already-committed named records?                  | (E) | Open            |
-| D2-8  | Does a record need to represent more than one participant?                                    | (E) | Open            |
-| D2-9  | May the recorder read a project-owned config at init without breaking the runtime constraint? | (E) | Open            |
-| D2-10 | If a pseudonym is used, may a name-to-handle mapping exist at all, and where?                 | (E) | Open            |
-| D2-11 | Does role mean actor kind, or organisational role?                                            | (E) | Open            |
-| D2-12 | Does the identity choice interact with decision 3 through the new-field-name requirement?     | (E) | Open            |
-| D3-1  | Does no rewriting forbid any in-place rewrite, or only making old records unreadable?         | (V) | Open            |
-| D3-2  | Which consumers must a revision satisfy: this project only, or installed projects too?        | (V) | Open            |
-| D3-3  | May the version gate become a supported set rather than strict equality?                      | (V) | Open            |
-| D3-4  | Must schema_version remain an integer?                                                        | (V) | Open            |
-| D3-5  | Must the format tolerate one project with providers on different harness versions?            | (V) | Open            |
-| D3-6  | Does migrate with preserved originals admit a lossless automatic forward migration?           | (V) | Open            |
-| D3-7  | Are archived records in scope for any migration, or permanently out of bounds?                | (E) | Open            |
-| D3-8  | Who owns the close of a transitional window, and against what release?                        | (E) | Open            |
-| D3-9  | Does the harness-version stamp ship in the same revision as the field changes?                | (E) | Open            |
-| D3-10 | Must a downgrade be supported after a project adopts the revision?                            | (E) | Open            |
-| D3-11 | Can a locally diverged recorder be promoted back through patch harvest?                       | (E) | Open            |
+| #     | Open question                                                                                 | V/E | Answer / status                                                                                                                                                                                                                                                                                                                    |
+| ----- | --------------------------------------------------------------------------------------------- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1-1  | Does cost mean token counts, or a currency amount?                                            | (V) | **Tokens, not money.** A currency amount needs price lists that age, and collides with the not-measured-ROI positioning.                                                                                                                                                                                                           |
+| D1-2  | Must a project with no Log Hub and no Docker be able to produce a complete record?            | (V) | **Yes.** A field only this repository can populate makes the format two-tier. Disqualifies the Log Hub bridge.                                                                                                                                                                                                                     |
+| D1-3  | Does any supported host expose per-session token usage to a dependency-free local script?     | (V) | **Yes for one host, measured 2026-12-17.** Claude Code writes per-turn input, output and cache token counts with a session id into its own local transcript, with no export to enable. Unknown for the other three hosts. The file sits outside the repository and holds conversation content, so a reader may take counters only. |
+| D1-4  | Can a session be attributed to one ticket well enough for the existing non-overlap rule?      | (V) | **No.** One session often spans several tickets and one ticket spans many sessions, so cost must be attributed deliberately rather than derived.                                                                                                                                                                                   |
+| D1-5  | What is a design finding: a WAF recommendation, a review-gate concern, or a feedback item?    | (V) | **WAF recommendations.** P1 to P3 are already severity-classified and produced on every design. The parseable output is the contract to define.                                                                                                                                                                                    |
+| D1-6  | Is adding a canonical findings table to the design report template in scope?                  | (V) | **Conditional.** D2-1 already brings the report into scope for identity. Whether a parseable findings contract is also in scope gates the design-quality gap.                                                                                                                                                                      |
+| D1-7  | Is the committed harness-version file present and current at record-write time everywhere?    | (V) | **Present.** The committed harness-version file reads 4.8.1 here. A partial launch elsewhere may still leave it absent, so the field stays nullable.                                                                                                                                                                               |
+| D1-8  | Does closing the person gap belong to decision 1, or only whether the field slot changes?     | (V) | **No.** Identity is decision 2, confirmed at the Frame decisions sign-off. Decision 1 may change the field slot but not the policy.                                                                                                                                                                                                |
+| D1-9  | Does widening an existing value set count as backward-readable under EC7?                     | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D1-10 | What inputs feed the fitness judgement beyond the unclassified share?                         | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D1-11 | Who sets the fitness threshold, and is it stored in the record or applied by the reader?      | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D1-12 | Is there a size budget per record, given every added field is permanent weight?               | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D1-13 | Must the viewer tolerate every record shape, or may it assume fields exist?                   | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D2-1  | Does a record in EC6 mean the JSON file, or the story folder?                                 | (V) | **The whole story folder.** The decision covers the report Author row as well as the record, so removing the field alone does not answer EC6.                                                                                                                                                                                      |
+| D2-2  | Is grouping a project records by the same individual required by any named consumer?          | (V) | **No.** No consumer needs a project records grouped by individual. This removes the pseudonym option, since grouping was its only advantage.                                                                                                                                                                                       |
+| D2-3  | If a configurable mode is chosen, what is the shipped default and who may change it?          | (V) | **Conditional.** Binds only if the configuration option wins. Its default is then the real decision.                                                                                                                                                                                                                               |
+| D2-4  | Who is the controller of delivery records written into a client repository?                   | (V) | **Conditional.** Needs a position from the business. Keeping a name by default is the option most exposed to the answer.                                                                                                                                                                                                           |
+| D2-5  | Do target engagements sit in jurisdictions where a named-by-default record is untenable?      | (V) | **Conditional.** Needs engagement facts. Can disqualify naming by default without changing the other options.                                                                                                                                                                                                                      |
+| D2-6  | Does the planned viewer scope include per-contributor breakdowns?                             | (V) | **No, team level only.** Individual views stay out, matching the ticket own stated position.                                                                                                                                                                                                                                       |
+| D2-7  | What is the stated position on the fourteen already-committed named records?                  | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D2-8  | Does a record need to represent more than one participant?                                    | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D2-9  | May the recorder read a project-owned config at init without breaking the runtime constraint? | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D2-10 | If a pseudonym is used, may a name-to-handle mapping exist at all, and where?                 | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D2-11 | Does role mean actor kind, or organisational role?                                            | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D2-12 | Does the identity choice interact with decision 3 through the new-field-name requirement?     | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D3-1  | Does no rewriting forbid any in-place rewrite, or only making old records unreadable?         | (V) | **The weaker reading.** EC7 is operative: existing records stay readable without a rewrite. An in-place migration is not forbidden outright.                                                                                                                                                                                       |
+| D3-2  | Which consumers must a revision satisfy: this project only, or installed projects too?        | (V) | **This repository only.** The viewer is a container here reading local files, so the format is not a cross-repository contract.                                                                                                                                                                                                    |
+| D3-3  | May the version gate become a supported set rather than strict equality?                      | (V) | **Yes.** The gate is this project own code and may accept a declared set of versions.                                                                                                                                                                                                                                              |
+| D3-4  | Must schema_version remain an integer?                                                        | (V) | **Keep the integer.** Changing the type is itself a compatibility event; a two-part scheme would carry its minor in a separate field.                                                                                                                                                                                              |
+| D3-5  | Must the format tolerate one project with providers on different harness versions?            | (V) | **Yes, and not hypothetical.** Three providers are installed here, all on schema 2. A partial patch apply breaks any option that drops the old write path.                                                                                                                                                                         |
+| D3-6  | Does migrate with preserved originals admit a lossless automatic forward migration?           | (V) | **Conditional.** Binds only if the transitional window wins. Without an amendment that option must preserve originals and loses its advantage.                                                                                                                                                                                     |
+| D3-7  | Are archived records in scope for any migration, or permanently out of bounds?                | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D3-8  | Who owns the close of a transitional window, and against what release?                        | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D3-9  | Does the harness-version stamp ship in the same revision as the field changes?                | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D3-10 | Must a downgrade be supported after a project adopts the revision?                            | (E) | Open                                                                                                                                                                                                                                                                                                                               |
+| D3-11 | Can a locally diverged recorder be promoted back through patch harvest?                       | (E) | Open                                                                                                                                                                                                                                                                                                                               |
 
 ---
 
 ## WAF Assessment
 
 _Filled in during the Evaluate phase closing step and updated by any `patterns/waf-review.md` invocation._
+
+### WAF — Evaluate — 2026-12-17
+
+_Covers the three recommendations together, because they form one change. Close all five gaps with cost from host-reported usage and an availability-declared cost block. Remove person identity from the record and the report. Ship every new field as optional inside the current revision._
+
+| Pillar                 | Rating | Headline                                                                                           |
+| ---------------------- | ------ | -------------------------------------------------------------------------------------------------- |
+| Operational Excellence | 🟡     | No operator step and no migration, but cost coverage rests on operator discipline                  |
+| Security               | 🟡     | Identity leaves committed files; the cost reader touches a transcript holding conversation content |
+| Reliability            | 🟢     | Additive-only, so no migration can fail and mixed provider versions are tolerated by construction  |
+| Performance Efficiency | 🟢     | Writes stay local and atomic; the transcript read is bounded                                       |
+| Cost Optimization      | 🟡     | Tokens rather than money, so no price list ages, but committed records grow permanently            |
+| Sustainability         | 🟢     | No server, no container and no new compute                                                         |
+
+**P1 items (resolve before implementation):**
+
+- The cost reader needs a narrow, named contract against the host transcript. The contract allows counter fields only, with no conversation content and no local path written into the record. Without it the reader collides with NFR-12.
+
+**P2 items:**
+
+- Ship a check that reports coverage and fitness across a project's records, so empty cost data is visible rather than silent.
+- State the sampling granularity before implementation. Records are committed; the median is 47 KB and the largest 298 KB.
+
+Full elaboration: `design/02 Evaluate - Field Scope and Cost Source.md`
 
 ---
 
@@ -152,6 +177,7 @@ _Filled in during the Evaluate phase closing step and updated by any `patterns/w
 
 | Date       | Phase    | Notes                                                                                                                                                                |
 | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-17 | Evaluate | Recommended additive optional fields, host-reported cost with declared availability, and no person identity; WAF 3 green and 3 amber; 1 P1 and 2 P2                  |
 | 2026-12-17 | Research | @product-architect returned 15 options across 3 decisions; 36 open questions classified, 20 viability and 16 evaluation-input; developer confirmed the sets complete |
 | 2026-12-17 | Frame    | 4 known requirements, 4 proposed requirements accepted; 3 decisions confirmed                                                                                        |
 

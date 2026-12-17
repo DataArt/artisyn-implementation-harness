@@ -51,21 +51,29 @@
     },
     {
       "id": "research",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
           "started_at": "2026-12-17T07:28:07.314Z",
-          "ended_at": null,
+          "ended_at": "2026-12-17T07:52:15.892Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "evaluate",
-      "status": "pending",
-      "attempts": []
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+          "started_at": "2026-12-17T08:26:42.588Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "solution",
@@ -172,8 +180,54 @@
       "reason": "approval",
       "detail": "Awaiting research sign-off",
       "started_at": "2026-12-17T07:50:15.940Z",
+      "ended_at": "2026-12-17T07:52:15.892Z",
+      "last_observed_at": "2026-12-17T07:52:15.892Z"
+    },
+    {
+      "id": "87f0b362-b6a1-4343-921f-10ae3283ae93",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-17T08:26:42.588Z",
+      "ended_at": "2026-12-17T08:28:26.121Z",
+      "last_observed_at": "2026-12-17T08:28:26.121Z"
+    },
+    {
+      "id": "f1cbaf98-59c5-4ef1-943d-855272e22ce3",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting viability OQ resolution",
+      "started_at": "2026-12-17T08:28:26.121Z",
+      "ended_at": "2026-12-17T08:33:29.919Z",
+      "last_observed_at": "2026-12-17T08:33:29.919Z"
+    },
+    {
+      "id": "7f99da57-07e3-4eb6-8254-216122798bcf",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-17T08:33:29.919Z",
+      "ended_at": "2026-12-17T08:51:58.720Z",
+      "last_observed_at": "2026-12-17T08:51:58.720Z"
+    },
+    {
+      "id": "f37768d5-d0b8-4492-ad95-3d63bdb93a71",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting evaluate sign-off",
+      "started_at": "2026-12-17T08:51:58.720Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-17T07:50:15.940Z"
+      "last_observed_at": "2026-12-17T08:51:58.720Z"
     }
   ],
   "checks": [
@@ -256,22 +310,38 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "evaluate-signoff-01",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "design_revision": 0,
+      "name": "Evaluate sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T08:58:14.318Z",
+      "ended_at": "2026-12-17T08:58:14.318Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved the three recommendations and agreed to amend EC6 from a configurable choice to a deliberate and recorded choice. The WAF P1 on the cost reader contract is accepted as a condition before implementation.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-17T07:51:50.568Z",
+    "as_of": "2026-12-17T08:58:14.944Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 2572.0069999999996,
-    "observed_wait_seconds": 39978.825000000004,
+    "observed_work_seconds": 3784.3409999999994,
+    "observed_wait_seconds": 40402.575000000004,
     "open_work_seconds": 0,
-    "open_wait_seconds": 94.628,
-    "wait_seconds_to_date": 40073.453,
-    "unclassified_seconds": 1003.821999999997,
+    "open_wait_seconds": 376.224,
+    "wait_seconds_to_date": 40778.799000000006,
+    "unclassified_seconds": 3070.517999999998,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 39978.825000000004,
+    "approval_wait_seconds": 40402.575000000004,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,

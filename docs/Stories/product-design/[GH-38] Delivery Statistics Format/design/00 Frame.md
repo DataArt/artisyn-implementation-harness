@@ -61,12 +61,12 @@ These are the GH-38 acceptance criteria that survive the narrowed scope.
 
 The developer accepts or rejects each one.
 
-| ID  | Criterion                                                                                                                                                                                             |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| EC5 | [proposed] A record states whether it is fit to aggregate. `unclassified` is readable today, but nothing marks a record as unusable, and 3 of 23 records exceed 50%.                                  |
-| EC6 | [proposed] Naming a person in a record is a deliberate, configurable choice rather than a default. `author` names an individual in 14 of 23 records with no recorded decision behind it.              |
-| EC7 | [proposed] A revision is backward-readable. A consumer on the new revision reads records written by the previous one, and the existing v2 records stay readable without a rewrite.                    |
-| EC8 | [proposed] A record carries what a reader needs to interpret it outside its folder, at minimum the harness version that wrote it. Two records written by different harness versions look alike today. |
+| ID  | Criterion                                                                                                                                                                                                               |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EC5 | [accepted] A record states whether it is fit to aggregate. `unclassified` is readable today, but nothing marks a record as unusable, and 3 of 23 records exceed 50%.                                                    |
+| EC6 | [accepted, amended at Evaluate 2026-12-17] Naming a person in a record is a deliberate and recorded choice rather than a default. `author` names an individual in 14 of 23 records with no recorded decision behind it. |
+| EC7 | [accepted] A revision is backward-readable. A consumer on the new revision reads records written by the previous one, and the existing v2 records stay readable without a rewrite.                                      |
+| EC8 | [accepted] A record carries what a reader needs to interpret it outside its folder, at minimum the harness version that wrote it. Two records written by different harness versions look alike today.                   |
 
 ## Decisions
 
