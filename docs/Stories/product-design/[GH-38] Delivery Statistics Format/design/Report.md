@@ -5,7 +5,7 @@ title: GH-38 Delivery Statistics Format
 description: Record the design of what the harness emits as delivery statistics, and the consent and coverage questions that come with it.
 tags: [delivery statistics, stat.json, lifecycle metrics, schema, consent]
 generated: { by: process:design-context, at: 2026-12-16T19:40:08Z }
-updated: { by: process:design-evaluate, at: 2026-12-17T08:47:27Z }
+updated: { by: process:design-solution, at: 2026-12-17T14:30:00Z }
 ---
 
 # Design Report — GH-38 Delivery Statistics Format
@@ -31,10 +31,10 @@ The ticket's own framing is partly out of date: it states the format "does not e
 ## State
 
 ```yaml
-current_stage: solution
-completed_stages: [context-gathering, ceremony, frame, research, evaluate]
-selected_artifacts: []
-next_action: 'Solution: settle the architecture for the three recommendations and the cost reader contract.'
+current_stage: review-gate
+completed_stages: [context-gathering, ceremony, frame, research, evaluate, solution]
+selected_artifacts: [architecture, design, efforts]
+next_action: 'Review Gate: open the draft pull request and park for approval.'
 context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-consent
 ```
 
@@ -61,7 +61,7 @@ context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-
 | Ticket | GH-38                                                                                                                                                                               |
 | Branch | `docs/gh-38-delivery-statistics-format`                                                                                                                                             |
 | Status | 🔄 In Progress                                                                                                                                                                      |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution 🔄 · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research ✅ · 🏗 Evaluate ✅ · 📦 Solution ✅ · 🔎 Review 🔄 · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
 
 **Tracker state.** Ceremony could not transition GH-38. The authenticated GitHub token grants read-only access to issues, so adding `priority: medium`, `area: harness` and `design`, removing `idea`, and assigning the developer all failed with `Resource not accessible by personal access token`. The issue is still `enhancement` + `idea`, unassigned and open. The design proceeds on the branch regardless; the tracker does not reflect this work until the token gains `Issues: Read and write` and the transition is re-run.
 ---
@@ -72,7 +72,7 @@ context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 3m 4s · Wait to date: 11h 19m 39s (closed 11h 13m 23s + current 6m 16s) · Unclassified: 51m 11s
+Observed work: 1h 39m 57s · Wait to date: 11h 48m 18s (closed 11h 22m 16s + current 26m 2s) · Unclassified: 53m 19s
 
 | Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage | Attempts | Failed checks |
 | ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | -------- | -------- | ------------- |
@@ -80,8 +80,8 @@ Observed work: 1h 3m 4s · Wait to date: 11h 19m 39s (closed 11h 13m 23s + curre
 | ceremony (completed)          | 2026-12-16T19:44:23.546Z | 2026-12-16T19:52:56.588Z | 8m 33s      | 8m 33s  | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
 | frame (completed)             | 2026-12-16T20:08:46.931Z | 2026-12-17T07:27:14.993Z | 11h 18m 28s | 12m 9s  | 11h 6m 19s | unavailable  | unavailable   | partial  | 1        | 0             |
 | research (completed)          | 2026-12-17T07:28:07.314Z | 2026-12-17T07:52:15.892Z | 24m 9s      | 22m 9s  | 2m 0s      | unavailable  | unavailable   | partial  | 1        | 0             |
-| evaluate (waiting)            | 2026-12-17T08:26:42.588Z | unavailable              | unavailable | 20m 12s | 5m 4s      | unavailable  | unavailable   | partial  | 1        | 0             |
-| solution (pending)            | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| evaluate (completed)          | 2026-12-17T08:26:42.588Z | 2026-12-17T08:58:42.309Z | 32m 0s      | 20m 12s | 11m 47s    | unavailable  | unavailable   | partial  | 1        | 0             |
+| solution (waiting)            | 2026-12-17T09:00:50.861Z | unavailable              | unavailable | 36m 53s | 2m 10s     | unavailable  | unavailable   | partial  | 1        | 0             |
 | review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
 | address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
 | publish (pending)             | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
@@ -132,6 +132,26 @@ _From Research OQ triage (2026-12-17), resolved at Evaluate Step 1b (2026-12-17)
 | D3-10 | Must a downgrade be supported after a project adopts the revision?                            | (E) | Open                                                                                                                                                                                                                                                                                                                               |
 | D3-11 | Can a locally diverged recorder be promoted back through patch harvest?                       | (E) | Open                                                                                                                                                                                                                                                                                                                               |
 
+## Solution scope and concern scan
+
+| Concern                      | Applicability and owning artifact                                                                                                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Boundaries and ownership     | Material. Architecture sets who owns the record shape, who owns the transcript the reader touches, and where the viewer's boundary begins.                                                                |
+| User and business behavior   | Not applicable. No actor journey, no interface and no business rule changes.                                                                                                                              |
+| Data and state               | Material. Design covers the added fields, their null semantics, the removal of the identity field and the permanence of committed records.                                                                |
+| Interfaces and compatibility | Material. Design covers the additive rule, the untouched required list, and records written by providers on different harness versions.                                                                   |
+| Security and privacy         | Material. Architecture carries the reader's counter-only contract, which closes the WAF P1. Design carries the removal of person identity from both the record and the report template.                   |
+| Reliability and recovery     | Informational. No migration exists to fail, and the recorder already writes atomically under a lock.                                                                                                      |
+| Performance and capacity     | Informational. Writes stay local. The transcript read is bounded and runs once per ticket.                                                                                                                |
+| Operations and delivery      | Material. Architecture covers delivery through the patch workflow and the behaviour of a partial apply across three installed providers.                                                                  |
+| Cost and licensing           | Informational. No new spend. Permanent record growth is carried as a WAF P2 on sampling granularity.                                                                                                      |
+| Compliance and policy        | Resolved by removal. The controller and jurisdiction questions were conditional on keeping a name. With identity removed they no longer apply, and the design records that rather than leaving them open. |
+| Evolution and migration      | Material. Architecture states the change is forward-only, and Design states how a reader tells an older writer from an unknown value.                                                                     |
+
+Architecture, Design and Efforts are selected. Stack is omitted because the change introduces no technology, platform or dependency decision. The new reader is the same dependency-free Node the recorders already use, and it reads a file the host already writes. An empty artifact is not created.
+
+Two material decisions were missing from the frame and the evaluation, and the developer settled both on 2026-12-17. This revision ships the producer contract and one reader, for the host whose transcript was measured. Cost is populated from the first run rather than deferred to a later revision. The Author row leaves the dev report template rather than being replaced by a role. No part of the story folder names a person.
+
 ---
 
 ## WAF Assessment
@@ -162,6 +182,41 @@ _Covers the three recommendations together, because they form one change. Close 
 
 Full elaboration: `design/02 Evaluate - Field Scope and Cost Source.md`
 
+### WAF — Solution — 2026-12-17
+
+_Assessed against `solution/Architecture.md` and the three `solution/Design - *.md` files. The Evaluate P1 on the cost reader is closed by decisions 10, 10a and 19._
+
+| Pillar                 | Rating | Headline                                                                                                                                                                           |
+| ---------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Operational Excellence | 🟡     | No migration and no operator step for rollout, but cost attribution and lifecycle disjointness both rest on an operator acting correctly                                           |
+| Security               | 🟡     | Identity leaves the record and the report, and the reader is out of process with a one-way derived session identifier, but three provider installs of four can carry no deny entry |
+| Reliability            | 🟢     | Additive-only with root placement, so no migration can fail and a metrics rebuild cannot delete a new block                                                                        |
+| Performance Efficiency | 🟢     | Local atomic writes and one bounded transcript read per ticket                                                                                                                     |
+| Cost Optimization      | 🟡     | Token counters rather than money, but committed records grow permanently and reruns are bounded only by replay deduplication                                                       |
+| Sustainability         | 🟢     | No server, no container and no new compute                                                                                                                                         |
+
+**P1 items: none.** The Evaluate P1 is closed. Decision 10 makes the reader out of process and the sole opener of the transcript. Decision 10a demotes the deny entry to optional hardening. Decision 19 forbids writing the host's raw session identifier.
+
+**P2 items:**
+
+- The disjointness obligation in decision 21 has no detection. A check should flag the same host session imported into two records.
+- The reader's no-leak test must run against a fixture transcript holding content that would be obviously wrong to leak. That keeps the assertion meaningful rather than vacuous.
+- Sample count per ticket across reruns is bounded only by replay deduplication. Decision 17 names the exposure without closing it.
+
+### Design quality gate — Solution — 2026-12-17
+
+**Result: pass, with one recorded limitation.**
+
+| Check                                                               | Result                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framed requirements mapped to a decision or a not-applicable record | Pass. Every criterion from the Frame resolves to a decision in the register, and EC6 carries its approved amendment.                                                                                                                                                        |
+| Material concerns from the preliminary scan addressed               | Pass. All six material concerns own an artifact, and the two compliance concerns are recorded as resolved by removal.                                                                                                                                                       |
+| Solution artifacts hold decisions and interfaces, not rationale     | Pass. Rationale and rejected options stay in the three Evaluate documents.                                                                                                                                                                                                  |
+| Architecture is the canonical end-to-end record                     | Pass after three passes. Two architecture reviews raised findings that added seven decisions and withdrew one.                                                                                                                                                              |
+| Mermaid rendering                                                   | **Limitation recorded.** The repository's Mermaid CLI cannot run because puppeteer is absent. A structural inspection of all 28 blocks found no issue: every block declares a known diagram type, brackets and quotes balance, and every referenced style class is defined. |
+| Relative links resolve                                              | Pass. All 12 relative links in the design and solution artifacts resolve from their own locations.                                                                                                                                                                          |
+| Result recorded before the review gate                              | Pass. This block.                                                                                                                                                                                                                                                           |
+
 ---
 
 ## Gate
@@ -175,11 +230,12 @@ Full elaboration: `design/02 Evaluate - Field Scope and Cost Source.md`
 
 ## Efforts
 
-| Date       | Phase    | Notes                                                                                                                                                                |
-| ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-17 | Evaluate | Recommended additive optional fields, host-reported cost with declared availability, and no person identity; WAF 3 green and 3 amber; 1 P1 and 2 P2                  |
-| 2026-12-17 | Research | @product-architect returned 15 options across 3 decisions; 36 open questions classified, 20 viability and 16 evaluation-input; developer confirmed the sets complete |
-| 2026-12-17 | Frame    | 4 known requirements, 4 proposed requirements accepted; 3 decisions confirmed                                                                                        |
+| Date       | Phase    | Notes                                                                                                                                                                                                                                                        |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-17 | Evaluate | Recommended additive optional fields, host-reported cost with declared availability, and no person identity; WAF 3 green and 3 amber; 1 P1 and 2 P2                                                                                                          |
+| 2026-12-17 | Solution | Architecture, three Design companions and Efforts written; Stack omitted with reason; architecture review ran twice and a third pass closed its findings; WAF pass with no P1 and three P2; quality gate pass with the Mermaid rendering limitation recorded |
+| 2026-12-17 | Research | @product-architect returned 15 options across 3 decisions; 36 open questions classified, 20 viability and 16 evaluation-input; developer confirmed the sets complete                                                                                         |
+| 2026-12-17 | Frame    | 4 known requirements, 4 proposed requirements accepted; 3 decisions confirmed                                                                                                                                                                                |
 
 ---
 

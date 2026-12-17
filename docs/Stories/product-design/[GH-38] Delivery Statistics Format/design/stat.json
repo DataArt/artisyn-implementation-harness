@@ -64,21 +64,29 @@
     },
     {
       "id": "evaluate",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
           "started_at": "2026-12-17T08:26:42.588Z",
-          "ended_at": null,
+          "ended_at": "2026-12-17T08:58:42.309Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "solution",
-      "status": "pending",
-      "attempts": []
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+          "started_at": "2026-12-17T09:00:50.861Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "review-gate",
@@ -226,8 +234,54 @@
       "reason": "approval",
       "detail": "Awaiting evaluate sign-off",
       "started_at": "2026-12-17T08:51:58.720Z",
+      "ended_at": "2026-12-17T08:58:42.309Z",
+      "last_observed_at": "2026-12-17T08:58:42.309Z"
+    },
+    {
+      "id": "f093f265-68ec-4efa-90f5-3e3025d6a2ff",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-17T09:00:50.861Z",
+      "ended_at": "2026-12-17T09:01:51.344Z",
+      "last_observed_at": "2026-12-17T09:01:51.344Z"
+    },
+    {
+      "id": "f4e34526-e473-4fb3-9350-8a36c3a26f73",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting solution specification answers",
+      "started_at": "2026-12-17T09:01:51.344Z",
+      "ended_at": "2026-12-17T09:04:01.222Z",
+      "last_observed_at": "2026-12-17T09:04:01.222Z"
+    },
+    {
+      "id": "c0edda2b-d93b-4b36-8fca-a98eceaf247c",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-17T09:04:01.222Z",
+      "ended_at": "2026-12-17T09:39:53.432Z",
+      "last_observed_at": "2026-12-17T09:39:53.432Z"
+    },
+    {
+      "id": "53535624-941f-47e4-958f-867b89fe652e",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting solution sign-off",
+      "started_at": "2026-12-17T09:39:53.432Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-17T08:51:58.720Z"
+      "last_observed_at": "2026-12-17T09:39:53.432Z"
     }
   ],
   "checks": [
@@ -326,22 +380,38 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "solution-signoff-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "design_revision": 0,
+      "name": "Solution sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T10:05:54.173Z",
+      "ended_at": "2026-12-17T10:05:54.173Z",
+      "result": "passed",
+      "evidence_ref": "Developer reviewed the solution artifacts, supplied their own effort estimates totalling 59 hours across sixteen units, and approved the commit.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-17T08:58:14.944Z",
+    "as_of": "2026-12-17T10:05:54.975Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 3784.3409999999994,
-    "observed_wait_seconds": 40402.575000000004,
+    "observed_work_seconds": 5997.034,
+    "observed_wait_seconds": 40936.042,
     "open_work_seconds": 0,
-    "open_wait_seconds": 376.224,
-    "wait_seconds_to_date": 40778.799000000006,
-    "unclassified_seconds": 3070.517999999998,
+    "open_wait_seconds": 1561.543,
+    "wait_seconds_to_date": 42497.585,
+    "unclassified_seconds": 3199.069999999998,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 40402.575000000004,
+    "approval_wait_seconds": 40806.164000000004,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
