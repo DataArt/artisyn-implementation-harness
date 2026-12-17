@@ -69,24 +69,22 @@ context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-
 ## Stage Metrics
 
 <!-- design-metrics:start -->
-
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1h 39m 57s · Wait to date: 11h 48m 18s (closed 11h 22m 16s + current 26m 2s) · Unclassified: 53m 19s
+Observed work: 1h 47m 54s · Wait to date: 11h 48m 38s (closed 11h 48m 38s + current 1s) · Unclassified: 54m 35s
 
-| Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait       | Input tokens | Output tokens | Coverage | Attempts | Failed checks |
-| ----------------------------- | ------------------------ | ------------------------ | ----------- | ------- | ---------- | ------------ | ------------- | -------- | -------- | ------------- |
-| context-gathering (completed) | 2026-12-16T19:44:21.825Z | 2026-12-16T19:44:22.927Z | 1s          | 1s      | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
-| ceremony (completed)          | 2026-12-16T19:44:23.546Z | 2026-12-16T19:52:56.588Z | 8m 33s      | 8m 33s  | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
-| frame (completed)             | 2026-12-16T20:08:46.931Z | 2026-12-17T07:27:14.993Z | 11h 18m 28s | 12m 9s  | 11h 6m 19s | unavailable  | unavailable   | partial  | 1        | 0             |
-| research (completed)          | 2026-12-17T07:28:07.314Z | 2026-12-17T07:52:15.892Z | 24m 9s      | 22m 9s  | 2m 0s      | unavailable  | unavailable   | partial  | 1        | 0             |
-| evaluate (completed)          | 2026-12-17T08:26:42.588Z | 2026-12-17T08:58:42.309Z | 32m 0s      | 20m 12s | 11m 47s    | unavailable  | unavailable   | partial  | 1        | 0             |
-| solution (waiting)            | 2026-12-17T09:00:50.861Z | unavailable              | unavailable | 36m 53s | 2m 10s     | unavailable  | unavailable   | partial  | 1        | 0             |
-| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-| publish (pending)             | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-| completion (pending)          | unavailable              | unavailable              | unavailable | 0s      | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
-
+| Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| context-gathering (completed) | 2026-12-16T19:44:21.825Z | 2026-12-16T19:44:22.927Z | 1s | 1s | 0s | unavailable | unavailable | partial | 1 | 0 |
+| ceremony (completed) | 2026-12-16T19:44:23.546Z | 2026-12-16T19:52:56.588Z | 8m 33s | 8m 33s | 0s | unavailable | unavailable | partial | 1 | 0 |
+| frame (completed) | 2026-12-16T20:08:46.931Z | 2026-12-17T07:27:14.993Z | 11h 18m 28s | 12m 9s | 11h 6m 19s | unavailable | unavailable | partial | 1 | 0 |
+| research (completed) | 2026-12-17T07:28:07.314Z | 2026-12-17T07:52:15.892Z | 24m 9s | 22m 9s | 2m 0s | unavailable | unavailable | partial | 1 | 0 |
+| evaluate (completed) | 2026-12-17T08:26:42.588Z | 2026-12-17T08:58:42.309Z | 32m 0s | 20m 12s | 11m 47s | unavailable | unavailable | partial | 1 | 0 |
+| solution (completed) | 2026-12-17T09:00:50.861Z | 2026-12-17T10:06:15.218Z | 1h 5m 24s | 36m 53s | 28m 32s | unavailable | unavailable | partial | 1 | 0 |
+| review-gate (waiting) | 2026-12-17T10:07:31.433Z | unavailable | unavailable | 7m 57s | 0s | unavailable | unavailable | partial | 1 | 0 |
+| address-feedback (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
+| publish (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
+| completion (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
 <!-- design-metrics:end -->
 
 ## Assumptions
@@ -221,9 +219,9 @@ _Assessed against `solution/Architecture.md` and the three `solution/Design - *.
 
 ## Gate
 
-- Approver: —
-- Draft MR: —
-- Approved: —
+- Approver: Anton Merkulov
+- Draft MR: https://github.com/DataArt/artisyn-implementation-harness/pull/62
+- Approved: pending
 - Decline reason: —
 
 ---

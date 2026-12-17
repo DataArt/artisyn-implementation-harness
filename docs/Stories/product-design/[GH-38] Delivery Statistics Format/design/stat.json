@@ -77,21 +77,29 @@
     },
     {
       "id": "solution",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "60971202-a07c-4e44-9079-c442f38dc1f0",
           "started_at": "2026-12-17T09:00:50.861Z",
-          "ended_at": null,
+          "ended_at": "2026-12-17T10:06:15.218Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "review-gate",
-      "status": "pending",
-      "attempts": []
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "2e45dac5-da4b-41b6-95e8-19e29521b202",
+          "started_at": "2026-12-17T10:07:31.433Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "address-feedback",
@@ -280,8 +288,31 @@
       "reason": "approval",
       "detail": "Awaiting solution sign-off",
       "started_at": "2026-12-17T09:39:53.432Z",
+      "ended_at": "2026-12-17T10:06:15.218Z",
+      "last_observed_at": "2026-12-17T10:06:15.218Z"
+    },
+    {
+      "id": "a3324320-9e1a-4aed-a5dc-d474b6d95824",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "2e45dac5-da4b-41b6-95e8-19e29521b202",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-17T10:07:31.433Z",
+      "ended_at": "2026-12-17T10:15:28.864Z",
+      "last_observed_at": "2026-12-17T10:15:28.864Z"
+    },
+    {
+      "id": "8cff5622-f698-4b59-a308-33d715090196",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "2e45dac5-da4b-41b6-95e8-19e29521b202",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting design approval from Anton Merkulov on pull request 62",
+      "started_at": "2026-12-17T10:15:28.864Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-17T09:39:53.432Z"
+      "last_observed_at": "2026-12-17T10:15:28.864Z"
     }
   ],
   "checks": [
@@ -400,18 +431,18 @@
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-17T10:05:54.975Z",
+    "as_of": "2026-12-17T10:15:29.364Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 5997.034,
-    "observed_wait_seconds": 40936.042,
+    "observed_work_seconds": 6474.464999999999,
+    "observed_wait_seconds": 42517.828,
     "open_work_seconds": 0,
-    "open_wait_seconds": 1561.543,
-    "wait_seconds_to_date": 42497.585,
-    "unclassified_seconds": 3199.069999999998,
+    "open_wait_seconds": 0.5,
+    "wait_seconds_to_date": 42518.328,
+    "unclassified_seconds": 3275.2850000000035,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 40806.164000000004,
+    "approval_wait_seconds": 42387.950000000004,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
