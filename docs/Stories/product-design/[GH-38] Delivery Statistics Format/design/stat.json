@@ -25,21 +25,29 @@
     },
     {
       "id": "ceremony",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "fc0649be-81f4-4ad6-8737-9c68280b6d81",
           "started_at": "2026-12-16T19:44:23.546Z",
-          "ended_at": null,
+          "ended_at": "2026-12-16T19:52:56.588Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ]
     },
     {
       "id": "frame",
-      "status": "pending",
-      "attempts": []
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+          "started_at": "2026-12-16T20:08:46.931Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
     },
     {
       "id": "research",
@@ -98,8 +106,43 @@
       "kind": "work",
       "activity": "planning",
       "started_at": "2026-12-16T19:44:23.546Z",
+      "ended_at": "2026-12-16T19:52:56.588Z",
+      "last_observed_at": "2026-12-16T19:52:56.588Z"
+    },
+    {
+      "id": "22f94cfb-a545-473d-8a60-cd0019bfe119",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-16T20:08:46.931Z",
+      "ended_at": "2026-12-16T20:20:56.168Z",
+      "last_observed_at": "2026-12-16T20:20:56.168Z"
+    },
+    {
+      "id": "11811e25-0c0d-414a-8e90-c242e2eedc97",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting decisions sign-off",
+      "started_at": "2026-12-16T20:20:56.168Z",
+      "ended_at": "2026-12-17T07:25:40.161Z",
+      "last_observed_at": "2026-12-17T07:25:40.161Z"
+    },
+    {
+      "id": "27eddc51-bd27-4e65-ac55-cced2e75248c",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting frame sign-off",
+      "started_at": "2026-12-17T07:25:40.161Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-16T19:44:23.546Z"
+      "last_observed_at": "2026-12-17T07:25:40.161Z"
     }
   ],
   "checks": [
@@ -134,22 +177,54 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "frame-decisions-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame decisions sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T07:22:31.928Z",
+      "ended_at": "2026-12-17T07:22:31.928Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed three decisions, merging the cost-source candidate into decision 1: choosing to carry cost and choosing where it comes from are settled together. Person identity and revision rollout stay separate.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "frame-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T07:26:56.584Z",
+      "ended_at": "2026-12-17T07:26:56.584Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved the Frame and accepted all four proposed criteria: EC5 fitness to aggregate, EC6 person identity as a deliberate choice, EC7 backward-readable revision, EC8 harness version carried in the record.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-16T19:52:29.914Z",
+    "as_of": "2026-12-17T07:27:07.738Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 1.102,
-    "observed_wait_seconds": 0,
+    "observed_work_seconds": 1243.3809999999999,
+    "observed_wait_seconds": 39883.993,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0,
-    "wait_seconds_to_date": 0,
-    "unclassified_seconds": 487.526,
+    "open_wait_seconds": 87.577,
+    "wait_seconds_to_date": 39971.57,
+    "unclassified_seconds": 951.5009999999941,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 0,
+    "approval_wait_seconds": 39883.993,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,

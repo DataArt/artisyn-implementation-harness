@@ -30,10 +30,10 @@ The ticket's own framing is partly out of date: it states the format "does not e
 ## State
 
 ```yaml
-current_stage: frame
-completed_stages: [context-gathering, ceremony]
+current_stage: research
+completed_stages: [context-gathering, ceremony, frame]
 selected_artifacts: []
-next_action: 'Frame: fix the scope, starting with where the viewer reads from and what the format must carry.'
+next_action: 'Research decision 1: which gaps the format closes, and where cost data comes from.'
 context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-consent
 ```
 
@@ -60,7 +60,7 @@ context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-
 | Ticket | GH-38                                                                                                                                                                               |
 | Branch | `docs/gh-38-delivery-statistics-format`                                                                                                                                             |
 | Status | 🔄 In Progress                                                                                                                                                                      |
-| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame 🔄 · 🔍 Research ⏳ · 🏗 Evaluate ⏳ · 📦 Solution ⏳ · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context Gathering ✅ · 🚀 Ceremony ✅ · 📋 Frame ✅ · 🔍 Research 🔄 · 🏗 Evaluate ⏳ · 📦 Solution ⏳ · 🔎 Review ⏳ · 💬 Address Feedback ⏳ · 📤 Publish ⏳ · 🏁 Completion ⏳ |
 
 **Tracker state.** Ceremony could not transition GH-38. The authenticated GitHub token grants read-only access to issues, so adding `priority: medium`, `area: harness` and `design`, removing `idea`, and assigning the developer all failed with `Resource not accessible by personal access token`. The issue is still `enhancement` + `idea`, unassigned and open. The design proceeds on the branch regardless; the tracker does not reflect this work until the token gains `Issues: Read and write` and the transition is re-run.
 ---
@@ -68,22 +68,24 @@ context_fingerprint: GH-38|Product|10 Delivery Statistics|stat-json-v3-coverage-
 ## Stage Metrics
 
 <!-- design-metrics:start -->
+
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1s · Wait to date: 0s (closed 0s + current 0s) · Unclassified: 8m 8s
+Observed work: 20m 43s · Wait to date: 11h 6m 12s (closed 11h 4m 44s + current 1m 28s) · Unclassified: 15m 52s
 
-| Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| context-gathering (completed) | 2026-12-16T19:44:21.825Z | 2026-12-16T19:44:22.927Z | 1s | 1s | 0s | unavailable | unavailable | partial | 1 | 0 |
-| ceremony (active) | 2026-12-16T19:44:23.546Z | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 1 | 0 |
-| frame (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
-| research (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
-| evaluate (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
-| solution (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
-| review-gate (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
-| address-feedback (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
-| publish (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
-| completion (pending) | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | partial | 0 | 0 |
+| Stage                         | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait       | Input tokens | Output tokens | Coverage | Attempts | Failed checks |
+| ----------------------------- | ------------------------ | ------------------------ | ----------- | ------ | ---------- | ------------ | ------------- | -------- | -------- | ------------- |
+| context-gathering (completed) | 2026-12-16T19:44:21.825Z | 2026-12-16T19:44:22.927Z | 1s          | 1s     | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
+| ceremony (completed)          | 2026-12-16T19:44:23.546Z | 2026-12-16T19:52:56.588Z | 8m 33s      | 8m 33s | 0s         | unavailable  | unavailable   | partial  | 1        | 0             |
+| frame (waiting)               | 2026-12-16T20:08:46.931Z | unavailable              | unavailable | 12m 9s | 11h 4m 44s | unavailable  | unavailable   | partial  | 1        | 0             |
+| research (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| evaluate (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| solution (pending)            | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| review-gate (pending)         | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| address-feedback (pending)    | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| publish (pending)             | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+| completion (pending)          | unavailable              | unavailable              | unavailable | 0s     | 0s         | unavailable  | unavailable   | partial  | 0        | 0             |
+
 <!-- design-metrics:end -->
 
 ## Assumptions
@@ -112,8 +114,9 @@ _Filled in during the Evaluate phase closing step and updated by any `patterns/w
 
 ## Efforts
 
-| Date | Phase | Notes |
-| ---- | ----- | ----- |
+| Date       | Phase | Notes                                                                         |
+| ---------- | ----- | ----------------------------------------------------------------------------- |
+| 2026-12-17 | Frame | 4 known requirements, 4 proposed requirements accepted; 3 decisions confirmed |
 
 ---
 
