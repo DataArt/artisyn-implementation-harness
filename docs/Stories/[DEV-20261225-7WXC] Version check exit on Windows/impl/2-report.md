@@ -64,7 +64,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 34m 59s · Wait: 46s · Unclassified: 5m 0s
+Observed work: 36m 26s · Wait: 46s · Unclassified: 16m 3s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags           |
 | ---------- | ------------------------ | ------------------------ | ----------- | ------- | ---- | ------------ | ------------- | -------- | -------- | ------------- | --------------- |
@@ -73,10 +73,10 @@ Observed work: 34m 59s · Wait: 46s · Unclassified: 5m 0s
 | plan       | 2026-12-25T21:42:13.458Z | 2026-12-25T21:45:02.233Z | 2m 49s      | 0s      | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
 | implement  | 2026-12-25T21:45:02.628Z | 2026-12-25T21:48:33.059Z | 3m 30s      | 1m 41s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
 | test       | 2026-12-25T21:48:33.575Z | 2026-12-25T22:10:30.685Z | 21m 57s     | 21m 57s | 0s   | unavailable  | unavailable   | partial  | 1        | 1             | ⚠️ failed check |
-| document   | 2026-12-25T22:10:31.537Z | unavailable              | unavailable | 9m 17s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
-| completion | unavailable              | unavailable              | unavailable | 0s      | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —               |
+| document   | 2026-12-25T22:10:31.537Z | 2026-12-25T22:21:15.374Z | 10m 44s     | 10m 44s | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| completion | 2026-12-25T22:21:15.577Z | unavailable              | unavailable | 0s      | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
 
-Quality (recorded inventory): findings 8 · open 0 · PR findings 6 · critical 0 · debt 4 · tests written 4 · latest failed cases 27 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 8 · open 0 · PR findings 6 · critical 0 · debt 5 · tests written 4 · latest failed cases 11 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -85,7 +85,7 @@ Quality (recorded inventory): findings 8 · open 0 · PR findings 6 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 34m 59s · Wait: 46s · Unclassified: 5m 0s
+Observed work: 36m 26s · Wait: 46s · Unclassified: 16m 3s
 
 | Step                                            | Started (UTC)            | Completed (UTC)          | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | ----------------------------------------------- | ------------------------ | ------------------------ | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
@@ -137,6 +137,7 @@ The six installed copies came from the harness's own patch bundle `668d6ead`. Th
 | TD-2 | The `SKILL.md` Capabilities text from TD-4 of GH-31 still waits for its change                                                                                                                                      | cleanup     | —       | RF-006  | Harness maintainer | Include it in the next change of `SKILL.md`                                                                  |
 | TD-3 | `yarn harness:version` fails on Windows when the Node.js path has a space: `version-harness.mjs` starts Node.js through a shell without quotes                                                                      | cleanup     | —       | —       | Harness maintainer | Start Node.js without a shell. Until then start the script with the short path `C:\PROGRA~1\nodejs\node.exe` |
 | TD-4 | The same command uses the Yarn in `PATH`. A global Yarn 1 then starts a full `yarn install` that can rewrite `yarn.lock`                                                                                            | cleanup     | —       | —       | Harness maintainer | Check the Yarn version in `version-harness.mjs` or in the runbook                                            |
+| TD-5 | On Windows, 11 cases of the unit suite and 3 cases of the graph CLI tests fail for reasons of the platform                                                                                                          | cleanup     | —       | —       | Harness maintainer | Make the cases portable or skip them on Windows with a reason                                                |
 
 <!--
 Type values: blocker · dependency · cleanup · security · performance · ux
@@ -146,10 +147,10 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 ## Test Results
 
-| Project                                 | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                    |
-| --------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | --------------------------------------------------------------------------- |
-| implementation-harness-e2e, unit        | —     | ❌    | ✅        | ✅   | 4       | 496    | 27     | 6       | `stat.json` test-ac6-run-01. The same 27 cases fail on the unchanged commit |
-| implementation-harness-e2e, integration | —     | ✅    | ✅        | ✅   | 0       | 5      | 0      | 0       | `stat.json` test-integration-run-01                                         |
+| Project                                 | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                                   |
+| --------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | ------------------------------------------------------------------------------------------ |
+| implementation-harness-e2e, unit        | —     | ❌    | ✅        | ✅   | 4       | 512    | 11     | 6       | Full run on Windows after the review fixes. All 11 cases also fail on the unchanged commit |
+| implementation-harness-e2e, integration | —     | ✅    | ✅        | ✅   | 0       | 5      | 0      | 0       | `stat.json` test-integration-run-01                                                        |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
@@ -158,7 +159,11 @@ exit status. Explicit 0 requires evidence; — is not measured. Evidence links r
 output and the diff supporting Written. Historical failed runs remain in stat.checks.
 -->
 
-The 27 failures are not caused by this change. They come from this Windows machine, for example a space in the Node.js path and missing rights for symbolic links. The version check spec passes with 32 of 32 cases, also after the review fixes.
+The first full run had 27 failures, the same ones as on the unchanged commit. With a Node.js path without a space and Yarn 4.9.2, 16 of them pass. The other 11 come from Windows: no right to create symbolic links, no Python, backslashes in paths and other hashes for text. One file with 6 cases, `package-smoke.spec.ts`, does not start with the `tar` of Git Bash. With the `tar` of Windows, 4 cases pass, 1 is skipped and 1 fails on line endings.
+
+The CI job on Linux runs the same suite and is the reference. The version check spec passes with 32 of 32 cases.
+
+**CI gates, run on this machine:** version stamp, version gate, commit scopes, package contents and plugin manifests pass. The graph CLI tests pass with 173 of 176 cases. This change does not touch their code. Two of the three also fail on the unchanged commit; the third starts `yarn` in a way that does not work on Windows.
 
 **What the tests prove.** The unit tests protect the shape of the fix, the complete messages and exit code 0. They cannot prove that the crash is gone, because the local servers that were tried do not reproduce it. The proof is the ten real runs on Windows. Linux and macOS were not run.
 
@@ -188,6 +193,12 @@ is touched; Done is ticked as @docs-writer returns each row. Tier is one from
 Documentation/02 Structure.md. Action: new · updated · retired. Why points at the
 plan Solution, an implementation note or an RF row. Empty means no doc impact was
 identified, not that docs were skipped; say so in a line below the table. -->
+
+## Completion
+
+- **Version:** stamped as 4.8.2 in `chore(harness-release): 4.8.2`.
+- **Open:** the story is not archived yet. Its closing check asks for a unit suite without failures, and this machine cannot give that. After the push, CI runs the suite on Linux. When it is green, its numbers replace the unit row and the story is archived.
+- **PR:** not opened yet; the developer wants to be asked first.
 
 ## Efforts Spent
 

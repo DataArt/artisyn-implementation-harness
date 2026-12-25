@@ -82,22 +82,30 @@
     },
     {
       "id": "document",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
           "started_at": "2026-12-25T22:10:31.537Z",
-          "ended_at": null,
+          "ended_at": "2026-12-25T22:21:15.374Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+          "started_at": "2026-12-25T22:21:15.577Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     }
   ],
@@ -358,8 +366,31 @@
       "kind": "work",
       "activity": "documentation",
       "started_at": "2026-12-25T22:19:48.472Z",
+      "ended_at": "2026-12-25T22:21:15.374Z",
+      "last_observed_at": "2026-12-25T22:21:15.374Z"
+    },
+    {
+      "id": "5741c252-4489-4f08-a723-d04d6875a295",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-25T22:21:15.577Z",
+      "ended_at": "2026-12-25T22:32:52.147Z",
+      "last_observed_at": "2026-12-25T22:32:52.147Z"
+    },
+    {
+      "id": "31d05374-7ead-40e0-8b06-e788dbf529d2",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "kind": "wait",
+      "reason": "external_dependency",
+      "detail": "Awaiting the push, CI on Linux and the PR",
+      "started_at": "2026-12-25T22:32:52.147Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-25T22:19:48.472Z"
+      "last_observed_at": "2026-12-25T22:32:52.147Z"
     }
   ],
   "checks": [
@@ -738,18 +769,33 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "completion-unit-run-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "name": "Full unit suite with a clean Node.js path",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T22:32:36.601Z",
+      "ended_at": "2026-12-25T22:32:36.601Z",
+      "result": "passed",
+      "evidence_ref": "529 cases: 512 pass, 11 fail, 6 skipped; every failing case also fails on the unchanged commit c30216f",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-25T22:20:06.438Z",
+    "as_of": "2026-12-25T22:32:52.148Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 2099.2569999999996,
+    "observed_work_seconds": 2882.729,
     "observed_wait_seconds": 45.661,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0,
-    "unclassified_seconds": 299.97200000000026,
+    "open_wait_seconds": 0.001,
+    "unclassified_seconds": 282.2090000000001,
     "rework_seconds": 0,
     "blocked_seconds": 0,
     "approval_wait_seconds": 45.661,
@@ -761,9 +807,9 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-25T22:20:06.426Z",
+    "as_of": "2026-12-25T22:32:36.795Z",
     "source": "2-report.md",
-    "source_sha256": "123f29370fa4a741d4a99c18ad81f4ce0b7e451d96d1a4a1f6a7a81561215d9d",
+    "source_sha256": "bbb163357ea730be713d179bae8098fd8ff5f1a9b28a8d35fb3e886a6b1fc768",
     "findings": {
       "total": 8,
       "by_kind": {
@@ -821,14 +867,14 @@
       }
     },
     "tech_debt": {
-      "total": 4,
+      "total": 5,
       "ticketed": 0,
-      "unticketed": 4
+      "unticketed": 5
     },
     "tests": {
       "written": 4,
-      "passed": 501,
-      "failed": 27,
+      "passed": 517,
+      "failed": 11,
       "skipped": 6,
       "scopes": 2
     },

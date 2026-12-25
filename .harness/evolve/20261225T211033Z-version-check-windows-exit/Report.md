@@ -55,7 +55,7 @@ Apply as one stream: `find candidate -name '*.patch' -print0 | sort -z | xargs -
 | Validate | completed | `Validation.md`, 2026-12-25: **Pass**. Round 1 of the `@architect` review asked for a revision; the claims about DNS lookups were corrected                                                                                                                                                                                                                                                                                                                      |
 | Adopt    | completed | 2026-12-25: patches applied, active files equal the validated draft. Bundle `668d6ead-41a4-4ed0-b370-e84c34cc6e3b`; its apply record `115c34ef-6f8c-4297-85d2-da129989bbfe` covers the six installed copies. Docs aligned: Update and the E2E overview. Committed on `fix/version-check-windows-crash` in story DEV-20261225-7WXC. The review in that story made the spec stricter after the adoption (RF-001 to RF-003), so its file no longer equals the patch |
 
-Current stage: closed locally. Next action: `yarn harness:version` in the Completion stage of story DEV-20261225-7WXC.
+Current stage: closed. The version is stamped as 4.8.2. Next action: push and pull request, by the developer.
 
 ## Unresolved decisions
 
