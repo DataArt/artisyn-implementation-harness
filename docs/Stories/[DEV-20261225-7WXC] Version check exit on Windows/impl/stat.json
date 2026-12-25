@@ -1,0 +1,241 @@
+{
+  "schema_version": 2,
+  "lifecycle": "dev",
+  "ticket": "DEV-20261225-7WXC",
+  "author": "savinnp",
+  "tracking_started_at": "2026-12-25T21:39:21.548Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-25T21:39:21.942Z",
+  "completed_at": null,
+  "coverage": "partial",
+  "stages": [
+    {
+      "id": "context",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "b047fb67-6a38-45bc-a884-0e82b3e68cbf",
+          "started_at": "2026-12-25T21:39:21.942Z",
+          "ended_at": "2026-12-25T21:40:22.384Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ceremony",
+      "status": "active",
+      "attempts": [
+        {
+          "id": "f76ccd3c-a8dd-4888-9409-cde20a9f692a",
+          "started_at": "2026-12-25T21:40:22.717Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "plan",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "implement",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "test",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "document",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "completion",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    }
+  ],
+  "steps": [],
+  "intervals": [
+    {
+      "id": "aaac5ab2-8bc2-4db9-90ed-6507921438fd",
+      "stage_id": "context",
+      "stage_attempt_id": "b047fb67-6a38-45bc-a884-0e82b3e68cbf",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-25T21:39:21.942Z",
+      "ended_at": "2026-12-25T21:39:36.723Z",
+      "last_observed_at": "2026-12-25T21:39:36.723Z"
+    },
+    {
+      "id": "d635ff1e-dc0c-4d2c-872a-b922b8149d72",
+      "stage_id": "context",
+      "stage_attempt_id": "b047fb67-6a38-45bc-a884-0e82b3e68cbf",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context sign-off",
+      "started_at": "2026-12-25T21:39:36.723Z",
+      "ended_at": "2026-12-25T21:40:22.384Z",
+      "last_observed_at": "2026-12-25T21:40:22.384Z"
+    },
+    {
+      "id": "55058a8d-8b21-447e-8e16-997ac620f85e",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "f76ccd3c-a8dd-4888-9409-cde20a9f692a",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-25T21:40:22.717Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-25T21:40:22.717Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-signoff-01",
+      "stage_id": "context",
+      "stage_attempt_id": "b047fb67-6a38-45bc-a884-0e82b3e68cbf",
+      "step": null,
+      "name": "Context sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:40:20.978Z",
+      "ended_at": "2026-12-25T21:40:20.978Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed the intent and chose to leave the DNS limit for later",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "f76ccd3c-a8dd-4888-9409-cde20a9f692a",
+      "step": null,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:40:58.024Z",
+      "ended_at": "2026-12-25T21:40:58.024Z",
+      "result": "passed",
+      "evidence_ref": "Developer gave a standing approval to commit and to work on the branch fix/version-check-windows-crash; they want to be asked before a push and a PR",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-25T21:41:00.088Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": null,
+    "observed_work_seconds": 14.781,
+    "observed_wait_seconds": 45.661,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 38.098,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 45.661,
+    "failed_checks": 0,
+    "first_pass_verification_rate": null,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  },
+  "quality": {
+    "version": 1,
+    "as_of": "2026-12-25T21:41:00.078Z",
+    "source": "2-report.md",
+    "source_sha256": "8eba1c4015efa123b661abde8f8f477f84da317687bec74b715a3b4c50ff82d1",
+    "findings": {
+      "total": 0,
+      "by_kind": {
+        "deviation": 0,
+        "bug": 0,
+        "design": 0,
+        "improve": 0,
+        "security": 0,
+        "performance": 0,
+        "docs": 0
+      },
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "by_classification": {
+        "introduced": 0,
+        "pre-existing": 0,
+        "ruled-out": 0,
+        "advisory": 0
+      },
+      "by_resolution": {
+        "open": 0,
+        "fixed": 0,
+        "accepted": 0,
+        "tech-debt": 0,
+        "doc-updated": 0
+      },
+      "deviations_by_type": {
+        "contradiction": 0,
+        "extension": 0,
+        "omission": 0
+      },
+      "pr_review": {
+        "total": 0,
+        "by_kind": {
+          "deviation": 0,
+          "bug": 0,
+          "design": 0,
+          "improve": 0,
+          "security": 0,
+          "performance": 0,
+          "docs": 0
+        },
+        "by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      }
+    },
+    "tech_debt": {
+      "total": 1,
+      "ticketed": 0,
+      "unticketed": 1
+    },
+    "tests": {
+      "written": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "scopes": 0
+    },
+    "test_runs": {
+      "recorded": 0,
+      "failed": 0,
+      "errors": 0,
+      "interrupted": 0
+    },
+    "closure_issues": []
+  }
+}
