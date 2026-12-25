@@ -1209,16 +1209,16 @@
       "note": "prepare GH-31: start-up version check"
     },
     "canonical/skills/design/scripts/version-check.mjs": {
-      "recorded_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "note": "prepare GH-31: start-up version check"
+      "recorded_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "snapshot": "bundle:668d6ead-41a4-4ed0-b370-e84c34cc6e3b",
+      "bundle_id": "668d6ead-41a4-4ed0-b370-e84c34cc6e3b",
+      "note": "prepare: version check ends without a direct process.exit() (Windows crash)"
     },
     "canonical/skills/dev/scripts/version-check.mjs": {
-      "recorded_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "snapshot": "bundle:3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "bundle_id": "3d4378fc-7081-4cb3-be5d-42c3d668be25",
-      "note": "prepare GH-31: start-up version check"
+      "recorded_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "snapshot": "bundle:668d6ead-41a4-4ed0-b370-e84c34cc6e3b",
+      "bundle_id": "668d6ead-41a4-4ed0-b370-e84c34cc6e3b",
+      "note": "prepare: version check ends without a direct process.exit() (Windows crash)"
     },
     "scripts/record-version.mjs": {
       "recorded_sha256": "713f41dd1fe93697f0356cb3e94e29a54293f876585ef6439cb084937ca259d5",
@@ -4157,33 +4157,33 @@
       "canonical_source": "canonical/skills/dev/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "claude",
-      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "deployed_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "note": "apply 668d6ead (version check exit on Windows)"
     },
     ".claude/skills/design/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/design/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "claude",
-      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "deployed_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "note": "apply 668d6ead (version check exit on Windows)"
     },
     ".agents/skills/dev/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/dev/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "codex",
-      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "deployed_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "note": "apply 668d6ead (version check exit on Windows)"
     },
     ".agents/skills/design/scripts/version-check.mjs": {
       "canonical_source": "canonical/skills/design/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "codex",
-      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "deployed_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "note": "apply 668d6ead (version check exit on Windows)"
     },
     ".pi/skills/dev/SKILL.md": {
       "canonical_source": "canonical/skills/dev/TEMPLATE.md",
@@ -4197,9 +4197,9 @@
       "canonical_source": "canonical/skills/dev/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "pi",
-      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "deployed_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "note": "apply 668d6ead (version check exit on Windows)"
     },
     ".pi/skills/design/SKILL.md": {
       "canonical_source": "canonical/skills/design/TEMPLATE.md",
@@ -4213,9 +4213,9 @@
       "canonical_source": "canonical/skills/design/scripts/version-check.mjs",
       "rendered_base": null,
       "provider": "pi",
-      "canonical_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "deployed_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
-      "note": "apply 3d4378fc (GH-31 version check); frontmatter metadata.version kept project-local"
+      "canonical_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "deployed_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "note": "apply 668d6ead (version check exit on Windows)"
     },
     ".pi/skills/design/templates/frame.md": {
       "canonical_source": "canonical/skills/design/templates/frame.md",

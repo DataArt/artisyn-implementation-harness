@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "668d6ead-41a4-4ed0-b370-e84c34cc6e3b",
+  "created_at": "2026-12-25T21:29:06.555Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "Version check exit on Windows (evolve candidate 20261225T211033Z-version-check-windows-exit). The dev and design scripts/version-check.mjs called process.exit(0) directly after the request to GitHub, which can abort Node.js on Windows with exit code 127 (nodejs/node#56645). The script now sets exit code 0 and lets Node.js end on its own; a 500 ms unref'd timer ends a run that an open connection still holds. A reader that closes stdout early still gives exit code 0. Messages, request and opt-out are unchanged. No TEMPLATE.md changed, so no template version bump. 2 files updated (2 mapped).",
+  "package_version": "4.8.1",
+  "base_release": "4.8.1",
+  "requires": [],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/scripts/version-check.mjs",
+      "old_path": null,
+      "before_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "after_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "payload": "diffs/canonical/skills/design/scripts/version-check.mjs.patch",
+      "payload_sha256": "c22bbd41f221e762a17249c9de64908877cc56c2af0d20729d3885e771321e3a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/scripts/version-check.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/scripts/version-check.mjs",
+      "old_path": null,
+      "before_sha256": "c4924cfa25b0ed0c555e5a28d473cad1bfb5552cc31e057a373c46819aba2af9",
+      "after_sha256": "6ba76ae9bd9d7972773d4f662408bf498bd7bd382913b0997c7c63f4f244189a",
+      "payload": "diffs/canonical/skills/dev/scripts/version-check.mjs.patch",
+      "payload_sha256": "20e865877f8a4ab4f0493000562c91aecd531463ae65020fb79b789be9408a8a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/scripts/version-check.mjs",
+        "compare": "content"
+      }
+    }
+  ]
+}

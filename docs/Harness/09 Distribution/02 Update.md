@@ -25,7 +25,7 @@ tags:
     nfr concern docs,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-08T01:30:03Z }
+updated: { by: process:dev-document, at: 2026-12-25T22:13:28Z }
 ---
 
 # Update
@@ -110,16 +110,19 @@ node <skills root>/{dev|design}/scripts/version-check.mjs --invoke '<prefix>impl
 
 ### What the script does
 
-| Rule         | Behaviour                                                                                                                                |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Local        | `.harness/state/VERSION`, one semver line. It never falls back to the launch record's `version`                                          |
-| Remote       | One GET to `api.github.com/repos/DataArt/artisyn-implementation-harness/releases/latest` over HTTPS. Drafts and pre-releases never count |
-| Request      | No token and no `Authorization` header. No project data. 2-second timeout. Redirects refused                                             |
-| Cache        | None. Every start makes one request; an offline start costs at most about 3 seconds (1 s for `git rev-parse`, 2 s for the request)       |
-| Output       | Only versions that match a strict semver pattern. Remote text never reaches the agent                                                    |
-| Side effects | Writes no files. Always exits 0. Offline, timeout, HTTP errors and malformed replies print nothing                                       |
-| Opt-out      | `CHECK_ARTISYN_HARNESS_VERSION=true\|false`, default `true`. `false`, `0`, `off` and `no` skip the check                                 |
-| Project root | `ARTISYN_HARNESS_PROJECT_ROOT`, then `git rev-parse --show-toplevel` (1-second timeout), then the working directory                      |
+| Rule         | Behaviour                                                                                                                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local        | `.harness/state/VERSION`, one semver line. It never falls back to the launch record's `version`                                                                                                               |
+| Remote       | One GET to `api.github.com/repos/DataArt/artisyn-implementation-harness/releases/latest` over HTTPS. Drafts and pre-releases never count                                                                      |
+| Request      | No token and no `Authorization` header. No project data. 2-second timeout. Redirects refused                                                                                                                  |
+| Cache        | None. Every start that reaches the request makes one; the script's own limits add up to 3.5 seconds (1 s for git, 2 s for the request, 0.5 s to exit). A busy machine or a stalled DNS lookup can add to that |
+| Output       | Only versions that match a strict semver pattern. Remote text never reaches the agent                                                                                                                         |
+| Side effects | Writes no files. Always exits 0. Offline, timeout, HTTP errors and malformed replies print nothing                                                                                                            |
+| Exit         | Node.js ends on its own. If an open connection still holds it 500 ms after the check, the script ends the process. Node.js always waits for a running DNS lookup                                              |
+| Opt-out      | `CHECK_ARTISYN_HARNESS_VERSION=true\|false`, default `true`. `false`, `0`, `off` and `no` skip the check                                                                                                      |
+| Project root | `ARTISYN_HARNESS_PROJECT_ROOT`, then `git rev-parse --show-toplevel` (1-second timeout), then the working directory                                                                                           |
+
+The script never calls `process.exit()` right after the request. On Windows, that call can abort Node.js 24 (exit code 127 in Git Bash, [nodejs/node#56645](https://github.com/nodejs/node/issues/56645)).
 
 ### Messages
 

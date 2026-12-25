@@ -1,0 +1,889 @@
+{
+  "schema_version": 2,
+  "lifecycle": "dev",
+  "ticket": "DEV-20261225-7WXC",
+  "author": "savinnp",
+  "tracking_started_at": "2026-12-25T21:39:21.548Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-25T21:39:21.942Z",
+  "completed_at": null,
+  "coverage": "partial",
+  "stages": [
+    {
+      "id": "context",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "b047fb67-6a38-45bc-a884-0e82b3e68cbf",
+          "started_at": "2026-12-25T21:39:21.942Z",
+          "ended_at": "2026-12-25T21:40:22.384Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ceremony",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "f76ccd3c-a8dd-4888-9409-cde20a9f692a",
+          "started_at": "2026-12-25T21:40:22.717Z",
+          "ended_at": "2026-12-25T21:42:12.540Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "plan",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "4a6ac9e7-c6a7-47ce-ab58-e55aac82929c",
+          "started_at": "2026-12-25T21:42:13.458Z",
+          "ended_at": "2026-12-25T21:45:02.233Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "implement",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+          "started_at": "2026-12-25T21:45:02.628Z",
+          "ended_at": "2026-12-25T21:48:33.059Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "test",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+          "started_at": "2026-12-25T21:48:33.575Z",
+          "ended_at": "2026-12-25T22:10:30.685Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": ["failed_check"]
+    },
+    {
+      "id": "document",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+          "started_at": "2026-12-25T22:10:31.537Z",
+          "ended_at": "2026-12-25T22:21:15.374Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "completion",
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+          "started_at": "2026-12-25T22:21:15.577Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Tests: how the script ends",
+      "order": 1,
+      "plan_ref": "1-plan.md#step-1",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "64d74ff8-9726-43bc-a4a0-a3392b4f6c67",
+          "started_at": "2026-12-25T21:45:23.290Z",
+          "ended_at": "2026-12-25T21:45:54.626Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-02",
+      "title": "Harness package: the end of the script",
+      "order": 2,
+      "plan_ref": "1-plan.md#step-2",
+      "depends_on": ["step-01"],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d",
+          "started_at": "2026-12-25T21:45:55.322Z",
+          "ended_at": "2026-12-25T21:46:42.588Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-03",
+      "title": "Installed copies and harness records",
+      "order": 3,
+      "plan_ref": "1-plan.md#step-3",
+      "depends_on": ["step-02"],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "1af60f3d-421f-459b-923e-28879221bf2e",
+          "started_at": "2026-12-25T21:46:43.317Z",
+          "ended_at": "2026-12-25T21:46:44.661Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "intervals": [
+    {
+      "id": "aaac5ab2-8bc2-4db9-90ed-6507921438fd",
+      "stage_id": "context",
+      "stage_attempt_id": "b047fb67-6a38-45bc-a884-0e82b3e68cbf",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-25T21:39:21.942Z",
+      "ended_at": "2026-12-25T21:39:36.723Z",
+      "last_observed_at": "2026-12-25T21:39:36.723Z"
+    },
+    {
+      "id": "d635ff1e-dc0c-4d2c-872a-b922b8149d72",
+      "stage_id": "context",
+      "stage_attempt_id": "b047fb67-6a38-45bc-a884-0e82b3e68cbf",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context sign-off",
+      "started_at": "2026-12-25T21:39:36.723Z",
+      "ended_at": "2026-12-25T21:40:22.384Z",
+      "last_observed_at": "2026-12-25T21:40:22.384Z"
+    },
+    {
+      "id": "55058a8d-8b21-447e-8e16-997ac620f85e",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "f76ccd3c-a8dd-4888-9409-cde20a9f692a",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-25T21:40:22.717Z",
+      "ended_at": "2026-12-25T21:42:12.540Z",
+      "last_observed_at": "2026-12-25T21:42:12.540Z"
+    },
+    {
+      "id": "d65cff35-c66e-4f36-b5c8-096a72a3e901",
+      "stage_id": "plan",
+      "stage_attempt_id": "4a6ac9e7-c6a7-47ce-ab58-e55aac82929c",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-25T21:42:13.458Z",
+      "ended_at": "2026-12-25T21:42:13.458Z",
+      "last_observed_at": "2026-12-25T21:42:13.458Z"
+    },
+    {
+      "id": "14dd9c4d-a15a-4723-b946-e8f46457dc2c",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:45:02.628Z",
+      "ended_at": "2026-12-25T21:45:23.290Z",
+      "last_observed_at": "2026-12-25T21:45:23.290Z"
+    },
+    {
+      "id": "09df1dcc-3291-44da-bbf6-d412e8a49de1",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "64d74ff8-9726-43bc-a4a0-a3392b4f6c67"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:45:23.290Z",
+      "ended_at": "2026-12-25T21:45:54.626Z",
+      "last_observed_at": "2026-12-25T21:45:54.626Z"
+    },
+    {
+      "id": "e03f4c5a-5c30-4f0d-9787-077267eeec6b",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:45:55.322Z",
+      "ended_at": "2026-12-25T21:45:56.147Z",
+      "last_observed_at": "2026-12-25T21:45:56.147Z"
+    },
+    {
+      "id": "56fe6576-5abb-457f-a4a2-b2ba478a20c7",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T21:45:56.147Z",
+      "ended_at": "2026-12-25T21:46:41.081Z",
+      "last_observed_at": "2026-12-25T21:46:41.081Z"
+    },
+    {
+      "id": "e78686af-a98b-4cba-ae1a-581d9825aa52",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:46:41.081Z",
+      "ended_at": "2026-12-25T21:46:42.588Z",
+      "last_observed_at": "2026-12-25T21:46:42.588Z"
+    },
+    {
+      "id": "7abad1c2-dabb-46f4-a7d1-9e2fb8a94a03",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "1af60f3d-421f-459b-923e-28879221bf2e"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:46:43.317Z",
+      "ended_at": "2026-12-25T21:46:44.661Z",
+      "last_observed_at": "2026-12-25T21:46:44.661Z"
+    },
+    {
+      "id": "8743cbc4-39bf-4456-bbce-abd70b9089a4",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T21:48:33.575Z",
+      "ended_at": "2026-12-25T22:09:24.224Z",
+      "last_observed_at": "2026-12-25T22:09:24.224Z"
+    },
+    {
+      "id": "6d9e162a-43b9-466f-a71d-cb9d1f33fb57",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T22:09:24.224Z",
+      "ended_at": "2026-12-25T22:10:30.685Z",
+      "last_observed_at": "2026-12-25T22:10:30.685Z"
+    },
+    {
+      "id": "6820f9f2-a219-4696-a702-fff9051a329e",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-25T22:10:31.537Z",
+      "ended_at": "2026-12-25T22:14:02.948Z",
+      "last_observed_at": "2026-12-25T22:14:02.948Z"
+    },
+    {
+      "id": "a197f364-1839-4bdb-ba1b-fb57018aee0f",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T22:14:02.948Z",
+      "ended_at": "2026-12-25T22:15:00.748Z",
+      "last_observed_at": "2026-12-25T22:15:00.748Z"
+    },
+    {
+      "id": "6d8cfd5a-3e8f-41bf-ac0f-1ea4051fea87",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-25T22:15:00.748Z",
+      "ended_at": "2026-12-25T22:19:24.314Z",
+      "last_observed_at": "2026-12-25T22:19:24.314Z"
+    },
+    {
+      "id": "5abf9666-33ea-45f4-a587-23d4446a41ff",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T22:19:24.314Z",
+      "ended_at": "2026-12-25T22:19:48.472Z",
+      "last_observed_at": "2026-12-25T22:19:48.472Z"
+    },
+    {
+      "id": "b4f52f77-5353-4941-8e31-3ece0bc452be",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-25T22:19:48.472Z",
+      "ended_at": "2026-12-25T22:21:15.374Z",
+      "last_observed_at": "2026-12-25T22:21:15.374Z"
+    },
+    {
+      "id": "5741c252-4489-4f08-a723-d04d6875a295",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-25T22:21:15.577Z",
+      "ended_at": "2026-12-25T22:32:52.147Z",
+      "last_observed_at": "2026-12-25T22:32:52.147Z"
+    },
+    {
+      "id": "31d05374-7ead-40e0-8b06-e788dbf529d2",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "kind": "wait",
+      "reason": "external_dependency",
+      "detail": "Awaiting the push, CI on Linux and the PR",
+      "started_at": "2026-12-25T22:32:52.147Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-25T22:32:52.147Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-signoff-01",
+      "stage_id": "context",
+      "stage_attempt_id": "b047fb67-6a38-45bc-a884-0e82b3e68cbf",
+      "step": null,
+      "name": "Context sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:40:20.978Z",
+      "ended_at": "2026-12-25T21:40:20.978Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed the intent and chose to leave the DNS limit for later",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "f76ccd3c-a8dd-4888-9409-cde20a9f692a",
+      "step": null,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:40:58.024Z",
+      "ended_at": "2026-12-25T21:40:58.024Z",
+      "result": "passed",
+      "evidence_ref": "Developer gave a standing approval to commit and to work on the branch fix/version-check-windows-crash; they want to be asked before a push and a PR",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "4a6ac9e7-c6a7-47ce-ab58-e55aac82929c",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:44:34.331Z",
+      "ended_at": "2026-12-25T21:44:34.331Z",
+      "result": "passed",
+      "evidence_ref": "Covered by the developer's standing approval of 2026-12-25 to commit on this branch until the push; they did not review this plan separately",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-01-red-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "64d74ff8-9726-43bc-a4a0-a3392b4f6c67"
+      },
+      "name": "New cases against the old script",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:45:53.778Z",
+      "ended_at": "2026-12-25T21:45:53.778Z",
+      "result": "passed",
+      "evidence_ref": "1 failed, 3 passed: 'calls process.exit() only from the unref'd exit limit' is red with 'one process.exit() call'; the other three protect behaviour the old script had",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-02-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "name": "Version check spec",
+      "kind": "test",
+      "started_at": "2026-12-25T21:45:56.147Z",
+      "ended_at": "2026-12-25T21:46:41.081Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Version check spec",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-25T21:46:41.081Z"
+    },
+    {
+      "id": "step-02-windows-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "name": "Old and new script against github.com on Windows",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:46:41.797Z",
+      "ended_at": "2026-12-25T21:46:41.797Z",
+      "result": "passed",
+      "evidence_ref": "https://github.com/robots.txt, Node.js v24.19.0: old script exit 127 in 3 of 3 runs, new script exit 0 without output in 3 of 3 runs",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-03-copies-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "1af60f3d-421f-459b-923e-28879221bf2e"
+      },
+      "name": "Eight identical copies, older bundles unchanged",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:46:43.992Z",
+      "ended_at": "2026-12-25T21:46:43.992Z",
+      "result": "passed",
+      "evidence_ref": "SHA-256 6ba76ae9 for all eight copies; git status shows no change in older bundles",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "implement-signoff-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": null,
+      "name": "Implement sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:47:07.187Z",
+      "ended_at": "2026-12-25T21:47:07.187Z",
+      "result": "passed",
+      "evidence_ref": "Covered by the developer's standing approval of 2026-12-25 to commit on this branch until the push; they did not review this phase separately",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac1-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-1 ten real runs on Windows",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:50:54.896Z",
+      "ended_at": "2026-12-25T21:50:54.896Z",
+      "result": "passed",
+      "evidence_ref": "10 of 10 runs exit 0 without output, 1.8 to 7.9 s with other checks in parallel; the GitHub quota fell by exactly 12, so every request arrived",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac2-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-2 both messages complete",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:51:01.892Z",
+      "ended_at": "2026-12-25T21:51:01.892Z",
+      "result": "passed",
+      "evidence_ref": "4.0.0 to 4.8.1 printed to the release notes line, unknown version printed to the 'Then:' line, both exit 0",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac3-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-3 failures stay silent",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:51:03.199Z",
+      "ended_at": "2026-12-25T21:51:03.199Z",
+      "result": "passed",
+      "evidence_ref": "Unknown host 3.2 and 3.5 s, refused 3.1 and 7.7 s, no answer 1.8 and 3.8 s; all exit 0 without output, with other checks in parallel",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac4-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-4 closed stdout",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:51:04.361Z",
+      "ended_at": "2026-12-25T21:51:04.361Z",
+      "result": "passed",
+      "evidence_ref": "Pipe into a reader that ends at once: exit 0, stderr empty",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac5-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-5 identical copies",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:51:05.698Z",
+      "ended_at": "2026-12-25T21:51:05.698Z",
+      "result": "passed",
+      "evidence_ref": "One SHA-256 (6ba76ae9) for all eight copies",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-typecheck-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Type check of implementation-harness-e2e",
+      "kind": "typecheck",
+      "started_at": "2026-12-25T21:51:07.462Z",
+      "ended_at": "2026-12-25T21:51:07.462Z",
+      "result": "passed",
+      "evidence_ref": "tsc --noEmit exit 0",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-lint-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "ESLint of implementation-harness-e2e",
+      "kind": "lint",
+      "started_at": "2026-12-25T21:51:09.310Z",
+      "ended_at": "2026-12-25T21:51:09.310Z",
+      "result": "passed",
+      "evidence_ref": "eslint exit 0",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-integration-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Integration suite",
+      "kind": "test",
+      "started_at": "2026-12-25T21:55:52.413Z",
+      "ended_at": "2026-12-25T21:55:52.413Z",
+      "result": "passed",
+      "evidence_ref": "1 file, 5 of 5 cases pass",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac6-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-6 no new failure in the suites",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:55:53.621Z",
+      "ended_at": "2026-12-25T21:55:53.621Z",
+      "result": "passed",
+      "evidence_ref": "Version check spec 32 of 32. Unit suite: 27 of 529 cases fail, the same 27 as on the unchanged commit c30216f. Integration 5 of 5. The spec comment says that no local server reproduces the crash",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac7-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-7 scope of the diff",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:55:54.858Z",
+      "ended_at": "2026-12-25T21:55:54.858Z",
+      "result": "passed",
+      "evidence_ref": "The script diff changes only finish() and one constant; no import, message, request, timeout or opt-out line. In the patch folder: one new bundle and one registry row",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-quiet-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Failure time on a quiet machine",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:55:56.244Z",
+      "ended_at": "2026-12-25T21:55:56.244Z",
+      "result": "passed",
+      "evidence_ref": "Refused connection, 8 runs each: new script 0.35 to 0.50 s, old script 0.34 to 0.52 s; Node.js start alone 0.32 to 0.99 s",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-spec-run-02",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Version check spec after the review fixes",
+      "kind": "test",
+      "started_at": "2026-12-25T22:09:18.715Z",
+      "ended_at": "2026-12-25T22:09:24.224Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Version check spec after the review fixes",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-12-25T22:09:24.224Z"
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T22:09:33.025Z",
+      "ended_at": "2026-12-25T22:09:33.025Z",
+      "result": "passed",
+      "evidence_ref": "Covered by the developer's standing approval of 2026-12-25 to commit on this branch until the push; they did not review this phase separately",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-spec-run-03",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "name": "Version check spec after the review fixes",
+      "kind": "test",
+      "started_at": "2026-12-25T22:14:02.948Z",
+      "ended_at": "2026-12-25T22:15:00.748Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Version check spec after the review fixes",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-25T22:15:00.748Z"
+    },
+    {
+      "id": "document-spec-run-01",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "name": "Version check spec after the review fixes",
+      "kind": "test",
+      "started_at": "2026-12-25T22:19:24.314Z",
+      "ended_at": "2026-12-25T22:19:48.472Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Version check spec after the review fixes",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-25T22:19:48.472Z"
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T22:20:05.911Z",
+      "ended_at": "2026-12-25T22:20:05.911Z",
+      "result": "passed",
+      "evidence_ref": "Covered by the developer's standing approval of 2026-12-25 to commit on this branch until the push; they did not review this phase separately",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "completion-unit-run-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "name": "Full unit suite with a clean Node.js path",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T22:32:36.601Z",
+      "ended_at": "2026-12-25T22:32:36.601Z",
+      "result": "passed",
+      "evidence_ref": "529 cases: 512 pass, 11 fail, 6 skipped; every failing case also fails on the unchanged commit c30216f",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-25T22:32:52.148Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": null,
+    "observed_work_seconds": 2882.729,
+    "observed_wait_seconds": 45.661,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0.001,
+    "unclassified_seconds": 282.2090000000001,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 45.661,
+    "failed_checks": 1,
+    "first_pass_verification_rate": 1,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  },
+  "quality": {
+    "version": 1,
+    "as_of": "2026-12-25T22:32:36.795Z",
+    "source": "2-report.md",
+    "source_sha256": "bbb163357ea730be713d179bae8098fd8ff5f1a9b28a8d35fb3e886a6b1fc768",
+    "findings": {
+      "total": 8,
+      "by_kind": {
+        "deviation": 0,
+        "bug": 1,
+        "design": 0,
+        "improve": 2,
+        "security": 0,
+        "performance": 0,
+        "docs": 5
+      },
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 6,
+        "info": 2
+      },
+      "by_classification": {
+        "introduced": 6,
+        "pre-existing": 2,
+        "ruled-out": 0,
+        "advisory": 0
+      },
+      "by_resolution": {
+        "open": 0,
+        "fixed": 3,
+        "accepted": 0,
+        "tech-debt": 1,
+        "doc-updated": 4
+      },
+      "deviations_by_type": {
+        "contradiction": 0,
+        "extension": 0,
+        "omission": 0
+      },
+      "pr_review": {
+        "total": 6,
+        "by_kind": {
+          "deviation": 0,
+          "bug": 1,
+          "design": 0,
+          "improve": 2,
+          "security": 0,
+          "performance": 0,
+          "docs": 3
+        },
+        "by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 4,
+          "info": 2
+        }
+      }
+    },
+    "tech_debt": {
+      "total": 5,
+      "ticketed": 0,
+      "unticketed": 5
+    },
+    "tests": {
+      "written": 4,
+      "passed": 517,
+      "failed": 11,
+      "skipped": 6,
+      "scopes": 2
+    },
+    "test_runs": {
+      "recorded": 5,
+      "failed": 1,
+      "errors": 0,
+      "interrupted": 0
+    },
+    "closure_issues": ["implementation-harness-e2e, unit: latest test case failures remain"]
+  }
+}
