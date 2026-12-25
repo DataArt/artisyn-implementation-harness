@@ -1,4 +1,5 @@
 ---
+id: dab72f77
 type: Implementation Report
 title: 'DEV-20261225-7WXC: Version check exit on Windows — Report'
 description: Living implementation report for the Windows crash of the dev and design start-up version check
@@ -16,7 +17,7 @@ updated: { by: process:dev-context, at: 2026-12-25T21:39:20Z }
 | PR     | —                                                                                                              |
 | Author | savinnp                                                                                                        |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
 
 ## Context Sources
 
@@ -48,9 +49,9 @@ Approvals: on 2026-12-25 the developer allowed commits on this branch without a 
 
 | #   | Step                                   | Status  | Notes                                                            | Test | Docs |
 | --- | -------------------------------------- | ------- | ---------------------------------------------------------------- | ---- | ---- |
-| 1   | Tests: how the script ends             | ✅ Done | Four new cases; one is red with the old script, as planned       |      |      |
-| 2   | Harness package: the end of the script | ✅ Done | Both canonical copies; old script crashes 3 of 3, new one 0 of 3 |      |      |
-| 3   | Installed copies and harness records   | ✅ Done | Six installed copies, new bundle, evolve records                 |      |      |
+| 1   | Tests: how the script ends             | ✅ Done | Four new cases; one is red with the old script, as planned       | ✅   | ✅   |
+| 2   | Harness package: the end of the script | ✅ Done | Both canonical copies; old script crashes 3 of 3, new one 0 of 3 | ✅   | ✅   |
+| 3   | Installed copies and harness records   | ✅ Done | Six installed copies, new bundle, evolve records                 | ✅   | —    |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -63,19 +64,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 3m 45s · Wait: 46s · Unclassified: 3m 15s
+Observed work: 34m 59s · Wait: 46s · Unclassified: 5m 0s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------ | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
-| context    | 2026-12-25T21:39:21.942Z | 2026-12-25T21:40:22.384Z | 1m 0s       | 15s    | 46s  | unavailable  | unavailable   | partial  | 1        | 0             | —     |
-| ceremony   | 2026-12-25T21:40:22.717Z | 2026-12-25T21:42:12.540Z | 1m 50s      | 1m 50s | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
-| plan       | 2026-12-25T21:42:13.458Z | 2026-12-25T21:45:02.233Z | 2m 49s      | 0s     | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
-| implement  | 2026-12-25T21:45:02.628Z | unavailable              | unavailable | 1m 41s | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
-| test       | unavailable              | unavailable              | unavailable | 0s     | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —     |
-| document   | unavailable              | unavailable              | unavailable | 0s     | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —     |
-| completion | unavailable              | unavailable              | unavailable | 0s     | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —     |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | ----------- | ------- | ---- | ------------ | ------------- | -------- | -------- | ------------- | --------------- |
+| context    | 2026-12-25T21:39:21.942Z | 2026-12-25T21:40:22.384Z | 1m 0s       | 15s     | 46s  | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| ceremony   | 2026-12-25T21:40:22.717Z | 2026-12-25T21:42:12.540Z | 1m 50s      | 1m 50s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| plan       | 2026-12-25T21:42:13.458Z | 2026-12-25T21:45:02.233Z | 2m 49s      | 0s      | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| implement  | 2026-12-25T21:45:02.628Z | 2026-12-25T21:48:33.059Z | 3m 30s      | 1m 41s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| test       | 2026-12-25T21:48:33.575Z | 2026-12-25T22:10:30.685Z | 21m 57s     | 21m 57s | 0s   | unavailable  | unavailable   | partial  | 1        | 1             | ⚠️ failed check |
+| document   | 2026-12-25T22:10:31.537Z | unavailable              | unavailable | 9m 17s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| completion | unavailable              | unavailable              | unavailable | 0s      | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —               |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 1 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 8 · open 0 · PR findings 6 · critical 0 · debt 4 · tests written 4 · latest failed cases 27 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -84,7 +85,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 3m 45s · Wait: 46s · Unclassified: 3m 15s
+Observed work: 34m 59s · Wait: 46s · Unclassified: 5m 0s
 
 | Step                                            | Started (UTC)            | Completed (UTC)          | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | ----------------------------------------------- | ------------------------ | ------------------------ | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
@@ -96,8 +97,16 @@ Observed work: 3m 45s · Wait: 46s · Unclassified: 3m 15s
 
 ## Review Findings
 
-| ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
-| --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
+| ID     | Stage    | Origin          | Kind    | Deviation type | Severity | Classification | Finding                                                                                                   | Evidence                                                                                                      | Resolution  | TD   | Decision                                                                                        |
+| ------ | -------- | --------------- | ------- | -------------- | -------- | -------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------- | ---- | ----------------------------------------------------------------------------------------------- |
+| RF-001 | test     | pr-review       | improve | —              | low      | introduced     | The source check did not check the value of the 500 ms limit                                              | `version-check.spec.ts`; with a limit of 0 ms the crash comes back in 4 of 4 runs, and the tests stayed green | fixed       | —    | The test now checks the value. It fails with a limit of 0 ms                                    |
+| RF-002 | test     | pr-review       | bug     | —              | low      | introduced     | The closed stdout test fails when `NO_COLOR` and `FORCE_COLOR` are both set                               | `version-check.spec.ts`; Node.js prints a warning to stderr                                                   | fixed       | —    | Both variables are removed for the child process. 32 of 32 cases pass with both set             |
+| RF-003 | test     | pr-review       | improve | —              | low      | introduced     | The time limit of the open event-loop test is tight on a busy machine                                     | `version-check.spec.ts`; 10 s hold, 9 s limit                                                                 | fixed       | —    | 30 s hold, 20 s limit; 32 of 32 cases pass                                                      |
+| RF-004 | test     | pr-review       | docs    | —              | low      | introduced     | The Update page gives 3.5 seconds as a maximum, but runs on a busy machine took longer                    | `02 Update.md`, Cache row; refused connection up to 7.7 s                                                     | doc-updated | —    | The page now says that the limits of the script add up to 3.5 seconds and what can add to that  |
+| RF-005 | test     | pr-review       | docs    | —              | info     | introduced     | Exit code 127 is what Git Bash shows; Windows itself reports 3221226505                                   | `02 Update.md`, the test comment, the bundle texts                                                            | doc-updated | —    | The page and the comment say "in Git Bash". The bundle texts stay: a finished bundle is history |
+| RF-006 | test     | pr-review       | docs    | —              | info     | pre-existing   | A text change in `SKILL.md`, promised for the next harness change, is not part of this one                | Security addendum of 2026-12-07, "Package metadata"; TD-4 of GH-31                                            | tech-debt   | TD-2 | Out of scope: this story does not change `SKILL.md`                                             |
+| RF-007 | document | doc-consistency | docs    | —              | low      | introduced     | The E2E overview and the test comment say that no local server reproduces the crash; only some were tried | `00. Overview.md`, version check section; `version-check.spec.ts`                                             | doc-updated | —    | Both now speak of the servers that were tried                                                   |
+| RF-008 | document | doc-consistency | docs    | —              | low      | pre-existing   | The Update page says that every start makes a request, but an unknown version or the opt-out makes none   | `02 Update.md`, Cache row                                                                                     | doc-updated | —    | Now: every start that reaches the request makes one                                             |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -122,9 +131,12 @@ The six installed copies came from the harness's own patch bundle `668d6ead`. Th
 
 ## Tech Debt
 
-| #    | Description                                                                                                                                                                                                         | Type        | Tracker | Finding | Owner | Next action                             |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------- | ------- | ----- | --------------------------------------- |
-| TD-1 | A stalled DNS lookup can delay the end of the version check: `process.exit()` waits for it. A hard limit needs the request in a child process with a timeout; `SKILL.md` and the security addendum then change too. | performance | —       | —       | —     | Reconsider when a real start is delayed |
+| #    | Description                                                                                                                                                                                                         | Type        | Tracker | Finding | Owner              | Next action                                                                                                  |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------- | ------- | ------------------ | ------------------------------------------------------------------------------------------------------------ |
+| TD-1 | A stalled DNS lookup can delay the end of the version check: `process.exit()` waits for it. A hard limit needs the request in a child process with a timeout; `SKILL.md` and the security addendum then change too. | performance | —       | —       | Harness maintainer | Reconsider when a real start is delayed                                                                      |
+| TD-2 | The `SKILL.md` Capabilities text from TD-4 of GH-31 still waits for its change                                                                                                                                      | cleanup     | —       | RF-006  | Harness maintainer | Include it in the next change of `SKILL.md`                                                                  |
+| TD-3 | `yarn harness:version` fails on Windows when the Node.js path has a space: `version-harness.mjs` starts Node.js through a shell without quotes                                                                      | cleanup     | —       | —       | Harness maintainer | Start Node.js without a shell. Until then start the script with the short path `C:\PROGRA~1\nodejs\node.exe` |
+| TD-4 | The same command uses the Yarn in `PATH`. A global Yarn 1 then starts a full `yarn install` that can rewrite `yarn.lock`                                                                                            | cleanup     | —       | —       | Harness maintainer | Check the Yarn version in `version-harness.mjs` or in the runbook                                            |
 
 <!--
 Type values: blocker · dependency · cleanup · security · performance · ux
@@ -134,8 +146,10 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 ## Test Results
 
-| Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
-| ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| Project                                 | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                    |
+| --------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | --------------------------------------------------------------------------- |
+| implementation-harness-e2e, unit        | —     | ❌    | ✅        | ✅   | 4       | 496    | 27     | 6       | `stat.json` test-ac6-run-01. The same 27 cases fail on the unchanged commit |
+| implementation-harness-e2e, integration | —     | ✅    | ✅        | ✅   | 0       | 5      | 0      | 0       | `stat.json` test-integration-run-01                                         |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
@@ -144,10 +158,30 @@ exit status. Explicit 0 requires evidence; — is not measured. Evidence links r
 output and the diff supporting Written. Historical failed runs remain in stat.checks.
 -->
 
+The 27 failures are not caused by this change. They come from this Windows machine, for example a space in the Node.js path and missing rights for symbolic links. The version check spec passes with 32 of 32 cases, also after the review fixes.
+
+**What the tests prove.** The unit tests protect the shape of the fix, the complete messages and exit code 0. They cannot prove that the crash is gone, because the local servers that were tried do not reproduce it. The proof is the ten real runs on Windows. Linux and macOS were not run.
+
+Acceptance criteria, all seven pass:
+
+- **AC-1** — 10 of 10 real runs with exit code 0 and no output. The GitHub quota fell by exactly the number of requests.
+- **AC-2** — Both messages complete, exit code 0.
+- **AC-3** — Unknown host, refused, no answer: exit code 0, no output, at most 7.7 s on a busy machine. On a quiet one, refused takes 0.5 s.
+- **AC-4** — Exit code 0 and no error text.
+- **AC-5** — One SHA-256 for all eight copies.
+- **AC-6** — No failure that the unchanged commit does not have.
+- **AC-7** — Only `finish()` and one constant change in the script.
+
+**Review.** `@implementation-harness` reviewed the change read-only: pass, with four low findings and two notes. All are closed in Review Findings.
+
 ## Documentation
 
-| Doc / section | Tier | Action | Why | Done |
-| ------------- | ---- | ------ | --- | ---- |
+| Doc / section                                                                                                                       | Tier         | Action  | Why                                                                                         | Done |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------- | ------------------------------------------------------------------------------------------- | ---- |
+| [Update](<../../../Harness/09 Distribution/02 Update.md>) → What the script does                                                    | Product docs | updated | The page described how the script ends and how long it takes; plan Solution, RF-004, RF-005 | ✅   |
+| [Implementation Harness E2E](<../../../System Architecture (LLD)/Implementation Harness E2E/00. Overview.md>) → version check table | LLD          | updated | New test area and what the tests cannot prove; plan Step 1                                  | ✅   |
+
+**Audit.** `@architect` found no deviation from the HLD and no other permanent doc that is now wrong. Its two wording findings are RF-007 and RF-008. The checks ran as one round; the two fixes were not reviewed again.
 
 <!-- Written by the Document stage (references/06-document.md Step 3) before any doc
 is touched; Done is ticked as @docs-writer returns each row. Tier is one from

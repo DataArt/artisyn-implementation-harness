@@ -54,28 +54,44 @@
     },
     {
       "id": "implement",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
           "started_at": "2026-12-25T21:45:02.628Z",
-          "ended_at": null,
+          "ended_at": "2026-12-25T21:48:33.059Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "test",
-      "status": "pending",
-      "attempts": [],
-      "flags": []
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+          "started_at": "2026-12-25T21:48:33.575Z",
+          "ended_at": "2026-12-25T22:10:30.685Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": ["failed_check"]
     },
     {
       "id": "document",
-      "status": "pending",
-      "attempts": [],
+      "status": "active",
+      "attempts": [
+        {
+          "id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+          "started_at": "2026-12-25T22:10:31.537Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -267,6 +283,83 @@
       "started_at": "2026-12-25T21:46:43.317Z",
       "ended_at": "2026-12-25T21:46:44.661Z",
       "last_observed_at": "2026-12-25T21:46:44.661Z"
+    },
+    {
+      "id": "8743cbc4-39bf-4456-bbce-abd70b9089a4",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T21:48:33.575Z",
+      "ended_at": "2026-12-25T22:09:24.224Z",
+      "last_observed_at": "2026-12-25T22:09:24.224Z"
+    },
+    {
+      "id": "6d9e162a-43b9-466f-a71d-cb9d1f33fb57",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T22:09:24.224Z",
+      "ended_at": "2026-12-25T22:10:30.685Z",
+      "last_observed_at": "2026-12-25T22:10:30.685Z"
+    },
+    {
+      "id": "6820f9f2-a219-4696-a702-fff9051a329e",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-25T22:10:31.537Z",
+      "ended_at": "2026-12-25T22:14:02.948Z",
+      "last_observed_at": "2026-12-25T22:14:02.948Z"
+    },
+    {
+      "id": "a197f364-1839-4bdb-ba1b-fb57018aee0f",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T22:14:02.948Z",
+      "ended_at": "2026-12-25T22:15:00.748Z",
+      "last_observed_at": "2026-12-25T22:15:00.748Z"
+    },
+    {
+      "id": "6d8cfd5a-3e8f-41bf-ac0f-1ea4051fea87",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-25T22:15:00.748Z",
+      "ended_at": "2026-12-25T22:19:24.314Z",
+      "last_observed_at": "2026-12-25T22:19:24.314Z"
+    },
+    {
+      "id": "5abf9666-33ea-45f4-a587-23d4446a41ff",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T22:19:24.314Z",
+      "ended_at": "2026-12-25T22:19:48.472Z",
+      "last_observed_at": "2026-12-25T22:19:48.472Z"
+    },
+    {
+      "id": "b4f52f77-5353-4941-8e31-3ece0bc452be",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-25T22:19:48.472Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-25T22:19:48.472Z"
     }
   ],
   "checks": [
@@ -402,22 +495,265 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "test-ac1-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-1 ten real runs on Windows",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:50:54.896Z",
+      "ended_at": "2026-12-25T21:50:54.896Z",
+      "result": "passed",
+      "evidence_ref": "10 of 10 runs exit 0 without output, 1.8 to 7.9 s with other checks in parallel; the GitHub quota fell by exactly 12, so every request arrived",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac2-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-2 both messages complete",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:51:01.892Z",
+      "ended_at": "2026-12-25T21:51:01.892Z",
+      "result": "passed",
+      "evidence_ref": "4.0.0 to 4.8.1 printed to the release notes line, unknown version printed to the 'Then:' line, both exit 0",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac3-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-3 failures stay silent",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:51:03.199Z",
+      "ended_at": "2026-12-25T21:51:03.199Z",
+      "result": "passed",
+      "evidence_ref": "Unknown host 3.2 and 3.5 s, refused 3.1 and 7.7 s, no answer 1.8 and 3.8 s; all exit 0 without output, with other checks in parallel",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac4-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-4 closed stdout",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:51:04.361Z",
+      "ended_at": "2026-12-25T21:51:04.361Z",
+      "result": "passed",
+      "evidence_ref": "Pipe into a reader that ends at once: exit 0, stderr empty",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac5-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-5 identical copies",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:51:05.698Z",
+      "ended_at": "2026-12-25T21:51:05.698Z",
+      "result": "passed",
+      "evidence_ref": "One SHA-256 (6ba76ae9) for all eight copies",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-typecheck-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Type check of implementation-harness-e2e",
+      "kind": "typecheck",
+      "started_at": "2026-12-25T21:51:07.462Z",
+      "ended_at": "2026-12-25T21:51:07.462Z",
+      "result": "passed",
+      "evidence_ref": "tsc --noEmit exit 0",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-lint-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "ESLint of implementation-harness-e2e",
+      "kind": "lint",
+      "started_at": "2026-12-25T21:51:09.310Z",
+      "ended_at": "2026-12-25T21:51:09.310Z",
+      "result": "passed",
+      "evidence_ref": "eslint exit 0",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-integration-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Integration suite",
+      "kind": "test",
+      "started_at": "2026-12-25T21:55:52.413Z",
+      "ended_at": "2026-12-25T21:55:52.413Z",
+      "result": "passed",
+      "evidence_ref": "1 file, 5 of 5 cases pass",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac6-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-6 no new failure in the suites",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:55:53.621Z",
+      "ended_at": "2026-12-25T21:55:53.621Z",
+      "result": "passed",
+      "evidence_ref": "Version check spec 32 of 32. Unit suite: 27 of 529 cases fail, the same 27 as on the unchanged commit c30216f. Integration 5 of 5. The spec comment says that no local server reproduces the crash",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac7-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "AC-7 scope of the diff",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:55:54.858Z",
+      "ended_at": "2026-12-25T21:55:54.858Z",
+      "result": "passed",
+      "evidence_ref": "The script diff changes only finish() and one constant; no import, message, request, timeout or opt-out line. In the patch folder: one new bundle and one registry row",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-quiet-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Failure time on a quiet machine",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:55:56.244Z",
+      "ended_at": "2026-12-25T21:55:56.244Z",
+      "result": "passed",
+      "evidence_ref": "Refused connection, 8 runs each: new script 0.35 to 0.50 s, old script 0.34 to 0.52 s; Node.js start alone 0.32 to 0.99 s",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-spec-run-02",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Version check spec after the review fixes",
+      "kind": "test",
+      "started_at": "2026-12-25T22:09:18.715Z",
+      "ended_at": "2026-12-25T22:09:24.224Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Version check spec after the review fixes",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-12-25T22:09:24.224Z"
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "45cbd6da-9395-4282-9f29-9b6a46f716a9",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T22:09:33.025Z",
+      "ended_at": "2026-12-25T22:09:33.025Z",
+      "result": "passed",
+      "evidence_ref": "Covered by the developer's standing approval of 2026-12-25 to commit on this branch until the push; they did not review this phase separately",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-spec-run-03",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "name": "Version check spec after the review fixes",
+      "kind": "test",
+      "started_at": "2026-12-25T22:14:02.948Z",
+      "ended_at": "2026-12-25T22:15:00.748Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Version check spec after the review fixes",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-25T22:15:00.748Z"
+    },
+    {
+      "id": "document-spec-run-01",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "name": "Version check spec after the review fixes",
+      "kind": "test",
+      "started_at": "2026-12-25T22:19:24.314Z",
+      "ended_at": "2026-12-25T22:19:48.472Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Version check spec after the review fixes",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-25T22:19:48.472Z"
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "58c685e8-a950-4ea9-af41-f393a90e9e20",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T22:20:05.911Z",
+      "ended_at": "2026-12-25T22:20:05.911Z",
+      "result": "passed",
+      "evidence_ref": "Covered by the developer's standing approval of 2026-12-25 to commit on this branch until the push; they did not review this phase separately",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-25T21:47:07.469Z",
+    "as_of": "2026-12-25T22:20:06.438Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 225.21199999999996,
+    "observed_work_seconds": 2099.2569999999996,
     "observed_wait_seconds": 45.661,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 195.04800000000003,
+    "unclassified_seconds": 299.97200000000026,
     "rework_seconds": 0,
     "blocked_seconds": 0,
     "approval_wait_seconds": 45.661,
-    "failed_checks": 0,
+    "failed_checks": 1,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
     "tokens": null,
@@ -425,39 +761,39 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-25T21:47:07.466Z",
+    "as_of": "2026-12-25T22:20:06.426Z",
     "source": "2-report.md",
-    "source_sha256": "8eba1c4015efa123b661abde8f8f477f84da317687bec74b715a3b4c50ff82d1",
+    "source_sha256": "123f29370fa4a741d4a99c18ad81f4ce0b7e451d96d1a4a1f6a7a81561215d9d",
     "findings": {
-      "total": 0,
+      "total": 8,
       "by_kind": {
         "deviation": 0,
-        "bug": 0,
+        "bug": 1,
         "design": 0,
-        "improve": 0,
+        "improve": 2,
         "security": 0,
         "performance": 0,
-        "docs": 0
+        "docs": 5
       },
       "by_severity": {
         "critical": 0,
         "high": 0,
         "medium": 0,
-        "low": 0,
-        "info": 0
+        "low": 6,
+        "info": 2
       },
       "by_classification": {
-        "introduced": 0,
-        "pre-existing": 0,
+        "introduced": 6,
+        "pre-existing": 2,
         "ruled-out": 0,
         "advisory": 0
       },
       "by_resolution": {
         "open": 0,
-        "fixed": 0,
+        "fixed": 3,
         "accepted": 0,
-        "tech-debt": 0,
-        "doc-updated": 0
+        "tech-debt": 1,
+        "doc-updated": 4
       },
       "deviations_by_type": {
         "contradiction": 0,
@@ -465,43 +801,43 @@
         "omission": 0
       },
       "pr_review": {
-        "total": 0,
+        "total": 6,
         "by_kind": {
           "deviation": 0,
-          "bug": 0,
+          "bug": 1,
           "design": 0,
-          "improve": 0,
+          "improve": 2,
           "security": 0,
           "performance": 0,
-          "docs": 0
+          "docs": 3
         },
         "by_severity": {
           "critical": 0,
           "high": 0,
           "medium": 0,
-          "low": 0,
-          "info": 0
+          "low": 4,
+          "info": 2
         }
       }
     },
     "tech_debt": {
-      "total": 1,
+      "total": 4,
       "ticketed": 0,
-      "unticketed": 1
+      "unticketed": 4
     },
     "tests": {
-      "written": null,
-      "passed": null,
-      "failed": null,
-      "skipped": null,
-      "scopes": 0
+      "written": 4,
+      "passed": 501,
+      "failed": 27,
+      "skipped": 6,
+      "scopes": 2
     },
     "test_runs": {
-      "recorded": 1,
-      "failed": 0,
+      "recorded": 5,
+      "failed": 1,
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": []
+    "closure_issues": ["implementation-harness-e2e, unit: latest test case failures remain"]
   }
 }
