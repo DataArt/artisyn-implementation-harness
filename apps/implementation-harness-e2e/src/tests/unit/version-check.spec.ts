@@ -265,10 +265,10 @@ describe('version-check.mjs: failures stay silent (AC-4)', () => {
 
 // ------------------------------------------------------------------- exit on Windows
 
-/** Node.js 24 on Windows aborts (exit code 127) when `process.exit()` runs right after a completed
- * HTTPS request to a real host (nodejs/node#56645). A local HTTP or HTTPS server does not reproduce
- * it, so no test here can prove that the crash is gone; only runs on Windows against a real HTTPS
- * host can. These tests keep the shape of the fix and what it must not break.
+/** Node.js 24 on Windows aborts (exit code 127 in Git Bash) when `process.exit()` runs right after
+ * a completed HTTPS request to a real host (nodejs/node#56645). The local HTTP and HTTPS servers we
+ * tried do not reproduce it, so no test here can prove that the crash is gone; runs on Windows against
+ * a real HTTPS host can. These tests keep the shape of the fix and what it must not break.
  */
 describe('version-check.mjs: ends without a direct process.exit()', () => {
   it("calls process.exit() only from the unref'd exit limit", () => {
@@ -280,18 +280,19 @@ describe('version-check.mjs: ends without a direct process.exit()', () => {
     assert.equal(code.split('process.exit(').length, 2, 'one process.exit() call');
     assert.ok(code.includes(limit), 'the call belongs to the exit limit');
     assert.ok(code.includes('process.exitCode = 0;'));
+    assert.ok(code.includes('const EXIT_LIMIT_MS = 500;'), 'a limit of 0 ms crashes again');
   });
 
   it('open event-loop work does not hold the process', async () => {
     reply = latest('v4.6.0');
-    // Keeps the event loop alive for 10 seconds, as an open connection can. A slow DNS lookup is
+    // Keeps the event loop alive for 30 seconds, as an open connection can. A slow DNS lookup is
     // different and not covered: `process.exit()` waits for it.
-    const NODE_OPTIONS = '--import=data:text/javascript,setTimeout(()=>{},10000)';
+    const NODE_OPTIONS = '--import=data:text/javascript,setTimeout(()=>{},30000)';
     for (const version of ['4.6.0', '4.5.0']) {
       const result = await check(project({ version }), { env: { NODE_OPTIONS } });
       assert.equal(result.status, 0, result.stderr);
       assert.equal(result.stdout === '', version === '4.6.0', result.stdout);
-      assert.ok(result.ms < 9000, `${version} took ${result.ms} ms`);
+      assert.ok(result.ms < 20000, `${version} took ${result.ms} ms`);
     }
   });
 
@@ -313,6 +314,9 @@ describe('version-check.mjs: ends without a direct process.exit()', () => {
         ARTISYN_HARNESS_PROJECT_ROOT: root,
         ARTISYN_HARNESS_RELEASES_API: api,
         CHECK_ARTISYN_HARNESS_VERSION: 'true',
+        // Both set: Node.js prints a warning to stderr.
+        NO_COLOR: undefined,
+        FORCE_COLOR: undefined,
       },
     });
     child.stdout.destroy();
