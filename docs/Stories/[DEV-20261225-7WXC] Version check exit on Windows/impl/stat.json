@@ -40,22 +40,30 @@
     },
     {
       "id": "plan",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "4a6ac9e7-c6a7-47ce-ab58-e55aac82929c",
           "started_at": "2026-12-25T21:42:13.458Z",
-          "ended_at": null,
+          "ended_at": "2026-12-25T21:45:02.233Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "implement",
-      "status": "pending",
-      "attempts": [],
+      "status": "active",
+      "attempts": [
+        {
+          "id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+          "started_at": "2026-12-25T21:45:02.628Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -77,7 +85,62 @@
       "flags": []
     }
   ],
-  "steps": [],
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Tests: how the script ends",
+      "order": 1,
+      "plan_ref": "1-plan.md#step-1",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "64d74ff8-9726-43bc-a4a0-a3392b4f6c67",
+          "started_at": "2026-12-25T21:45:23.290Z",
+          "ended_at": "2026-12-25T21:45:54.626Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-02",
+      "title": "Harness package: the end of the script",
+      "order": 2,
+      "plan_ref": "1-plan.md#step-2",
+      "depends_on": ["step-01"],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d",
+          "started_at": "2026-12-25T21:45:55.322Z",
+          "ended_at": "2026-12-25T21:46:42.588Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-03",
+      "title": "Installed copies and harness records",
+      "order": 3,
+      "plan_ref": "1-plan.md#step-3",
+      "depends_on": ["step-02"],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "1af60f3d-421f-459b-923e-28879221bf2e",
+          "started_at": "2026-12-25T21:46:43.317Z",
+          "ended_at": "2026-12-25T21:46:44.661Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
   "intervals": [
     {
       "id": "aaac5ab2-8bc2-4db9-90ed-6507921438fd",
@@ -123,6 +186,87 @@
       "started_at": "2026-12-25T21:42:13.458Z",
       "ended_at": "2026-12-25T21:42:13.458Z",
       "last_observed_at": "2026-12-25T21:42:13.458Z"
+    },
+    {
+      "id": "14dd9c4d-a15a-4723-b946-e8f46457dc2c",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:45:02.628Z",
+      "ended_at": "2026-12-25T21:45:23.290Z",
+      "last_observed_at": "2026-12-25T21:45:23.290Z"
+    },
+    {
+      "id": "09df1dcc-3291-44da-bbf6-d412e8a49de1",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "64d74ff8-9726-43bc-a4a0-a3392b4f6c67"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:45:23.290Z",
+      "ended_at": "2026-12-25T21:45:54.626Z",
+      "last_observed_at": "2026-12-25T21:45:54.626Z"
+    },
+    {
+      "id": "e03f4c5a-5c30-4f0d-9787-077267eeec6b",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:45:55.322Z",
+      "ended_at": "2026-12-25T21:45:56.147Z",
+      "last_observed_at": "2026-12-25T21:45:56.147Z"
+    },
+    {
+      "id": "56fe6576-5abb-457f-a4a2-b2ba478a20c7",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-25T21:45:56.147Z",
+      "ended_at": "2026-12-25T21:46:41.081Z",
+      "last_observed_at": "2026-12-25T21:46:41.081Z"
+    },
+    {
+      "id": "e78686af-a98b-4cba-ae1a-581d9825aa52",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:46:41.081Z",
+      "ended_at": "2026-12-25T21:46:42.588Z",
+      "last_observed_at": "2026-12-25T21:46:42.588Z"
+    },
+    {
+      "id": "7abad1c2-dabb-46f4-a7d1-9e2fb8a94a03",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "1af60f3d-421f-459b-923e-28879221bf2e"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-25T21:46:43.317Z",
+      "ended_at": "2026-12-25T21:46:44.661Z",
+      "last_observed_at": "2026-12-25T21:46:44.661Z"
     }
   ],
   "checks": [
@@ -170,30 +314,118 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "step-01-red-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "64d74ff8-9726-43bc-a4a0-a3392b4f6c67"
+      },
+      "name": "New cases against the old script",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:45:53.778Z",
+      "ended_at": "2026-12-25T21:45:53.778Z",
+      "result": "passed",
+      "evidence_ref": "1 failed, 3 passed: 'calls process.exit() only from the unref'd exit limit' is red with 'one process.exit() call'; the other three protect behaviour the old script had",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-02-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "name": "Version check spec",
+      "kind": "test",
+      "started_at": "2026-12-25T21:45:56.147Z",
+      "ended_at": "2026-12-25T21:46:41.081Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Version check spec",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-25T21:46:41.081Z"
+    },
+    {
+      "id": "step-02-windows-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "f0bdbe22-6897-4df1-a5f3-982363d53d3d"
+      },
+      "name": "Old and new script against github.com on Windows",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:46:41.797Z",
+      "ended_at": "2026-12-25T21:46:41.797Z",
+      "result": "passed",
+      "evidence_ref": "https://github.com/robots.txt, Node.js v24.19.0: old script exit 127 in 3 of 3 runs, new script exit 0 without output in 3 of 3 runs",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-03-copies-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "1af60f3d-421f-459b-923e-28879221bf2e"
+      },
+      "name": "Eight identical copies, older bundles unchanged",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:46:43.992Z",
+      "ended_at": "2026-12-25T21:46:43.992Z",
+      "result": "passed",
+      "evidence_ref": "SHA-256 6ba76ae9 for all eight copies; git status shows no change in older bundles",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "implement-signoff-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "60fbbe4b-cd9d-42aa-a212-66681d631d74",
+      "step": null,
+      "name": "Implement sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:47:07.187Z",
+      "ended_at": "2026-12-25T21:47:07.187Z",
+      "result": "passed",
+      "evidence_ref": "Covered by the developer's standing approval of 2026-12-25 to commit on this branch until the push; they did not review this phase separately",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-25T21:44:34.861Z",
+    "as_of": "2026-12-25T21:47:07.469Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 124.604,
+    "observed_work_seconds": 225.21199999999996,
     "observed_wait_seconds": 45.661,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 143.048,
+    "unclassified_seconds": 195.04800000000003,
     "rework_seconds": 0,
     "blocked_seconds": 0,
     "approval_wait_seconds": 45.661,
     "failed_checks": 0,
-    "first_pass_verification_rate": null,
+    "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
     "tokens": null,
     "token_coverage": "unavailable"
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-25T21:44:34.856Z",
+    "as_of": "2026-12-25T21:47:07.466Z",
     "source": "2-report.md",
     "source_sha256": "8eba1c4015efa123b661abde8f8f477f84da317687bec74b715a3b4c50ff82d1",
     "findings": {
@@ -265,7 +497,7 @@
       "scopes": 0
     },
     "test_runs": {
-      "recorded": 0,
+      "recorded": 1,
       "failed": 0,
       "errors": 0,
       "interrupted": 0

@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-25T21:39:20Z }
 | PR     | —                                                                                                              |
 | Author | savinnp                                                                                                        |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -46,11 +46,11 @@ Tracking: this report is authoritative; the app's task list mirrors the seven st
 
 Approvals: on 2026-12-25 the developer allowed commits on this branch without a question each time. They want to be asked before a push and a PR. Later sign-offs in this report rest on that standing approval, not on a separate review of each phase.
 
-| #   | Step                                   | Status     | Notes | Test | Docs |
-| --- | -------------------------------------- | ---------- | ----- | ---- | ---- |
-| 1   | Tests: how the script ends             | ⏳ Pending |       |      |      |
-| 2   | Harness package: the end of the script | ⏳ Pending |       |      |      |
-| 3   | Installed copies and harness records   | ⏳ Pending |       |      |      |
+| #   | Step                                   | Status  | Notes                                                            | Test | Docs |
+| --- | -------------------------------------- | ------- | ---------------------------------------------------------------- | ---- | ---- |
+| 1   | Tests: how the script ends             | ✅ Done | Four new cases; one is red with the old script, as planned       |      |      |
+| 2   | Harness package: the end of the script | ✅ Done | Both canonical copies; old script crashes 3 of 3, new one 0 of 3 |      |      |
+| 3   | Installed copies and harness records   | ✅ Done | Six installed copies, new bundle, evolve records                 |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -63,14 +63,14 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2m 5s · Wait: 46s · Unclassified: 2m 23s
+Observed work: 3m 45s · Wait: 46s · Unclassified: 3m 15s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | ---------- | ------------------------ | ------------------------ | ----------- | ------ | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
 | context    | 2026-12-25T21:39:21.942Z | 2026-12-25T21:40:22.384Z | 1m 0s       | 15s    | 46s  | unavailable  | unavailable   | partial  | 1        | 0             | —     |
 | ceremony   | 2026-12-25T21:40:22.717Z | 2026-12-25T21:42:12.540Z | 1m 50s      | 1m 50s | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
-| plan       | 2026-12-25T21:42:13.458Z | unavailable              | unavailable | 0s     | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
-| implement  | unavailable              | unavailable              | unavailable | 0s     | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —     |
+| plan       | 2026-12-25T21:42:13.458Z | 2026-12-25T21:45:02.233Z | 2m 49s      | 0s     | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
+| implement  | 2026-12-25T21:45:02.628Z | unavailable              | unavailable | 1m 41s | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
 | test       | unavailable              | unavailable              | unavailable | 0s     | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —     |
 | document   | unavailable              | unavailable              | unavailable | 0s     | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —     |
 | completion | unavailable              | unavailable              | unavailable | 0s     | 0s   | unavailable  | unavailable   | partial  | 0        | 0             | —     |
@@ -84,10 +84,13 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2m 5s · Wait: 46s · Unclassified: 2m 23s
+Observed work: 3m 45s · Wait: 46s · Unclassified: 3m 15s
 
-| Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
-| ---- | ------------- | --------------- | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
+| Step                                            | Started (UTC)            | Completed (UTC)          | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
+| ----------------------------------------------- | ------------------------ | ------------------------ | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
+| step-01: Tests: how the script ends             | 2026-12-25T21:45:23.290Z | 2026-12-25T21:45:54.626Z | 31s     | 31s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
+| step-02: Harness package: the end of the script | 2026-12-25T21:45:55.322Z | 2026-12-25T21:46:42.588Z | 47s     | 47s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
+| step-03: Installed copies and harness records   | 2026-12-25T21:46:43.317Z | 2026-12-25T21:46:44.661Z | 1s      | 1s   | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —     |
 
 <!-- dev-metrics-step:end -->
 
@@ -100,7 +103,22 @@ Observed work: 2m 5s · Wait: 46s · Unclassified: 2m 23s
 
 ## Implementation Notes
 
-_Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+### Step 1 — Tests: how the script ends
+
+Four new cases. Against the old script, only the case for the single `process.exit()` call fails, as planned.
+
+### Step 2 — Harness package: the end of the script
+
+- **Error:** on Windows, Node.js 24 prints `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)` and ends with exit code 127.
+- **Root cause:** `process.exit()` runs directly after the request, while Node.js still has background work. This is [nodejs/node#56645](https://github.com/nodejs/node/issues/56645). Why only a real address triggers it is not confirmed.
+- **Ruled out:** a crash caused by the harness logic. A script with only the request and `process.exit(0)` crashes too. A delay with `setImmediate` does not help: 4 of 4 runs crashed.
+- **Gap in the first suggestion:** when the reader closes stdout early, the code from the reflection ends with exit code 1. A handler for write errors fixes this.
+- **Corrected claim:** a first draft said that the 500 ms limit also covers a slow DNS lookup. `@architect` questioned this, and a measurement showed that it is false. The comment, the test and the docs no longer say it; see TD-1.
+- **Fix:** exit code through `process.exitCode`, natural end, 500 ms limit after the write.
+
+### Step 3 — Installed copies and harness records
+
+The six installed copies came from the harness's own patch bundle `668d6ead`. The first bundle folder name was too long for Windows paths, so the name was shortened. No older bundle changed.
 
 ## Tech Debt
 
