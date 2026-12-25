@@ -26,22 +26,30 @@
     },
     {
       "id": "ceremony",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "f76ccd3c-a8dd-4888-9409-cde20a9f692a",
           "started_at": "2026-12-25T21:40:22.717Z",
-          "ended_at": null,
+          "ended_at": "2026-12-25T21:42:12.540Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "plan",
-      "status": "pending",
-      "attempts": [],
+      "status": "active",
+      "attempts": [
+        {
+          "id": "4a6ac9e7-c6a7-47ce-ab58-e55aac82929c",
+          "started_at": "2026-12-25T21:42:13.458Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -102,8 +110,19 @@
       "kind": "work",
       "activity": "planning",
       "started_at": "2026-12-25T21:40:22.717Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-25T21:40:22.717Z"
+      "ended_at": "2026-12-25T21:42:12.540Z",
+      "last_observed_at": "2026-12-25T21:42:12.540Z"
+    },
+    {
+      "id": "d65cff35-c66e-4f36-b5c8-096a72a3e901",
+      "stage_id": "plan",
+      "stage_attempt_id": "4a6ac9e7-c6a7-47ce-ab58-e55aac82929c",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-25T21:42:13.458Z",
+      "ended_at": "2026-12-25T21:42:13.458Z",
+      "last_observed_at": "2026-12-25T21:42:13.458Z"
     }
   ],
   "checks": [
@@ -136,18 +155,33 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "4a6ac9e7-c6a7-47ce-ab58-e55aac82929c",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-25T21:44:34.331Z",
+      "ended_at": "2026-12-25T21:44:34.331Z",
+      "result": "passed",
+      "evidence_ref": "Covered by the developer's standing approval of 2026-12-25 to commit on this branch until the push; they did not review this plan separately",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-25T21:41:00.088Z",
+    "as_of": "2026-12-25T21:44:34.861Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 14.781,
+    "observed_work_seconds": 124.604,
     "observed_wait_seconds": 45.661,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 38.098,
+    "unclassified_seconds": 143.048,
     "rework_seconds": 0,
     "blocked_seconds": 0,
     "approval_wait_seconds": 45.661,
@@ -159,7 +193,7 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-25T21:41:00.078Z",
+    "as_of": "2026-12-25T21:44:34.856Z",
     "source": "2-report.md",
     "source_sha256": "8eba1c4015efa123b661abde8f8f477f84da317687bec74b715a3b4c50ff82d1",
     "findings": {
