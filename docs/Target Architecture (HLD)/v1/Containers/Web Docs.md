@@ -5,7 +5,7 @@ title: Web Docs Container
 description: Design intent for the Web Docs container — the VitePress static documentation site, served under the /docs/ subpath, which also publishes an agent index
 tags: [web-docs, vitepress, agent-index, hld]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:37Z }
-updated: { by: process:dev-document, at: 2026-12-03T00:58:32Z }
+updated: { by: artisyn-harness/4.8, at: 2026-12-28T17:36:10Z }
 ---
 
 # Web Docs Container
@@ -79,7 +79,7 @@ A section `index.md` is navigation; the section's prose lives in its `00 Overvie
 - Output: the agent index `agent-index.json`, written into `dist/` by the same `buildEnd` hook, one entry per built page, at most 5 MB; `web-docs:build` fails when it is empty, has an entry without a title or text, or is too large. Web Explorer's WebMCP tools fetch it from `/<repo>/docs/agent-index.json`; the entry shape is the contract both containers share, asserted by Web Portal. Detail: [Web Docs LLD](<../../../System Architecture (LLD)/Web Docs/00. Overview.md>)
 - Runtime dependencies: `cytoscape` renders the operational graph on the Graph Explorer page from `graph.json`, fetched same-origin via `import.meta.env.BASE_URL` with a `?rev=<revision>` query and validated before display. No `sql.js` and no WASM; the page CSP has no `'wasm-unsafe-eval'`. [Graph Explorer](<../../../Harness/07 Operational Graph/04 Graph Explorer.md>)
 - Guarantee: `web-docs:build` fails the build on any dead internal link, since `ignoreDeadLinks` is not set in `config.ts` (NFR-5)
-- Build-time config values (`VITE_GITHUB_ORG`, `VITE_GITHUB_REPO`, giscus repo/category IDs) are resolved at build time from `.env.dev` locally or the variables of the `web` GitHub Actions environment in CI — never read at request time, since the served artifact has no server runtime
+- Build-time config values (`VITE_GITHUB_ORG`, `VITE_GITHUB_REPO`, giscus repo/category IDs) are resolved at build time from `.env.dev` locally or the variables of the `web` GitHub Actions environment in CI — never read at request time, since the served artifact has no server runtime. The optional `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, shared with Web Explorer, is resolved the same way and adds the Google Search Console meta to every page
 
 ## Constraints
 

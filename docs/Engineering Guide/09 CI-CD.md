@@ -26,7 +26,7 @@ tags:
     playwright,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-01T21:54:27Z }
+updated: { by: artisyn-harness/4.8, at: 2026-12-28T17:36:10Z }
 ---
 
 # CI/CD
@@ -189,10 +189,10 @@ The build reads six variables from the `web` environment, in both `ci-web.yml` a
 | Variable                                                                                | Read by                                                                                                                                                           |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `VITE_GITHUB_ORG`, `VITE_GITHUB_REPO`, `VITE_GISCUS_REPO_ID`, `VITE_GISCUS_CATEGORY_ID` | Web Docs (VitePress inlines them; the `ci` build configuration loads no `.env` file). Values: [Giscus Setup](./Infrastructure/04%20Giscus%20Setup.md)             |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`                                                  | Web Explorer: the `google-site-verification` meta on every page, only when set                                                                                    |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`                                                  | Web Explorer and Web Docs: the `google-site-verification` meta on every page, only when set. One value covers the root and `/docs/`                               |
 | `WEBMCP_ORIGIN_TRIAL_TOKEN`                                                             | Web Explorer's post-export step: the WebMCP origin-trial meta on every page, only when set. A variable, not a secret; the token is bound to the production origin |
 
-Both Web Explorer variables are `web-explorer:build` inputs, so a change rebuilds the site instead of reusing the Nx cache.
+Both Web Explorer variables are `web-explorer:build` inputs, and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is also a `web-docs:build` input. A change to one rebuilds that project instead of reusing the Nx cache.
 
 Nx decides whether the site is affected. A change to anything the site depends on makes `web-portal` affected: the web apps, `docs/`, `package.json`, shared config. Then the build produces `apps/web-portal/dist` and the run deploys. `web-portal:build` depends on `web-explorer:build` and `web-docs:build`, so the whole site is rebuilt. Pages replaces everything it serves on each deploy, so it needs the full tree.
 

@@ -47,6 +47,19 @@ export default withMermaid(
             'agent-skills, agent-skills-manager, agent-skills-tools, agentic-development, ai-assisted-development, ai-sdlc, ai-sdlc-framework, architecture-governance, coding-agents, context-engineering, context-engineering-framework, context-engineering-kit, developer-tools, developer-tools-ai-agent, engineering-workflows, implementation-harness, software-architecture, software-architecture-and-design, software-development-lifecycle',
         },
       ],
+      // The Search Console meta, on every page, only when the variable is set
+      // (the same variable Web Explorer reads).
+      ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+        ? [
+            [
+              'meta',
+              {
+                name: 'google-site-verification',
+                content: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+              },
+            ] as [string, Record<string, string>],
+          ]
+        : []),
       // Applies the persisted sidebar/aside collapse state before hydration
       // (same pattern VitePress itself uses for dark mode) so returning
       // visitors don't see the panel flash open then collapse on load.
