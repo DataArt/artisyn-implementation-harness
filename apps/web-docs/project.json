@@ -53,7 +53,7 @@
     "build": {
       "executor": "nx:run-commands",
       "defaultConfiguration": "dev",
-      "inputs": ["default", "^default"],
+      "inputs": ["default", "^default", { "env": "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION" }],
       "outputs": ["{projectRoot}/.vitepress/dist"],
       "options": {
         "command": "bash scripts/ci/site-build.sh"
