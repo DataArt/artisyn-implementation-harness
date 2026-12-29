@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parse } from 'parse5';
+import { parse, parseFragment } from 'parse5';
 import { buildPolicy, hashScript, isInlineExecutable, registryAncestors } from './post-export.mjs';
 
 // ---------- HTML helpers ----------
@@ -171,16 +171,17 @@ function urlOutside(value, site) {
   return false;
 }
 
-export function checkSecurity(html, site) {
-  const document = parse(html);
-  const errors = [];
-  const metas = [];
-  const scripts = [];
+/**
+ * Every subresource URL under `root`. parse5 (scripting on) keeps <noscript> content as raw
+ * text, so it is parsed as a fragment and scanned too: a <noscript> GTM iframe fails (AC-12).
+ */
+function subresourceUrls(root) {
   const urls = [];
-  walk(document, (n) => {
-    if (isCspMeta(n)) metas.push(n);
-    if (n.nodeName === 'script') scripts.push(n);
+  walk(root, (n) => {
     if (n.nodeName === 'script' && attr(n, 'src') !== undefined) urls.push(attr(n, 'src'));
+    if ((n.nodeName === 'iframe' || n.nodeName === 'frame') && attr(n, 'src') !== undefined)
+      urls.push(attr(n, 'src'));
+    if (n.nodeName === 'noscript') urls.push(...subresourceUrls(parseFragment(textOf(n))));
     if (n.nodeName === 'img') {
       if (attr(n, 'src') !== undefined) urls.push(attr(n, 'src'));
       for (const part of (attr(n, 'srcset') ?? '').split(','))
@@ -192,6 +193,19 @@ export function checkSecurity(html, site) {
       for (const m of textOf(n).matchAll(/url\(\s*['"]?([^'")]+)/g)) urls.push(m[1]);
     for (const m of (attr(n, 'style') ?? '').matchAll(/url\(\s*['"]?([^'")]+)/g)) urls.push(m[1]);
   });
+  return urls;
+}
+
+export function checkSecurity(html, site, { analytics = false } = {}) {
+  const document = parse(html);
+  const errors = [];
+  const metas = [];
+  const scripts = [];
+  walk(document, (n) => {
+    if (isCspMeta(n)) metas.push(n);
+    if (n.nodeName === 'script') scripts.push(n);
+  });
+  const urls = subresourceUrls(document);
 
   if (metas.length !== 1) {
     errors.push(`expected exactly one CSP meta, found ${metas.length}`);
@@ -234,7 +248,7 @@ export function checkSecurity(html, site) {
   errors.push(
     ...policyDrift(
       attr(meta, 'content') ?? '',
-      buildPolicy({ hashes: [...hashes], site, upgradeInsecure: true })
+      buildPolicy({ hashes: [...hashes], site, upgradeInsecure: true, analytics })
     )
   );
   for (const url of urls)
@@ -408,10 +422,11 @@ async function main() {
   const pages = htmlFiles(outDir);
   const token = process.env.WEBMCP_ORIGIN_TRIAL_TOKEN || undefined;
   const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined;
+  const analytics = Boolean(process.env.NEXT_PUBLIC_GTM_ID);
   for (const file of pages) {
     const html = fs.readFileSync(file, 'utf8');
     report(file, [
-      ...checkSecurity(html, site),
+      ...checkSecurity(html, site, { analytics }),
       ...checkOriginTrial(html, token),
       ...checkVerification(html, verification),
     ]);
