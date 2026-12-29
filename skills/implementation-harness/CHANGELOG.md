@@ -1,4 +1,4 @@
-## [4.8.2](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.8.1...v4.8.2) (2026-12-25)
+## [4.9.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.8.1...v4.9.0) (2026-12-29)
 
 ### Bug Fixes
 
