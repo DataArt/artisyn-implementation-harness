@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { STORAGE_KEY as CONSENT_KEY } from '@artisyn-harness/site-consent';
 import { docsUrl, gtmId } from '../../env';
 import { basePath, siteOrigin } from '../../site';
@@ -6,6 +7,20 @@ import WithdrawButton from './WithdrawButton';
 import './privacy.css';
 
 const DATAART_POLICY = 'https://www.dataart.com/dataart-privacy-policy';
+const GOOGLE_PARTNER_SITES = 'https://policies.google.com/technologies/partner-sites';
+const GOOGLE_EU_PRIVACY = 'https://support.google.com/analytics/answer/12017362';
+const GOOGLE_RETENTION = 'https://support.google.com/analytics/answer/7667196';
+const GOOGLE_PROCESSOR = 'https://support.google.com/analytics/answer/6004245';
+// Matches Admin > Data collection and modification > Data retention in the GA4 property.
+const RETENTION_MONTHS = 2;
+
+function External({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="pv-link">
+      {children} <ArrowUpRight size={14} />
+    </a>
+  );
+}
 const PRIVACY_EMAIL = 'privacy@dataart.com';
 const siteHost = new URL(siteOrigin).hostname;
 
@@ -19,8 +34,38 @@ function Analytics() {
           visits. It records the pages you view, the page you came from, your device and browser
           type and your approximate location.
         </p>
+        <p>
+          It does not record your name, email address or anything you type. The site has no sign-in,
+          so it cannot tell who you are, and it treats every visitor the same way.
+        </p>
         <p>Nothing from Google loads before you accept or after you decline.</p>
         <p>Advertising features are off.</p>
+      </section>
+
+      <section aria-labelledby="pv-google-heading" className="pv-block">
+        <h2 id="pv-google-heading">How Google handles the data</h2>
+        <ul className="pv-list" aria-label="How Google handles analytics data">
+          <li>
+            Google processes the data for DataArt, as a data processor. See{' '}
+            <External href={GOOGLE_PROCESSOR}>Safeguarding your data</External>.
+          </li>
+          <li>
+            IP address: Google uses it only to work out your approximate location (country, region,
+            city), then discards it. Google states that Google Analytics does not log or store IP
+            addresses of visitors in the EU, Switzerland or the UK, and handles their data on
+            servers there. See{' '}
+            <External href={GOOGLE_EU_PRIVACY}>EU-focused data and privacy</External>.
+          </li>
+          <li>
+            Retention: data tied to the cookies is kept {RETENTION_MONTHS} months, then deleted.
+            Totals without personal data, such as page views per day, stay in our reports. See{' '}
+            <External href={GOOGLE_RETENTION}>Data retention</External>.
+          </li>
+          <li>
+            How Google itself uses data from sites that use its services:{' '}
+            <External href={GOOGLE_PARTNER_SITES}>Google Privacy &amp; Terms</External>.
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="pv-cookies-heading" className="pv-block">
@@ -83,11 +128,8 @@ export default function Privacy() {
         <h2 id="pv-who-heading">Who is responsible</h2>
         <p>This site is run by DataArt.</p>
         <p>
-          The{' '}
-          <a href={DATAART_POLICY} target="_blank" rel="noopener noreferrer" className="pv-link">
-            DataArt Privacy Policy <ArrowUpRight size={14} />
-          </a>{' '}
-          describes who controls your data, your rights and how to use them.
+          The <External href={DATAART_POLICY}>DataArt Privacy Policy</External> describes who
+          controls your data, your rights and how to use them.
         </p>
         <p>
           For privacy requests, write to{' '}
