@@ -4,6 +4,7 @@
   "private": true,
   "workspaces": [
     "apps/*",
+    "libs/*",
     "skills/implementation-harness"
   ],
   "type": "module",

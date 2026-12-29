@@ -47,6 +47,13 @@ export default tseslint.config(
     },
   },
   {
+    // Shared site library: browser code, bundled by Web Explorer and Web Docs.
+    files: ['libs/site-consent/**/*.ts'],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+    },
+  },
+  {
     files: ['apps/web-explorer/**/*.{ts,tsx}'],
     languageOptions: {
       globals: globals.browser,

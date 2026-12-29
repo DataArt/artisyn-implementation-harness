@@ -1,0 +1,33 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "site-consent",
+  "projectType": "library",
+  "root": "libs/site-consent",
+  "sourceRoot": "libs/site-consent/src",
+  "tags": ["type:lib", "scope:web"],
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "options": {
+        "command": "node --test src/*.test.ts",
+        "cwd": "libs/site-consent"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p tsconfig.json",
+        "cwd": "libs/site-consent"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint src",
+        "cwd": "libs/site-consent"
+      }
+    }
+  }
+}

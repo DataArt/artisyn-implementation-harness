@@ -283,10 +283,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@artisyn-harness/site-consent@workspace:*, @artisyn-harness/site-consent@workspace:libs/site-consent":
+  version: 0.0.0-use.local
+  resolution: "@artisyn-harness/site-consent@workspace:libs/site-consent"
+  languageName: unknown
+  linkType: soft
+
 "@artisyn-harness/web-docs@workspace:apps/web-docs":
   version: 0.0.0-use.local
   resolution: "@artisyn-harness/web-docs@workspace:apps/web-docs"
   dependencies:
+    "@artisyn-harness/site-consent": "workspace:*"
     "@types/markdown-it-container": "npm:^4.0.1"
     "@types/node": "npm:^22.0.0"
     cytoscape: "npm:^3.34.0"
@@ -302,6 +309,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@artisyn-harness/web-explorer@workspace:apps/web-explorer"
   dependencies:
+    "@artisyn-harness/site-consent": "workspace:*"
     "@axe-core/playwright": "npm:^4.14.0"
     "@playwright/test": "npm:^1.65.1"
     "@tailwindcss/postcss": "npm:^4.3.5"
