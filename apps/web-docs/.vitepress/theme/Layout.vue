@@ -6,6 +6,7 @@ import GiscusComments from './GiscusComments.vue';
 import GraphExplorer from './GraphExplorer/GraphExplorer.vue';
 import SidebarToggles from './SidebarToggles.vue';
 import SidebarFocusToggle from './SidebarFocusToggle.vue';
+import SiteFooter from './SiteFooter.vue';
 
 const { Layout } = DefaultTheme;
 const route = useRoute();
@@ -34,6 +35,9 @@ const isGraphExplorerPage = computed(
     </template>
     <template #doc-after>
       <GiscusComments />
+    </template>
+    <template #layout-bottom>
+      <SiteFooter />
     </template>
   </Layout>
 </template>

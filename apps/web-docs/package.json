@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@artisyn-harness/site-consent": "workspace:*",
     "cytoscape": "^3.34.0"
   },
   "devDependencies": {

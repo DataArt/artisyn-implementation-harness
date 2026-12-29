@@ -62,6 +62,19 @@ export default {
     onMounted(() => {
       const observer = new MutationObserver(attachZoom);
       observer.observe(document.body, { childList: true, subtree: true });
+      // The consent banner, loaded after hydration and only when the build has
+      // a container ID. A failed chunk load fails closed: nothing from Google runs.
+      if (__GTM_ID__) {
+        void import('@artisyn-harness/site-consent')
+          .then(({ initConsent }) =>
+            initConsent({
+              gtmId: __GTM_ID__,
+              privacyUrl: __PRIVACY_URL__,
+              cookiePath: __COOKIE_PATH__,
+            })
+          )
+          .catch(() => undefined);
+      }
     });
     watch(
       () => route.path,
