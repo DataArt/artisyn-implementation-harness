@@ -87,3 +87,9 @@ Answered by the developer in the Context sign-off (2026-12-29):
 4. **Shared folder**: `src/components/` for React parts, `src/charts/shared/` for chart SVG parts.
 
 Still open: whether the empty `/blog/` hub is indexed. Proposed: `noindex` until the first post, so search engines never see an empty page.
+
+Added during Plan (2026-12-29), from the developer:
+
+5. **Redirects**: retire every old redirect (the `Moved` stub pages under `app/` and the `MOVED` map). The developer first asked for Next.js `redirects` in `next.config`. That API is not supported with `output: 'export'` (bundled Next 16.4.6 docs, `01-app/02-guides/static-exports.md`, "Unsupported Features"). Given that, the developer chose **no redirects at all**: moved URLs return the site's 404 page. This replaces the earlier "every old URL keeps working" outcome and the "a moved URL never returns 404" constraint.
+6. **Blog** (developer, during Plan, 2026-12-29): Blog is a dropdown, not a plain link, and ships with its first post. The post is derived from the developer's Medium article "Rethinking the Unit of Work in the Age of AI" (28 Dec 2026, saved HTML copy in `video-lessons/videos/unit-of-work-2/`). It is a short summary that links to the full article, not a copy. Since the Blog has a post, the hub is indexed. This replaces "Blog posts and their content model" in Out of scope; RSS stays out.
+7. **New concept pages** (developer, at Plan sign-off, 2026-12-29): the four new concept pages are authored in this story: What is Harness Engineering?; Prompt Engineering vs Context Engineering vs Harness Engineering; What is Context Topology?; Human Ownership in Agentic Engineering. This replaces the first item of Out of scope. The content reworks of the moved pages stay out of scope. The developer also confirmed: retire the legacy `#/` hash redirect, and link the blog post to its LinkedIn post (`https://lnkd.in/p/ep_wZC3V`).

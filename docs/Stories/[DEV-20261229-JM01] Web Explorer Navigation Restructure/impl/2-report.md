@@ -16,7 +16,7 @@ updated: { by: process:dev-context, at: 2026-12-29T22:03:11Z }
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
 | Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan 🔄 · 🔨 Implement ⏳ · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Context Sources
 
@@ -44,8 +44,21 @@ sources. -->
 
 ## Progress
 
-| #   | Step | Status | Notes | Test | Docs |
-| --- | ---- | ------ | ----- | ---- | ---- |
+| #   | Step                                                                 | Status     | Notes | Test | Docs |
+| --- | -------------------------------------------------------------------- | ---------- | ----- | ---- | ---- |
+| 1   | Tests: header, sections, routes, no redirects, no cross-page imports | ⏳ Pending |       |      |      |
+| 2   | Refactor: shared React parts, helpers, data and styles               | ⏳ Pending |       |      |      |
+| 3   | Refactor: shared chart pieces                                        | ⏳ Pending |       |      |      |
+| 4   | Views: split alternatives into concepts and harness                  | ⏳ Pending |       |      |      |
+| 5   | Routes: new paths, retire every redirect                             | ⏳ Pending |       |      |      |
+| 6   | Pages: Concepts hub                                                  | ⏳ Pending |       |      |      |
+| 7   | Blog: posts module, hub, post page, first post                       | ⏳ Pending |       |      |      |
+| 8   | Navigation: header, menus, footer                                    | ⏳ Pending |       |      |      |
+| 9   | Cross-links between sections                                         | ⏳ Pending |       |      |      |
+| 10  | Concept page: What is Harness Engineering?                           | ⏳ Pending |       |      |      |
+| 11  | Concept page: Prompt vs Context vs Harness Engineering               | ⏳ Pending |       |      |      |
+| 12  | Concept page: What is Context Topology?                              | ⏳ Pending |       |      |      |
+| 13  | Concept page: Human Ownership in Agentic Engineering                 | ⏳ Pending |       |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -58,19 +71,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2m 35s · Wait: 10m 48s · Unclassified: 9s
+Observed work: 13m 54s · Wait: 15m 44s · Unclassified: 35s
 
 | Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work   | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags |
 | ---------- | ------------------------ | ------------------------ | ----------- | ------ | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | ----- |
 | context    | 2026-12-29T22:03:12.047Z | 2026-12-29T22:14:56.066Z | 11m 44s     | 2m 28s | 9m 16s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| ceremony   | 2026-12-29T22:15:04.845Z | unavailable              | unavailable | 7s     | 1m 32s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
-| plan       | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
+| ceremony   | 2026-12-29T22:15:04.845Z | 2026-12-29T22:17:01.532Z | 1m 57s      | 24s    | 1m 32s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
+| plan       | 2026-12-29T22:17:01.683Z | unavailable              | unavailable | 11m 1s | 4m 56s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —     |
 | implement  | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | test       | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | document   | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 | completion | unavailable              | unavailable              | unavailable | 0s     | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —     |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 13 · open 6 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -79,7 +92,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2m 35s · Wait: 10m 48s · Unclassified: 9s
+Observed work: 13m 54s · Wait: 15m 44s · Unclassified: 35s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | ---- | ------------- | --------------- | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
@@ -88,8 +101,21 @@ Observed work: 2m 35s · Wait: 10m 48s · Unclassified: 9s
 
 ## Review Findings
 
-| ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
-| --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
+| ID     | Stage | Origin     | Kind      | Deviation type | Severity | Classification | Finding                                                                                                                                          | Evidence              | Resolution | TD  | Decision                                                                                                                                            |
+| ------ | ----- | ---------- | --------- | -------------- | -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | ---------- | --- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-001 | plan  | plan-audit | design    | —              | medium   | introduced     | `/concepts/` indexed without a primary keyword (NFR-SEO1, `Web/SEO Strategy.md:154`)                                                             | Plan Step 6, AC-6     | fixed      | —   | Auto-applied, no scope change: keyword "agentic engineering concepts" in AC-6 and Step 5; @architect r3 confirmed                                   |
+| RF-002 | plan  | plan-audit | bug       | —              | medium   | introduced     | `e2e/harness.spec.ts:26,76` and `e2e/webmcp.spec.ts:155` hardcode moved paths; the Step 5 run would fail                                         | Plan Steps 1, 5       | fixed      | —   | Auto-applied, no scope change: both specs added to Step 1; @architect r3 confirmed                                                                  |
+| RF-003 | plan  | plan-audit | bug       | —              | low      | introduced     | `RETIRED_PATHS` and AC-7 missed the ten `/inside-the-loop/<slug>/` stubs                                                                         | `src/routes.ts:96-98` | fixed      | —   | Auto-applied, no scope change: added to Step 1 and AC-7; @architect r3 confirmed                                                                    |
+| RF-004 | plan  | plan-audit | design    | —              | medium   | introduced     | New menus lacked keyboard checks (NFR-A5, `Web/Accessibility.md:42`); NFR-A19 manual passes not listed                                           | Plan Steps 1, 8       | fixed      | —   | Auto-applied, no scope change: Escape and aria-expanded cases for every menu; NFR-A19 checks in Step 8; @architect r3 confirmed                     |
+| RF-005 | plan  | plan-audit | design    | —              | medium   | introduced     | Cross-link text had no keyword (NFR-SEO3, `Web/SEO Strategy.md:156`)                                                                             | Plan Step 9           | fixed      | —   | Auto-applied, no scope change: link text "Harness engineering in Implementation Harness"; @architect r3 confirmed                                   |
+| RF-006 | plan  | plan-audit | improve   | —              | info     | advisory       | `check-imports` section-level exception not stated in AC-8                                                                                       | Plan Step 4, AC-8     | fixed      | —   | Auto-applied, no scope change: exception named in AC-8; @architect r3 confirmed                                                                     |
+| RF-007 | plan  | plan-audit | deviation | contradiction  | medium   | introduced     | `Web/Agent Readiness.md:69` (NFR-18) requires redirect pages for moved paths; the developer chose no redirects                                   | Intent Q5             | open       | —   | Developer decision (intent Q5). For Document: replace with "retired paths serve `404.html`"; add `/concepts/*`, `/harness/*` to the breadcrumb note |
+| RF-008 | plan  | plan-audit | deviation | contradiction  | medium   | introduced     | `Containers/Web Explorer.md:64` principle "redirect legacy `#/` links; old paths answer with redirect pages"; lines 27, 35 route count and menus | Intent Q5             | open       | —   | Developer decision (intent Q5). For Document: rewrite principle, route count, menus                                                                 |
+| RF-009 | plan  | plan-audit | docs      | —              | medium   | introduced     | `Web/SEO Strategy.md` diagram (42-49) and intent map (123-136) list old paths; off-site links to retired URLs now 404 (NFR-SEO6)                 | @architect r1         | open       | —   | For Document: new paths, Concepts hub row, note to re-point off-site links                                                                          |
+| RF-010 | plan  | plan-audit | docs      | —              | low      | introduced     | `Web/Accessibility.md` NFR-A17 route count; NFR-A5 and NFR-A10 name `CookbookMenu.tsx` and `/cookbook/knowledge-flow/`                           | @architect r1         | open       | —   | For Document                                                                                                                                        |
+| RF-011 | plan  | plan-audit | docs      | —              | low      | introduced     | LLD `Web Explorer/00` to `04` and `07 Terminology.md` name old paths                                                                             | @architect r1         | open       | —   | For Document                                                                                                                                        |
+| RF-012 | plan  | plan-audit | design    | —              | low      | introduced     | Escape-closes check left out Onboarding (NFR-A5, `Web/Accessibility.md:42`)                                                                      | Plan Step 1           | fixed      | —   | Auto-applied, no scope change: every menu listed (Concepts, Harness, Cookbook, Onboarding, Blog)                                                    |
+| RF-013 | plan  | plan-audit | docs      | —              | low      | introduced     | New primary keywords ("agentic engineering concepts", "AI engineering blog", the post) are in no keyword cluster (`SEO Strategy.md:108-114`)     | @architect r3         | open       | —   | For Document: add to the intent map with RF-007 to RF-011                                                                                           |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 

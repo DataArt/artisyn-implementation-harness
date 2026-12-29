@@ -26,22 +26,30 @@
     },
     {
       "id": "ceremony",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "d38502e8-7da9-4e5f-ab10-4f5979e1e557",
           "started_at": "2026-12-29T22:15:04.845Z",
-          "ended_at": null,
+          "ended_at": "2026-12-29T22:17:01.532Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "plan",
-      "status": "pending",
-      "attempts": [],
+      "status": "active",
+      "attempts": [
+        {
+          "id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+          "started_at": "2026-12-29T22:17:01.683Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -125,8 +133,111 @@
       "kind": "work",
       "activity": "planning",
       "started_at": "2026-12-29T22:16:43.661Z",
+      "ended_at": "2026-12-29T22:17:01.532Z",
+      "last_observed_at": "2026-12-29T22:17:01.532Z"
+    },
+    {
+      "id": "efcefe5c-cebf-4173-8a16-b1caa292f19c",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:17:01.683Z",
+      "ended_at": "2026-12-29T22:17:29.934Z",
+      "last_observed_at": "2026-12-29T22:17:29.934Z"
+    },
+    {
+      "id": "1e428c60-36e4-433a-8bf6-d728001e364c",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Redirect approach: next.config redirects unsupported with output export",
+      "started_at": "2026-12-29T22:17:29.934Z",
+      "ended_at": "2026-12-29T22:19:05.533Z",
+      "last_observed_at": "2026-12-29T22:19:05.533Z"
+    },
+    {
+      "id": "08d9f45c-2f00-4c38-8c9e-eb6eea3f8c0f",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:19:05.533Z",
+      "ended_at": "2026-12-29T22:28:20.743Z",
+      "last_observed_at": "2026-12-29T22:28:20.743Z"
+    },
+    {
+      "id": "199f89af-6cf4-48a6-859d-95e5d0d7792f",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-29T22:28:20.743Z",
+      "ended_at": "2026-12-29T22:29:47.067Z",
+      "last_observed_at": "2026-12-29T22:29:47.067Z"
+    },
+    {
+      "id": "02197ab7-10f2-4e9d-be6e-ea4de17decc4",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:29:47.067Z",
+      "ended_at": "2026-12-29T22:30:39.552Z",
+      "last_observed_at": "2026-12-29T22:30:39.552Z"
+    },
+    {
+      "id": "41686558-629e-490a-b206-538e913966d4",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off (rework 1)",
+      "started_at": "2026-12-29T22:30:39.552Z",
+      "ended_at": "2026-12-29T22:32:06.328Z",
+      "last_observed_at": "2026-12-29T22:32:06.328Z"
+    },
+    {
+      "id": "0c1154bd-72bb-4c06-9c33-2fa631b691b1",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:32:06.328Z",
+      "ended_at": "2026-12-29T22:32:31.864Z",
+      "last_observed_at": "2026-12-29T22:32:31.864Z"
+    },
+    {
+      "id": "e9db1f15-0c9d-4a5d-b950-bfcf452ff796",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off (rework 2)",
+      "started_at": "2026-12-29T22:32:31.864Z",
+      "ended_at": "2026-12-29T22:32:59.519Z",
+      "last_observed_at": "2026-12-29T22:32:59.519Z"
+    },
+    {
+      "id": "9ec2e71f-71c6-4ae0-810f-5f165b588cb5",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:32:59.519Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-29T22:16:43.661Z"
+      "last_observed_at": "2026-12-29T22:32:59.519Z"
     }
   ],
   "checks": [
@@ -159,21 +270,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T22:32:59.663Z",
+      "ended_at": "2026-12-29T22:32:59.663Z",
+      "result": "passed",
+      "evidence_ref": "Yes, commit it — plan aligned with the pasted page drafts (13 steps, 17 ACs)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-29T22:16:43.975Z",
+    "as_of": "2026-12-29T22:33:25.166Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 154.818,
-    "observed_wait_seconds": 648.0169999999999,
+    "observed_work_seconds": 834.171,
+    "observed_wait_seconds": 944.3709999999999,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 9.242000000000075,
+    "unclassified_seconds": 34.72600000000011,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 648.0169999999999,
+    "approval_wait_seconds": 944.3709999999999,
     "failed_checks": 0,
     "first_pass_verification_rate": null,
     "human_reported_seconds": null,
@@ -182,42 +308,42 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-29T22:16:43.970Z",
+    "as_of": "2026-12-29T22:33:25.156Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "9242f141d45df9c626d8cddc6e70b195ebb43899f09822073aac955c4a77c083",
     "findings": {
-      "total": 0,
+      "total": 13,
       "by_kind": {
-        "deviation": 0,
-        "bug": 0,
-        "design": 0,
-        "improve": 0,
+        "deviation": 2,
+        "bug": 2,
+        "design": 4,
+        "improve": 1,
         "security": 0,
         "performance": 0,
-        "docs": 0
+        "docs": 4
       },
       "by_severity": {
         "critical": 0,
         "high": 0,
-        "medium": 0,
-        "low": 0,
-        "info": 0
+        "medium": 7,
+        "low": 5,
+        "info": 1
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 12,
         "pre-existing": 0,
         "ruled-out": 0,
-        "advisory": 0
+        "advisory": 1
       },
       "by_resolution": {
-        "open": 0,
-        "fixed": 0,
+        "open": 6,
+        "fixed": 7,
         "accepted": 0,
         "tech-debt": 0,
         "doc-updated": 0
       },
       "deviations_by_type": {
-        "contradiction": 0,
+        "contradiction": 2,
         "extension": 0,
         "omission": 0
       },
@@ -259,6 +385,13 @@
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": []
+    "closure_issues": [
+      "RF-007: open",
+      "RF-008: open",
+      "RF-009: open",
+      "RF-010: open",
+      "RF-011: open",
+      "RF-013: open"
+    ]
   }
 }
