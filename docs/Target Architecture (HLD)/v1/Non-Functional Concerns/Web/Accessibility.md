@@ -3,9 +3,22 @@ id: 95c5cc76
 type: Non-Functional Requirements
 title: Accessibility
 description: Accessibility requirements (WCAG 2.2 AA target) for Web Explorer and Web Docs, with verification and flows
-tags: [nfr, accessibility, wcag, a11y, keyboard, reduced-motion, contrast, axe, wcag-baseline, web]
+tags:
+  [
+    nfr,
+    accessibility,
+    wcag,
+    a11y,
+    keyboard,
+    reduced-motion,
+    contrast,
+    axe,
+    wcag-baseline,
+    web,
+    consent-banner,
+  ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
 ---
 
 # Accessibility
@@ -52,9 +65,13 @@ Interface default with no carried target, [confirmed 2026-12-08](https://github.
 
 ## Current evidence
 
-| ID      | Evidence                                                                                                                                                         |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NFR-A22 | Not yet met. `ACCESSIBILITY.md` states WCAG 2.2 AA as a goal, not a conformance claim; NFR-A17 is unmet for Web Explorer until `e2e/wcag-baseline.json` is empty |
+| ID                       | Evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NFR-A22                  | Not yet met. `ACCESSIBILITY.md` states WCAG 2.2 AA as a goal, not a conformance claim; NFR-A17 is unmet for Web Explorer until `e2e/wcag-baseline.json` is empty                                                                                                                                                                                                                                                                                                                      |
+| NFR-A5, NFR-A10, NFR-A14 | Consent banner and footer controls (checked 2026-12-29): `e2e/consent.spec.ts` asserts the banner comes after the page in tab order, Accept works with Enter, both buttons are named and at least 24 × 24 px, and Cookie settings moves focus into the banner and closing returns it. A focused element near the viewport bottom scrolls clear of the banner over 40 Tab stops at 390 × 640 (WCAG 2.2 Focus Not Obscured). `agent-accessibility.spec.ts` passes with the banner shown |
+| NFR-A1                   | The Web Docs banner and footer meet at least 5.6:1 in the light and dark themes (checked 2026-12-29)                                                                                                                                                                                                                                                                                                                                                                                  |
+| NFR-A20                  | VoiceOver pass on the consent banner, Cookie settings and Withdraw consent, recorded 2026-12-29                                                                                                                                                                                                                                                                                                                                                                                       |
+| NFR-A7                   | Still not met (checked 2026-12-29): Web Explorer has no skip link. The consent banner is appended at the end of `body`, so it does not take the first Tab                                                                                                                                                                                                                                                                                                                             |
 
 ## Flows
 

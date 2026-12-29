@@ -2,10 +2,21 @@
 id: 18e6a601
 type: Non-Functional Requirements
 title: Operational Excellence
-description: 'Delivery targets for the site and harness release: deploy on merge, DORA metrics, revert rollback, incident review'
-tags: [nfr, operational excellence, well architected, dora, deploy-web, rollback, dead links, ci]
+description: 'Delivery targets for the site and harness release: deploy on merge, DORA metrics, revert rollback, incident review, and the Tag Manager container exception'
+tags:
+  [
+    nfr,
+    operational excellence,
+    well architected,
+    dora,
+    deploy-web,
+    rollback,
+    dead links,
+    ci,
+    google-tag-manager,
+  ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
 ---
 
 # Operational Excellence
@@ -16,15 +27,15 @@ Every merge to `main` deploys the site, and a bad change is undone by reverting 
 
 These targets govern how changes reach the public site and the harness package. The site is Web Explorer and Web Docs, composed by Web Portal and deployed to GitHub Pages by `deploy-web.yml`. The harness ships through the Harness Release Pipeline (`deploy-harness.yml`). Its release approval is a security control, stated as NFR-14 in [Pipeline Security](<../Deployment/Pipeline Security.md>).
 
-| Question                        | Answer                                                                                                                                                                                                |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| How a change reaches production | Pull request → required `build-and-test` check in `ci-web.yml` → review → merge to `main` → `deploy-web.yml` builds the affected projects and deploys the site                                        |
-| Who approves                    | A reviewer approves the pull request. A required reviewer of the `release` environment approves each harness release                                                                                  |
-| How a bad change is caught      | CI gates on the pull request: audit, lint, typecheck, test, build gates (NFR-5, NFR-16, NFR-17, NFR-18, NFR-19) and e2e                                                                               |
-| How it is rolled back           | Revert the change on `main`. The revert is a new push, so `deploy-web.yml` rebuilds and redeploys (NFR-OE5)                                                                                           |
-| Logs, metrics, alerts           | Not applicable. The site has no availability SLO (see [Reliability](Reliability.md)) and no server to log or alert from                                                                               |
-| Runbooks                        | [09 CI-CD](<../../../../Engineering Guide/09 CI-CD.md>) reproduces every gate locally. [08 Harness Release Runbook](<../../../../Engineering Guide/08 Harness Release Runbook.md>) covers the release |
-| Automated vs manual             | Build, gates and deploy are automated. Release approval, ruleset and environment settings, and incident review are manual                                                                             |
+| Question                        | Answer                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| How a change reaches production | Pull request → required `build-and-test` check in `ci-web.yml` → review → merge to `main` → `deploy-web.yml` builds the affected projects and deploys the site. Documented exception (decided 2026-12-29, GH-64): a Tag Manager container change is published in the GTM console, with no pull request, CI run or review |
+| Who approves                    | A reviewer approves the pull request. A required reviewer of the `release` environment approves each harness release                                                                                                                                                                                                     |
+| How a bad change is caught      | CI gates on the pull request: audit, lint, typecheck, test, build gates (NFR-5, NFR-16, NFR-17, NFR-18, NFR-19) and e2e                                                                                                                                                                                                  |
+| How it is rolled back           | Revert the change on `main`. The revert is a new push, so `deploy-web.yml` rebuilds and redeploys (NFR-OE5). A Tag Manager container change is rolled back by publishing the previous version in GTM; a git revert does not touch it                                                                                     |
+| Logs, metrics, alerts           | Not applicable. The site has no availability SLO (see [Reliability](Reliability.md)) and no server to log or alert from. GA4 page views after consent are product analytics, not logs or operational metrics                                                                                                             |
+| Runbooks                        | [09 CI-CD](<../../../../Engineering Guide/09 CI-CD.md>) reproduces every gate locally. [08 Harness Release Runbook](<../../../../Engineering Guide/08 Harness Release Runbook.md>) covers the release                                                                                                                    |
+| Automated vs manual             | Build, gates and deploy are automated. Release approval, ruleset and environment settings, and incident review are manual                                                                                                                                                                                                |
 
 ## Requirements
 
@@ -37,14 +48,14 @@ Carried targets keep their original IDs and wording.
 
 Delivery targets, [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/archive/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md). The DORA rows follow DORA's high-performer band.
 
-| ID      | Target               | Value                                                 | Unit / conditions                                                         | Source                                                                                                                      |
-| ------- | -------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| NFR-OE1 | Deployment frequency | Deploy on every merge to `main` that changes the site | Every push to `main`; a push that does not touch the site deploys nothing | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
-| NFR-OE2 | Change lead time     | Under 1 week                                          | Commit to running on GitHub Pages, median, rolling 30 days                | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
-| NFR-OE3 | Change failure rate  | 20% or lower                                          | Deploys that need a fix or revert, rolling 90 days                        | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
-| NFR-OE4 | Time to restore      | Under 1 day                                           | Detection to site restored, median per incident                           | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
-| NFR-OE5 | Rollback             | One step: revert on `main` and redeploy               | Per deployable unit                                                       | [AWS Operational Excellence](https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html) |
-| NFR-OE6 | Incident review      | Blameless review for each major incident              | Actions tracked to closure as GitHub Issues                               | [Google SRE: Postmortem culture](https://sre.google/sre-book/postmortem-culture/)                                           |
+| ID      | Target               | Value                                                 | Unit / conditions                                                                                                                                                                                                          | Source                                                                                                                      |
+| ------- | -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| NFR-OE1 | Deployment frequency | Deploy on every merge to `main` that changes the site | Every push to `main`; a push that does not touch the site deploys nothing. Changing `NEXT_PUBLIC_GTM_ID` in the `web` environment deploys nothing by itself, so analytics turns on or off with the next site-touching push | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
+| NFR-OE2 | Change lead time     | Under 1 week                                          | Commit to running on GitHub Pages, median, rolling 30 days                                                                                                                                                                 | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
+| NFR-OE3 | Change failure rate  | 20% or lower                                          | Deploys that need a fix or revert, rolling 90 days                                                                                                                                                                         | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
+| NFR-OE4 | Time to restore      | Under 1 day                                           | Detection to site restored, median per incident                                                                                                                                                                            | [DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/)                                                             |
+| NFR-OE5 | Rollback             | One step: revert on `main` and redeploy               | Per deployable unit. Exception: the Tag Manager container rolls back by publishing its previous version in GTM                                                                                                             | [AWS Operational Excellence](https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html) |
+| NFR-OE6 | Incident review      | Blameless review for each major incident              | Actions tracked to closure as GitHub Issues                                                                                                                                                                                | [Google SRE: Postmortem culture](https://sre.google/sre-book/postmortem-culture/)                                           |
 
 Alerting is not applicable: the site has no SLO for an alert to guard.
 
@@ -76,13 +87,18 @@ flowchart LR
     DEPLOY["deploy-web.yml deploy\n(environment github-pages)"]:::pipe
     SITE["GitHub Pages site"]:::pages
     REVERT["Revert on main\n(NFR-OE5)"]:::fail
+    GTM["GTM console\npublish a Tag Manager\ncontainer version (outside the pipeline)"]:::ext
+    PREV["Publish the previous\nTag Manager container version"]:::fail
 
     PR --> MERGE --> BUILD --> DEPLOY --> SITE
     SITE -- "bad change found" --> REVERT --> BUILD
+    GTM -. "runs on the site after consent" .-> SITE
+    SITE -. "bad Tag Manager\ncontainer change" .-> PREV --> GTM
 
     classDef source fill:#DBEAFE,stroke:#1D4ED8,color:#172554
     classDef gate fill:#D1FAE5,stroke:#059669,color:#064e3b
     classDef pipe fill:#FEF3C7,stroke:#B45309,color:#78350F
     classDef pages fill:#CFFAFE,stroke:#67E8F9,color:#0E7490
     classDef fail fill:#FFE4E6,stroke:#E11D48,color:#881337
+    classDef ext fill:#F1F5F9,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```

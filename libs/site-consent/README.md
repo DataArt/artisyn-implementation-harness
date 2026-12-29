@@ -1,12 +1,13 @@
 # site-consent
 
-Consent for the whole site: the cookie banner, the stored choice, the Google Tag Manager
+Consent for the whole site: the consent banner, the stored choice, the Google Tag Manager
 loader that runs only after Accept, and withdrawal. Web Explorer and Web Docs both bundle
-it, so one implementation serves both apps. It is private and never published.
+it, so one implementation serves both apps. It is private and never published. Design and
+contracts: [Analytics — LLD](<../../docs/System Architecture (LLD)/Analytics/00. Overview.md>).
 
 ## Use
 
-Load it with a dynamic import after hydration, and only when the build has a container ID:
+Load it with a dynamic import after hydration, and only when the build has a Tag Manager container ID:
 
 ```ts
 const { initConsent } = await import('@artisyn-harness/site-consent');
@@ -33,7 +34,7 @@ policies cannot drift.
   `artisyn-harness.analytics-consent` and asked for again after 12 months. If storage
   cannot be read or written, it fails closed.
 - No load on a page view whose URL has a `giscus` parameter.
-- Before `gtm.js`, it pushes a tag allowlist and blocklist so the container runs only
+- Before `gtm.js`, it pushes a tag allowlist and blocklist so the Tag Manager container runs only
   Google's own tags, and consent defaults that deny every Ads signal.
 - Withdrawal deletes the `_ga` and `_ga_*` cookies on `cookiePath` only, then reloads the page.
 
