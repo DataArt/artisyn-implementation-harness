@@ -1,0 +1,276 @@
+{
+  "schema_version": 2,
+  "lifecycle": "dev",
+  "ticket": "GH-64",
+  "author": "Anton Merkulov",
+  "tracking_started_at": "2026-12-29T08:38:41.079Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-29T08:38:41.125Z",
+  "completed_at": null,
+  "coverage": "from_tracking_start",
+  "stages": [
+    {
+      "id": "context",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "61b599c6-78ff-4263-b6c3-7b605a655678",
+          "started_at": "2026-12-29T08:38:41.125Z",
+          "ended_at": "2026-12-29T08:56:02.050Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ceremony",
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "c81804ba-1aa1-458b-aea0-be2c7fdebee9",
+          "started_at": "2026-12-29T08:56:10.413Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "plan",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "implement",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "test",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "document",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "completion",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    }
+  ],
+  "steps": [],
+  "intervals": [
+    {
+      "id": "0db1f083-b802-4118-999a-165f4cecd790",
+      "stage_id": "context",
+      "stage_attempt_id": "61b599c6-78ff-4263-b6c3-7b605a655678",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-29T08:38:41.125Z",
+      "ended_at": "2026-12-29T08:40:02.710Z",
+      "last_observed_at": "2026-12-29T08:40:02.710Z"
+    },
+    {
+      "id": "048fa164-aa9c-4cdf-9f5e-07ce88e280aa",
+      "stage_id": "context",
+      "stage_attempt_id": "61b599c6-78ff-4263-b6c3-7b605a655678",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context sign-off",
+      "started_at": "2026-12-29T08:40:02.710Z",
+      "ended_at": "2026-12-29T08:53:59.398Z",
+      "last_observed_at": "2026-12-29T08:53:59.398Z"
+    },
+    {
+      "id": "8a05ecfa-35b6-4c95-88ba-3dfd2bee9bbe",
+      "stage_id": "context",
+      "stage_attempt_id": "61b599c6-78ff-4263-b6c3-7b605a655678",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-29T08:53:59.398Z",
+      "ended_at": "2026-12-29T08:54:40.422Z",
+      "last_observed_at": "2026-12-29T08:54:40.422Z"
+    },
+    {
+      "id": "d6f4ee34-8c2b-4105-b3f3-1f5c5b60c125",
+      "stage_id": "context",
+      "stage_attempt_id": "61b599c6-78ff-4263-b6c3-7b605a655678",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context sign-off",
+      "started_at": "2026-12-29T08:54:40.422Z",
+      "ended_at": "2026-12-29T08:56:02.050Z",
+      "last_observed_at": "2026-12-29T08:56:02.050Z"
+    },
+    {
+      "id": "f57ab064-bce0-467c-a82d-8fe08015a38f",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "c81804ba-1aa1-458b-aea0-be2c7fdebee9",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T08:56:10.413Z",
+      "ended_at": "2026-12-29T08:56:11.536Z",
+      "last_observed_at": "2026-12-29T08:56:11.536Z"
+    },
+    {
+      "id": "ab43f084-201c-4895-ace2-c88a07d4f775",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "c81804ba-1aa1-458b-aea0-be2c7fdebee9",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting ceremony sign-off and tracker transition",
+      "started_at": "2026-12-29T08:56:11.536Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-29T08:56:11.536Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-signoff-01",
+      "stage_id": "context",
+      "stage_attempt_id": "61b599c6-78ff-4263-b6c3-7b605a655678",
+      "step": null,
+      "name": "Context sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T08:56:01.907Z",
+      "ended_at": "2026-12-29T08:56:01.907Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, continue' on the updated intent (defaults 1-4, privacy page, consent withdrawal, PR review default for wording)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "c81804ba-1aa1-458b-aea0-be2c7fdebee9",
+      "step": null,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T08:57:14.710Z",
+      "ended_at": "2026-12-29T08:57:14.710Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'On it, commit + tracker'; Git confirms branch feat/gh-64-gtm-consent-banner",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-29T08:57:14.772Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": null,
+    "observed_work_seconds": 123.732,
+    "observed_wait_seconds": 918.316,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 63.236,
+    "unclassified_seconds": 8.408999999999985,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 918.316,
+    "failed_checks": 0,
+    "first_pass_verification_rate": null,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  },
+  "quality": {
+    "version": 1,
+    "as_of": "2026-12-29T08:57:14.771Z",
+    "source": "2-report.md",
+    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "findings": {
+      "total": 0,
+      "by_kind": {
+        "deviation": 0,
+        "bug": 0,
+        "design": 0,
+        "improve": 0,
+        "security": 0,
+        "performance": 0,
+        "docs": 0
+      },
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "by_classification": {
+        "introduced": 0,
+        "pre-existing": 0,
+        "ruled-out": 0,
+        "advisory": 0
+      },
+      "by_resolution": {
+        "open": 0,
+        "fixed": 0,
+        "accepted": 0,
+        "tech-debt": 0,
+        "doc-updated": 0
+      },
+      "deviations_by_type": {
+        "contradiction": 0,
+        "extension": 0,
+        "omission": 0
+      },
+      "pr_review": {
+        "total": 0,
+        "by_kind": {
+          "deviation": 0,
+          "bug": 0,
+          "design": 0,
+          "improve": 0,
+          "security": 0,
+          "performance": 0,
+          "docs": 0
+        },
+        "by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      }
+    },
+    "tech_debt": {
+      "total": 0,
+      "ticketed": 0,
+      "unticketed": 0
+    },
+    "tests": {
+      "written": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "scopes": 0
+    },
+    "test_runs": {
+      "recorded": 0,
+      "failed": 0,
+      "errors": 0,
+      "interrupted": 0
+    },
+    "closure_issues": []
+  }
+}
