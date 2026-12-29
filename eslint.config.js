@@ -3,6 +3,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 import globals from 'globals';
+import nx from '@nx/eslint-plugin';
 
 export default tseslint.config(
   js.configs.recommended,
@@ -51,6 +52,32 @@ export default tseslint.config(
     files: ['libs/site-consent/**/*.ts'],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
+    },
+  },
+  {
+    // Nx project tags (project.json): libraries never import apps, and apps import only
+    // libraries, never another app. Scoped to the tagged projects; implementation-harness-e2e
+    // imports the skills package source by path on purpose.
+    files: [
+      'libs/**/*.{ts,tsx,js,mjs}',
+      'apps/web-explorer/**/*.{ts,tsx,js,mjs}',
+      'apps/web-docs/**/*.{ts,tsx,js,mjs}',
+    ],
+    plugins: { '@nx': nx },
+    rules: {
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          // Web Docs reads the shared graph adapter from the workspace scripts folder.
+          allow: ['^.*/scripts/ci/graph-json\\.mjs$'],
+          // The banner is lazy-loaded; constants and the CSP host list are imported statically.
+          checkDynamicDependenciesExceptions: ['@artisyn-harness/site-consent'],
+          depConstraints: [
+            { sourceTag: 'type:lib', onlyDependOnLibsWithTags: ['type:lib'] },
+            { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['type:lib'] },
+          ],
+        },
+      ],
     },
   },
   {

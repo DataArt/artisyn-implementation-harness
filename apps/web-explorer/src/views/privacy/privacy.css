@@ -33,7 +33,9 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Tailwind's base makes every svg display:block, which broke the sentence around the icon. */
 .pv-link svg {
+  display: inline;
   vertical-align: -2px;
 }
 .pv-block .button {

@@ -5,7 +5,7 @@ title: Giscus Setup
 description: Manual runbook for wiring up or reconfiguring the giscus comments widget
 tags: [giscus, GitHub Discussions, comments widget, setup runbook]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:dev-document, at: 2026-12-29T15:40:00Z }
+updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
 ---
 
 # Giscus Setup
@@ -76,7 +76,7 @@ These are `VITE_`-prefixed because Vite inlines them at **build time**, not depl
 
 | Build                              | Where the values come from                                                                                                                                                                                                                                                                                                                                             |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Local (`dev` / `prod` config)      | `apps/web-docs/.env.dev` or `.env.prod`, loaded by the `envFile` of `web-docs:build` and `web-docs:serve`                                                                                                                                                                                                                                                              |
+| Local (`dev` / `prod` config)      | `apps/web-docs/.env.dev` or `.env.prod`. `web-docs:build` and `web-docs:serve` default to `dev`, and Nx loads the file by its naming rule when it exists, with no explicit `envFile`                                                                                                                                                                                   |
 | Web Explorer, local (`dev` config) | `apps/web-explorer/.env.dev`. Each app's `.env.dev` carries the shared site values, `NEXT_PUBLIC_GTM_ID` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Web Explorer's `build`, `e2e`, `lighthouse` and `preview` default to `dev`, and Nx loads the file by its naming rule when it exists, with no explicit `envFile`. The giscus variables live only in Web Docs' file |
 | CI and deployed site (`ci` config) | Variables `VITE_GITHUB_ORG`, `VITE_GITHUB_REPO`, `VITE_GISCUS_REPO_ID`, `VITE_GISCUS_CATEGORY_ID` of the `web` environment (Settings → Environments → `web` → Environment variables), passed to the build step of `.github/workflows/ci-web.yml` (every PR) and `.github/workflows/deploy-web.yml` (on merge); the `ci` configuration loads no env file                |
 

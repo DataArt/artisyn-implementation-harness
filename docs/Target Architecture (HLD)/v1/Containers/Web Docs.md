@@ -5,7 +5,7 @@ title: Web Docs Container
 description: Design intent for the Web Docs container — the VitePress static documentation site, served under the /docs/ subpath, which also publishes an agent index and starts the consent banner
 tags: [web-docs, vitepress, agent-index, csp, consent, hld]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:37Z }
-updated: { by: process:dev-document, at: 2026-12-29T16:20:00Z }
+updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
 ---
 
 # Web Docs Container
@@ -80,12 +80,12 @@ A section `index.md` is navigation; the section's prose lives in its `00 Overvie
 - Input: Markdown content under `docs/` (`srcDir`), VitePress config (`.vitepress/config.ts`), theme components (`.vitepress/theme/`), and the operational graph inputs (`docs/.og/edges.tsv`, `og.config.json`, `docs/.ogignore`). `docs/.og/cli.mjs check` runs before `vitepress build`. Any `edgeErrors` fail the build, so CI validates every merged `edges.tsv`
 - The build takes the Dev skill's Plain English rules JSON as a static input. Web Portal includes it in the deploy artifact. GitHub Pages serves it at `/<repo>/docs/plain-english.json`. Documentation Principles links to that URL.
 - Output: static HTML/CSS/JS in `apps/web-docs/.vitepress/dist/` — copied into `apps/web-portal/dist/docs/` by Web Portal's composition step, which is what `actions/upload-pages-artifact` and `actions/deploy-pages` actually publish. `config.ts`'s `buildEnd` hook writes `graph.json` into `dist/`. It is the versioned graph projection from the shared adapter `scripts/ci/graph-json.mjs`. The page carries only the document list and the projection's revision
-- Output: `sitemap.xml`, written by VitePress on every build, one URL per built page; Web Portal ships it at `<site>/docs/sitemap.xml`. It is separate from Web Explorer's root `sitemap.xml`, with no sitemap index linking them
+- Output: `sitemap.xml`, written by VitePress on every build, one URL per built page; Web Portal ships it at `<site>/docs/sitemap.xml`. Web Portal's `<site>/sitemap-index.xml` lists it next to Web Explorer's root `sitemap.xml`
 - Output: the agent index `agent-index.json`, written into `dist/` by the same `buildEnd` hook, one entry per built page, at most 5 MB; `web-docs:build` fails when it is empty, has an entry without a title or text, or is too large. Web Explorer's WebMCP tools fetch it from `/<repo>/docs/agent-index.json`; the entry shape is the contract both containers share, asserted by Web Portal. Detail: [Web Docs LLD](<../../../System Architecture (LLD)/Web Docs/00. Overview.md>)
 - Runtime dependencies: `cytoscape` renders the operational graph on the Graph Explorer page from `graph.json`, fetched same-origin via `import.meta.env.BASE_URL` with a `?rev=<revision>` query and validated before display. No `sql.js` and no WASM; the page CSP has no `'wasm-unsafe-eval'`. [Graph Explorer](<../../../Harness/07 Operational Graph/04 Graph Explorer.md>)
 - Guarantee: `web-docs:build` fails the build on any dead internal link, since `ignoreDeadLinks` is not set in `config.ts` (NFR-5)
 - Input: `@artisyn-harness/site-consent`, a workspace library. Only a build with the ID bundles it, as its own dynamic-import chunk. `docsCsp` in `.vitepress/utils/analytics.ts` holds the whole page policy. With the ID, it adds the library's `./csp` host list (NFR-10)
-- Output: the footer's **Privacy** link points at Web Explorer's `/privacy/`, outside the VitePress app; **Cookie settings** opens it when the library has not loaded. Both derive from `base`
+- Output: the footer's **Privacy** link points at Web Explorer's `/privacy/`, outside the VitePress app; **Cookie settings** opens it when the library has not loaded. Both derive from `base`. The footer link and the consent banner's Privacy link carry `target="_self"`, so the VitePress router leaves the click to the browser and a full page load reaches Web Explorer
 - Build-time config values (`VITE_GITHUB_ORG`, `VITE_GITHUB_REPO`, giscus repo/category IDs) are resolved at build time from `.env.dev` locally or the variables of the `web` GitHub Actions environment in CI — never read at request time, since the served artifact has no server runtime. The optional `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, shared with Web Explorer, is resolved the same way and adds the Google Search Console meta to every page. The optional `NEXT_PUBLIC_GTM_ID`, also shared with Web Explorer, is resolved the same way. It turns on the consent banner, the footer controls and the Google hosts in the page policy
 
 ## Constraints

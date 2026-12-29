@@ -295,8 +295,8 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
 
     const focusInBanner = () => banner.evaluate((el) => el.contains(document.activeElement));
     await page.keyboard.press('Tab');
-    // NFR-A7's skip link does not exist yet (TD-1); the banner must still not take the first Tab.
     expect(await focusInBanner(), 'the first Tab stays in the page, not the banner').toBe(false);
+    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
 
     const acceptButton = bannerButton(page, 'Accept');
     let reached = false;

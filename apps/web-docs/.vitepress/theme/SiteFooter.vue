@@ -8,8 +8,9 @@ import { consentEnabled as enabled, openCookieSettings, privacyUrl } from './coo
 
 <template>
   <footer v-if="enabled" class="site-footer">
-    <!-- A plain link: /privacy/ is a Web Explorer page, outside the VitePress app. -->
-    <a class="site-footer-link" :href="privacyUrl">Privacy</a>
+    <!-- /privacy/ is a Web Explorer page, outside the VitePress app. target="_self" makes
+         VitePress's router leave the click to the browser (a full page load), not render its 404. -->
+    <a class="site-footer-link" :href="privacyUrl" target="_self">Privacy</a>
     <button type="button" class="site-footer-link" @click="openCookieSettings">
       Cookie settings
     </button>

@@ -46,9 +46,9 @@
         "cwd": "{projectRoot}"
       },
       "configurations": {
-        "dev": { "envFile": "apps/web-docs/.env.dev" },
+        "dev": {},
         "ci": {},
-        "prod": { "envFile": "apps/web-docs/.env.prod" }
+        "prod": {}
       }
     },
     "build": {
@@ -65,9 +65,9 @@
         "command": "bash scripts/ci/site-build.sh"
       },
       "configurations": {
-        "dev": { "envFile": "apps/web-docs/.env.dev" },
+        "dev": {},
         "ci": {},
-        "prod": { "envFile": "apps/web-docs/.env.prod" }
+        "prod": {}
       }
     },
     "preview": {

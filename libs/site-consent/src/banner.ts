@@ -32,6 +32,9 @@ export function renderBanner(
   );
   const link = doc.createElement('a');
   link.href = privacyUrl;
+  // A full page load: an SPA router (VitePress) would otherwise catch the click and render
+  // its own 404 for a page of the other app. Routers leave links with a target alone.
+  link.target = '_self';
   link.textContent = 'Privacy';
   text.append(link);
 
