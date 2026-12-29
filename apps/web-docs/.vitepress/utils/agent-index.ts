@@ -7,7 +7,7 @@ type Element = DefaultTreeAdapterTypes.Element;
 
 // The GitHub Pages project site. The origin and project path are fixed public
 // URLs (not deployment configuration); `base` must sit under SITE_ROOT.
-const SITE_ORIGIN = 'https://dataart.github.io';
+export const SITE_ORIGIN = 'https://dataart.github.io';
 const SITE_ROOT = '/artisyn-implementation-harness/';
 
 /** Largest allowed agent-index.json, in bytes. */

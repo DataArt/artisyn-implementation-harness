@@ -6,7 +6,7 @@ import { defineConfig } from 'vitepress';
 import { scanSection } from './utils/sidebar';
 import { HLD_VERSION } from './utils/constants';
 import { registerContainers } from './utils/markdown-containers';
-import { AGENT_INDEX_MAX_BYTES, buildAgentIndex } from './utils/agent-index';
+import { AGENT_INDEX_MAX_BYTES, SITE_ORIGIN, buildAgentIndex } from './utils/agent-index';
 import { docsCsp } from './utils/analytics';
 import { buildProjection, type WebDocsGraph } from '../../../scripts/ci/graph-json.mjs';
 
@@ -36,6 +36,9 @@ export default withMermaid(
     title: 'Implementation Harness',
     description: 'AI-first engineering lifecycles',
     base,
+    // sitemap.xml on every build. VitePress resolves each page path against the
+    // hostname, so it is the whole docs root, base included (GH-64 addendum 01).
+    sitemap: { hostname: `${SITE_ORIGIN}${base}` },
     head: [
       ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon.png` }],
       [
