@@ -45,12 +45,12 @@ const greater = (a, b) => {
   return false;
 };
 
-function run(bin, args, quiet) {
+function run(bin, args, quiet, shell = false) {
   const result = spawnSync(bin, args, {
     cwd: root,
     encoding: 'utf8',
     stdio: quiet ? 'pipe' : 'inherit',
-    shell: onWindows,
+    shell,
   });
   if (result.status !== 0) {
     if (quiet) process.stderr.write(`${result.stdout ?? ''}${result.stderr ?? ''}`);
@@ -58,8 +58,10 @@ function run(bin, args, quiet) {
   }
   return result;
 }
+// On Windows `yarn` is a .cmd file, which only a shell can start. Node itself runs without one: a
+// shell would split `C:\Program Files\nodejs\node.exe`, or a root with a space, at the space.
 const nx = (args, quiet) =>
-  run(nxBin, [...nxBase, 'release', ...args, `--projects=${PROJECT}`], quiet);
+  run(nxBin, [...nxBase, 'release', ...args, `--projects=${PROJECT}`], quiet, onWindows);
 const stamp = (args, quiet) =>
   run(
     process.execPath,

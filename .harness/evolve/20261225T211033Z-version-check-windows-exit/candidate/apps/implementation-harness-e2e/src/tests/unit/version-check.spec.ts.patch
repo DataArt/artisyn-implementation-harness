@@ -1,0 +1,75 @@
+diff --git a/apps/implementation-harness-e2e/src/tests/unit/version-check.spec.ts b/apps/implementation-harness-e2e/src/tests/unit/version-check.spec.ts
+index 91f7196..97215a7 100644
+--- a/apps/implementation-harness-e2e/src/tests/unit/version-check.spec.ts
++++ b/apps/implementation-harness-e2e/src/tests/unit/version-check.spec.ts
+@@ -263,6 +263,70 @@ describe('version-check.mjs: failures stay silent (AC-4)', () => {
+   });
+ });
+ 
++// ------------------------------------------------------------------- exit on Windows
++
++/** Node.js 24 on Windows aborts (exit code 127) when `process.exit()` runs right after a completed
++ * HTTPS request to a real host (nodejs/node#56645). A local HTTP or HTTPS server does not reproduce
++ * it, so no test here can prove that the crash is gone; only runs on Windows against a real HTTPS
++ * host can. These tests keep the shape of the fix and what it must not break.
++ */
++describe('version-check.mjs: ends without a direct process.exit()', () => {
++  it("calls process.exit() only from the unref'd exit limit", () => {
++    const code = fs
++      .readFileSync(devScript, 'utf8')
++      .replace(/\/\*[\s\S]*?\*\//g, '')
++      .replace(/^\s*\/\/.*$/gm, '');
++    const limit = 'setTimeout(() => process.exit(0), EXIT_LIMIT_MS).unref()';
++    assert.equal(code.split('process.exit(').length, 2, 'one process.exit() call');
++    assert.ok(code.includes(limit), 'the call belongs to the exit limit');
++    assert.ok(code.includes('process.exitCode = 0;'));
++  });
++
++  it('open event-loop work does not hold the process', async () => {
++    reply = latest('v4.6.0');
++    // Keeps the event loop alive for 10 seconds, as an open connection can. A slow DNS lookup is
++    // different and not covered: `process.exit()` waits for it.
++    const NODE_OPTIONS = '--import=data:text/javascript,setTimeout(()=>{},10000)';
++    for (const version of ['4.6.0', '4.5.0']) {
++      const result = await check(project({ version }), { env: { NODE_OPTIONS } });
++      assert.equal(result.status, 0, result.stderr);
++      assert.equal(result.stdout === '', version === '4.6.0', result.stdout);
++      assert.ok(result.ms < 9000, `${version} took ${result.ms} ms`);
++    }
++  });
++
++  it('prints both messages to the last line', async () => {
++    reply = latest('v4.6.0');
++    const behind = await check(project({ version: '4.5.0' }));
++    assert.match(behind.stdout, /\nRelease notes: https:\S+\/releases\/tag\/v4\.6\.0\n$/);
++    const unknown = await check(project({ version: null }));
++    assert.match(unknown.stdout, /\nThen: \/implementation-harness patch apply\n$/);
++  });
++
++  it('exits 0 without an error text when the reader closes stdout early', async () => {
++    reply = latest('v4.6.0');
++    const root = project({ version: '4.5.0' });
++    const child = spawn(process.execPath, [devScript], {
++      cwd: root,
++      env: {
++        ...process.env,
++        ARTISYN_HARNESS_PROJECT_ROOT: root,
++        ARTISYN_HARNESS_RELEASES_API: api,
++        CHECK_ARTISYN_HARNESS_VERSION: 'true',
++      },
++    });
++    child.stdout.destroy();
++    let stderr = '';
++    child.stderr.on('data', (chunk) => (stderr += chunk));
++    const status = await new Promise((resolve, reject) => {
++      child.on('error', reject);
++      child.on('close', resolve);
++    });
++    assert.equal(stderr, '');
++    assert.equal(status, 0);
++  });
++});
++
+ // ------------------------------------------------------------------- AC-12: unknown version
+ 
+ describe('version-check.mjs: unknown deployed version (AC-12)', () => {

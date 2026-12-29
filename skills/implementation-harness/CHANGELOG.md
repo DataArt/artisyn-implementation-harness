@@ -1,3 +1,9 @@
+## [4.9.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.8.1...v4.9.0) (2026-12-29)
+
+### Bug Fixes
+
+- **harness:** end the version check without a direct process.exit ([2320d47](https://github.com/DataArt/artisyn-implementation-harness/commit/2320d475686741831b0ed319c149ed400f233111))
+
 ## [4.8.1](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.8.0...v4.8.1) (2026-12-08)
 
 ### Bug Fixes

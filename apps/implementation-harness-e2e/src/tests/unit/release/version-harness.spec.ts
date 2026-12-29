@@ -40,8 +40,8 @@ const marketplace = (version: string) =>
 
 /** A repo released at `released` (tagged), with one more commit on top: a harness feature, or
  * with `outside`, a feature that only changes files outside the harness (here the lockfile). */
-function repo(released: string, { outside = false } = {}) {
-  const root = tmpDir('version-harness-');
+function repo(released: string, { outside = false, prefix = 'version-harness-' } = {}) {
+  const root = tmpDir(prefix);
   writeAll(root, {
     [PACKAGE_JSON]: JSON.stringify({ name: '@dataart/x', version: released }, null, 2) + '\n',
     [CHANGELOG]: '# Curated history (3.5.0 and earlier)\n\n## 3.5.0\n\n- by hand\n',
@@ -69,7 +69,8 @@ function repo(released: string, { outside = false } = {}) {
     git(root, ['commit', '-q', '-m', 'feat(harness): a feature']);
   }
   const fake = write(path.join(tmpDir('fake-nx-'), 'nx.mjs'), FAKE_NX);
-  return { root, nx: `${process.execPath} ${fake}` };
+  // NX_CMD is split at spaces, so it cannot hold `C:\Program Files\nodejs\node.exe`.
+  return { root, nx: `node ${fake}` };
 }
 
 const versionHarness = (root: string, nx: string, next: string, args: string[] = []) =>
@@ -89,6 +90,16 @@ describe('version-harness.mjs', () => {
     assert.equal(JSON.parse(read(root, PACKAGE_JSON)).version, '4.1.0');
     assert.match(read(root, '.claude-plugin/marketplace.json'), /"ref": "v4\.1\.0"/);
     assert.equal(read(root, CHANGELOG).match(/^## \[4\.1\.0\]/gm)?.length, 1);
+  });
+
+  // On Windows a shell would split the root (and a Node under `C:\Program Files`) at the space.
+  it('stamps and checks a repo whose path has a space', () => {
+    const { root, nx } = repo('4.0.0', { prefix: 'version harness-' });
+    const stamped = versionHarness(root, nx, '4.1.0');
+    assert.equal(stamped.status, 0, stamped.stdout + stamped.stderr);
+    assert.match(read(root, '.claude-plugin/marketplace.json'), /"ref": "v4\.1\.0"/);
+    const checked = versionHarness(root, nx, '4.1.0', ['--check']);
+    assert.equal(checked.status, 0, checked.stdout + checked.stderr);
   });
 
   it('drops a stale entry when later commits change the version', () => {
