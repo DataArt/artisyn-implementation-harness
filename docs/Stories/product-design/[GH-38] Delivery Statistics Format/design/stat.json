@@ -1,0 +1,452 @@
+{
+  "schema_version": 2,
+  "lifecycle": "design",
+  "design_revision": 0,
+  "ticket": "GH-38",
+  "tracking_started_at": "2026-12-16T19:44:21.286Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-16T19:44:21.825Z",
+  "completed_at": null,
+  "coverage": "partial",
+  "stages": [
+    {
+      "id": "context-gathering",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "a60c9848-1f46-496c-83a6-a05560907527",
+          "started_at": "2026-12-16T19:44:21.825Z",
+          "ended_at": "2026-12-16T19:44:22.927Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "ceremony",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "fc0649be-81f4-4ad6-8737-9c68280b6d81",
+          "started_at": "2026-12-16T19:44:23.546Z",
+          "ended_at": "2026-12-16T19:52:56.588Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+          "started_at": "2026-12-16T20:08:46.931Z",
+          "ended_at": "2026-12-17T07:27:14.993Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
+          "started_at": "2026-12-17T07:28:07.314Z",
+          "ended_at": "2026-12-17T07:52:15.892Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+          "started_at": "2026-12-17T08:26:42.588Z",
+          "ended_at": "2026-12-17T08:58:42.309Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+          "started_at": "2026-12-17T09:00:50.861Z",
+          "ended_at": "2026-12-17T10:06:15.218Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "id": "review-gate",
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "2e45dac5-da4b-41b6-95e8-19e29521b202",
+          "started_at": "2026-12-17T10:07:31.433Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "id": "address-feedback",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "publish",
+      "status": "pending",
+      "attempts": []
+    },
+    {
+      "id": "completion",
+      "status": "pending",
+      "attempts": []
+    }
+  ],
+  "steps": [],
+  "intervals": [
+    {
+      "id": "d7fb79f4-5b6b-4a1a-809a-698e96173fc3",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "a60c9848-1f46-496c-83a6-a05560907527",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-16T19:44:21.825Z",
+      "ended_at": "2026-12-16T19:44:22.927Z",
+      "last_observed_at": "2026-12-16T19:44:22.927Z"
+    },
+    {
+      "id": "4a9f108b-31db-43d2-96b4-3c22108119e8",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "fc0649be-81f4-4ad6-8737-9c68280b6d81",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-16T19:44:23.546Z",
+      "ended_at": "2026-12-16T19:52:56.588Z",
+      "last_observed_at": "2026-12-16T19:52:56.588Z"
+    },
+    {
+      "id": "22f94cfb-a545-473d-8a60-cd0019bfe119",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-16T20:08:46.931Z",
+      "ended_at": "2026-12-16T20:20:56.168Z",
+      "last_observed_at": "2026-12-16T20:20:56.168Z"
+    },
+    {
+      "id": "11811e25-0c0d-414a-8e90-c242e2eedc97",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting decisions sign-off",
+      "started_at": "2026-12-16T20:20:56.168Z",
+      "ended_at": "2026-12-17T07:25:40.161Z",
+      "last_observed_at": "2026-12-17T07:25:40.161Z"
+    },
+    {
+      "id": "27eddc51-bd27-4e65-ac55-cced2e75248c",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting frame sign-off",
+      "started_at": "2026-12-17T07:25:40.161Z",
+      "ended_at": "2026-12-17T07:27:14.993Z",
+      "last_observed_at": "2026-12-17T07:27:14.993Z"
+    },
+    {
+      "id": "8d23f2de-e775-4467-8661-9dfaf9aeff87",
+      "stage_id": "research",
+      "stage_attempt_id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-17T07:28:07.314Z",
+      "ended_at": "2026-12-17T07:50:15.940Z",
+      "last_observed_at": "2026-12-17T07:50:15.940Z"
+    },
+    {
+      "id": "386dbce4-aef9-42e1-9368-a942afd17711",
+      "stage_id": "research",
+      "stage_attempt_id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting research sign-off",
+      "started_at": "2026-12-17T07:50:15.940Z",
+      "ended_at": "2026-12-17T07:52:15.892Z",
+      "last_observed_at": "2026-12-17T07:52:15.892Z"
+    },
+    {
+      "id": "87f0b362-b6a1-4343-921f-10ae3283ae93",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-17T08:26:42.588Z",
+      "ended_at": "2026-12-17T08:28:26.121Z",
+      "last_observed_at": "2026-12-17T08:28:26.121Z"
+    },
+    {
+      "id": "f1cbaf98-59c5-4ef1-943d-855272e22ce3",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting viability OQ resolution",
+      "started_at": "2026-12-17T08:28:26.121Z",
+      "ended_at": "2026-12-17T08:33:29.919Z",
+      "last_observed_at": "2026-12-17T08:33:29.919Z"
+    },
+    {
+      "id": "7f99da57-07e3-4eb6-8254-216122798bcf",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-17T08:33:29.919Z",
+      "ended_at": "2026-12-17T08:51:58.720Z",
+      "last_observed_at": "2026-12-17T08:51:58.720Z"
+    },
+    {
+      "id": "f37768d5-d0b8-4492-ad95-3d63bdb93a71",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting evaluate sign-off",
+      "started_at": "2026-12-17T08:51:58.720Z",
+      "ended_at": "2026-12-17T08:58:42.309Z",
+      "last_observed_at": "2026-12-17T08:58:42.309Z"
+    },
+    {
+      "id": "f093f265-68ec-4efa-90f5-3e3025d6a2ff",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-17T09:00:50.861Z",
+      "ended_at": "2026-12-17T09:01:51.344Z",
+      "last_observed_at": "2026-12-17T09:01:51.344Z"
+    },
+    {
+      "id": "f4e34526-e473-4fb3-9350-8a36c3a26f73",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting solution specification answers",
+      "started_at": "2026-12-17T09:01:51.344Z",
+      "ended_at": "2026-12-17T09:04:01.222Z",
+      "last_observed_at": "2026-12-17T09:04:01.222Z"
+    },
+    {
+      "id": "c0edda2b-d93b-4b36-8fca-a98eceaf247c",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-17T09:04:01.222Z",
+      "ended_at": "2026-12-17T09:39:53.432Z",
+      "last_observed_at": "2026-12-17T09:39:53.432Z"
+    },
+    {
+      "id": "53535624-941f-47e4-958f-867b89fe652e",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting solution sign-off",
+      "started_at": "2026-12-17T09:39:53.432Z",
+      "ended_at": "2026-12-17T10:06:15.218Z",
+      "last_observed_at": "2026-12-17T10:06:15.218Z"
+    },
+    {
+      "id": "a3324320-9e1a-4aed-a5dc-d474b6d95824",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "2e45dac5-da4b-41b6-95e8-19e29521b202",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-17T10:07:31.433Z",
+      "ended_at": "2026-12-17T10:15:28.864Z",
+      "last_observed_at": "2026-12-17T10:15:28.864Z"
+    },
+    {
+      "id": "8cff5622-f698-4b59-a308-33d715090196",
+      "stage_id": "review-gate",
+      "stage_attempt_id": "2e45dac5-da4b-41b6-95e8-19e29521b202",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting design approval from Anton Merkulov on pull request 62",
+      "started_at": "2026-12-17T10:15:28.864Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-17T10:15:28.864Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-gathering-signoff-01",
+      "stage_id": "context-gathering",
+      "stage_attempt_id": "a60c9848-1f46-496c-83a6-a05560907527",
+      "step": null,
+      "design_revision": 0,
+      "name": "Context Gathering sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-16T19:44:22.313Z",
+      "ended_at": "2026-12-16T19:44:22.313Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved the gathered context and chose option A: the viewer application is a container in this repo reading local story files, not a separate repository. They also asked that the work stay on its own branch.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "fc0649be-81f4-4ad6-8737-9c68280b6d81",
+      "step": null,
+      "design_revision": 0,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-16T19:51:17.510Z",
+      "ended_at": "2026-12-16T19:51:17.510Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed the feature branch docs/gh-38-delivery-statistics-format and approved the first commit of the story folder. They also chose priority: medium and area: harness for the tracker transition.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "frame-decisions-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame decisions sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T07:22:31.928Z",
+      "ended_at": "2026-12-17T07:22:31.928Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed three decisions, merging the cost-source candidate into decision 1: choosing to carry cost and choosing where it comes from are settled together. Person identity and revision rollout stay separate.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "frame-signoff-01",
+      "stage_id": "frame",
+      "stage_attempt_id": "c663dea9-93a9-4a2c-ac55-63355cb1f2a5",
+      "step": null,
+      "design_revision": 0,
+      "name": "Frame sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T07:26:56.584Z",
+      "ended_at": "2026-12-17T07:26:56.584Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved the Frame and accepted all four proposed criteria: EC5 fitness to aggregate, EC6 person identity as a deliberate choice, EC7 backward-readable revision, EC8 harness version carried in the record.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "research-signoff-01",
+      "stage_id": "research",
+      "stage_attempt_id": "63827dcd-a8ff-4aab-a7b8-92078ea254ee",
+      "step": null,
+      "design_revision": 0,
+      "name": "Research sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T07:51:50.119Z",
+      "ended_at": "2026-12-17T07:51:50.119Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed all three option sets are complete and the V/E classification of the 36 open questions is correct, and approved moving to Evaluate.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "evaluate-signoff-01",
+      "stage_id": "evaluate",
+      "stage_attempt_id": "b4602a8b-d4d6-4042-b60b-8de47ecb20ef",
+      "step": null,
+      "design_revision": 0,
+      "name": "Evaluate sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T08:58:14.318Z",
+      "ended_at": "2026-12-17T08:58:14.318Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved the three recommendations and agreed to amend EC6 from a configurable choice to a deliberate and recorded choice. The WAF P1 on the cost reader contract is accepted as a condition before implementation.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "solution-signoff-01",
+      "stage_id": "solution",
+      "stage_attempt_id": "60971202-a07c-4e44-9079-c442f38dc1f0",
+      "step": null,
+      "design_revision": 0,
+      "name": "Solution sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-17T10:05:54.173Z",
+      "ended_at": "2026-12-17T10:05:54.173Z",
+      "result": "passed",
+      "evidence_ref": "Developer reviewed the solution artifacts, supplied their own effort estimates totalling 59 hours across sixteen units, and approved the commit.",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-17T10:15:29.364Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": null,
+    "observed_work_seconds": 6474.464999999999,
+    "observed_wait_seconds": 42517.828,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0.5,
+    "wait_seconds_to_date": 42518.328,
+    "unclassified_seconds": 3275.2850000000035,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 42387.950000000004,
+    "failed_checks": 0,
+    "first_pass_verification_rate": 1,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  }
+}
