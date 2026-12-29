@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect, url, cspViolations, BASE_PATH, type PageReport } from './pages-emulation';
+import { ROUTES } from './routes';
 
 // GH-64: the consent banner, the consent-gated Tag Manager loader and the privacy page.
 // The ID comes from the e2e process (Nx loads .env.dev for the dev configuration).
@@ -12,7 +13,7 @@ const GTM_JS = 'https://www.googletagmanager.com/gtm.js';
 type ConsentWindow = Window & {
   __gtmStub?: boolean;
   dataLayer?: unknown[];
-  artisynConsent?: { open(): void; withdraw(): void; choice(): string | undefined };
+  artisynConsent?: { open(): void; withdraw(): void; choice(): string | null };
 };
 
 const isGoogle = (requestUrl: string) => {
@@ -66,12 +67,12 @@ async function accept(page: Page) {
 test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
   test.skip(!GTM_ID, 'the build has no analytics ID');
 
-  test('AC-1: the banner shows on / and /get-started/ with no stored choice, and no Google request is made', async ({
-    page,
-    report,
-  }) => {
-    await stubGtm(page);
-    for (const route of ['/', '/get-started/']) {
+  for (const route of ROUTES) {
+    test(`AC-1: ${route} shows the banner with no stored choice and makes no Google request`, async ({
+      page,
+      report,
+    }) => {
+      await stubGtm(page);
       await visit(page, route);
       const banner = consentBanner(page);
       await expect(banner).toBeVisible();
@@ -90,9 +91,11 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
         );
       });
       expect(afterShell, 'banner is appended after the page content').toBe(true);
-    }
-    expect(googleRequests(report.requests)).toEqual([]);
-  });
+      await page.waitForLoadState('networkidle');
+      expect(googleRequests(report.requests)).toEqual([]);
+      expect(await cspViolations(page, report)).toEqual([]);
+    });
+  }
 
   test('AC-2, AC-14: Accept pushes the tag restriction, consent defaults and gtm.js event in order, then loads gtm.js with the ID', async ({
     page,
@@ -156,19 +159,23 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
     expect(gtmRequests(report)).toHaveLength(2);
   });
 
-  test('AC-3: after Decline the next page shows no banner and makes no Google request', async ({
+  test('AC-3: after Decline every route shows no banner and makes no Google request', async ({
     page,
     report,
   }) => {
+    test.slow();
     await stubGtm(page);
     await visit(page, '/');
     await bannerButton(page, 'Decline').click();
     await expect(consentBanner(page)).toBeHidden();
-    await visit(page, '/get-started/');
-    await expect(consentBanner(page)).toHaveCount(0);
-    expect(
-      await page.evaluate(() => (window as unknown as ConsentWindow).artisynConsent?.choice())
-    ).toBe('denied');
+    for (const route of ROUTES) {
+      await visit(page, route);
+      await expect(consentBanner(page), `${route} shows no banner`).toHaveCount(0);
+      expect(
+        await page.evaluate(() => (window as unknown as ConsentWindow).artisynConsent?.choice()),
+        `${route} reads the stored choice`
+      ).toBe('denied');
+    }
     expect(await storedConsent(page)).toEqual({ v: 1, choice: 'denied', at: expect.any(Number) });
     expect(googleRequests(report.requests)).toEqual([]);
   });
@@ -208,7 +215,17 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
     await context.addCookies([
       gaCookie('_ga', `${BASE_PATH}/`),
       gaCookie('_ga_ABC', `${BASE_PATH}/`),
+      gaCookie('_ga', '/'),
       gaCookie('_ga_OTHER', '/'),
+      // Host-only: the url form sets no Domain attribute; the path comes from the URL.
+      {
+        name: '_ga',
+        value: 'GA1.1.987654321.1700000000',
+        url: `https://dataart.github.io${BASE_PATH}/`,
+        expires,
+        secure: true,
+        sameSite: 'Lax' as const,
+      },
     ]);
     await stubGtm(page);
     await visit(page, '/privacy/');
@@ -222,10 +239,14 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
     await page.waitForFunction(() => 'artisynConsent' in window);
     await page.waitForLoadState('networkidle');
 
-    const names = (await context.cookies(url('/privacy/'))).map((c) => c.name);
-    expect(names).not.toContain('_ga');
-    expect(names).not.toContain('_ga_ABC');
-    expect(names).toContain('_ga_OTHER');
+    const gaCookies = (await context.cookies())
+      .filter((c) => c.name.startsWith('_ga'))
+      .map((c) => [c.name, c.path, c.domain].join(' '))
+      .sort();
+    expect(gaCookies, 'only the cookies on path / survive').toEqual([
+      '_ga / .dataart.github.io',
+      '_ga_OTHER / .dataart.github.io',
+    ]);
     expect(await storedConsent(page)).toEqual({ v: 1, choice: 'denied', at: expect.any(Number) });
     expect(googleRequests(report.requests.slice(mark))).toEqual([]);
   });
@@ -308,18 +329,20 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
   test('AC-9: a focused element near the viewport bottom scrolls clear of the banner', async ({
     page,
   }) => {
+    test.slow();
     await page.setViewportSize({ width: 390, height: 640 });
     await stubGtm(page);
     await visit(page, '/');
     const banner = consentBanner(page);
     await expect(banner).toBeVisible();
     // html { scroll-behavior: smooth } animates the focus scroll, and the banner may correct it
-    // once that ends; wait until scrolling has stopped for 300 ms.
+    // once that ends; return once two scrollY reads 100 ms apart are equal (about 3 s at most).
+    const scrollY = () => page.evaluate(() => window.scrollY);
     const settle = async () => {
-      let last = -1;
-      for (let i = 0; i < 20; i++) {
-        await page.waitForTimeout(300);
-        const y = await page.evaluate(() => window.scrollY);
+      let last = await scrollY();
+      for (let i = 0; i < 30; i++) {
+        await page.waitForTimeout(100);
+        const y = await scrollY();
         if (y === last) return;
         last = y;
       }

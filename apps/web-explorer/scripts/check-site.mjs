@@ -466,7 +466,7 @@ async function main() {
     process.exit(1);
   }
   console.log(
-    `check-site: metadata complete on ${routes.length} routes and 404.html; sitemap and llms.txt list ${indexable.length} URLs; CSP covers every inline script on ${pages.length} pages`
+    `check-site: metadata complete on ${routes.length} routes and 404.html; sitemap and llms.txt list ${indexable.length} URLs; CSP covers every inline script on ${pages.length} pages; analytics hosts ${analytics ? 'on' : 'off'}`
   );
 }
 

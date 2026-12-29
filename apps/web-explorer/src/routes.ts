@@ -355,7 +355,7 @@ export const routes: RouteEntry[] = [
     path: ROUTE_PATHS.privacy,
     title: 'Privacy',
     description:
-      'What this site measures and when, which cookies and storage it uses, how to change or withdraw your consent, and where the DataArt Privacy Policy covers the rest.',
+      'What this site measures, which cookies and storage it uses, and where the DataArt Privacy Policy covers the rest.',
     index: true,
     keywords: ['privacy', 'cookies', 'consent'],
     sources: ['src/views/privacy'],

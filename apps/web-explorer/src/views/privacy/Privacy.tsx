@@ -3,6 +3,7 @@ import { STORAGE_KEY as CONSENT_KEY } from '@artisyn-harness/site-consent';
 import { docsUrl, gtmId } from '../../env';
 import { basePath, siteOrigin } from '../../site';
 import WithdrawButton from './WithdrawButton';
+import './privacy.css';
 
 const DATAART_POLICY = 'https://www.dataart.com/dataart-privacy-policy';
 const PRIVACY_EMAIL = 'privacy@dataart.com';
@@ -34,7 +35,7 @@ function Analytics() {
           <li>
             Your choice: stored in your browser&apos;s local storage as{' '}
             <code className="mono">{CONSENT_KEY}</code>. It is kept 12 months, then you are asked
-            again. Both apps share one choice.
+            again. The documentation uses the same choice.
           </li>
         </ul>
       </section>
@@ -71,8 +72,8 @@ export default function Privacy() {
           This page covers this site: Web Explorer, the pages you are reading now, and the{' '}
           <a href={docsUrl} className="pv-link">
             Artisyn documentation
-          </a>{' '}
-          at <code className="mono">/docs/</code>.
+          </a>
+          .
         </p>
       </div>
 
