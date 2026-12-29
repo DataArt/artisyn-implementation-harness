@@ -68,22 +68,30 @@
     },
     {
       "id": "test",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "cb6342b0-78e0-4d7f-9276-ee0b0b704ab6",
           "started_at": "2026-12-29T14:29:00.616Z",
-          "ended_at": null,
+          "ended_at": "2026-12-29T14:54:12.038Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "document",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+          "started_at": "2026-12-29T14:54:12.083Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -250,6 +258,16 @@
           "outcome": "completed"
         }
       ],
+      "flags": []
+    },
+    {
+      "id": "step-09",
+      "title": "Web Docs: sitemap generation (addendum 01)",
+      "order": 9,
+      "plan_ref": "1-plan-addendum-01.md#step-9",
+      "depends_on": [],
+      "status": "pending",
+      "attempts": [],
       "flags": []
     }
   ],
@@ -1784,8 +1802,76 @@
       "reason": "approval",
       "detail": "Awaiting test sign-off",
       "started_at": "2026-12-29T14:51:46.661Z",
+      "ended_at": "2026-12-29T14:54:12.038Z",
+      "last_observed_at": "2026-12-29T14:54:12.038Z"
+    },
+    {
+      "id": "33c1f6fc-b630-4d9c-b6bd-5b3f99c93d99",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-29T14:54:12.083Z",
+      "ended_at": "2026-12-29T14:58:31.716Z",
+      "last_observed_at": "2026-12-29T14:58:31.716Z"
+    },
+    {
+      "id": "91d8d337-2c40-4c39-9a03-97f9167d07f5",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Deviation decisions: RF-072, RF-069, RF-073, RF-017, RF-005",
+      "started_at": "2026-12-29T14:58:31.716Z",
+      "ended_at": "2026-12-29T15:03:50.637Z",
+      "last_observed_at": "2026-12-29T15:03:50.637Z"
+    },
+    {
+      "id": "2bb756a9-3290-4d26-a0ba-4f60ebec01d9",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-29T15:03:50.637Z",
+      "ended_at": "2026-12-29T15:08:36.774Z",
+      "last_observed_at": "2026-12-29T15:08:36.774Z"
+    },
+    {
+      "id": "33c38f39-2991-4ad4-9c5b-30b15622b16c",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T15:08:36.774Z",
+      "ended_at": "2026-12-29T15:08:37.462Z",
+      "last_observed_at": "2026-12-29T15:08:37.462Z"
+    },
+    {
+      "id": "ef826ce7-5418-4c2f-840d-daabac3b3cbb",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-29T15:08:37.462Z",
+      "ended_at": "2026-12-29T15:40:19.193Z",
+      "last_observed_at": "2026-12-29T15:40:19.193Z"
+    },
+    {
+      "id": "63c5644c-aa1f-405f-9558-d38bc339856b",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting document sign-off (incl. addendum Step 9) and RF-043/RF-062 container settings",
+      "started_at": "2026-12-29T15:40:19.193Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-29T14:51:46.661Z"
+      "last_observed_at": "2026-12-29T15:40:19.193Z"
     }
   ],
   "checks": [
@@ -3437,21 +3523,82 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "doc-audit-run-01",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "name": "yarn npm audit moderate",
+      "kind": "test",
+      "started_at": "2026-12-29T15:08:36.774Z",
+      "ended_at": "2026-12-29T15:08:37.462Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for yarn npm audit moderate",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T15:08:37.462Z"
+    },
+    {
+      "id": "doc-parse5-01",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "name": "parse5 8.1.1 bump verified",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T15:08:37.507Z",
+      "ended_at": "2026-12-29T15:08:37.507Z",
+      "result": "passed",
+      "evidence_ref": "parse5 ^7.3.0 -> ^8.1.1 in web-explorer and web-docs (GHSA-wp8c-jm64-5g84, high). yarn why: 8.1.1 only. Audit: no suggestions. Uncached test/typecheck/lint/build pass for both apps; check-site 59 pages; Web Docs agent-index 119 entries; dev e2e 296 passed / 0 failed.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "doc-sitemap-01",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "name": "Addendum 01: Web Docs sitemap (AC-15, AC-16)",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T15:38:50.780Z",
+      "ended_at": "2026-12-29T15:38:50.780Z",
+      "result": "passed",
+      "evidence_ref": "web-docs:build logs 'generating sitemap'; dist/sitemap.xml has 121 <loc>, equal to agent-index.json's 121 entries; all start with https://dataart.github.io/artisyn-implementation-harness/docs/; 0 under /Stories/; all 121 resolve to built files; web-docs test/typecheck/lint pass uncached; web-portal dist has docs/sitemap.xml",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T15:43:17.964Z",
+      "ended_at": "2026-12-29T15:43:17.964Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it': approves the docs, the 3 Document commits, and the addendum Step 9 (sitemap) as implemented and tested; container rules 'Not yet, before merge' (TD-4)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-29T14:53:46.766Z",
+    "as_of": "2026-12-29T15:43:28.993Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 6358.957000000001,
-    "observed_wait_seconds": 15789.648,
+    "observed_work_seconds": 8807.146,
+    "observed_wait_seconds": 16253.946,
     "open_work_seconds": 0,
-    "open_wait_seconds": 120.105,
-    "unclassified_seconds": 236.97700000000032,
+    "open_wait_seconds": 189.8,
+    "unclassified_seconds": 237.0220000000001,
     "rework_seconds": 807.729,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1513.238,
+    "approval_wait_seconds": 1977.536,
     "failed_checks": 10,
     "first_pass_verification_rate": 0.5,
     "human_reported_seconds": null,
@@ -3460,59 +3607,59 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-29T14:53:46.761Z",
+    "as_of": "2026-12-29T15:43:28.985Z",
     "source": "2-report.md",
-    "source_sha256": "c017fc998bd78228c2cfe7254a0cb21369f72999bbc9af6b9c820da6780c8bbf",
+    "source_sha256": "56e1ae58af87f12037a84bb40c0964259300d7875e3ac296d30843b01417ecbf",
     "findings": {
-      "total": 68,
+      "total": 82,
       "by_kind": {
-        "deviation": 6,
+        "deviation": 11,
         "bug": 2,
         "design": 26,
         "improve": 9,
-        "security": 10,
+        "security": 11,
         "performance": 1,
-        "docs": 14
+        "docs": 22
       },
       "by_severity": {
         "critical": 0,
-        "high": 2,
-        "medium": 21,
-        "low": 33,
-        "info": 12
+        "high": 3,
+        "medium": 24,
+        "low": 41,
+        "info": 14
       },
       "by_classification": {
-        "introduced": 54,
-        "pre-existing": 6,
+        "introduced": 67,
+        "pre-existing": 7,
         "ruled-out": 0,
         "advisory": 8
       },
       "by_resolution": {
-        "open": 20,
-        "fixed": 41,
-        "accepted": 6,
-        "tech-debt": 1,
-        "doc-updated": 0
+        "open": 0,
+        "fixed": 42,
+        "accepted": 8,
+        "tech-debt": 3,
+        "doc-updated": 29
       },
       "deviations_by_type": {
-        "contradiction": 3,
-        "extension": 0,
-        "omission": 3
+        "contradiction": 4,
+        "extension": 3,
+        "omission": 4
       },
       "pr_review": {
-        "total": 18,
+        "total": 19,
         "by_kind": {
           "deviation": 0,
           "bug": 0,
           "design": 6,
           "improve": 6,
-          "security": 0,
+          "security": 1,
           "performance": 0,
           "docs": 6
         },
         "by_severity": {
           "critical": 0,
-          "high": 0,
+          "high": 1,
           "medium": 3,
           "low": 7,
           "info": 8
@@ -3520,9 +3667,9 @@
       }
     },
     "tech_debt": {
-      "total": 3,
+      "total": 4,
       "ticketed": 0,
-      "unticketed": 3
+      "unticketed": 4
     },
     "tests": {
       "written": null,
@@ -3532,32 +3679,11 @@
       "scopes": 8
     },
     "test_runs": {
-      "recorded": 36,
+      "recorded": 37,
       "failed": 9,
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": [
-      "RF-001: open",
-      "RF-003: open",
-      "RF-005: open",
-      "RF-008: open",
-      "RF-009: open",
-      "RF-015: open",
-      "RF-017: open",
-      "RF-023: open",
-      "RF-024: open",
-      "RF-025: open",
-      "RF-042: open",
-      "RF-043: open",
-      "RF-018: open",
-      "RF-050: open",
-      "RF-062: open",
-      "RF-064: open",
-      "RF-065: open",
-      "RF-066: open",
-      "RF-067: open",
-      "RF-068: open"
-    ]
+    "closure_issues": []
   }
 }
