@@ -352,6 +352,15 @@ export const routes: RouteEntry[] = [
     sources: ['src/views/cookbook/case/adoption'],
   },
   {
+    path: ROUTE_PATHS.privacy,
+    title: 'Privacy',
+    description:
+      'What this site measures and when, which cookies and storage it uses, how to change or withdraw your consent, and where the DataArt Privacy Policy covers the rest.',
+    index: true,
+    keywords: ['privacy', 'cookies', 'consent'],
+    sources: ['src/views/privacy'],
+  },
+  {
     path: '/comic/',
     title: 'The factory that remembers',
     description:

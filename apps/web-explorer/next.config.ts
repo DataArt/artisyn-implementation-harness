@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
+  transpilePackages: ['@artisyn-harness/site-consent'],
   env: { HARNESS_VERSION: harnessVersion },
 };
 

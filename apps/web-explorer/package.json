@@ -9,6 +9,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@artisyn-harness/site-consent": "workspace:*",
     "@xyflow/react": "^12.11.6",
     "d3-array": "^3.2.4",
     "d3-scale": "^4.0.2",

@@ -16,6 +16,7 @@ export const ROUTE_PATHS = {
   agenticStack: '/harness/stack/',
   aiNativeSdlc: '/harness/sdlc/',
   cloudAgents: '/harness/cloud-agents/',
+  privacy: '/privacy/',
 } as const;
 
 export type OnboardingStep = {
