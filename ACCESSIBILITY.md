@@ -102,9 +102,10 @@ Partial-support notes:
 
 - The animated terminal at the top of the landing page plays on its own and cannot yet be paused, except by turning on reduced motion.
 - Interactive diagrams on the Inside the loop and Docs flow pages, and Mermaid diagrams in the documentation, do not yet have a text alternative beyond the surrounding prose.
-- There is no skip-to-content link yet, so keyboard users move through the header on every page.
 - Some text on every page of the promotional site is below the 4.5:1 contrast ratio, mainly the purple accent, the muted grey and some page-specific colours. An automated check now runs on every change and stops it from getting worse while the colours are reworked.
 - On the Docs flow page, some diagram controls sit inside other controls, some targets are smaller than 24 by 24 pixels, and some node names do not include their visible text.
+- On very short viewports (about 320 by 256 pixels, or 400% zoom), the fixed consent banner takes about two thirds of the screen height. Focus stays visible, but little reading area is left until you make a choice.
+- Inside an open modal, a focused element near the bottom of the modal can stay partly under the consent banner. It is never fully hidden, and the banner closes after one choice.
 
 Each of these is tracked against the HLD accessibility requirements. Please open an accessibility issue if you find another barrier, or if one of these affects you more than the list suggests.
 

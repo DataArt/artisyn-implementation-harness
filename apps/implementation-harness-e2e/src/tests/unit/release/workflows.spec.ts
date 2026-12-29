@@ -273,8 +273,19 @@ describe('ci-web.yml', () => {
       'VITE_GITHUB_REPO',
       'VITE_GISCUS_REPO_ID',
       'VITE_GISCUS_CATEGORY_ID',
+      'NEXT_PUBLIC_GTM_ID',
     ])
       assert.ok(text.includes(`vars.${name}`), name);
+  });
+
+  it('passes the GTM container ID to both the build and the e2e/Lighthouse steps', () => {
+    const steps = jobs['build-and-test'].steps as { name?: string; env?: Record<string, string> }[];
+    for (const stepName of ['Build (affected)', 'E2E and Lighthouse (affected)'])
+      assert.equal(
+        steps.find((s) => s.name === stepName)?.env?.NEXT_PUBLIC_GTM_ID,
+        '${{ vars.NEXT_PUBLIC_GTM_ID }}',
+        stepName
+      );
   });
 
   it('runs a pinned, checksum-verified gitleaks over the full history', () => {
@@ -422,6 +433,7 @@ describe('deploy-web.yml', () => {
       'VITE_GITHUB_REPO',
       'VITE_GISCUS_REPO_ID',
       'VITE_GISCUS_CATEGORY_ID',
+      'NEXT_PUBLIC_GTM_ID',
     ])
       assert.ok(text.includes(`vars.${name}`), name);
   });

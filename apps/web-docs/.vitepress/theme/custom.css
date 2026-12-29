@@ -1,3 +1,14 @@
+/* The consent banner (libs/site-consent) reads these. They point at
+   VitePress tokens, which VitePress swaps under `.dark`, so one mapping on
+   :root serves both themes (GH-64). */
+:root {
+  --consent-bg: var(--vp-c-bg-soft);
+  --consent-fg: var(--vp-c-text-1);
+  --consent-border: var(--vp-c-divider);
+  --consent-accent: var(--vp-c-brand-1);
+  --consent-focus: var(--vp-c-brand-1);
+}
+
 /* Collapsible left/right sidebars (SidebarToggles.vue), desktop only — on
    mobile both panels are already off-canvas drawers, so collapsing them
    would just hide the only way to open the drawer. */

@@ -6,13 +6,20 @@ import { defineConfig } from 'vitepress';
 import { scanSection } from './utils/sidebar';
 import { HLD_VERSION } from './utils/constants';
 import { registerContainers } from './utils/markdown-containers';
-import { AGENT_INDEX_MAX_BYTES, buildAgentIndex } from './utils/agent-index';
+import { AGENT_INDEX_MAX_BYTES, SITE_ORIGIN, buildAgentIndex } from './utils/agent-index';
+import { docsCsp } from './utils/analytics';
 import { buildProjection, type WebDocsGraph } from '../../../scripts/ci/graph-json.mjs';
 
 // GitHub Pages project-site URL shape: https://dataart.github.io/artisyn-implementation-harness/docs/
 // Web Docs is served under the /docs/ subpath; web-portal composes it alongside
 // Web Explorer (served at the project-site root) into one deploy artifact.
 const base = '/artisyn-implementation-harness/docs/';
+// The project-site root (Web Explorer), derived from `base`: the consent
+// banner's GA cookie path and the shared /privacy/ page both live there.
+if (!base.endsWith('/docs/'))
+  throw new Error(`config: base ${base} must end in /docs/ for the site root to be derived`);
+const siteRoot = base.slice(0, -'docs/'.length);
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID || '';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const graphFile = 'graph.json';
 // The GraphExplorer data loader stores its build-time projection here
@@ -29,14 +36,17 @@ export default withMermaid(
     title: 'Implementation Harness',
     description: 'AI-first engineering lifecycles',
     base,
+    // sitemap.xml on every build. VitePress resolves each page path against the
+    // hostname, so it is the whole docs root, base included (GH-64 addendum 01).
+    sitemap: { hostname: `${SITE_ORIGIN}${base}` },
     head: [
       ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon.png` }],
       [
         'meta',
         {
           'http-equiv': 'Content-Security-Policy',
-          content:
-            "default-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https://giscus.app https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://giscus.app; frame-src https://giscus.app; object-src 'none'; base-uri 'self'",
+          // The Google hosts are added only when the build has a container ID.
+          content: docsCsp(gtmId),
         },
       ],
       [
@@ -212,6 +222,14 @@ export default withMermaid(
     },
 
     vite: {
+      // Build-time values for the consent banner and the footer links
+      // (theme/index.ts, SiteFooter.vue). With no ID, `__GTM_ID__` is '' and
+      // the consent code is dropped from the bundle.
+      define: {
+        __GTM_ID__: JSON.stringify(gtmId),
+        __PRIVACY_URL__: JSON.stringify(`${siteRoot}privacy/`),
+        __COOKIE_PATH__: JSON.stringify(siteRoot),
+      },
       plugins: [
         {
           // The dev server serves graph.json the way the built site does, built

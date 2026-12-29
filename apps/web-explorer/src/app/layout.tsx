@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import AgentTools from '../agent/AgentTools';
+import ConsentManager from '../components/ConsentManager';
 import Header from '../components/Header';
+import SkipLink from '../components/SkipLink';
 import { asset, siteUrl } from '../site';
 import '../styles.css';
 
@@ -15,7 +17,10 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
-  title: { default: 'Artisyn — Implementation Harness', template: '%s — Artisyn' },
+  title: {
+    default: 'Implementation Harness — open-source AI agent harness for engineering teams',
+    template: '%s | Implementation Harness',
+  },
   referrer: 'strict-origin-when-cross-origin',
   applicationName: 'Artisyn',
   authors: [{ name: 'DataArt', url: 'https://www.dataart.com' }],
@@ -39,11 +44,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
       <body>
+        <SkipLink />
         <div className="app-shell">
           <Header />
           {children}
         </div>
         <AgentTools />
+        <ConsentManager />
       </body>
     </html>
   );

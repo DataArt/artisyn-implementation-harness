@@ -9,6 +9,11 @@ const OVERVIEW: NavEntry[] = [
     exact: true,
   },
   {
+    href: ROUTE_PATHS.whatIsHarness,
+    label: 'What is a harness?',
+    description: 'Harness vs agent vs model, its parts, and examples',
+  },
+  {
     href: ROUTE_PATHS.agenticStack,
     label: 'Agentic stack',
     description: 'Harness, coding agent, model: which tool sits on which shelf',
@@ -32,7 +37,7 @@ const COMPARISONS: NavEntry[] = ALTERNATIVES.map((alt) => ({
 }));
 
 /**
- * Harness entry of the main navigation: the feature overview, the agentic stack, the AI-native
+ * Harness entry of the main navigation: the feature overview, what a harness is, the agentic stack, the AI-native
  * SDLC and ground to cloud, then each comparison under "vs".
  */
 export default function AlternativesMenu() {

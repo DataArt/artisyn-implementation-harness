@@ -3,9 +3,9 @@ id: 99394f45
 type: Guide
 title: Getting Started
 description: First-time workspace setup and the daily NX commands used to run and check this monorepo
-tags: [getting started, nx, yarn, workspace setup, local dev commands]
+tags: [getting started, nx, yarn, workspace setup, local dev commands, module boundaries]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:dev-document, at: 2026-11-22T16:05:10Z }
+updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
 ---
 
 # Getting Started
@@ -20,18 +20,21 @@ _First-time setup and daily commands for the ADLC Discovery Tool monorepo._
 flowchart TB
     classDef app fill:#4A90D9,stroke:#2C5F8A,color:#fff
     classDef content fill:#7BC67E,stroke:#4A8C4D,color:#fff
+    classDef lib fill:#8E44AD,stroke:#6C3483,color:#fff
 
     root["@artisyn-harness/root\n(workspace root)"]
 
     root --> site["web-docs\napps/web-docs"]
     root --> explorer["web-explorer\napps/web-explorer"]
     root --> portal["web-portal\napps/web-portal"]
+    root --> consent["site-consent\nlibs/site-consent"]
     root --> docs["docs\ndocs/"]
     root --> harness["artisyn-implementation-harness\nskills/implementation-harness"]
 
     class site app
     class explorer app
     class portal app
+    class consent lib
     class docs content
     class harness content
 ```
@@ -41,6 +44,7 @@ flowchart TB
 | `web-docs`                       | `apps/web-docs`                   | VitePress                           | Documentation site, served under `/docs/`                                   |
 | `web-explorer`                   | `apps/web-explorer`               | Next.js 16 static export · React 19 | Promotional site, one pre-rendered page per route, served at the root       |
 | `web-portal`                     | `apps/web-portal`                 | Nx composition only                 | No source — assembles `web-explorer` + `web-docs` into one deployable tree  |
+| `site-consent`                   | `libs/site-consent`               | TypeScript                          | Consent banner library shared by `web-explorer` and `web-docs`              |
 | `docs`                           | `docs/`                           | Markdown                            | Content library (implicit dep of `web-docs`)                                |
 | `artisyn-implementation-harness` | `skills/implementation-harness`   | npm workspace                       | The harness skill package — versioned and published by the release pipeline |
 | `implementation-harness-e2e`     | `apps/implementation-harness-e2e` | Vitest · TypeScript                 | Test harness for the skill package and release tooling                      |
@@ -102,6 +106,15 @@ yarn lint               # ESLint across the workspace
 
 yarn nx run web-docs:typecheck       # TypeScript check — docs site
 ```
+
+ESLint's `@nx/enforce-module-boundaries` rule checks imports by Nx project tag in `libs/`, `apps/web-explorer/` and `apps/web-docs/`:
+
+| Source tag | May import      | Projects                   |
+| ---------- | --------------- | -------------------------- |
+| `type:lib` | `type:lib` only | `site-consent`             |
+| `type:app` | `type:lib` only | `web-explorer`, `web-docs` |
+
+An app never imports another app, and a library never imports an app. `implementation-harness-e2e` is untagged and outside the rule: it imports the skill package source by path. The rule config is in `eslint.config.js`.
 
 ---
 

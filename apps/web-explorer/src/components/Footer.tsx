@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { repoUrl } from '../env';
+import { gtmId, repoUrl } from '../env';
 import { ROUTE_PATHS } from '../paths';
+import CookieSettingsButton from './CookieSettingsButton';
 
 export default function Footer() {
   return (
@@ -14,6 +15,12 @@ export default function Footer() {
         <a href={repoUrl} target="_blank" rel="noopener noreferrer">
           Open source <ArrowUpRight size={14} />
         </a>
+        {gtmId && (
+          <>
+            <Link href={ROUTE_PATHS.privacy}>Privacy</Link>
+            <CookieSettingsButton />
+          </>
+        )}
       </div>
     </footer>
   );

@@ -2,6 +2,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "name": "web-docs",
   "projectType": "application",
+  "tags": ["type:app", "scope:web"],
   "root": "apps/web-docs",
   "sourceRoot": "apps/web-docs",
   "implicitDependencies": ["docs"],
@@ -27,7 +28,7 @@
       "executor": "nx:run-commands",
       "inputs": ["default", "^default"],
       "options": {
-        "command": "node --test scripts/ci/graph-json.test.mjs"
+        "command": "node --test scripts/ci/graph-json.test.mjs apps/web-docs/.vitepress/utils/analytics.test.ts"
       }
     },
     "lint": {
@@ -45,23 +46,28 @@
         "cwd": "{projectRoot}"
       },
       "configurations": {
-        "dev": { "envFile": "apps/web-docs/.env.dev" },
+        "dev": {},
         "ci": {},
-        "prod": { "envFile": "apps/web-docs/.env.prod" }
+        "prod": {}
       }
     },
     "build": {
       "executor": "nx:run-commands",
       "defaultConfiguration": "dev",
-      "inputs": ["default", "^default", { "env": "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION" }],
+      "inputs": [
+        "default",
+        "^default",
+        { "env": "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION" },
+        { "env": "NEXT_PUBLIC_GTM_ID" }
+      ],
       "outputs": ["{projectRoot}/.vitepress/dist"],
       "options": {
         "command": "bash scripts/ci/site-build.sh"
       },
       "configurations": {
-        "dev": { "envFile": "apps/web-docs/.env.dev" },
+        "dev": {},
         "ci": {},
-        "prod": { "envFile": "apps/web-docs/.env.prod" }
+        "prod": {}
       }
     },
     "preview": {

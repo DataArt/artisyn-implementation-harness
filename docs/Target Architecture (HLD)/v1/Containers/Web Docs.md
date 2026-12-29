@@ -2,10 +2,10 @@
 id: 2f617a4e
 type: Container
 title: Web Docs Container
-description: Design intent for the Web Docs container — the VitePress static documentation site, served under the /docs/ subpath, which also publishes an agent index
-tags: [web-docs, vitepress, agent-index, hld]
+description: Design intent for the Web Docs container — the VitePress static documentation site, served under the /docs/ subpath, which also publishes an agent index and starts the consent banner
+tags: [web-docs, vitepress, agent-index, csp, consent, hld]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:37Z }
-updated: { by: artisyn-harness/4.8, at: 2026-12-28T17:36:10Z }
+updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
 ---
 
 # Web Docs Container
@@ -22,6 +22,7 @@ flowchart LR
         RULES["Plain English rules JSON\nDev skill"]:::content
         THEME["🎨 Theme & components\n.vitepress/theme/"]:::theme
         GRAPH["🕸️ Graph inputs\ndocs/.og/edges.tsv · docs/.ogignore"]:::content
+        LIB["🍪 libs/site-consent\nbundled · ./csp host list"]:::lib
     end
 
     BUILD["🔨 Vite build\nyarn nx run web-docs:build"]:::build
@@ -35,6 +36,7 @@ flowchart LR
     RULES --> BUILD
     THEME --> BUILD
     GRAPH --> BUILD
+    LIB --> BUILD
     BUILD --> DIST --> DIST_PORTAL
 
     classDef config  fill:#8E44AD,stroke:#6C3483,color:#fff
@@ -43,6 +45,7 @@ flowchart LR
     classDef build   fill:#D97706,stroke:#B45309,color:#fff
     classDef dist    fill:#065F46,stroke:#064e3b,color:#fff
     classDef portal  fill:#FAF5FF,stroke:#8E44AD,color:#0f172a
+    classDef lib     fill:#8E44AD,stroke:#6C3483,color:#fff
 ```
 
 `apps/web-docs/.vitepress/dist/` is now an input to Web Portal's composition step (see `Containers/Web Portal.md`), not uploaded to GitHub Pages directly.
@@ -53,6 +56,7 @@ flowchart LR
 - VitePress configuration, sidebar navigation, and theme in `apps/web-docs/`
 - Produce a static build consumed by Web Portal's composition step, which is what GitHub Actions actually uploads and deploys — no server-side runtime
 - Hosts the theme integration point for the Discuss container's comments widget (see `Containers/Discuss.md`)
+- Starts the consent banner of the [Analytics](Analytics.md) container on every page when the build has `NEXT_PUBLIC_GTM_ID`. A footer on every page then shows **Privacy** and **Cookie settings**
 - Publish the agent index `agent-index.json`, the headings and text of every built page, for Web Explorer's WebMCP tools (see [Web Explorer](Web%20Explorer.md#agent-interface))
 
 ## Technology
@@ -76,10 +80,13 @@ A section `index.md` is navigation; the section's prose lives in its `00 Overvie
 - Input: Markdown content under `docs/` (`srcDir`), VitePress config (`.vitepress/config.ts`), theme components (`.vitepress/theme/`), and the operational graph inputs (`docs/.og/edges.tsv`, `og.config.json`, `docs/.ogignore`). `docs/.og/cli.mjs check` runs before `vitepress build`. Any `edgeErrors` fail the build, so CI validates every merged `edges.tsv`
 - The build takes the Dev skill's Plain English rules JSON as a static input. Web Portal includes it in the deploy artifact. GitHub Pages serves it at `/<repo>/docs/plain-english.json`. Documentation Principles links to that URL.
 - Output: static HTML/CSS/JS in `apps/web-docs/.vitepress/dist/` — copied into `apps/web-portal/dist/docs/` by Web Portal's composition step, which is what `actions/upload-pages-artifact` and `actions/deploy-pages` actually publish. `config.ts`'s `buildEnd` hook writes `graph.json` into `dist/`. It is the versioned graph projection from the shared adapter `scripts/ci/graph-json.mjs`. The page carries only the document list and the projection's revision
+- Output: `sitemap.xml`, written by VitePress on every build, one URL per built page; Web Portal ships it at `<site>/docs/sitemap.xml`. Web Portal's `<site>/sitemap-index.xml` lists it next to Web Explorer's root `sitemap.xml`
 - Output: the agent index `agent-index.json`, written into `dist/` by the same `buildEnd` hook, one entry per built page, at most 5 MB; `web-docs:build` fails when it is empty, has an entry without a title or text, or is too large. Web Explorer's WebMCP tools fetch it from `/<repo>/docs/agent-index.json`; the entry shape is the contract both containers share, asserted by Web Portal. Detail: [Web Docs LLD](<../../../System Architecture (LLD)/Web Docs/00. Overview.md>)
 - Runtime dependencies: `cytoscape` renders the operational graph on the Graph Explorer page from `graph.json`, fetched same-origin via `import.meta.env.BASE_URL` with a `?rev=<revision>` query and validated before display. No `sql.js` and no WASM; the page CSP has no `'wasm-unsafe-eval'`. [Graph Explorer](<../../../Harness/07 Operational Graph/04 Graph Explorer.md>)
 - Guarantee: `web-docs:build` fails the build on any dead internal link, since `ignoreDeadLinks` is not set in `config.ts` (NFR-5)
-- Build-time config values (`VITE_GITHUB_ORG`, `VITE_GITHUB_REPO`, giscus repo/category IDs) are resolved at build time from `.env.dev` locally or the variables of the `web` GitHub Actions environment in CI — never read at request time, since the served artifact has no server runtime. The optional `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, shared with Web Explorer, is resolved the same way and adds the Google Search Console meta to every page
+- Input: `@artisyn-harness/site-consent`, a workspace library. Only a build with the ID bundles it, as its own dynamic-import chunk. `docsCsp` in `.vitepress/utils/analytics.ts` holds the whole page policy. With the ID, it adds the library's `./csp` host list (NFR-10)
+- Output: the footer's **Privacy** link points at Web Explorer's `/privacy/`, outside the VitePress app; **Cookie settings** opens it when the library has not loaded. Both derive from `base`. The footer link and the consent banner's Privacy link carry `target="_self"`, so the VitePress router leaves the click to the browser and a full page load reaches Web Explorer
+- Build-time config values (`VITE_GITHUB_ORG`, `VITE_GITHUB_REPO`, giscus repo/category IDs) are resolved at build time from `.env.dev` locally or the variables of the `web` GitHub Actions environment in CI — never read at request time, since the served artifact has no server runtime. The optional `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, shared with Web Explorer, is resolved the same way and adds the Google Search Console meta to every page. The optional `NEXT_PUBLIC_GTM_ID`, also shared with Web Explorer, is resolved the same way. It turns on the consent banner, the footer controls and the Google hosts in the page policy
 
 ## Constraints
 
@@ -89,15 +96,17 @@ A section `index.md` is navigation; the section's prose lives in its `00 Overvie
 - Site title and description are tokenized in `config.ts`, not hardcoded per environment
 - The site is public — no auth gate sits in front of any route
 - Misses under `/<repo>/docs/` are answered by Web Explorer's root `404.html` (composed by Web Portal), not by a Web Docs page
-- One of three siblings in the Web layer: [Web Explorer](Web%20Explorer.md), Web Docs, [Web Portal](Web%20Portal.md) — each has its own container doc
+- One of three siblings in the Web layer: [Web Explorer](Web%20Explorer.md), Web Docs, [Web Portal](Web%20Portal.md) — each has its own container doc; client-side: [Analytics](Analytics.md)
 
 ## Key paths
 
-| Path                                            | Purpose                                                            |
-| ----------------------------------------------- | ------------------------------------------------------------------ |
-| `apps/web-docs/`                                | VitePress config and theme                                         |
-| `docs/`                                         | Markdown content (srcDir)                                          |
-| `apps/web-docs/.vitepress/dist/`                | Static build output (input to Web Portal's composition step)       |
-| `docs/.og/cli.mjs`                              | Operational graph CLI; its `check` runs before `vitepress build`   |
-| `scripts/ci/graph-json.mjs`                     | Shared read-only graph adapter; builds the `graph.json` projection |
-| `apps/web-docs/.vitepress/utils/agent-index.ts` | Builds `agent-index.json` from the built pages, run by `buildEnd`  |
+| Path                                                                 | Purpose                                                                                  |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `apps/web-docs/`                                                     | VitePress config and theme                                                               |
+| `docs/`                                                              | Markdown content (srcDir)                                                                |
+| `apps/web-docs/.vitepress/dist/`                                     | Static build output (input to Web Portal's composition step)                             |
+| `docs/.og/cli.mjs`                                                   | Operational graph CLI; its `check` runs before `vitepress build`                         |
+| `scripts/ci/graph-json.mjs`                                          | Shared read-only graph adapter; builds the `graph.json` projection                       |
+| `apps/web-docs/.vitepress/utils/agent-index.ts`                      | Builds `agent-index.json` from the built pages, run by `buildEnd`                        |
+| `apps/web-docs/.vitepress/utils/analytics.ts`                        | `docsCsp()`, the whole page policy, with the Google hosts only when the build has the ID |
+| `apps/web-docs/.vitepress/theme/SiteFooter.vue`, `cookieSettings.ts` | The footer **Privacy** link and **Cookie settings** button                               |

@@ -206,6 +206,77 @@ test('post-export: connect-src also allows exactly the two origin-root files Lig
   );
 });
 
+// GH-64: the analytics hosts (Google's "without Ads features" list), only when the build has a GTM ID.
+
+const GTM = 'https://www.googletagmanager.com';
+const GA = 'https://*.google-analytics.com';
+const GOOGLE = 'https://*.google.com';
+const H = "'sha256-abc='";
+const TODAY = `default-src 'none'; script-src ${H} ${SITE}/; style-src ${SITE}/ 'unsafe-inline'; img-src ${SITE}/; font-src ${SITE}/; connect-src ${SITE}/ https://dataart.github.io/robots.txt https://dataart.github.io/llms.txt; manifest-src ${SITE}/; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`;
+const WITH_ANALYTICS = `default-src 'none'; script-src ${H} ${SITE}/ ${GTM}; style-src ${SITE}/ 'unsafe-inline'; img-src ${SITE}/ ${GTM} ${GA}; font-src ${SITE}/; connect-src ${SITE}/ https://dataart.github.io/robots.txt https://dataart.github.io/llms.txt ${GTM} ${GA} ${GOOGLE}; manifest-src ${SITE}/; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`;
+
+test('post-export analytics: ANALYTICS_SOURCES lists exactly the approved hosts per directive', async () => {
+  const { ANALYTICS_SOURCES } = await load();
+  assert.deepEqual(ANALYTICS_SOURCES, {
+    script: [GTM],
+    img: [GTM, GA],
+    connect: [GTM, GA, GOOGLE],
+  });
+});
+
+test('post-export analytics: buildPolicy without analytics is byte-identical to today', async () => {
+  const { buildPolicy } = await load();
+  const args = { hashes: [H], site: SITE, upgradeInsecure: true };
+  assert.equal(buildPolicy(args), TODAY);
+  assert.equal(buildPolicy({ ...args, analytics: false }), TODAY);
+});
+
+test('post-export analytics: buildPolicy with analytics appends the hosts to script-src, img-src and connect-src only', async () => {
+  const { buildPolicy } = await load();
+  assert.equal(
+    buildPolicy({ hashes: [H], site: SITE, upgradeInsecure: true, analytics: true }),
+    WITH_ANALYTICS
+  );
+  const local = buildPolicy({ hashes: [], site: LOCAL, upgradeInsecure: false, analytics: true });
+  assert.ok(local.includes(`script-src ${LOCAL}/ ${GTM};`), local);
+  assert.ok(local.includes(`img-src ${LOCAL}/ ${GTM} ${GA};`), local);
+  assert.ok(
+    local.includes(
+      `connect-src ${LOCAL}/ http://localhost:4173/robots.txt http://localhost:4173/llms.txt ${GTM} ${GA} ${GOOGLE};`
+    ),
+    local
+  );
+  assert.ok(!local.includes('upgrade-insecure-requests'));
+  for (const absent of ["'unsafe-eval'", 'frame-src', 'tagmanager.google.com'])
+    assert.ok(!local.includes(absent), absent);
+});
+
+test('post-export analytics: signPage passes analytics through to the policy', async () => {
+  const { signPage, buildPolicy } = await load();
+  const hashes = [sha('self.__boot=1'), sha('self.__rsc=2')];
+  const on = policyOf(signPage(PAGE, { site: SITE, upgradeInsecure: true, analytics: true }));
+  assert.equal(on, buildPolicy({ hashes, site: SITE, upgradeInsecure: true, analytics: true }));
+  assert.ok(on.includes(GTM));
+  const off = signPage(PAGE, { site: SITE, upgradeInsecure: true });
+  assert.equal(policyOf(off), buildPolicy({ hashes, site: SITE, upgradeInsecure: true }));
+  assert.ok(!off.includes('googletagmanager.com'));
+  assert.equal(signPage(PAGE, { site: SITE, upgradeInsecure: true, analytics: false }), off);
+});
+
+test('post-export analytics: --resign keeps the analytics hosts when asked', async () => {
+  const { signPage } = await load();
+  const prod = signPage(PAGE, { site: SITE, upgradeInsecure: true, analytics: true });
+  const local = signPage(prod, {
+    site: LOCAL,
+    upgradeInsecure: false,
+    resign: true,
+    analytics: true,
+  });
+  assert.equal(cspMetas(local).length, 1);
+  assert.ok(policyOf(local).includes(`script-src ${sha('self.__boot=1')}`));
+  assert.ok(policyOf(local).includes(`${LOCAL}/ ${GTM}`));
+});
+
 test('post-export registryAncestors: only route paths above the page, nearest last', async () => {
   const { registryAncestors } = await load();
   const byPath = new Map(REGISTRY.map((r) => [r.path, r]));

@@ -2,6 +2,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "name": "web-explorer",
   "projectType": "application",
+  "tags": ["type:app", "scope:web"],
   "root": "apps/web-explorer",
   "sourceRoot": "apps/web-explorer/src",
   "implicitDependencies": ["docs"],
@@ -46,9 +47,14 @@
     "preview": {
       "executor": "nx:run-commands",
       "dependsOn": ["build"],
+      "defaultConfiguration": "dev",
       "options": {
         "command": "rm -rf .preview && mkdir -p .preview && cp -R out .preview/artisyn-implementation-harness && node scripts/post-export.mjs --resign --origin http://localhost:4173 .preview/artisyn-implementation-harness && node scripts/serve-preview.mjs",
         "cwd": "apps/web-explorer"
+      },
+      "configurations": {
+        "dev": {},
+        "ci": {}
       }
     },
     "typecheck": {
@@ -95,6 +101,9 @@
           "env": "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"
         },
         {
+          "env": "NEXT_PUBLIC_GTM_ID"
+        },
+        {
           "env": "WEBMCP_ORIGIN_TRIAL_TOKEN"
         },
         {
@@ -102,28 +111,43 @@
         }
       ],
       "outputs": ["{projectRoot}/out"],
+      "defaultConfiguration": "dev",
       "options": {
         "command": "NEXT_TELEMETRY_DISABLED=1 next build && node scripts/post-export.mjs && node scripts/check-site.mjs && node scripts/check-bundle-budget.mjs",
         "cwd": "apps/web-explorer"
+      },
+      "configurations": {
+        "dev": {},
+        "ci": {}
       },
       "dependsOn": ["graph-data"]
     },
     "e2e": {
       "executor": "nx:run-commands",
       "dependsOn": ["build", "install-browsers"],
+      "defaultConfiguration": "dev",
       "options": {
         "command": "playwright test",
         "cwd": "apps/web-explorer"
       },
-      "inputs": ["default", "^default", "graph"]
+      "configurations": {
+        "dev": {},
+        "ci": {}
+      },
+      "inputs": ["default", "^default", "graph", { "env": "NEXT_PUBLIC_GTM_ID" }]
     },
     "lighthouse": {
       "executor": "nx:run-commands",
       "dependsOn": ["build", "install-browsers"],
       "cache": false,
+      "defaultConfiguration": "dev",
       "options": {
         "command": "node scripts/lighthouse.mjs",
         "cwd": "apps/web-explorer"
+      },
+      "configurations": {
+        "dev": {},
+        "ci": {}
       }
     },
     "install-browsers": {

@@ -4,6 +4,7 @@
 // shipping a partial deploy.
 import fs from 'node:fs';
 import path from 'node:path';
+import { siteUrl } from '../../apps/web-explorer/src/site.ts';
 
 const explorerOut = path.resolve('apps/web-explorer/out');
 const docsDist = path.resolve('apps/web-docs/.vitepress/dist');
@@ -63,6 +64,30 @@ for (const rel of ['agent-index.json', path.join('docs', 'agent-index.json')]) {
   }
 }
 
+// Each app writes its own sitemap.xml. Crawlers read robots.txt only at the origin root
+// (dataart.github.io/robots.txt), outside this project site, so a sitemap index is how the
+// docs pages are found from the root: submit <site>/sitemap-index.xml in Search Console.
+const sitemaps = ['sitemap.xml', path.join('docs', 'sitemap.xml')];
+for (const rel of sitemaps) {
+  const file = path.join(portalDist, rel);
+  if (!fs.existsSync(file) || !/<urlset[\s>]/.test(fs.readFileSync(file, 'utf8'))) {
+    throw new Error(`portal-assemble: ${file} is missing or is not a <urlset> sitemap`);
+  }
+}
+const indexFile = path.join(portalDist, 'sitemap-index.xml');
+if (fs.existsSync(indexFile)) {
+  throw new Error(
+    `portal-assemble: ${indexFile} already exists; the portal owns the sitemap index`
+  );
+}
+const sitemapLocs = sitemaps.map(
+  (rel) => `  <sitemap><loc>${siteUrl}/${rel.split(path.sep).join('/')}</loc></sitemap>`
+);
+fs.writeFileSync(
+  indexFile,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapLocs.join('\n')}\n</sitemapindex>\n`
+);
+
 function sizeOf(dir: string): number {
   let total = 0;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -80,5 +105,5 @@ if (publishedBytes > maxBytes) {
 }
 
 console.log(
-  `portal-assemble: ${required.join(', ')} and both agent indexes present; published size ${publishedBytes} bytes (limit ${maxBytes}).`
+  `portal-assemble: ${required.join(', ')} and both agent indexes present; sitemap-index.xml lists both sitemaps; published size ${publishedBytes} bytes (limit ${maxBytes}).`
 );

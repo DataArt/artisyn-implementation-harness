@@ -1,0 +1,43 @@
+/* Privacy page (src/views/privacy) */
+.pv-page {
+  max-width: 880px;
+  padding-bottom: 96px;
+}
+.pv-block {
+  margin-top: 40px;
+}
+.pv-block h2 {
+  font-size: 22px;
+  margin: 0 0 14px;
+}
+.pv-block p,
+.pv-list {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.pv-list {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0 0 16px;
+}
+.pv-list li + li {
+  margin-top: 8px;
+}
+.pv-page code {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.pv-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Tailwind's base makes every svg display:block, which broke the sentence around the icon. */
+.pv-link svg {
+  display: inline;
+  vertical-align: -2px;
+}
+.pv-block .button {
+  margin-top: 6px;
+}

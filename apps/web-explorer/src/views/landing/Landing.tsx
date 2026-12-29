@@ -39,14 +39,14 @@ export default function Landing() {
           <section className="landing-hero container" aria-labelledby="hero-heading">
             <FadeIn className="hero-intro" y={14} duration={0.45}>
               <h1 id="hero-heading">
-                AI engineering.
+                AI engineering harness.
                 <br />
                 <span>Structured by design.</span>
               </h1>
               <p className="hero-copy">
-                A portable AI engineering harness that connects solution design, governed
-                implementation, and living documentation — keeping decisions, code, and knowledge
-                aligned.
+                An open-source, portable harness for AI coding agents such as Claude Code, Codex and
+                GitHub Copilot. It connects solution design, governed implementation, and living
+                documentation — keeping decisions, code, and knowledge aligned.
               </p>
               <div className="hero-actions">
                 <a href="#how-it-works" className="button button-primary">

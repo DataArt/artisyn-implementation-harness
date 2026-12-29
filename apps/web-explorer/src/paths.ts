@@ -13,9 +13,11 @@ export const ROUTE_PATHS = {
   adoption: '/cookbook/case/adoption/',
   onboarding: '/onboarding/',
   harness: '/harness/',
+  whatIsHarness: '/harness/what-is-an-ai-agent-harness/',
   agenticStack: '/harness/stack/',
   aiNativeSdlc: '/harness/sdlc/',
   cloudAgents: '/harness/cloud-agents/',
+  privacy: '/privacy/',
 } as const;
 
 export type OnboardingStep = {

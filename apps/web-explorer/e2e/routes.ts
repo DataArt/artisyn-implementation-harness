@@ -1,4 +1,4 @@
-/** The 38 routes the export must contain, written independently of src/routes.ts. */
+/** The 40 routes the export must contain, written independently of src/routes.ts. */
 export const TEAM_ADOPTION_PATH_SLUGS = [
   'requirements',
   'context',
@@ -45,6 +45,7 @@ export const ROUTES: string[] = [
   ...TEAM_ADOPTION_PATH_SLUGS.map((slug) => `/cookbook/team-adoption-path/${slug}/`),
   '/get-started/',
   '/harness/',
+  '/harness/what-is-an-ai-agent-harness/',
   '/harness/stack/',
   '/harness/sdlc/',
   '/harness/cloud-agents/',
@@ -58,6 +59,7 @@ export const ROUTES: string[] = [
   '/cookbook/case/migration/',
   '/cookbook/case/adoption/',
   '/comic/',
+  '/privacy/',
 ];
 
 export const NOINDEX_ROUTES = [

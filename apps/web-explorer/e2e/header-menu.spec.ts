@@ -18,15 +18,19 @@ test('the main navigation has seven entries with three disclosures', async ({ pa
     await expect(main.getByRole('button', { name })).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Harness lists the overview, the agentic stack, the AI-native SDLC, ground to cloud and six comparisons under vs', async ({
+test('Harness lists the overview, what a harness is, the agentic stack, the AI-native SDLC, ground to cloud and six comparisons under vs', async ({
   page,
 }) => {
   await page.goto(url('/'));
   const alternatives = nav(page).getByRole('button', { name: 'Harness' });
   await alternatives.click();
   const panel = page.locator(`#${await alternatives.getAttribute('aria-controls')}`);
-  await expect(panel.getByRole('link')).toHaveCount(10);
+  await expect(panel.getByRole('link')).toHaveCount(11);
   await expect(panel.getByRole('list', { name: 'vs' }).getByRole('link')).toHaveCount(6);
+  await panel.getByRole('link', { name: /^What is a harness\?/ }).click();
+  await expect(page).toHaveURL(url('/harness/what-is-an-ai-agent-harness/'));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What is an AI agent harness?');
+  await alternatives.click();
   await panel.getByRole('link', { name: /^Feature overview/ }).click();
   await expect(page).toHaveURL(url('/harness/'));
 });

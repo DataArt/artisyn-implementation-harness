@@ -2,10 +2,10 @@
 id: 6b2f1e4a
 type: Container
 title: Web Portal Container
-description: Design intent for the Web Portal container — the composition-only Nx project that assembles Web Explorer and Web Docs into one deployable artifact tree and asserts its entry points, agent indexes and size
-tags: [web-portal, nx composition, github-pages, agent-index, hld]
+description: Design intent for the Web Portal container — the composition-only Nx project that assembles Web Explorer and Web Docs into one deployable artifact tree and asserts its entry points, agent indexes, sitemaps and size, and writes the sitemap index
+tags: [web-portal, nx composition, github-pages, agent-index, sitemap-index, hld]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: process:dev-document, at: 2026-11-22T17:00:00Z }
+updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
 ---
 
 # Web Portal Container
@@ -28,7 +28,7 @@ flowchart TD
 
     subgraph PORTAL ["apps/web-portal (no source)"]
         ASSEMBLE["portal-assemble.ts\ncopies + asserts\n(scripts/ci/portal-assemble.ts, via tsx)"]:::assemble
-        PORTAL_DIST["dist/\n(index.html, 404.html,\ndocs/index.html, .nojekyll,\nagent-index.json, docs/agent-index.json)"]:::dist
+        PORTAL_DIST["dist/\n(index.html, 404.html,\ndocs/index.html, .nojekyll,\nagent-index.json, docs/agent-index.json,\nsitemap-index.xml)"]:::dist
     end
 
     EXP_BUILD --> EXP_DIST --> ASSEMBLE
@@ -50,7 +50,8 @@ flowchart TD
 
 - Declare the project-graph dependency on Web Explorer and Web Docs so `nx affected` marks it affected whenever either changes
 - Copy Web Explorer's `apps/web-explorer/out/` to the artifact root and Web Docs's `.vitepress/dist/` under `docs/`, in one artifact tree at `apps/web-portal/dist/`
-- Fail the build rather than ship a partial deploy: when Web Explorer emits anything under `docs/`, on missing entry points, a missing or malformed agent index, or a published size over 900 MB (NFR-17)
+- Fail the build rather than ship a partial deploy. It fails when Web Explorer emits anything under `docs/` or its own `sitemap-index.xml`. It also fails on a missing entry point, a missing or malformed agent index or sitemap, or a published size over 900 MB (NFR-17)
+- Write `<site>/sitemap-index.xml`, listing Web Explorer's `<site>/sitemap.xml` and Web Docs' `<site>/docs/sitemap.xml`. A project site cannot serve the origin-root `robots.txt`, so this index is the one sitemap URL submitted to search engines
 - Be the one place the cross-container agent-index contract `{ path, url, title, description, headings, text }` is checked on real output; Web Explorer's WebMCP tools read both indexes by URL at runtime
 - Introduce no application source and no server runtime — build-time composition only
 
@@ -65,8 +66,8 @@ flowchart TD
 ## Boundary contracts
 
 - Input: `apps/web-explorer/out/**` and Web Docs's `.vitepress/dist/**` (both produced by their own independent `build` targets)
-- Output: `apps/web-portal/dist/` — `apps/web-explorer/out/**` copied to its root, Web Docs's output copied under `dist/docs/`
-- Guarantee: `web-portal:build` fails on missing entry points, a bad agent index or a size over 900 MB; the size limit can only be tightened. The exact assertions, inputs and failure list are in the [Web Portal LLD](<../../../System Architecture (LLD)/Web Portal/00. Overview.md>)
+- Output: `apps/web-portal/dist/` — `apps/web-explorer/out/**` copied to its root, Web Docs's output copied under `dist/docs/`, and `sitemap-index.xml` at the root
+- Guarantee: `web-portal:build` fails on missing entry points, a bad agent index, a missing sitemap or a size over 900 MB; the size limit can only be tightened. The exact assertions, inputs and failure list are in the [Web Portal LLD](<../../../System Architecture (LLD)/Web Portal/00. Overview.md>)
 - `project.json` declares `implicitDependencies` on both siblings (the graph edge `nx affected` needs) and `build.dependsOn` on both builds (task ordering)
 - Output feeds `.github/workflows/deploy-web.yml`'s `actions/upload-pages-artifact`, whose `path` is `apps/web-portal/dist`. The workflow runs on every push to `main`; its `nx affected --target=build` uses as base the head SHA of the last successful `deploy-web.yml` run on `main` (fallback: the push's `before` commit), builds `web-portal` when that range affects the site, and runs the Pages steps only when `apps/web-portal/dist` exists
 
@@ -81,9 +82,9 @@ flowchart TD
 
 ## Key paths
 
-| Path                            | Purpose                                                          |
-| ------------------------------- | ---------------------------------------------------------------- |
-| `apps/web-portal/`              | Nx project definition, no application source                     |
-| `apps/web-portal/project.json`  | Graph edge, task ordering, build inputs and outputs              |
-| `scripts/ci/portal-assemble.ts` | Copies both static builds and asserts the result                 |
-| `apps/web-portal/dist/`         | Composed static output — the GitHub Pages deploy artifact source |
+| Path                            | Purpose                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| `apps/web-portal/`              | Nx project definition, no application source                               |
+| `apps/web-portal/project.json`  | Graph edge, task ordering, build inputs and outputs                        |
+| `scripts/ci/portal-assemble.ts` | Copies both static builds, writes the sitemap index and asserts the result |
+| `apps/web-portal/dist/`         | Composed static output — the GitHub Pages deploy artifact source           |

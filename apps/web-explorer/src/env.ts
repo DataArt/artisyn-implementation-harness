@@ -3,3 +3,4 @@ export const repoUrl =
 export const docsUrl =
   process.env.NEXT_PUBLIC_DOCS_URL ||
   'https://dataart.github.io/artisyn-implementation-harness/docs/';
+export const gtmId = process.env.NEXT_PUBLIC_GTM_ID || '';
