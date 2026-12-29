@@ -1,19 +1,9 @@
 <script setup lang="ts">
 // Privacy and Cookie settings on every page, in the layout-bottom slot. It
 // renders only when the build has a container ID (GH-64). VitePress's own
-// footer hides on sidebar pages, so this is a separate element.
-// Brings in the library's `declare global` for `window.artisynConsent`; erased at build.
-import type {} from '@artisyn-harness/site-consent';
-
-const enabled = Boolean(__GTM_ID__);
-const privacyUrl = __PRIVACY_URL__;
-
-// Reopens the consent banner. Before the library has loaded, or if it failed
-// to, it opens the privacy page instead.
-function openCookieSettings() {
-  if (window.artisynConsent) window.artisynConsent.open();
-  else window.location.assign(privacyUrl);
-}
+// footer hides on sidebar pages, so this is a separate element. The logic
+// lives in cookieSettings.ts, where tsc checks it.
+import { consentEnabled as enabled, openCookieSettings, privacyUrl } from './cookieSettings';
 </script>
 
 <template>

@@ -16,7 +16,9 @@ import { buildProjection, type WebDocsGraph } from '../../../scripts/ci/graph-js
 const base = '/artisyn-implementation-harness/docs/';
 // The project-site root (Web Explorer), derived from `base`: the consent
 // banner's GA cookie path and the shared /privacy/ page both live there.
-const siteRoot = base.replace(/docs\/$/, '');
+if (!base.endsWith('/docs/'))
+  throw new Error(`config: base ${base} must end in /docs/ for the site root to be derived`);
+const siteRoot = base.slice(0, -'docs/'.length);
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID || '';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const graphFile = 'graph.json';
