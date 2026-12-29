@@ -34,8 +34,8 @@ policies cannot drift.
   `artisyn-harness.analytics-consent` and asked for again after 12 months. If storage
   cannot be read or written, it fails closed.
 - No load on a page view whose URL has a `giscus` parameter.
-- Before `gtm.js`, it pushes a tag allowlist and blocklist so the Tag Manager container runs only
-  Google's own tags, and consent defaults that deny every Ads signal.
+- Before `gtm.js`, it pushes a tag blocklist and consent defaults that deny every Ads signal.
+  The blocklist stops Custom HTML, custom JavaScript, custom templates and non-Google tags.
 - Withdrawal deletes the `_ga` and `_ga_*` cookies on `cookiePath` only, then reloads the page.
 
 ## Styling

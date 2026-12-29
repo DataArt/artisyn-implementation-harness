@@ -1,13 +1,14 @@
 export const GTM_ORIGIN = 'https://www.googletagmanager.com';
 
 /**
- * Pushed before the container loads. GTM then runs only Google's own tags: Custom HTML,
- * Custom JavaScript variables, custom pixels and (implicitly, with any blocklist) sandboxed
- * Custom Templates are refused. Web Docs keeps 'unsafe-inline' in its CSP, so this, not the
- * policy, is what stops a container edit from running arbitrary script there.
+ * Pushed before the container loads. GTM then refuses Custom HTML, Custom JavaScript
+ * variables, custom pixels, non-Google scripts, pixels and iframes, and (implicitly, with any
+ * blocklist) sandboxed Custom Templates. Web Docs keeps 'unsafe-inline' in its CSP, so this,
+ * not the policy, is what stops a container edit from running arbitrary script there.
+ * Blocklist only: an allowlist of `google` also refused the GA4 tag types an upgraded Google
+ * tag container uses (`__gct`, `__ccd_*`, `__dest_ga`), so nothing fired.
  */
 export const TAG_RESTRICTION = {
-  'gtm.allowlist': ['google'],
   'gtm.blocklist': [
     'customScripts',
     'customPixels',

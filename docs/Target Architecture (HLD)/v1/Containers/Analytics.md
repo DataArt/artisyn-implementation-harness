@@ -5,7 +5,7 @@ title: Analytics Container
 description: Design intent for the Analytics container — consent-gated Google Tag Manager and GA4, loaded in the visitor's browser only after Accept, with no infra of its own
 tags: [analytics, google-tag-manager, ga4, consent, consent-banner, privacy, site-consent, hld]
 generated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
-updated: { by: process:dev-document, at: 2026-12-29T16:00:00Z }
+updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
 ---
 
 # Analytics Container
@@ -111,28 +111,28 @@ A withdrawal in one tab reloads every other open tab where Tag Manager runs.
 
 ## Boundary contracts
 
-| Kind      | Contract                                                                                                                                                                                                                             |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Input     | Build variable `NEXT_PUBLIC_GTM_ID`, read by both apps. Unset means no banner, no footer controls and no Google hosts in either page policy                                                                                          |
-| Input     | The visitor's choice in `localStorage` key `artisyn-harness.analytics-consent`, a record `{ v: 1, choice, at }`. A missing, malformed, expired or future-dated record means "ask", never "load"                                      |
-| Output    | `gtm.js?id=<ID>` from `https://www.googletagmanager.com`, then GA4 collection to `*.google-analytics.com` and `*.google.com`                                                                                                         |
-| Output    | `window.artisynConsent` with `open()`, `withdraw()` and `choice()`, for the footer controls and the privacy page                                                                                                                     |
-| Output    | `GTM_CSP_SOURCES` (`@artisyn-harness/site-consent/csp`), the Google host list both page policies add when the ID is set (NFR-16, NFR-10)                                                                                             |
-| Guarantee | Zero requests to Google before Accept, after Decline and on a page view whose URL has `giscus` (NFR-S6)                                                                                                                              |
-| Guarantee | Before `gtm.js`, the `dataLayer` holds `gtm.allowlist` (`google`) and `gtm.blocklist` (`customScripts`, `customPixels`, `nonGooglePixels`, `nonGoogleScripts`, `nonGoogleIframes`), then consent defaults that deny every Ads signal |
-| Guarantee | Withdrawal deletes `_ga` and `_ga_*` on `/artisyn-implementation-harness/` only, as host-only and parent-domain cookies. Other DataArt sites on `dataart.github.io` keep their cookies                                               |
+| Kind      | Contract                                                                                                                                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input     | Build variable `NEXT_PUBLIC_GTM_ID`, read by both apps. Unset means no banner, no footer controls and no Google hosts in either page policy                                                           |
+| Input     | The visitor's choice in `localStorage` key `artisyn-harness.analytics-consent`, a record `{ v: 1, choice, at }`. A missing, malformed, expired or future-dated record means "ask", never "load"       |
+| Output    | `gtm.js?id=<ID>` from `https://www.googletagmanager.com`, then GA4 collection to `*.google-analytics.com` and `*.google.com`                                                                          |
+| Output    | `window.artisynConsent` with `open()`, `withdraw()` and `choice()`, for the footer controls and the privacy page                                                                                      |
+| Output    | `GTM_CSP_SOURCES` (`@artisyn-harness/site-consent/csp`), the Google host list both page policies add when the ID is set (NFR-16, NFR-10)                                                              |
+| Guarantee | Zero requests to Google before Accept, after Decline and on a page view whose URL has `giscus` (NFR-S6)                                                                                               |
+| Guarantee | Before `gtm.js`, the `dataLayer` holds `gtm.blocklist` (`customScripts`, `customPixels`, `nonGooglePixels`, `nonGoogleScripts`, `nonGoogleIframes`), then consent defaults that deny every Ads signal |
+| Guarantee | Withdrawal deletes `_ga` and `_ga_*` on `/artisyn-implementation-harness/` only, as host-only and parent-domain cookies. Other DataArt sites on `dataart.github.io` keep their cookies                |
 
 ## Tag Manager container rules
 
 The code relies on these settings of the Tag Manager container and the GA4 property. They live in the GTM console and GA4 admin, not in git.
 
-| Rule                                                                                            | What relies on it                                                                                                                             |
-| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Built-in Google tags only: no Custom HTML tags, Custom JavaScript variables or Custom Templates | The `dataLayer` allowlist and blocklist refuse them. Custom JavaScript variables would also need `'unsafe-eval'`, which neither policy allows |
-| The GA4 tag sets `cookie_path` to `/artisyn-implementation-harness/`                            | Withdrawal deletes GA cookies on that path only                                                                                               |
-| The GA4 data stream redacts the `giscus` query parameter                                        | A second layer behind the loader's `giscus` skip (NFR-10)                                                                                     |
-| Google Signals and Ads features stay off                                                        | Both policies allow only Google's hosts for GA without Ads features, and the consent defaults deny every Ads signal                           |
-| A hostname include rule for `dataart.github.io`                                                 | Local `dev` builds carry the real ID from `.env.dev`, so an Accept on `localhost` reaches the same property                                   |
+| Rule                                                                                            | What relies on it                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Built-in Google tags only: no Custom HTML tags, Custom JavaScript variables or Custom Templates | The `dataLayer` blocklist refuses them. There is no allowlist, because the GA4 tag types of the upgraded Google tag are not class `google`. Custom JavaScript variables would also need `'unsafe-eval'`, which neither policy allows |
+| The GA4 tag sets `cookie_path` to `/artisyn-implementation-harness/`                            | Withdrawal deletes GA cookies on that path only                                                                                                                                                                                      |
+| The GA4 data stream redacts the `giscus` query parameter                                        | A second layer behind the loader's `giscus` skip (NFR-10)                                                                                                                                                                            |
+| Google Signals and Ads features stay off                                                        | Both policies allow only Google's hosts for GA without Ads features, and the consent defaults deny every Ads signal                                                                                                                  |
+| A hostname include rule for `dataart.github.io`                                                 | Local `dev` builds carry the real ID from `.env.dev`, so an Accept on `localhost` reaches the same property                                                                                                                          |
 
 ## Change path and rollback
 

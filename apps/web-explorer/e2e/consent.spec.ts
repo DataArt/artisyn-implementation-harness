@@ -117,7 +117,6 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
       )
     );
     expect(layer[0]).toEqual({
-      'gtm.allowlist': ['google'],
       'gtm.blocklist': [
         'customScripts',
         'customPixels',

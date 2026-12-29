@@ -94,7 +94,6 @@ test('loader: pushes the tag restriction, consent defaults and gtm.start before 
   const layer = win.dataLayer!;
   assert.equal(layer.length, 3);
   assert.deepEqual(layer[0], {
-    'gtm.allowlist': ['google'],
     'gtm.blocklist': [
       'customScripts',
       'customPixels',
@@ -132,7 +131,9 @@ test('loader: keeps entries already in the dataLayer and encodes the ID', () => 
   assert.deepEqual(win.dataLayer[0], { event: 'earlier' });
   assert.equal(win.dataLayer.length, 4);
   assert.equal(gtmScriptUrl('GTM-A&B'), `${GTM_ORIGIN}/gtm.js?id=GTM-A%26B`);
-  assert.deepEqual(TAG_RESTRICTION['gtm.allowlist'], ['google']);
+  // No allowlist: it refused the GA4 tag types of an upgraded Google tag container.
+  assert.equal('gtm.allowlist' in TAG_RESTRICTION, false);
+  assert.ok(TAG_RESTRICTION['gtm.blocklist'].includes('customScripts'));
 });
 
 test('loader: a giscus parameter in the query is detected', () => {
