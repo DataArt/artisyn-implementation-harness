@@ -3,9 +3,10 @@ id: 4a1592db
 type: Non-Functional Requirements
 title: Reliability
 description: 'Reliability targets for the static site: best-effort availability, 1-hour RTO, zero RPO and GitHub Pages limits'
-tags: [nfr, reliability, well architected, rto, rpo, github-pages, limits, restore]
+tags:
+  [nfr, reliability, well architected, rto, rpo, github-pages, limits, restore, google-tag-manager]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
 ---
 
 # Reliability
@@ -14,17 +15,18 @@ The site is best effort on GitHub Pages, and all of its content lives in git, so
 
 ## Scope
 
-These targets govern the public site that Web Portal assembles and `deploy-web.yml` deploys to GitHub Pages. The critical journey is reading a page. Pages are static files. Only the Discuss widget calls giscus.app when a page is viewed.
+These targets govern the public site that Web Portal assembles and `deploy-web.yml` deploys to GitHub Pages. The critical journey is reading a page. Pages are static files. Two third parties are called when a page is viewed. The Discuss widget calls giscus.app. After the visitor accepts, the Analytics container loads Google Tag Manager.
 
-| Question                | Answer                                                                                                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Availability objective  | None. The site is best effort; GitHub Pages offers no SLA for it                                                                        |
-| Error budget            | None, because there is no SLO                                                                                                           |
-| Data loss allowed (RPO) | None. Every page is built from git (NFR-R2)                                                                                             |
-| Time to restore (RTO)   | 1 hour (NFR-R1)                                                                                                                         |
-| Failures survived       | A failed build or deploy leaves the last deployed site in place. A GitHub Pages outage is not survived (accepted risk, see Constraints) |
-| Backups                 | The git repository is the backup. A restore re-runs the last `main` run of `deploy-web.yml`                                             |
-| Degraded dependency     | If giscus.app is down, comments do not load; the page content still renders                                                             |
+| Question                | Answer                                                                                                                                             |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Availability objective  | None. The site is best effort; GitHub Pages offers no SLA for it                                                                                   |
+| Error budget            | None, because there is no SLO                                                                                                                      |
+| Data loss allowed (RPO) | None. Every page is built from git (NFR-R2). The Tag Manager container settings are the one exception: they live in GTM, not git (see Constraints) |
+| Time to restore (RTO)   | 1 hour (NFR-R1)                                                                                                                                    |
+| Failures survived       | A failed build or deploy leaves the last deployed site in place. A GitHub Pages outage is not survived (accepted risk, see Constraints)            |
+| Backups                 | The git repository is the backup. A restore re-runs the last `main` run of `deploy-web.yml`                                                        |
+| Degraded dependency     | If giscus.app is down, comments do not load; the page content still renders                                                                        |
+| Degraded dependency     | If Google Tag Manager or GA4 is down or blocked, the visit is not measured; the page, the consent banner and the footer controls still work        |
 
 ## Requirements
 
@@ -54,6 +56,7 @@ Not applicable:
 ## Constraints
 
 - Hosting is a GitHub Pages project site with no custom domain: no custom response headers and no request-time code.
+- Documented exception (decided 2026-12-29, GH-64): the Tag Manager container settings the code relies on are not git-backed. GTM keeps every published version, and a restore publishes the previous one. The settings are listed in [Analytics](../../Containers/Analytics.md#tag-manager-container-rules).
 - Accepted risk: the site has a single hosting platform, so a GitHub Pages outage takes down the whole site. No failure-isolation target is set. Decided 2026-12-08 (GH-28 review), recorded in the [GH-28 report](https://github.com/DataArt/artisyn-implementation-harness/blob/main/docs/Stories/archive/%5BGH-28%5D%20Structured%20Non-Functional%20Concerns%20with%20best-practice%20defaults/impl/2-report.md).
 
 ## Verification

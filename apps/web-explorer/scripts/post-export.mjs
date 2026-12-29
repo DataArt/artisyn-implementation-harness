@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse, serialize } from 'parse5';
+import { GTM_CSP_SOURCES } from '@artisyn-harness/site-consent/csp';
 
 // ---------- tree helpers ----------
 
@@ -71,18 +72,31 @@ export const isInlineExecutable = (node) =>
 export const hashScript = (text) =>
   `'sha256-${crypto.createHash('sha256').update(text, 'utf8').digest('base64')}'`;
 
-export function buildPolicy({ hashes, site, upgradeInsecure }) {
+/**
+ * Google's GA4-via-GTM hosts without Ads features (GH-64), added only when the build has a
+ * GTM ID. No frame-src, no 'unsafe-eval', no Preview host. The list lives in
+ * libs/site-consent, which Web Docs' policy also reads.
+ */
+export const ANALYTICS_SOURCES = {
+  script: [...GTM_CSP_SOURCES['script-src']],
+  img: [...GTM_CSP_SOURCES['img-src']],
+  connect: [...GTM_CSP_SOURCES['connect-src']],
+};
+
+export function buildPolicy({ hashes, site, upgradeInsecure, analytics = false }) {
   const s = `${site}/`;
   // Lighthouse's robots-txt and llms-txt audits fetch these origin-root files under the page
   // policy; exact-path sources allow only them, nothing else outside the project path (RF-036).
   const { origin } = new URL(site);
+  // Appended after each directive's own sources; without analytics the policy is unchanged.
+  const extra = (kind) => (analytics ? ` ${ANALYTICS_SOURCES[kind].join(' ')}` : '');
   const directives = [
     "default-src 'none'",
-    `script-src ${[...hashes, s].join(' ')}`,
+    `script-src ${[...hashes, s].join(' ')}${extra('script')}`,
     `style-src ${s} 'unsafe-inline'`,
-    `img-src ${s}`,
+    `img-src ${s}${extra('img')}`,
     `font-src ${s}`,
-    `connect-src ${s} ${origin}/robots.txt ${origin}/llms.txt`,
+    `connect-src ${s} ${origin}/robots.txt ${origin}/llms.txt${extra('connect')}`,
     `manifest-src ${s}`,
     "object-src 'none'",
     "base-uri 'none'",
@@ -104,11 +118,20 @@ export const jsonForScript = (value) => JSON.stringify(value).replace(/</g, '\\u
 
 /**
  * Signs one page. `root` adds the landing's JSON-LD and redirect script; `jsonLd` adds a
- * page's own JSON-LD. With `resign`, earlier injections are removed first.
+ * page's own JSON-LD. With `resign`, earlier injections are removed first. `analytics` adds
+ * the GTM/GA4 hosts to the policy.
  */
 export function signPage(
   html,
-  { site, upgradeInsecure = true, root, jsonLd, originTrialToken, resign = false }
+  {
+    site,
+    upgradeInsecure = true,
+    root,
+    jsonLd,
+    originTrialToken,
+    resign = false,
+    analytics = false,
+  }
 ) {
   const document = parse(html);
   const head = find(document, (n) => n.nodeName === 'head');
@@ -162,7 +185,7 @@ export function signPage(
       'meta',
       {
         'http-equiv': 'Content-Security-Policy',
-        content: buildPolicy({ hashes, site, upgradeInsecure }),
+        content: buildPolicy({ hashes, site, upgradeInsecure, analytics }),
       },
       head
     )
@@ -300,6 +323,8 @@ async function main() {
   const redirectSrc = `${basePath}/legacy-hash-redirect.js`;
   // The WebMCP origin-trial token is bound to the production origin; a re-signed local copy gets none.
   const originTrialToken = resign ? undefined : process.env.WEBMCP_ORIGIN_TRIAL_TOKEN || undefined;
+  // The analytics hosts follow the build's GTM ID, on both the normal and the --resign path.
+  const analytics = Boolean(process.env.NEXT_PUBLIC_GTM_ID);
 
   const files = htmlFiles(dir);
   for (const file of files) {
@@ -318,6 +343,7 @@ async function main() {
           jsonLd,
           resign,
           originTrialToken,
+          analytics,
         })
       );
     } catch (err) {
@@ -345,7 +371,7 @@ async function main() {
     );
   }
   console.log(
-    `post-export: signed ${files.length} page(s) for ${site}/${resign ? ' (re-signed)' : '; wrote agent-index.json'}`
+    `post-export: signed ${files.length} page(s) for ${site}/${resign ? ' (re-signed)' : '; wrote agent-index.json'}; analytics hosts ${analytics ? 'on' : 'off'}`
   );
 }
 

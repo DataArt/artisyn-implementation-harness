@@ -2,10 +2,20 @@
 id: ba2f9114
 type: Non-Functional Requirements
 title: Design System
-description: 'Design-token targets for Web Explorer and Web Docs: token source, theme parity, raw-value lint'
-tags: [nfr, design system, design tokens, css custom properties, theme, web-explorer, web-docs]
+description: 'Design-token targets for Web Explorer and Web Docs: token source, theme parity, raw-value lint, and the shared consent banner tokens'
+tags:
+  [
+    nfr,
+    design system,
+    design tokens,
+    css custom properties,
+    theme,
+    web-explorer,
+    web-docs,
+    consent-banner,
+  ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
 ---
 
 # Design System
@@ -16,14 +26,15 @@ Each web container keeps its colours, type and spacing in one token source, and 
 
 These targets govern the styles of Web Explorer and Web Docs.
 
-| Question                     | Answer                                                                                                                                                                                               |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Where tokens live            | Web Explorer: CSS custom properties in the `:root` block of `apps/web-explorer/src/styles.css`. Web Docs: the VitePress default theme variables, with overrides in `apps/web-docs/.vitepress/theme/` |
-| Token format                 | CSS custom properties. The W3C Design Tokens format is optional                                                                                                                                      |
-| Themes                       | Web Explorer has one dark theme. Web Docs has the VitePress light and dark themes                                                                                                                    |
-| Contrast of token pairs      | Required by NFR-A1 in [Accessibility](Accessibility.md)                                                                                                                                              |
-| Shared components and owners | Web Explorer components live in `apps/web-explorer/src/components/`; `.github/CODEOWNERS` names the owner                                                                                            |
-| How a raw value is caught    | Target: a lint rule in CI (NFR-DS3). No such rule exists today                                                                                                                                       |
+| Question                     | Answer                                                                                                                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where tokens live            | Web Explorer: CSS custom properties in the `:root` block of `apps/web-explorer/src/styles.css`. Web Docs: the VitePress default theme variables, with overrides in `apps/web-docs/.vitepress/theme/`                                                                                    |
+| Token format                 | CSS custom properties. The W3C Design Tokens format is optional                                                                                                                                                                                                                         |
+| Shared consent banner        | `libs/site-consent` reads `--consent-bg`, `--consent-fg`, `--consent-border`, `--consent-accent` and `--consent-focus`. Each app maps them from its own token source: Web Explorer in its `:root` block, Web Docs in `theme/custom.css` from VitePress tokens, which covers both themes |
+| Themes                       | Web Explorer has one dark theme. Web Docs has the VitePress light and dark themes                                                                                                                                                                                                       |
+| Contrast of token pairs      | Required by NFR-A1 in [Accessibility](Accessibility.md)                                                                                                                                                                                                                                 |
+| Shared components and owners | Web Explorer components live in `apps/web-explorer/src/components/`; `.github/CODEOWNERS` names the owner                                                                                                                                                                               |
+| How a raw value is caught    | Target: a lint rule in CI (NFR-DS3). No such rule exists today                                                                                                                                                                                                                          |
 
 ```mermaid
 flowchart LR
@@ -62,7 +73,9 @@ Targets [confirmed 2026-12-08](https://github.com/DataArt/artisyn-implementation
 
 ## Current evidence
 
-| ID      | Evidence (checked 2026-12-08)                                                                                                     |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| NFR-DS1 | Web Explorer declares its tokens in the `:root` block of `apps/web-explorer/src/styles.css`                                       |
-| NFR-DS3 | Not yet met. No lint rule checks for raw values, and 50 lines of `styles.css` outside the `:root` block carry hex colour literals |
+| ID      | Evidence (checked 2026-12-08)                                                                                                                                                                                                                                                                                |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| NFR-DS1 | Web Explorer declares its tokens in the `:root` block of `apps/web-explorer/src/styles.css`                                                                                                                                                                                                                  |
+| NFR-DS3 | Not yet met. No lint rule checks for raw values, and 50 lines of `styles.css` outside the `:root` block carry hex colour literals                                                                                                                                                                            |
+| NFR-DS3 | Known gap, accepted 2026-12-29 (GH-64): `libs/site-consent/src/banner.css.ts` keeps hex fallbacks and raw sizes (15px font, 8px radius, 16px padding, 40px min-height) outside both apps' token sources. The colours in use come from each app's tokens; the hex values apply only where an app maps nothing |
+| NFR-DS1 | Web Explorer's footer link colour is the `--footer-link` token, used by `.site-footer a` and `.site-footer button` (2026-12-29)                                                                                                                                                                              |

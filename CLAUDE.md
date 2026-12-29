@@ -27,11 +27,12 @@ Lifecycle commits: a phase sign-off lists the commits; the developer's yes to it
 | Web Explorer   | Promotional site, statically exported per route (with WebMCP agent tools), served at the GitHub Pages project-site root | React 19 · Next.js 16 (App Router, static export) |
 | Web Portal     | Composition-only Nx project, no application source — assembles Web Explorer's and Web Docs's independently-built static outputs into one deployable artifact tree for GitHub Pages | Nx composition script only |
 | Discuss        | Client-side comments widget (giscus, GitHub Discussions-backed); no infra of its own | giscus.app · GitHub Discussions |
+| Analytics      | Consent-gated Google Tag Manager and GA4, loaded client-side after the visitor accepts; no infra of its own; Web Explorer and Web Docs bundle `libs/site-consent` | Google Tag Manager · GA4 · `libs/site-consent` |
 | Implementation Harness E2E | Test harness validating the `implementation-harness` skill package and the release tooling — deterministic unit/integration + live agent E2E | Vitest · Nx · TypeScript |
 | Log Hub | Opt-in dev tooling: local Log Hub server (Docker Compose) plus a local-scope Claude Code hook capturing session telemetry; no presence in the deployed site | Docker Compose · TypeScript via `tsx` · Nx |
 | Harness Release Pipeline | CI tooling and the repo's only release lane: each PR stamps the harness version (`yarn harness:version`); on push to `main`, `deploy-harness.yml` builds and attests it; after a reviewer approves the `release` environment, it tags and publishes it to the five channels | GitHub Actions · Nx Release |
 
-Data flow: Browser → GitHub Pages (static build, deployed by GitHub Actions) — root → Web Explorer, `/docs/` → Web Docs, both composed by Web Portal. Discuss integrates client-side with giscus.app/GitHub Discussions.
+Data flow: Browser → GitHub Pages (static build, deployed by GitHub Actions) — root → Web Explorer, `/docs/` → Web Docs, both composed by Web Portal. Discuss integrates client-side with giscus.app/GitHub Discussions; Analytics loads Google Tag Manager client-side only after the visitor accepts.
 
 See `docs/Target Architecture (HLD)/README.md` for the active version's full design.
 

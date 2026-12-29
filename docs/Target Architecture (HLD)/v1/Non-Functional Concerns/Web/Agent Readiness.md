@@ -5,7 +5,7 @@ title: Agent Readiness
 description: How crawlers and AI agents find, read and act on Web Explorer pages
 tags: [nfr, agent readiness, seo, sitemap, llms.txt, robots.txt, webmcp, lighthouse, web-explorer]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-document, at: 2026-12-29T16:20:00Z }
 ---
 
 # Agent Readiness
@@ -16,14 +16,14 @@ Every Web Explorer page is readable without JavaScript and listed for crawlers a
 
 These targets govern Web Explorer pages at the project-site URL on GitHub Pages, and every crawler or AI agent that reads them. The site is public, so every path may be read. Pages marked `noindex` are left out of discovery files.
 
-| Question                              | Answer                                                                                                                             |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Readable without JavaScript           | Yes. Every route is a pre-rendered `<route>/index.html` (NFR-18)                                                                   |
-| Paths allowed and off limits          | All paths may be read. `/comic/` is `noindex` and left out of discovery files (NFR-18)                                             |
-| How agents find pages                 | `sitemap.xml` and `llms.txt` (NFR-18). Target, not published today: `<site>/robots.txt` (NFR-AR1)                                  |
-| Titles, descriptions, structured data | Required on every indexable page (NFR-18)                                                                                          |
-| Actions agents can take               | WebMCP tools registered by Web Explorer (NFR-AR2)                                                                                  |
-| How agent actions are limited         | Tools run in the visitor's browser and act only on public site content (NFR-AR2). No sign-in exists, and no server logs tool calls |
+| Question                              | Answer                                                                                                                                                                                                                                                            |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Readable without JavaScript           | Yes. Every route is a pre-rendered `<route>/index.html` (NFR-18)                                                                                                                                                                                                  |
+| Paths allowed and off limits          | All paths may be read. `/comic/` is `noindex` and left out of discovery files (NFR-18)                                                                                                                                                                            |
+| How agents find pages                 | Web Explorer's `sitemap.xml` and `llms.txt` (NFR-18). Web Docs publishes its own `<site>/docs/sitemap.xml`, one URL per built page. The two sitemaps are separate, with no sitemap index linking them. Target, not published today: `<site>/robots.txt` (NFR-AR1) |
+| Titles, descriptions, structured data | Required on every indexable page (NFR-18)                                                                                                                                                                                                                         |
+| Actions agents can take               | WebMCP tools registered by Web Explorer (NFR-AR2)                                                                                                                                                                                                                 |
+| How agent actions are limited         | Tools run in the visitor's browser and act only on public site content (NFR-AR2). No sign-in exists, and no server logs tool calls                                                                                                                                |
 
 ```mermaid
 flowchart LR

@@ -200,6 +200,78 @@ test('check-site security: uncovered hash, duplicate or misplaced CSP, external 
   );
 });
 
+// GH-64: the analytics policy (AC-7, AC-12)
+
+const GTM = 'https://www.googletagmanager.com';
+const GA = 'https://*.google-analytics.com';
+const analyticsPolicy = (hashes) =>
+  `default-src 'none'; script-src ${hashes.join(' ')} ${SITE}/ ${GTM}; style-src ${SITE}/ 'unsafe-inline'; img-src ${SITE}/ ${GTM} ${GA}; font-src ${SITE}/; connect-src ${SITE}/ https://dataart.github.io/robots.txt https://dataart.github.io/llms.txt ${GTM} ${GA} https://*.google.com; manifest-src ${SITE}/; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`;
+
+test('check-site security analytics: the policy must match the build analytics flag', async () => {
+  const { checkSecurity } = await load();
+  const withHosts = signed({ csp: analyticsPolicy([hash(SCRIPT)]) });
+  assert.deepEqual(checkSecurity(withHosts, SITE, { analytics: true }), []);
+  assert.ok(
+    checkSecurity(withHosts, SITE, { analytics: false }).some((e) => e.includes('policy')),
+    'hosts present on a build without the ID'
+  );
+  assert.ok(
+    checkSecurity(withHosts, SITE).some((e) => e.includes('policy')),
+    'analytics defaults to false'
+  );
+  assert.deepEqual(checkSecurity(signed(), SITE, { analytics: false }), []);
+  assert.ok(
+    checkSecurity(signed(), SITE, { analytics: true }).some((e) => e.includes('policy')),
+    'hosts missing on a build with the ID'
+  );
+});
+
+test('check-site security analytics: a policy wider than the approved hosts fails', async () => {
+  const { checkSecurity } = await load();
+  const base = analyticsPolicy([hash(SCRIPT)]);
+  const widened = {
+    'googleapis in connect-src': base.replace(
+      'https://*.google.com',
+      'https://*.google.com https://*.googleapis.com'
+    ),
+    "'unsafe-eval' in script-src": base.replace(
+      `${SITE}/ ${GTM};`,
+      `${SITE}/ ${GTM} 'unsafe-eval';`
+    ),
+    'GTM Preview in script-src': base.replace(
+      `${SITE}/ ${GTM};`,
+      `${SITE}/ ${GTM} https://tagmanager.google.com;`
+    ),
+    'frame-src for the GTM iframe': `${base}; frame-src ${GTM}`,
+  };
+  for (const [name, csp] of Object.entries(widened)) {
+    assert.notEqual(csp, base, `${name}: the replacement must change the policy`);
+    assert.ok(
+      checkSecurity(signed({ csp }), SITE, { analytics: true }).some((e) => e.includes('policy')),
+      name
+    );
+  }
+});
+
+test('check-site security analytics: no Google Tag Manager URL may appear in the page HTML', async () => {
+  const { checkSecurity } = await load();
+  const csp = analyticsPolicy([hash(SCRIPT)]);
+  const pages = {
+    'gtm.js script': signed({ csp, head: `<script async src="${GTM}/gtm.js?id=GTM-X"></script>` }),
+    iframe: signed({ csp, body: `<iframe src="${GTM}/ns.html?id=GTM-X" title="gtm"></iframe>` }),
+    'noscript iframe': signed({
+      csp,
+      body: `<noscript><iframe src="${GTM}/ns.html?id=GTM-X" height="0" width="0"></iframe></noscript>`,
+    }),
+    'tracking pixel': signed({ csp, body: `<img src="${GTM}/a?id=GTM-X" alt="">` }),
+  };
+  for (const [name, html] of Object.entries(pages))
+    assert.ok(
+      checkSecurity(html, SITE, { analytics: true }).some((e) => e.includes('URL outside')),
+      name
+    );
+});
+
 test('check-site security: the root JSON-LD block must parse', async () => {
   const { checkJsonLd } = await load();
   assert.deepEqual(

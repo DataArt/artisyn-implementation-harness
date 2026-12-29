@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import AgentTools from '../agent/AgentTools';
+import ConsentManager from '../components/ConsentManager';
 import Header from '../components/Header';
 import { asset, siteUrl } from '../site';
 import '../styles.css';
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </div>
         <AgentTools />
+        <ConsentManager />
       </body>
     </html>
   );
