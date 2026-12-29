@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse, serialize } from 'parse5';
+import { GTM_CSP_SOURCES } from '@artisyn-harness/site-consent/csp';
 
 // ---------- tree helpers ----------
 
@@ -73,16 +74,13 @@ export const hashScript = (text) =>
 
 /**
  * Google's GA4-via-GTM hosts without Ads features (GH-64), added only when the build has a
- * GTM ID. No frame-src, no 'unsafe-eval', no Preview host.
+ * GTM ID. No frame-src, no 'unsafe-eval', no Preview host. The list lives in
+ * libs/site-consent, which Web Docs' policy also reads.
  */
 export const ANALYTICS_SOURCES = {
-  script: ['https://www.googletagmanager.com'],
-  img: ['https://www.googletagmanager.com', 'https://*.google-analytics.com'],
-  connect: [
-    'https://www.googletagmanager.com',
-    'https://*.google-analytics.com',
-    'https://*.google.com',
-  ],
+  script: [...GTM_CSP_SOURCES['script-src']],
+  img: [...GTM_CSP_SOURCES['img-src']],
+  connect: [...GTM_CSP_SOURCES['connect-src']],
 };
 
 export function buildPolicy({ hashes, site, upgradeInsecure, analytics = false }) {
@@ -373,7 +371,7 @@ async function main() {
     );
   }
   console.log(
-    `post-export: signed ${files.length} page(s) for ${site}/${resign ? ' (re-signed)' : '; wrote agent-index.json'}`
+    `post-export: signed ${files.length} page(s) for ${site}/${resign ? ' (re-signed)' : '; wrote agent-index.json'}; analytics hosts ${analytics ? 'on' : 'off'}`
   );
 }
 

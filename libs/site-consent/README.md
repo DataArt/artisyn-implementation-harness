@@ -21,6 +21,11 @@ initConsent({ gtmId, privacyUrl, cookiePath });
 It sets `window.artisynConsent` with `open()` (for "Cookie settings"), `withdraw()` (for
 the privacy page) and `choice()`.
 
+`@artisyn-harness/site-consent/csp` exports `GTM_CSP_SOURCES`, the Google hosts each app's
+page policy adds when the ID is set. It has no dependencies, so build scripts in plain Node
+import it. Web Explorer's post-export step and Web Docs' `docsCsp` both read it, so the two
+policies cannot drift.
+
 ## Rules it keeps
 
 - Nothing from Google loads before Accept or after Decline.

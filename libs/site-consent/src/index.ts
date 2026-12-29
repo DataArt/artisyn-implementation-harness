@@ -5,6 +5,7 @@ import { renderBanner, type Banner } from './banner.ts';
 
 export type { Choice } from './storage.ts';
 export { STORAGE_KEY, MAX_AGE_MS } from './storage.ts';
+export { GTM_CSP_SOURCES } from './csp.ts';
 
 /** What the apps and the privacy page call; also set on `window.artisynConsent`. */
 export type ConsentApi = { open(): void; withdraw(): void; choice(): Choice | null };
