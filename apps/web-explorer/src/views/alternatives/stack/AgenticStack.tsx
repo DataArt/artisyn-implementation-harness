@@ -141,7 +141,7 @@ function StackDiagram() {
 }
 
 /** Model inside the agent harness inside the engineering harness. */
-function Rings() {
+export function Rings() {
   return (
     <div className="as-rings-wrap">
       <figure className="as-rings" aria-hidden="true">

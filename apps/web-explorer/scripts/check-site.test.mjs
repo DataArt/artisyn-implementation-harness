@@ -15,7 +15,7 @@ const signed = ({ csp = policy([hash(SCRIPT)]), body = '', head = '' } = {}) =>
   `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}">${head}<script>${SCRIPT}</script><script src="/artisyn-implementation-harness/_next/static/chunks/a.js"></script></head><body><main>${body}</main></body></html>`;
 
 const META = {
-  title: '<title>Get started — Artisyn</title>',
+  title: '<title>Get started | Implementation Harness</title>',
   description: '<meta name="description" content="Install the harness.">',
   referrer: '<meta name="referrer" content="strict-origin-when-cross-origin">',
   canonical: `<link rel="canonical" href="${SITE}/get-started/">`,

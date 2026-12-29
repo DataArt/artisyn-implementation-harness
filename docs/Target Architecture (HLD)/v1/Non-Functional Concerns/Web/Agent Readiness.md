@@ -17,12 +17,12 @@ tags:
     web-explorer,
   ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
+updated: { by: process:docs-writer, at: 2026-12-29T19:00:00Z }
 ---
 
 # Agent Readiness
 
-Every Web Explorer page is readable without JavaScript and listed for crawlers and agents, and agents act on the site only through WebMCP tools. It follows the [NFR Intent](<../../../../Engineering Guide/Documentation/05 NFR Intent.md>) contract.
+Every Web Explorer page is readable without JavaScript and listed for crawlers and agents, and agents act on the site only through WebMCP tools. What the pages rank for (keywords, titles, off-site links) lives in [SEO Strategy](<SEO Strategy.md>). It follows the [NFR Intent](<../../../../Engineering Guide/Documentation/05 NFR Intent.md>) contract.
 
 ## Scope
 

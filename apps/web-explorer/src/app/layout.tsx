@@ -17,7 +17,10 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
-  title: { default: 'Artisyn — Implementation Harness', template: '%s — Artisyn' },
+  title: {
+    default: 'Implementation Harness — open-source AI agent harness for engineering teams',
+    template: '%s | Implementation Harness',
+  },
   referrer: 'strict-origin-when-cross-origin',
   applicationName: 'Artisyn',
   authors: [{ name: 'DataArt', url: 'https://www.dataart.com' }],

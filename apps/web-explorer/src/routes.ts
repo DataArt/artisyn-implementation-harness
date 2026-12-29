@@ -18,7 +18,7 @@ import { siteUrl } from './site.ts';
 export type RouteEntry = {
   /** Trailing slash, no base path: '/get-started/'. */
   path: string;
-  /** The title template adds ' — Artisyn'; the landing title is absolute. */
+  /** The title template adds ' | Implementation Harness'; the landing title is absolute. */
   title: string;
   description: string;
   /** Social image in public/; defaults to DEFAULT_SOCIAL_IMAGE. */
@@ -126,12 +126,12 @@ const teamAdoptionPath: Record<TeamAdoptionPathSlug, { title: string; descriptio
       "The center of gravity in an engineer's work moved from implementation to planning — and everyone the ticket passes through feels it.",
   },
   context: {
-    title: 'Context: the asset, not the prompt',
+    title: 'Context engineering vs prompt engineering',
     description:
       'A prompt lives for one session. Context lives with the repository — versioned, reviewed, and inherited by the whole team.',
   },
   harness: {
-    title: 'Harness: a system, not an assistant',
+    title: 'Engineering harness vs AI coding assistant',
     description:
       'Six workflow cycles, a learning loop they all feed into, and a hard boundary on what the agent is not allowed to do.',
   },
@@ -175,15 +175,15 @@ const teamAdoptionPath: Record<TeamAdoptionPathSlug, { title: string; descriptio
 export const routes: RouteEntry[] = [
   {
     path: '/',
-    title: 'Artisyn — Implementation Harness',
+    title: 'Implementation Harness — open-source AI agent harness for engineering teams',
     description:
-      'Explore Artisyn Implementation Harness: structured AI engineering lifecycles, architecture-aware execution, reusable skills, and continuous learning.',
+      'An open-source (MIT) engineering harness for AI coding agents such as Claude Code, Codex and GitHub Copilot: structured lifecycles, context engineering, architecture-aware execution, reusable skills and continuous learning.',
     index: true,
     sources: ['src/views/landing'],
   },
   {
     path: ROUTE_PATHS.contextTopology,
-    title: 'Context Topology',
+    title: 'Context topology: context engineering for coding agents',
     description:
       'Design the context before you launch the harness: monorepo, two-track, many repos with a product on top, or a mani workspace for hundreds of repos.',
     index: true,
@@ -192,7 +192,7 @@ export const routes: RouteEntry[] = [
   },
   {
     path: ROUTE_PATHS.teamAdoptionPath,
-    title: 'Team Adoption Path',
+    title: 'AI adoption roadmap for software engineering teams',
     description:
       'A map of ten real dependencies, not a checklist — each one opened the door to the next on a project built with the implementation harness.',
     index: true,
@@ -226,9 +226,9 @@ export const routes: RouteEntry[] = [
   })),
   {
     path: ROUTE_PATHS.harness,
-    title: 'The Implementation Harness, feature by feature',
+    title: 'Harness engineering for AI coding agents',
     description:
-      'What the Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec and Kiro specs.',
+      'Harness engineering for AI coding agents: what the open-source Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec and Kiro specs.',
     index: true,
     keywords: [
       'features',
@@ -240,8 +240,24 @@ export const routes: RouteEntry[] = [
     sources: ['src/views/alternatives'],
   },
   {
+    path: ROUTE_PATHS.whatIsHarness,
+    title: 'What is an AI agent harness?',
+    description:
+      'What an AI agent harness is, how a harness differs from an agent and a model, the architecture of an engineering harness, real examples, and an open-source harness to install.',
+    index: true,
+    keywords: [
+      'ai-harness',
+      'agent-harness',
+      'engineering-harness',
+      'harness-engineering',
+      'open-source-agent-harness',
+      'agent-harness-framework',
+    ],
+    sources: ['src/views/alternatives/what-is', 'src/views/alternatives/stack/AgenticStack.tsx'],
+  },
+  {
     path: ROUTE_PATHS.agenticStack,
-    title: 'The agentic stack: harness, agent, model',
+    title: 'The agentic stack: AI harness, coding agent, model',
     description:
       'Engineering harnesses, coding agents, model access and models as four shelves, with IDEs and context platforms as side rails. Where Superpowers, Spec Kit, BMAD, AI-DLC, OpenSpec, Kiro, Pi and Glean sit.',
     index: true,
@@ -250,7 +266,7 @@ export const routes: RouteEntry[] = [
   },
   {
     path: ROUTE_PATHS.aiNativeSdlc,
-    title: 'The AI-native SDLC: four readings and a merged one',
+    title: 'AI SDLC: the AI-native software development lifecycle',
     description:
       'How Anthropic, OpenAI, AWS AI-DLC and the Slalom AI-PDLC describe the software lifecycle with agents in it, side by side with the traditional SDLC on six stages, merged into one reading, with the parts the Implementation Harness covers.',
     index: true,
@@ -266,7 +282,7 @@ export const routes: RouteEntry[] = [
   },
   {
     path: ROUTE_PATHS.cloudAgents,
-    title: 'From the ground to cloud agents',
+    title: 'From local AI agents to a software factory',
     description:
       'Add complexity when the work asks for it: the seven levels of system design, the adoption path from pilot to software factory, and six levels from one local agent to cloud agents that run validated SDLC flows on their own.',
     index: true,
@@ -290,16 +306,16 @@ export const routes: RouteEntry[] = [
   })),
   {
     path: '/get-started/',
-    title: 'Get started',
+    title: 'How to set up an AI engineering harness',
     description:
-      'Install the Artisyn Implementation Harness: pick a channel and an AI provider, then copy the install, launch and update commands.',
+      'Install the open-source Artisyn Implementation Harness: pick a channel and an AI provider (Claude Code, Codex or GitHub Copilot), then copy the install, launch and update commands.',
     index: true,
     keywords: ['install', 'claude-code', 'codex', 'github-copilot'],
     sources: ['src/views/get-started'],
   },
   {
     path: ROUTE_PATHS.knowledgeFlow,
-    title: 'Knowledge Flow',
+    title: 'Knowledge Flow: AI agent knowledge management',
     description:
       'An interactive walkthrough of how documentation is born with the work: working drafts per ticket, graduating to permanent docs.',
     index: true,
@@ -308,7 +324,7 @@ export const routes: RouteEntry[] = [
   },
   {
     path: ROUTE_PATHS.operationalGraph,
-    title: 'Operational Graph',
+    title: 'Operational Graph: a docs knowledge graph for agents',
     description:
       "How the implementation harness connects its docs into a graph: authored and derived edges, this repo's graph to explore, and a replay of the CLI agents use to query it.",
     index: true,
@@ -317,7 +333,7 @@ export const routes: RouteEntry[] = [
   },
   {
     path: ROUTE_PATHS.dogfood,
-    title: 'Dogfood',
+    title: 'Dogfooding: an AI agent harness built with itself',
     description:
       'We run the harness on the harness: this repository is the canonical source of the implementation harness and its first consumer.',
     index: true,
@@ -344,7 +360,7 @@ export const routes: RouteEntry[] = [
   },
   {
     path: ROUTE_PATHS.adoption,
-    title: 'Adoption case: an enterprise team, stage by stage',
+    title: 'Enterprise AI coding adoption: a case study',
     description:
       'How an enterprise delivery team adopted the harness across 14 repositories: six weeks of workshops from denial to advocacy, up to 40% lower running cost and about 30% shorter lead time.',
     index: true,

@@ -12,6 +12,7 @@
 - [Accessibility](Web/Accessibility.md) - Accessibility requirements (WCAG 2.2 AA target) for Web Explorer and Web Docs, with verification and flows
 - [Web Performance](Web/Performance.md) - Browser-side speed targets for Web Explorer: lab Core Web Vitals and the 300 KB gzip budget
 - [Agent Readiness](<Web/Agent Readiness.md>) - How crawlers and AI agents find, read and act on Web Explorer pages
+- [SEO Strategy](<Web/SEO Strategy.md>) - Search-visibility strategy for Web Explorer and Web Docs: keyword clusters, one keyword per page and Search Console review
 - [Design System](<Web/Design System.md>) - Design-token targets for Web Explorer and Web Docs: token source, theme parity, raw-value lint, and the shared consent banner tokens
 
 # Deployment

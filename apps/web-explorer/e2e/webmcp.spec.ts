@@ -119,7 +119,7 @@ for (const host of ['document', 'navigator'] as const) {
         title: string;
         text: string;
       };
-      expect(pageContent.title).toMatch(/get started/i);
+      expect(pageContent.title).toBe('How to set up an AI engineering harness');
       expect(pageContent.text.length).toBeGreaterThan(0);
 
       const install = (await callTool(page, 'get_install_instructions', {

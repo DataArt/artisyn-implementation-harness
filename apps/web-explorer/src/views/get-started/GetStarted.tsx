@@ -164,6 +164,14 @@ export function GetStartedView({
 
   return (
     <main className="container gs-page">
+      <div className="section-heading">
+        <span className="eyebrow">GET STARTED</span>
+        <h1>Install the AI agent harness</h1>
+        <p>
+          The Implementation Harness is open source under the MIT license. Pick an installation
+          channel and an AI provider, then copy the commands.
+        </p>
+      </div>
       <section className="gs-config" aria-label="Configuration">
         <div className="gs-config-group">
           <div className="gs-config-head">

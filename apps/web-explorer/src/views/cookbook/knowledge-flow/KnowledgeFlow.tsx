@@ -224,6 +224,8 @@ export default function KnowledgeFlow() {
         </aside>
 
         <main className="main-stage">
+          {/* The stage is the visual title; the heading names the page for search and screen readers. */}
+          <h1 className="sr-only">Knowledge Flow: how documentation is born with the work</h1>
           <section className="tour-strip" aria-label="Guided walkthrough">
             <div className="tour-left">
               <div className="tour-top">
