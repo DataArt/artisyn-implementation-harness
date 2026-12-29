@@ -7,7 +7,7 @@
   "ticket_created_at": null,
   "ticket_created_source": null,
   "started_at": "2026-12-29T08:38:41.125Z",
-  "completed_at": null,
+  "completed_at": "2026-12-29T15:49:07.475Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -62,9 +62,16 @@
           "ended_at": "2026-12-29T14:29:00.570Z",
           "trigger": "initial",
           "outcome": "completed"
+        },
+        {
+          "id": "41a7e778-b579-40dd-976d-314987a74bdf",
+          "started_at": "2026-12-29T15:43:55.756Z",
+          "ended_at": "2026-12-29T15:44:10.492Z",
+          "trigger": "scope_change",
+          "outcome": "completed"
         }
       ],
-      "flags": ["failed_check"]
+      "flags": ["scope_change", "failed_check"]
     },
     {
       "id": "test",
@@ -76,28 +83,50 @@
           "ended_at": "2026-12-29T14:54:12.038Z",
           "trigger": "initial",
           "outcome": "completed"
+        },
+        {
+          "id": "dc7198cb-68dc-4184-a6c1-46d3e9145935",
+          "started_at": "2026-12-29T15:44:26.293Z",
+          "ended_at": "2026-12-29T15:44:28.846Z",
+          "trigger": "scope_change",
+          "outcome": "completed"
         }
       ],
-      "flags": []
+      "flags": ["scope_change"]
     },
     {
       "id": "document",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "b693dfd0-afc3-4753-ac2d-59fee887894a",
           "started_at": "2026-12-29T14:54:12.083Z",
-          "ended_at": null,
+          "ended_at": "2026-12-29T15:43:55.703Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
+        },
+        {
+          "id": "05e09ac3-09e5-47b4-8f4b-1d0ab6e7ed26",
+          "started_at": "2026-12-29T15:44:28.892Z",
+          "ended_at": "2026-12-29T15:44:29.001Z",
+          "trigger": "scope_change",
+          "outcome": "completed"
         }
       ],
-      "flags": []
+      "flags": ["scope_change"]
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "8293ee81-e559-43e4-8270-87a85431bc43",
+          "started_at": "2026-12-29T15:44:29.056Z",
+          "ended_at": "2026-12-29T15:49:07.432Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     }
   ],
@@ -266,8 +295,16 @@
       "order": 9,
       "plan_ref": "1-plan-addendum-01.md#step-9",
       "depends_on": [],
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "1ac56917-523b-408d-9575-36c6cf37ad51",
+          "started_at": "2026-12-29T15:43:55.817Z",
+          "ended_at": "2026-12-29T15:44:10.390Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     }
   ],
@@ -1870,8 +1907,128 @@
       "reason": "approval",
       "detail": "Awaiting document sign-off (incl. addendum Step 9) and RF-043/RF-062 container settings",
       "started_at": "2026-12-29T15:40:19.193Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-29T15:40:19.193Z"
+      "ended_at": "2026-12-29T15:43:55.703Z",
+      "last_observed_at": "2026-12-29T15:43:55.703Z"
+    },
+    {
+      "id": "1c4cbe69-6374-4707-9801-e39e9a932bf2",
+      "stage_id": "implement",
+      "stage_attempt_id": "41a7e778-b579-40dd-976d-314987a74bdf",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T15:43:55.756Z",
+      "ended_at": "2026-12-29T15:43:55.817Z",
+      "last_observed_at": "2026-12-29T15:43:55.817Z"
+    },
+    {
+      "id": "3e85adc8-58c2-4060-b710-bf6e2e04eff3",
+      "stage_id": "implement",
+      "stage_attempt_id": "41a7e778-b579-40dd-976d-314987a74bdf",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "1ac56917-523b-408d-9575-36c6cf37ad51"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T15:43:55.817Z",
+      "ended_at": "2026-12-29T15:43:55.875Z",
+      "last_observed_at": "2026-12-29T15:43:55.875Z"
+    },
+    {
+      "id": "78cf9238-c8d1-4c55-b9eb-c413e13ba2d3",
+      "stage_id": "implement",
+      "stage_attempt_id": "41a7e778-b579-40dd-976d-314987a74bdf",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "1ac56917-523b-408d-9575-36c6cf37ad51"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T15:43:55.875Z",
+      "ended_at": "2026-12-29T15:44:10.250Z",
+      "last_observed_at": "2026-12-29T15:44:10.250Z"
+    },
+    {
+      "id": "e2b4ff16-b8d2-4ceb-93ec-60f502e0b143",
+      "stage_id": "implement",
+      "stage_attempt_id": "41a7e778-b579-40dd-976d-314987a74bdf",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "1ac56917-523b-408d-9575-36c6cf37ad51"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T15:44:10.250Z",
+      "ended_at": "2026-12-29T15:44:10.390Z",
+      "last_observed_at": "2026-12-29T15:44:10.390Z"
+    },
+    {
+      "id": "8055d010-64b2-4698-8f51-e52653554892",
+      "stage_id": "test",
+      "stage_attempt_id": "dc7198cb-68dc-4184-a6c1-46d3e9145935",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T15:44:26.293Z",
+      "ended_at": "2026-12-29T15:44:28.755Z",
+      "last_observed_at": "2026-12-29T15:44:28.755Z"
+    },
+    {
+      "id": "e53c5349-30bd-454f-be4c-eb4113e82c1f",
+      "stage_id": "test",
+      "stage_attempt_id": "dc7198cb-68dc-4184-a6c1-46d3e9145935",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T15:44:28.755Z",
+      "ended_at": "2026-12-29T15:44:28.846Z",
+      "last_observed_at": "2026-12-29T15:44:28.846Z"
+    },
+    {
+      "id": "04cc5d1b-6862-4492-bf09-e9b4e547686d",
+      "stage_id": "document",
+      "stage_attempt_id": "05e09ac3-09e5-47b4-8f4b-1d0ab6e7ed26",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-29T15:44:28.892Z",
+      "ended_at": "2026-12-29T15:44:29.001Z",
+      "last_observed_at": "2026-12-29T15:44:29.001Z"
+    },
+    {
+      "id": "eff1e975-e2d6-4370-8f21-a7aeac93f013",
+      "stage_id": "completion",
+      "stage_attempt_id": "8293ee81-e559-43e4-8270-87a85431bc43",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-29T15:44:29.056Z",
+      "ended_at": "2026-12-29T15:45:30.676Z",
+      "last_observed_at": "2026-12-29T15:45:30.676Z"
+    },
+    {
+      "id": "e08d876c-5d6e-468b-aaa5-8c43bb8ce687",
+      "stage_id": "completion",
+      "stage_attempt_id": "8293ee81-e559-43e4-8270-87a85431bc43",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-12-29T15:45:30.676Z",
+      "ended_at": "2026-12-29T15:47:57.238Z",
+      "last_observed_at": "2026-12-29T15:47:57.238Z"
+    },
+    {
+      "id": "b420e30c-4755-4413-bb77-378f62283602",
+      "stage_id": "completion",
+      "stage_attempt_id": "8293ee81-e559-43e4-8270-87a85431bc43",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-29T15:47:57.238Z",
+      "ended_at": "2026-12-29T15:49:07.432Z",
+      "last_observed_at": "2026-12-29T15:49:07.432Z"
     }
   ],
   "checks": [
@@ -3584,32 +3741,145 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "step-09-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "41a7e778-b579-40dd-976d-314987a74bdf",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "1ac56917-523b-408d-9575-36c6cf37ad51"
+      },
+      "name": "web-docs build with sitemap",
+      "kind": "build",
+      "started_at": "2026-12-29T15:43:55.875Z",
+      "ended_at": "2026-12-29T15:44:10.250Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-docs build with sitemap",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T15:44:10.250Z"
+    },
+    {
+      "id": "step-09-sitemap-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "41a7e778-b579-40dd-976d-314987a74bdf",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "1ac56917-523b-408d-9575-36c6cf37ad51"
+      },
+      "name": "AC-15/AC-16 sitemap",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T15:44:10.340Z",
+      "ended_at": "2026-12-29T15:44:10.340Z",
+      "result": "passed",
+      "evidence_ref": "Rerun in the reopened Implement attempt on commit 958281b: 121 <loc> equal to agent-index entries, all under the docs root, 0 Stories, all resolve",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "implement-signoff-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "41a7e778-b579-40dd-976d-314987a74bdf",
+      "step": null,
+      "name": "Implement sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T15:44:10.440Z",
+      "ended_at": "2026-12-29T15:44:10.440Z",
+      "result": "passed",
+      "evidence_ref": "Developer's Document sign-off reply 'Yes, commit it' explicitly approved the addendum Step 9 (sitemap) as implemented and tested (question: 'approve the addendum Step 9 (sitemap) as implemented and tested?')",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-addendum-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "dc7198cb-68dc-4184-a6c1-46d3e9145935",
+      "step": null,
+      "name": "web-docs test, typecheck, lint (addendum)",
+      "kind": "test",
+      "started_at": "2026-12-29T15:44:26.337Z",
+      "ended_at": "2026-12-29T15:44:28.755Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-docs test, typecheck, lint (addendum)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T15:44:28.755Z"
+    },
+    {
+      "id": "test-signoff-02",
+      "stage_id": "test",
+      "stage_attempt_id": "dc7198cb-68dc-4184-a6c1-46d3e9145935",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T15:44:28.800Z",
+      "ended_at": "2026-12-29T15:44:28.800Z",
+      "result": "passed",
+      "evidence_ref": "Developer's Document sign-off reply 'Yes, commit it' explicitly approved the addendum Step 9 (sitemap) as implemented and tested; the docs were approved in the same reply",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "document-signoff-02",
+      "stage_id": "document",
+      "stage_attempt_id": "05e09ac3-09e5-47b4-8f4b-1d0ab6e7ed26",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T15:44:28.944Z",
+      "ended_at": "2026-12-29T15:44:28.944Z",
+      "result": "passed",
+      "evidence_ref": "Developer's Document sign-off reply 'Yes, commit it' explicitly approved the addendum Step 9 (sitemap) as implemented and tested; the docs were approved in the same reply",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "8293ee81-e559-43e4-8270-87a85431bc43",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T15:47:57.283Z",
+      "ended_at": "2026-12-29T15:47:57.283Z",
+      "result": "passed",
+      "evidence_ref": "Developer selected: Archive commit; Testing after PR. Wrote: 'after pr instruct me for TD-4, and create 1 ticket for td-1-2-3'",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-29T15:43:28.993Z",
+    "as_of": "2026-12-29T15:49:07.604Z",
     "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 8807.146,
-    "observed_wait_seconds": 16253.946,
+    "cycle_time_seconds": 25826.35,
+    "observed_work_seconds": 8956.256000000001,
+    "observed_wait_seconds": 16617.018,
     "open_work_seconds": 0,
-    "open_wait_seconds": 189.8,
-    "unclassified_seconds": 237.0220000000001,
-    "rework_seconds": 807.729,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 253.1219999999994,
+    "rework_seconds": 810.4520000000001,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1977.536,
+    "approval_wait_seconds": 2340.608,
     "failed_checks": 10,
-    "first_pass_verification_rate": 0.5,
+    "first_pass_verification_rate": 0.5555555555555556,
     "human_reported_seconds": null,
     "tokens": null,
     "token_coverage": "unavailable"
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-29T15:43:28.985Z",
+    "as_of": "2026-12-29T15:49:07.595Z",
     "source": "2-report.md",
-    "source_sha256": "56e1ae58af87f12037a84bb40c0964259300d7875e3ac296d30843b01417ecbf",
+    "source_sha256": "4099764b979c9e7fb5d0e64a0b17823b64903fdf049c0aa2e0e0b3b0c2fa58a1",
     "findings": {
       "total": 82,
       "by_kind": {
@@ -3668,8 +3938,8 @@
     },
     "tech_debt": {
       "total": 4,
-      "ticketed": 0,
-      "unticketed": 4
+      "ticketed": 3,
+      "unticketed": 1
     },
     "tests": {
       "written": null,
@@ -3679,7 +3949,7 @@
       "scopes": 8
     },
     "test_runs": {
-      "recorded": 37,
+      "recorded": 38,
       "failed": 9,
       "errors": 0,
       "interrupted": 0
