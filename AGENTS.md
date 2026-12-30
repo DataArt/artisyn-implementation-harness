@@ -64,7 +64,7 @@ Orchestrators: `$dev` · `$design` · `$evolve` · `$war` · `$where-we-are`
 
 Dev phases: `$dev context` → `$dev ceremony` → `$dev plan` → `$dev implement` → `$dev test` → `$dev document` → `$dev complete`
 
-Design phases: `$design frame` → `$design research` → `$design evaluate` → `$design solution` (WAF gate: `.agents/skills/design/patterns/waf-review.md`) → `$design review-gate` → (`$design address-feedback`) → `$design publish`
+Design phases: `$design frame` → `$design research` → `$design evaluate` → `$design solution` (WAF gate: `.agents/skills/design/patterns/waf-review.md` for Codex, `.pi/skills/design/patterns/waf-review.md` for pi) → `$design review-gate` → (`$design address-feedback`) → `$design publish`
 
 Design scope is **two-track**, chosen per session: project-scoped (this repo's own `docs/Target Architecture (HLD)/`) or product-context-scoped (the shared cross-project layer at `docs/Harness/`, reused since this repo also bootstraps the harness into other projects).
 

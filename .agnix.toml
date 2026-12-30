@@ -28,9 +28,10 @@ disabled_rules = [
   "VER-001",
 ]
 
-# Installed skills mark themselves with `metadata.internal: true`, a boolean that the
-# skills.sh channel reads. The Agent Skills spec wants string values, so agnix reports
-# the frontmatter as unparseable. The canonical templates own that field.
+# This repo's installed skills carry `metadata.internal: true`, which hides them from the
+# skills.sh listing. It is a boolean, and package-smoke.spec.ts asserts exactly `true`.
+# The Agent Skills spec wants string values, so agnix reports the frontmatter as
+# unparseable. The field is set in this repo only; the canonical templates do not have it.
 [[overrides]]
 paths = [".agents/skills/*/SKILL.md"]
 disabled_rules = ["AS-016"]
