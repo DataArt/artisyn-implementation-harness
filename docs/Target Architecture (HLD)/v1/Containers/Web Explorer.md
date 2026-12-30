@@ -21,7 +21,7 @@ tags:
     hld,
   ]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
+updated: { by: process:dev-document, at: 2026-12-30T19:40:00Z }
 ---
 
 # Web Explorer Container
@@ -79,6 +79,7 @@ Any gate failure stops `web-explorer:build`, so Web Portal never assembles or de
 
 - Pre-render every page with Server Components; `'use client'` only for state, effects, handlers, browser APIs or `motion`. Route with App Router file routes. Serve no redirects: retired paths and legacy `#/<path>` links get no special handling.
 - Keep every part used by more than one page in a shared home, never in another page's view folder. React parts and shared stylesheets go in `src/components/` and chart pieces in `src/charts/shared/`. Helpers go in `src/format.ts` and shared data in `src/data/`.
+- Follow each interactive diagram (the Knowledge Flow canvas and the Team Adoption Path hub's React Flow map) with a Text version from the shared `src/components/DiagramTextVersion.tsx`. It is built from the diagram's data and is in the static HTML (NFR-A2).
 - Generate per-page metadata, `sitemap.xml` (git `lastmod`), `llms.txt` and schema.org JSON-LD from the route registry (NFR-18).
 - Give every exported page its own hashed meta Content Security Policy (NFR-16). It adds the Google Tag Manager and GA4 hosts only when the build has `NEXT_PUBLIC_GTM_ID`.
 - Start the consent banner of the [Analytics](Analytics.md) container on every page when the build has the ID. The footer then shows **Privacy** and **Cookie settings**.
@@ -121,7 +122,8 @@ Browser agents call five WebMCP tools — `search_documentation`, `get_page`, `g
 | Output | `/privacy/`, linked by the Web Docs footer and its **Cookie settings** fallback |
 | Output | `out/` for Web Portal: pages, `404.html`, `sitemap.xml`, `llms.txt`, `agent-index.json` (entries `{ path, url, title, description, headings, text }`, shared with Web Docs), `.nojekyll`, `_next/` |
 | Guarantee | No raw `<script>` or `dangerouslySetInnerHTML` in source (NFR-7); `build` fails on any metadata, security-policy, structured-data, agent-index or budget gate |
-| Guarantee | `e2e` fails the PR on CSP violations, hydration errors, broken routing, WebMCP regressions and WCAG regressions beyond the baseline (NFR-A17); `lighthouse` fails it below SEO 100 or on a failed agentic-browsing audit |
+| Guarantee | `e2e` fails the PR on CSP violations, hydration errors, broken routing and WebMCP regressions. Its WCAG check fails the PR on any serious or critical axe WCAG 2.2 AA violation on every route and `404.html`, on first load and in the expanded-state scan. There is no baseline (NFR-A17, NFR-A18) |
+| Guarantee | `lighthouse` fails the PR below SEO 100 on an indexable page, or on any failed or errored SEO, accessibility or agentic-browsing audit. It checks performance only with `--min-performance` |
 
 ## Constraints
 

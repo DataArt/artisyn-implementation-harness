@@ -25,15 +25,15 @@ yarn nx run web-explorer:preview    # build, re-sign a copy, serve → http://lo
 
 ## Targets
 
-| Target             | Command                                     | Does                                                                               |
-| ------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `build`            | `yarn nx run web-explorer:build`            | `next build` → post-export step → site gate → bundle budget; writes `out/`         |
-| `test`             | `yarn nx run web-explorer:test`             | `node --test` on the build scripts and agent tools                                 |
-| `e2e`              | `yarn nx run web-explorer:e2e`              | Playwright (Chromium) on `out/` with GitHub Pages emulation                        |
-| `lighthouse`       | `yarn nx run web-explorer:lighthouse`       | Lighthouse SEO and agent readiness on every route; reports in `lighthouse-report/` |
-| `install-browsers` | `yarn nx run web-explorer:install-browsers` | `playwright install chromium` (run by `e2e` and `lighthouse`)                      |
-| `typecheck`        | `yarn nx run web-explorer:typecheck`        | `next typegen && tsc --noEmit`                                                     |
-| `lint`             | `yarn nx run web-explorer:lint`             | ESLint on `src`, `scripts`, `e2e`                                                  |
+| Target             | Command                                     | Does                                                                                              |
+| ------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `build`            | `yarn nx run web-explorer:build`            | `next build` → post-export step → site gate → bundle budget; writes `out/`                        |
+| `test`             | `yarn nx run web-explorer:test`             | `node --test` on the build scripts and agent tools                                                |
+| `e2e`              | `yarn nx run web-explorer:e2e`              | Playwright (Chromium) on `out/` with GitHub Pages emulation                                       |
+| `lighthouse`       | `yarn nx run web-explorer:lighthouse`       | Lighthouse SEO, accessibility and agent readiness on every route; reports in `lighthouse-report/` |
+| `install-browsers` | `yarn nx run web-explorer:install-browsers` | `playwright install chromium` (run by `e2e` and `lighthouse`)                                     |
+| `typecheck`        | `yarn nx run web-explorer:typecheck`        | `next typegen && tsc --noEmit`                                                                    |
+| `lint`             | `yarn nx run web-explorer:lint`             | ESLint on `src`, `scripts`, `e2e`                                                                 |
 
 ## Config
 
@@ -60,7 +60,15 @@ CI reads the same values from the `web` environment; see [09 CI-CD](<../../docs/
 
 ## WCAG check
 
-The WCAG check now requires zero serious or critical violations.
+The WCAG check is the axe case in `e2e`. Run it with the rest of the Playwright suite:
+
+```bash
+yarn nx run web-explorer:e2e
+```
+
+It runs axe with the WCAG 2.2 AA tags (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`) on every route and the 404 page. Each page is scanned twice: on first load, and again in the expanded-state scan. That scan opens every disclosure, `<details>`, tab and Knowledge Flow selection. Any serious or critical violation fails the case. There is no baseline, so a change that adds a violation must fix it.
+
+`lighthouse` also runs the accessibility category on every route. It fails on any failed or errored audit, so it also catches best-practice audits such as `heading-order`.
 
 ## Graph data
 

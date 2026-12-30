@@ -5,7 +5,7 @@ title: Documentation Principles
 description: Why these principles exist, what they are, and how every doc writer applies them
 tags: [documentation, principles, docs-writer, style guide]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:dev-implement, at: 2026-12-01T20:28:40Z }
+updated: { by: process:dev-document, at: 2026-12-30T19:18:05Z }
 ---
 
 # Documentation Principles
@@ -34,7 +34,7 @@ A secondary reason: frontier AI models follow ~150–200 instructions reliably b
 
 **Progressive disclosure** — root context files point; they do not inline. A line that says "read X for Y" costs ~10–15 tokens and stays accurate indefinitely. Inlined content costs hundreds of tokens and drifts the moment the source is updated.
 
-**Length budget** — measured in prose lines only: Mermaid diagram blocks and tables never count against it, however long, since they carry information density prose can't match. Root context files (CLAUDE.md and equivalents): 60–130 lines. Engineering Guide articles: under 150 lines. LLD container docs: under 120 lines. HLD container docs: under 80 lines. When prose still doesn't fit and the remaining content is genuinely essential, split a focused companion document along the natural topic boundary and link it — do this readily, not as a last resort fought over line-by-line; never compress essential coverage into dense, unreadable prose to stay under budget.
+**Length budget** — measured in prose lines only: Mermaid diagram blocks, Text version blocks and tables never count against it, however long, since they carry information density prose can't match. Root context files (CLAUDE.md and equivalents): 60–130 lines. Engineering Guide articles: under 150 lines. LLD container docs: under 120 lines. HLD container docs: under 80 lines. When prose still doesn't fit and the remaining content is genuinely essential, split a focused companion document along the natural topic boundary and link it — do this readily, not as a last resort fought over line-by-line; never compress essential coverage into dense, unreadable prose to stay under budget.
 
 **Certainty principle** — architecture docs (HLD, LLD, NFR) state only settled outcomes. No unresolved comparisons or open questions, and no Gaps, open-question or TODO placeholder sections — including empty "no gaps" declarations. Keep uncertainty in the external run, design or review record (`Stories/[TICKET] name/design/`). State approved targets separately from observed behavior; include rationale only when a decision source supports it. → See `docs/README.md`.
 
@@ -215,6 +215,16 @@ This creates multiple discovery paths without duplicating content, so both engin
 Never write as prose what can be a diagram. Never write as bullets what can be a table.
 
 **Coloring**: every Mermaid diagram MUST use `classDef` (fill + stroke + color) and `style` on subgraph containers. No default-grey diagrams. Use semantically consistent colors: same logical role = same color across all diagrams in the repo.
+
+**Text version**: put a `::: details Text version` container directly after every Mermaid block. It gives the diagram's content as short sentences or a list. Name the nodes and each connection with its direction. Say how subgraphs group nodes and what the colours and dashed lines mean. Write the content, not a description of the picture. `scripts/ci/check-diagram-text.mjs` enforces this in `web-docs:test` for the published docs.
+
+```md
+::: details Text version
+
+- Browser requests a page from GitHub Pages.
+- GitHub Pages serves Web Explorer at the root and Web Docs under `/docs/`.
+  :::
+```
 
 **Diagram types by use case:**
 
