@@ -1,4 +1,5 @@
 ---
+id: 1281bd25
 type: Implementation Report
 title: DEV-20261229-JM01 Web Explorer Navigation Restructure — Report
 description: Living implementation report for the Web Explorer navigation restructure and shared-component refactor

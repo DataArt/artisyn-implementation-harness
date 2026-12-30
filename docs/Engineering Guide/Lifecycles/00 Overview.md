@@ -5,7 +5,7 @@ title: Implementation Harness — Lifecycle Overview
 description: The four harness lifecycles, how they interact, and when to use each one
 tags: [lifecycle overview, dev, design, evolve, architecture, orchestrators]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
 ---
 
 # Implementation Harness — Lifecycle Overview
@@ -43,6 +43,8 @@ Each orchestrator runs its phases in order. Dev stops once per phase, at its end
 | Before a major release                        | Architecture lifecycle (`/war implementation`) |
 
 **Design is optional.** Small, well-understood changes within a single container that introduce no new integrations or architecture decisions — skip Design, go straight to Dev.
+
+A large plain-chat request, with no lifecycle run active, gets one question before any code. Large means it changes an approved HLD decision or NFR, spans containers, adds infrastructure or a third-party service, or changes many permanent docs. The assistant stops and asks once: design lifecycle, dev lifecycle with a ticket, or continue in chat. The developer picks.
 
 ---
 

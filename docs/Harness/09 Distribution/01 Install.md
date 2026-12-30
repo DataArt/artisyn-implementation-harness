@@ -24,7 +24,7 @@ tags:
     deployed version,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
 ---
 
 # Install
@@ -201,7 +201,9 @@ To check the install itself, run the install CLI's `doctor` (channels 4–6): it
 
 ## Known limits
 
-- On Windows, keep the project path short. Paths inside the package reach about 165 characters; the Windows limit is 260.
+- On Windows, keep the project path short. The longest path inside the package is 190 characters, counted from `implementation-harness/`. The Windows limit is 260.
+- The unit spec `apps/implementation-harness-e2e/src/tests/unit/package-path-length.spec.ts` fails the build when a package path is longer than 190 characters.
+- For a deep project folder, run `git config core.longpaths true` in the project.
 
 ## Verifying a download
 

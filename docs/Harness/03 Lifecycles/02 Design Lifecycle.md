@@ -5,7 +5,7 @@ title: Design Lifecycle — Frame → Research → Evaluate → Solution → Rev
 description: Describe the design lifecycle's phases for producing an approved architectural design before implementation
 tags: [design lifecycle, frame, research, evaluate, solution, publish, two-track]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:dev-document, at: 2026-12-08T01:30:03Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
 ---
 
 # Design Lifecycle — Frame → Research → Evaluate → Solution → Review → Address Feedback → Publish
@@ -100,7 +100,7 @@ flowchart TD
 
 ## Invariants
 
-**Frame:** Owns the ticket's start-of-work ceremony (tracker transition + branch checkout), positioned after the tracker fetch/title resolution since the branch slug isn't known any earlier. The track (Product or Project) and its subfolder are resolved once, via `patterns/context-resolution.md`, and written to `Report.md`'s `## Context` section before requirements are drafted — no later phase re-asks or re-derives this. Requirements must include both known (from ticket) and proposed (gaps found by AI — NFRs, observability, GDPR). Proposed requirements are labelled `[proposed]` and must be explicitly accepted or rejected by the developer before the phase saves. These requirements become the evaluation criteria rows in the Requirements × Options matrix during Evaluate.
+**Frame:** Owns the ticket's start-of-work ceremony (tracker transition + branch checkout), positioned after the tracker fetch/title resolution since the branch slug isn't known any earlier. The branch sign-off asks who checks out the branch: the assistant, the developer, or stay on the current non-default branch. The assistant runs the one checkout command only when the developer picks that. It never stashes, resets, discards or forces. The track (Product or Project) and its subfolder are resolved once, via `patterns/context-resolution.md`, and written to `Report.md`'s `## Context` section before requirements are drafted — no later phase re-asks or re-derives this. Requirements must include both known (from ticket) and proposed (gaps found by AI — NFRs, observability, GDPR). Proposed requirements are labelled `[proposed]` and must be explicitly accepted or rejected by the developer before the phase saves. These requirements become the evaluation criteria rows in the Requirements × Options matrix during Evaluate.
 
 **Research:** `{resolved architect agent}` returns options only — no recommendation. At least one "minimal change" option and at least one industry-standard approach must be included. No judgment is made here. Open questions from `{resolved architect agent}` are triaged interactively — one at a time — as **(V) Viability** (would disqualify an option) or **(E) Evaluation-input** (affects cost/detail only). All `(V)` OQs must be resolved before Research saves. See `patterns/design-oq-triage.md`. If Frame implied more than one independent decision, this phase loops once per decision — see `patterns/multi-decision-split.md`.
 
