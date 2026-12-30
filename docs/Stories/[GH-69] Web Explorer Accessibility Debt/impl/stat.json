@@ -68,22 +68,30 @@
     },
     {
       "id": "test",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "64557419-0929-411f-a802-49336ffe3f1c",
           "started_at": "2026-12-30T18:16:05.073Z",
-          "ended_at": null,
+          "ended_at": "2026-12-30T19:01:09.006Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "document",
-      "status": "pending",
-      "attempts": [],
+      "status": "active",
+      "attempts": [
+        {
+          "id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+          "started_at": "2026-12-30T19:01:09.051Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -2900,8 +2908,176 @@
       "kind": "work",
       "activity": "verification",
       "started_at": "2026-12-30T19:00:29.677Z",
+      "ended_at": "2026-12-30T19:01:09.006Z",
+      "last_observed_at": "2026-12-30T19:01:09.006Z"
+    },
+    {
+      "id": "d23d29f0-7bde-4b28-bee9-2101cfb5e5ef",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T19:01:09.051Z",
+      "ended_at": "2026-12-30T19:07:23.628Z",
+      "last_observed_at": "2026-12-30T19:07:23.628Z"
+    },
+    {
+      "id": "a4b169d5-b5bb-4a19-9137-24670c4c36aa",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Deviation audit: RF-039, RF-059, RF-060, RF-061, RF-062",
+      "started_at": "2026-12-30T19:07:23.628Z",
+      "ended_at": "2026-12-30T19:09:56.217Z",
+      "last_observed_at": "2026-12-30T19:09:56.217Z"
+    },
+    {
+      "id": "a3a3bdd0-6adc-4cca-986b-fdd68ba3eef4",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T19:09:56.217Z",
+      "ended_at": "2026-12-30T19:13:00.349Z",
+      "last_observed_at": "2026-12-30T19:13:00.349Z"
+    },
+    {
+      "id": "42aa0cc6-204c-49ad-b69c-a1631c00063f",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T19:13:00.349Z",
+      "ended_at": "2026-12-30T19:13:26.874Z",
+      "last_observed_at": "2026-12-30T19:13:26.874Z"
+    },
+    {
+      "id": "ffe33e78-60b7-4e0e-a0a6-95f7d074cfb8",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T19:13:26.874Z",
+      "ended_at": "2026-12-30T19:13:26.926Z",
+      "last_observed_at": "2026-12-30T19:13:26.926Z"
+    },
+    {
+      "id": "1e5cfed9-92c9-4be0-b3cc-0cc0431b5f4e",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T19:13:26.926Z",
+      "ended_at": "2026-12-30T19:13:32.539Z",
+      "last_observed_at": "2026-12-30T19:13:32.539Z"
+    },
+    {
+      "id": "d3427692-c78d-42ec-ac00-c20ac693a953",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T19:13:32.539Z",
+      "ended_at": "2026-12-30T19:13:32.584Z",
+      "last_observed_at": "2026-12-30T19:13:32.584Z"
+    },
+    {
+      "id": "7238b6b1-a05a-40c1-a86a-686552a49ad8",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T19:13:32.584Z",
+      "ended_at": "2026-12-30T19:13:49.863Z",
+      "last_observed_at": "2026-12-30T19:13:49.863Z"
+    },
+    {
+      "id": "89f9026e-227e-4a64-bfee-1b9966f5af1a",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T19:13:49.863Z",
+      "ended_at": "2026-12-30T19:13:49.913Z",
+      "last_observed_at": "2026-12-30T19:13:49.913Z"
+    },
+    {
+      "id": "201b45c5-7a07-44da-b4f1-239b1adde3a7",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T19:13:49.913Z",
+      "ended_at": "2026-12-30T19:15:42.837Z",
+      "last_observed_at": "2026-12-30T19:15:42.837Z"
+    },
+    {
+      "id": "94407d3c-6c68-4d3a-9baf-8640558abc44",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T19:15:42.837Z",
+      "ended_at": "2026-12-30T19:26:12.449Z",
+      "last_observed_at": "2026-12-30T19:26:12.449Z"
+    },
+    {
+      "id": "d01dc77b-820b-40ec-8108-505c83e1061a",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "NFR-A19 results: review screenshots and decide F1-F4",
+      "started_at": "2026-12-30T19:26:12.449Z",
+      "ended_at": "2026-12-30T19:27:17.888Z",
+      "last_observed_at": "2026-12-30T19:27:17.888Z"
+    },
+    {
+      "id": "49534fac-2153-42b5-9435-bad1b30f4812",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T19:27:17.888Z",
+      "ended_at": "2026-12-30T19:41:33.027Z",
+      "last_observed_at": "2026-12-30T19:41:33.027Z"
+    },
+    {
+      "id": "e972bdae-6426-4295-9350-9d1c5ad1906b",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting document sign-off",
+      "started_at": "2026-12-30T19:41:33.027Z",
+      "ended_at": "2026-12-30T19:42:04.017Z",
+      "last_observed_at": "2026-12-30T19:42:04.017Z"
+    },
+    {
+      "id": "ca8cd0fb-1ae0-47a0-a0de-4f2f8712f436",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T19:42:04.017Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-30T19:00:29.677Z"
+      "last_observed_at": "2026-12-30T19:42:04.017Z"
     }
   ],
   "checks": [
@@ -4698,21 +4874,145 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "doc-audit-decision-01",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "name": "Deviation audit decisions",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T19:09:56.263Z",
+      "ended_at": "2026-12-30T19:09:56.263Z",
+      "result": "passed",
+      "evidence_ref": "Developer: 'Fix all three' (RF-039, RF-061, RF-062), 'Tech debt + record' (RF-059), 'You run it, I review' (RF-060)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "doc-we-build",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "name": "web-explorer build (audit fixes)",
+      "kind": "build",
+      "started_at": "2026-12-30T19:13:00.349Z",
+      "ended_at": "2026-12-30T19:13:26.874Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build (audit fixes)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T19:13:26.874Z"
+    },
+    {
+      "id": "doc-we-type",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "name": "web-explorer typecheck (audit fixes)",
+      "kind": "typecheck",
+      "started_at": "2026-12-30T19:13:26.926Z",
+      "ended_at": "2026-12-30T19:13:32.539Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck (audit fixes)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T19:13:32.539Z"
+    },
+    {
+      "id": "doc-we-lint",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "name": "web-explorer lint (audit fixes)",
+      "kind": "lint",
+      "started_at": "2026-12-30T19:13:32.584Z",
+      "ended_at": "2026-12-30T19:13:49.863Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint (audit fixes)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T19:13:49.863Z"
+    },
+    {
+      "id": "doc-we-e2e",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "name": "web-explorer e2e (audit fixes)",
+      "kind": "test",
+      "started_at": "2026-12-30T19:13:49.913Z",
+      "ended_at": "2026-12-30T19:15:42.837Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer e2e (audit fixes)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T19:15:42.837Z"
+    },
+    {
+      "id": "doc-a19-run-01",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "name": "NFR-A19 automated pass",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T19:26:12.308Z",
+      "ended_at": "2026-12-30T19:26:12.308Z",
+      "result": "passed",
+      "evidence_ref": "Playwright pass on 9 changed pages (report /private/tmp/claude-501/s/400277950581/scratchpad/a19/report.md): reduced motion 9/9, reflow 640 9/9, banner 320x256 pass (101.6px), keyboard 8/9, reflow 320 6/9 — findings F1 (TAP map edges focusable with no indicator), F2/F3 (.cols--2/--3 no breakpoint), F4 (/agents/ badge)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "doc-a19-review-01",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "name": "NFR-A19 pass reviewed",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T19:27:17.933Z",
+      "ended_at": "2026-12-30T19:27:17.933Z",
+      "result": "passed",
+      "evidence_ref": "Developer reviewed the NFR-A19 screenshots and answered 'mark as TD' for F1-F4",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T19:42:03.952Z",
+      "ended_at": "2026-12-30T19:42:03.952Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it' on the Document summary and the 5 listed commits",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-30T19:00:29.799Z",
+    "as_of": "2026-12-30T19:42:04.129Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 8368.241999999998,
-    "observed_wait_seconds": 2696.51,
+    "observed_work_seconds": 10613.518999999995,
+    "observed_wait_seconds": 2945.528,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 150.38000000000102,
+    "unclassified_seconds": 150.41500000000497,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1227.067,
+    "approval_wait_seconds": 1476.085,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.9375,
     "human_reported_seconds": null,
@@ -4721,44 +5021,44 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-30T19:00:29.791Z",
+    "as_of": "2026-12-30T19:42:04.122Z",
     "source": "2-report.md",
-    "source_sha256": "513be4a662b486479d2fbe946e5bb0ae0584e36d74708cf56e2f6b6b2231d6ae",
+    "source_sha256": "af399e4dc27951035378ffdcf20fe49024263be9e5b6d32216d01891f6794521",
     "findings": {
-      "total": 58,
+      "total": 81,
       "by_kind": {
-        "deviation": 2,
+        "deviation": 11,
         "bug": 12,
         "design": 23,
-        "improve": 9,
+        "improve": 10,
         "security": 0,
         "performance": 1,
-        "docs": 11
+        "docs": 24
       },
       "by_severity": {
         "critical": 0,
         "high": 4,
-        "medium": 18,
-        "low": 33,
-        "info": 3
+        "medium": 25,
+        "low": 48,
+        "info": 4
       },
       "by_classification": {
-        "introduced": 39,
-        "pre-existing": 8,
+        "introduced": 57,
+        "pre-existing": 13,
         "ruled-out": 2,
         "advisory": 9
       },
       "by_resolution": {
-        "open": 7,
-        "fixed": 39,
-        "accepted": 7,
-        "tech-debt": 5,
-        "doc-updated": 0
+        "open": 0,
+        "fixed": 42,
+        "accepted": 9,
+        "tech-debt": 11,
+        "doc-updated": 19
       },
       "deviations_by_type": {
-        "contradiction": 0,
-        "extension": 2,
-        "omission": 0
+        "contradiction": 3,
+        "extension": 3,
+        "omission": 5
       },
       "pr_review": {
         "total": 14,
@@ -4781,9 +5081,9 @@
       }
     },
     "tech_debt": {
-      "total": 4,
+      "total": 6,
       "ticketed": 0,
-      "unticketed": 4
+      "unticketed": 6
     },
     "tests": {
       "written": null,
@@ -4793,19 +5093,11 @@
       "scopes": 5
     },
     "test_runs": {
-      "recorded": 31,
+      "recorded": 32,
       "failed": 0,
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": [
-      "RF-006: open",
-      "RF-009: open",
-      "RF-015: open",
-      "RF-018: open",
-      "RF-041: open",
-      "RF-044: open",
-      "RF-055: open"
-    ]
+    "closure_issues": []
   }
 }
