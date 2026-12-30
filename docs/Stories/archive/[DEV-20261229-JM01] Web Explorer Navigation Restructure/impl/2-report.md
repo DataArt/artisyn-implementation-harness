@@ -13,7 +13,7 @@ updated: { by: process:dev-context, at: 2026-12-29T22:03:11Z }
 | ------ | -------------------------------------------------------------------------------------------------------------- |
 | Ticket | DEV-20261229-JM01 (local ID, no tracker record)                                                                |
 | Branch | `feat/dev-20261229-jm01-nav-restructure`                                                                       |
-| PR     | —                                                                                                              |
+| PR     | [#67](https://github.com/DataArt/artisyn-implementation-harness/pull/67)                                       |
 | Author | Anton Merkulov                                                                                                 |
 | Status | ✅ Complete                                                                                                    |
 | Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
