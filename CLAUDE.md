@@ -62,7 +62,7 @@ Orchestrators: `/dev` · `/design` · `/evolve` · `/war` · `/where-we-are`
 
 Dev phases: `/dev context` → `/dev ceremony` → `/dev plan` → `/dev implement` → `/dev test` → `/dev document` → `/dev complete`
 
-Design phases: `/design frame` → `/design research` → `/design evaluate` → `/design solution` (WAF gate: `patterns/waf-review.md`) → `/design review-gate` → (`/design address-feedback`) → `/design publish`
+Design phases: `/design frame` → `/design research` → `/design evaluate` → `/design solution` (WAF gate: `.claude/skills/design/patterns/waf-review.md`) → `/design review-gate` → (`/design address-feedback`) → `/design publish`
 
 Design scope is **two-track**, chosen per session: project-scoped (this repo's own `docs/Target Architecture (HLD)/`) or product-context-scoped (the shared cross-project layer at `docs/Harness/`, reused since this repo also bootstraps the harness into other projects).
 
@@ -76,7 +76,7 @@ Implementation harness: `/implementation-harness launch` · `/implementation-har
 
 Check the size of a plain-chat request before coding. It is large when it changes an approved HLD decision or NFR, spans more than one container, adds infrastructure or a third-party service, or will change many permanent docs. Read the container's HLD doc and the NFR index to tell. For a large request, stop before coding and offer the routes in one question: `/design` first when an approved decision changes, `/dev` with a ticket, or continue in chat. Say what record each route leaves. The developer picks. Creating a ticket needs their yes. A small change goes ahead as follows.
 
-Code often lands in plain chat with no lifecycle run active (no `/dev` story, no `/design` or `/evolve` session): a component, a fix, a refactor. The code is verified as usual, but nothing updates the permanent docs. So once a logical change is done (not after every edit), spawn `@docs-writer` without asking and have it align the docs with the diff: the container's LLD doc, the app README and any Engineering Guide article that names the changed behaviour. Give it the changed files and the reasoning from the session; it applies the doc principles and terminology itself. Then run `node docs/.og/cli.mjs index --dir . --doc <path>` for each doc it wrote; on failure report one line and continue. The developer reviews the doc changes in the same git diff as the code. Typo, formatting and comment edits need none of this. Never start `/dev document` for this; it needs a story that passed Test.
+Code also lands in plain chat with no lifecycle run active (no `/dev` story, no `/design` or `/evolve` session): a component, a fix, a refactor. The code is verified as usual, but nothing updates the permanent docs. So once a logical change is done (not after every edit), spawn `@docs-writer` without asking and have it align the docs with the diff: the container's LLD doc, the app README and any Engineering Guide article that names the changed behaviour. Give it the changed files and the reasoning from the session; it applies the doc principles and terminology itself. Then run `node docs/.og/cli.mjs index --dir . --doc <path>` for each doc it wrote; on failure report one line and continue. The developer reviews the doc changes in the same git diff as the code. Typo, formatting and comment edits need none of this. Never start `/dev document` for this; it needs a story that passed Test.
 
 ### Agents
 

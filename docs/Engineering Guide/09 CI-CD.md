@@ -276,6 +276,8 @@ Husky runs two hooks on every commit; everything else runs only in CI unless you
 | `pre-commit` | `yarn lint-staged` runs ESLint and then Prettier on staged TypeScript and JavaScript. It runs Prettier and then the Plain English checker on staged Markdown. It formats staged JSON and YAML with Prettier. |
 | `commit-msg` | `node scripts/check-commit-scope.mjs --message-file "$1"`: a commit touching harness paths must use scope `harness` or `harness-release`                                                                     |
 
+After `lint-staged`, the hook runs `yarn agnix .`. agnix lints the agent files of the repo: the root instruction files, the installed skills and agents, hooks and MCP config. `.agnix.toml` names the folders it skips and the rules that are off, each with its reason. An agnix error blocks the commit; warnings and informational findings are shown and allow it.
+
 The repository runs `lint-staged` with `--verbose` so successful checks show their output. The Plain English checker reports warnings and informational findings. Those findings allow the commit to proceed. CI runs its own gates below.
 
 Reproduce each CI gate locally from the repo root with Node 24. The package manager is `yarn`; never use `npm` or `npx` in this repo.

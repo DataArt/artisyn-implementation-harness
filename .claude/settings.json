@@ -7,6 +7,8 @@
       "Bash(yarn nx run infra:destroy:*)",
       "Bash(yarn nx run implementation-harness-e2e:agent-e2e)",
       "Bash(yarn nx run implementation-harness-e2e:agent-e2e:*)",
+      "Read(./.env)",
+      "Read(./.env.local)",
       "Read(./apps/log-hub/.local/**)",
       "Read(./.artisyn/**)"
     ]
