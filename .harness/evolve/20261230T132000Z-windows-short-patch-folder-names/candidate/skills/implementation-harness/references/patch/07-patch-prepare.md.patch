@@ -1,0 +1,14 @@
+diff --git a/skills/implementation-harness/references/patch/07-patch-prepare.md b/skills/implementation-harness/references/patch/07-patch-prepare.md
+index 5eb020c..684840a 100644
+--- a/skills/implementation-harness/references/patch/07-patch-prepare.md
++++ b/skills/implementation-harness/references/patch/07-patch-prepare.md
+@@ -70,7 +70,8 @@ its recorded base and confirm the result hash matches `after_sha256`. A file tha
+ fails reconstruction is unresolved — report it and exclude it from the bundle rather
+ than shipping an unverifiable payload.
+ 
+-Store the bundle immutably under `package-patch/<UTC timestamp>-<slug>-<uuid>/`.
++Store the bundle immutably under `package-patch/<UTC timestamp>-<uuid8>/`
++(06-patch-state.md, Portable bundle).
+ Advance `state/index.json` canonical checkpoints only for verified entries (including
+ checkpoint-only advances from Step 1). Append a `package-patch/REGISTRY.md` row.
+ Write a local operation record under `state/operations/<uuid>.json` with per-file

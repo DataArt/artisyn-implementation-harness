@@ -1,7 +1,7 @@
 ---
 name: design
 metadata:
-  version: 7.3.2
+  version: 7.4.0
 description: >
   Full design lifecycle ({{provider:invoke:design}} {ticket}): Context Gathering → Ceremony → Frame
   → Research → Evaluate → Solution → Review Gate → Address Feedback → Publish → Completion, or a
@@ -45,7 +45,7 @@ approving every move of a junior one. So:
   when the content qualifies, and say in one line what you checked. Escalate
   only on real doubt.
 - **Stop mid-phase only for** something only the developer can do or decide: a
-  check needing their eyes or access, a guarded command (branch checkout), a
+  check needing their eyes or access, a guarded command, a
   material scope or tradeoff choice not already settled, accepting a real risk
   (an unresolved OQ marked conditional, a WAF P1 gap accepted rather than
   fixed), or an external mutation (tracker, publishing) not already authorised.

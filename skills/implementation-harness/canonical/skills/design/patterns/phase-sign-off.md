@@ -55,10 +55,11 @@ Three kinds:
   checkpoint, a scope or risk choice, input only they can supply. Show the actual
   content, in full if short, or a faithful summary. A summary that hides what
   changed is not a basis for approval.
-- **Manual operation** — something only the developer runs: branch checkout, push,
-  opening the MR, another guarded command. Propose the exact command and wait. Then
-  check the result yourself where you can (Git, a file). Never run it yourself,
-  even after a yes.
+- **Manual operation** — something only the developer runs: push, opening the MR,
+  another guarded command. Propose the exact command and wait. Then check the result
+  yourself where you can (Git, a file). Never run it yourself, even after a yes. The
+  branch checkout in Ceremony is the developer's choice instead: run it only when
+  they picked that, and only as the stage reference shows it.
 - **External confirmation** — a fact only the developer can attest to: the MR was
   approved, a manual check passed, the UI looks right. Never infer it or
   self-certify it. A WAF pass or a clean review is evidence to report, not a

@@ -1,0 +1,61 @@
+diff --git a/canonical/docs/.og/cli.test.mjs b/canonical/docs/.og/cli.test.mjs
+index 4fb2f2e..4296eb3 100644
+--- a/canonical/docs/.og/cli.test.mjs
++++ b/canonical/docs/.og/cli.test.mjs
+@@ -568,6 +568,56 @@ test('inScope() applies its rules in order; index.md and log.md leave scope only
+   assert.deepEqual(utils.inScope('docs/a/myindex.md', ignore), { ok: true });
+ });
+ 
++test('inScope() lets a `!` line put a doc back in scope; the last matching line decides', async () => {
++  await withDir(async (dir) => {
++    // A project keeps two story artifacts and drops the other story files.
++    addIgnore(
++      dir,
++      'docs/Stories/',
++      '!docs/Stories/**/impl/2-report.md',
++      '! .\\docs\\Stories\\**\\solution\\Architecture.md',
++      '!'
++    );
++    const ignore = utils.readIgnoreList(path.join(dir, 'docs'));
++    assert.deepEqual(ignore.slice(-3), [
++      'docs/Stories',
++      '!docs/Stories/**/impl/2-report.md',
++      '!docs/Stories/**/solution/Architecture.md',
++    ]);
++    for (const relPath of [
++      'docs/Stories/[GH-1] A/impl/0-intent.md',
++      'docs/Stories/[GH-1] A/impl/1-plan.md',
++      'docs/Stories/archive/[GH-1] A/design/00 Frame.md',
++      'docs/Stories/design/approved/[D-1] B/solution/Stack.md',
++      'docs/Stories/[GH-1] A/index.md',
++    ])
++      assert.equal(utils.inScope(relPath, ignore).rule, 'ogignore', relPath);
++    for (const relPath of [
++      'docs/Stories/[GH-1] A/impl/2-report.md',
++      'docs/Stories/archive/[GH-1] A/impl/2-report.md',
++      'docs/Stories/design/approved/[D-1] B/solution/Architecture.md',
++    ])
++      assert.deepEqual(utils.inScope(relPath, ignore), { ok: true }, relPath);
++    // Order matters: a `!` line before the rule it would narrow has no effect.
++    assert.equal(utils.inScope('docs/a/keep.md', ['!docs/a/keep.md', 'docs/a']).rule, 'ogignore');
++    assert.deepEqual(utils.inScope('docs/a/keep.md', ['docs/a', '!docs/a/keep.md']), { ok: true });
++  });
++});
++
++test('reindex() prunes story working files and keeps the docs a `!` line puts back', async () => {
++  await withDir(async (dir) => {
++    writeDoc(dir, 'docs/Stories/[GH-1] A/impl/1-plan.md', '# Planwork\n');
++    writeDoc(dir, 'docs/Stories/[GH-1] A/impl/2-report.md', '# Reportwork\n');
++    await build({ dir });
++    assert.equal((await search({ dir, term: 'Planwork' })).length, 1, 'sanity: indexed before');
++    addIgnore(dir, 'docs/Stories/', '!docs/Stories/**/impl/2-report.md');
++    const result = await reindex({ dir });
++    assert.equal(result.pruned.length, 1, 'only the plan leaves the graph');
++    assert.deepEqual(await search({ dir, term: 'Planwork' }), []);
++    assert.equal((await search({ dir, term: 'Reportwork' })).length, 1);
++  });
++});
++
+ test('inScope() reads .ogignore lines with * as globs and lines without * as prefixes', () => {
+   const ignore = ['docs/**/drafts/*.md', 'docs/*/notes.md', 'docs/vendor', 'docs/old/a.md'];
+   const cases = [

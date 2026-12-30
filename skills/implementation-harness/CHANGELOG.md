@@ -1,3 +1,9 @@
+## [4.10.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.9.0...v4.10.0) (2026-12-30)
+
+### Features
+
+- **harness:** add developer choices, parallel dev steps, ogignore keep rules and short bundle names ([95c2841](https://github.com/DataArt/artisyn-implementation-harness/commit/95c28411ad8c0ee0c379a8833f4179f5c1744a73))
+
 ## [4.9.0](https://github.com/DataArt/artisyn-implementation-harness/compare/v4.8.1...v4.9.0) (2026-12-29)
 
 ### Bug Fixes

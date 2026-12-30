@@ -1,0 +1,91 @@
+diff --git a/canonical/skills/dev/references/06-document.md b/canonical/skills/dev/references/06-document.md
+index 978a31a..bfc218b 100644
+--- a/canonical/skills/dev/references/06-document.md
++++ b/canonical/skills/dev/references/06-document.md
+@@ -102,6 +102,11 @@ the plan:
+ - Approved-design impacts (`solution/` artifacts) are rows too; do not postpone them
+ - Nothing lands in two tiers; the structure article says which one owns it
+ 
++Under the table, list the terms this change adds or renames: names of concepts,
++sections, routes and paths that more than one row uses. Write each term once, in
++the form the docs must use, with a one-line meaning. Write "none" when the change
++adds no term. Step 4 settles these before any other doc is written.
++
+ Intelligent-approval checkpoint (`patterns/approval-intelligent.md`). Auto-approval conditions, all required:
+ 
+ - Every row has a tier the structure article names and a reason traceable to the
+@@ -110,18 +115,42 @@ Intelligent-approval checkpoint (`patterns/approval-intelligent.md`). Auto-appro
+ - No row is a judgment the developer has not made (what to retire from the
+   Engineering Guide, whether a decision is settled)
+ 
+-All met → write the list into `## Documentation` in `2-report.md` and continue.
++All met → write the list and the terms into `## Documentation` in `2-report.md` and continue.
+ Otherwise present the uncertain rows with the options, `report`, `wait start
+ --reason user_input` naming them, **Stop and wait**, record the answers, re-check.
+ 
+ ## Step 4 — Write
+ 
+-Delegate the whole list to `@docs-writer` in one call: the table from Step 3, the
+-source material for each row (plan Solution, implementation notes, architecture
+-notes, RF decisions), and the settled outcomes to record. It applies the doc
+-principles, including the B+ frontmatter (`updated: { by: process:dev-document, at:
++Settle the wording first, then write.
++
++**Brief.** Write one brief for every writer: the settled outcomes to record, the
++terms from Step 3, and the names and paths that several rows share. Every writer
++gets the same brief, so the docs agree with each other.
++
++**Terminology first.** When Step 3 lists terms, send the terminology registry row
++to `@docs-writer` alone, before any other row, with the brief. Add that row to the
++table if it is missing. Wait for the writer, check the terms are in the registry,
++and use the registry's wording in the brief from then on. Skip this pass when Step 3
++lists no terms.
++
++**Groups.** Split the remaining rows by tier: HLD, LLD, Engineering Guide, app
++READMEs. Rows that touch the same file or the same `index.md` go into one group.
++Retired docs and the docs-site navigation go to one group only. Send each group to
++its own `@docs-writer` at the same time (runtime/delegation.md; respect the host's
++limit on concurrent workers). Use one writer in one call instead when fewer than
++five rows remain, when they sit in one tier, or when the host cannot run workers at
++the same time.
++
++Each writer gets its rows from Step 3, the source material for each row (plan
++Solution, implementation notes, architecture notes, RF decisions) and the brief. It
++applies the doc principles, including the B+ frontmatter (`updated: { by: process:dev-document, at:
+ <UTC now> }`) and the `index.md` bullets; you do not repeat them. Retired docs: it removes them and fixes
+-references, including the docs-site navigation if the project has one.
++references, including the docs-site navigation if the project has one. A writer in
++a parallel group gets two more rules in its brief: it edits only the files of its
++own rows, and the terminology registry is settled for this run, so it adds no row
++there. A term it misses comes back as a flag.
++Wait for every writer before the checkpoint below. The graph `index` calls further
++down are yours: run them one at a time, after every writer has returned.
+ 
+ Intelligent-approval checkpoint (`patterns/approval-intelligent.md`) on what comes back. Auto-approval conditions:
+ 
+@@ -132,13 +161,13 @@ Intelligent-approval checkpoint (`patterns/approval-intelligent.md`) on what com
+ All met → mark each row done in `## Documentation` and continue. Otherwise answer
+ the flags from the sources you have, or ask the developer the precise question
+ (`report`, `wait start --reason user_input`, **Stop and wait**), then re-delegate the
+-affected rows.
++affected rows. A flagged term goes through the terminology pass first.
+ 
+ For each row marked done (new or updated — this doc just graduated), call
+ `node docs/.og/cli.mjs index --dir . --doc <source-path> --edge <type> --to
+ <destination-path>` automatically — edge direction is source-first, matching the
+-edge-type names (`impl-to-hld` etc.): `<source-path>` is this ticket's `1-plan.md`
+-or `2-report.md`, whichever is the source of the change; `<destination-path>` is
++edge-type names (`impl-to-hld` etc.): `<source-path>` is this ticket's `2-report.md`
++(it stays in the graph when `docs/.ogignore` drops story working files); `<destination-path>` is
+ the HLD/LLD/Engineering Guide doc that just graduated (the row marked done
+ above); `<type>` is the matching graduation edge
+ (`impl-to-hld`/`impl-to-lld`/`impl-to-engineering-guide`). An app README is outside
+@@ -184,7 +213,7 @@ Apply `patterns/phase-sign-off.md`. Present the `## Documentation` table as writ
+ (`--name "Document sign-off"`, `--source developer`, their words as evidence); without
+ it `stage complete` is refused.
+ 
+-Rework: adjust the list, re-delegate the affected rows, repeat Step 5, present again.
++Rework: adjust the list, re-delegate the affected rows (one writer is enough for a few rows), repeat Step 5, present again.
+ 
+ ## Step 7 — Report
+ 

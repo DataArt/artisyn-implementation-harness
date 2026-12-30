@@ -1,0 +1,12 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/INTENT.md b/skills/implementation-harness/canonical/skills/dev/INTENT.md
+index 99d00e7..d3996bb 100644
+--- a/skills/implementation-harness/canonical/skills/dev/INTENT.md
++++ b/skills/implementation-harness/canonical/skills/dev/INTENT.md
+@@ -116,6 +116,7 @@ resolves the ID from its own definition. Keeping that mapping in one place
+       assistant, verified in Git, then `stage complete`; Implement by step/block) — with every stop preceded
+       by `report` + `wait start`. Context Gathering is the one exception: it ends with Report →
+       Close (`stage complete`, no commit); its files ride in Ceremony's first commit after checkout.
++- [ ] Ceremony Step 2 asks who checks out the feature branch (the assistant, the developer, or stay on a non-default branch); the assistant runs the checkout only on that choice. Completion Step 4 offers to open the PR after the developer's push; no stage runs `git push`.
+ - [ ] Quality summary preserves unknown counts and distinguishes failed runs from cases.
+ - [ ] Closure requires evidence for terminal resolutions; full-flow tracker completion has one owner.
+ 

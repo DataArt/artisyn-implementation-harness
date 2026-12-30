@@ -23,6 +23,7 @@
     "pi": "pi"
   },
   "devDependencies": {
+    "@avifen/agnix": "^0.68.0",
     "@earendil-works/pi-coding-agent": "1.8.0",
     "@eslint/js": "^10",
     "@nx/eslint-plugin": "23.3.1",

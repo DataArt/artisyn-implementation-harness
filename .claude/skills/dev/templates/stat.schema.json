@@ -749,6 +749,26 @@
                 }
               ]
             },
+            "steps": {
+              "description": "Present only while two or more steps are active (parallel steps): every active step attempt, the interval's own step included.",
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "attempt_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": ["id", "attempt_id"],
+                "additionalProperties": true
+              }
+            },
             "started_at": {
               "type": "string",
               "format": "date-time",
@@ -833,6 +853,26 @@
                   "type": "null"
                 }
               ]
+            },
+            "steps": {
+              "description": "Present only while two or more steps are active (parallel steps): every active step attempt, the interval's own step included.",
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "attempt_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": ["id", "attempt_id"],
+                "additionalProperties": true
+              }
             },
             "started_at": {
               "type": "string",

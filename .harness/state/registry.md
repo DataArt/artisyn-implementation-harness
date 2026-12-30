@@ -276,3 +276,20 @@ package tooling and travel as canonical-only support changes. Exclude state/ fro
 | design (claude) | skill | content | `canonical/skills/design/scripts/version-check.mjs` | `.claude/skills/design/scripts/version-check.mjs` |
 | design (codex)  | skill | content | `canonical/skills/design/scripts/version-check.mjs` | `.agents/skills/design/scripts/version-check.mjs` |
 | design (pi)     | skill | content | `canonical/skills/design/scripts/version-check.mjs` | `.pi/skills/design/scripts/version-check.mjs`     |
+
+### pi outputs first mapped by apply 8022f4e0
+
+| Name             | Kind  | Compare | Canonical                                            | Output                                         |
+| ---------------- | ----- | ------- | ---------------------------------------------------- | ---------------------------------------------- |
+| docs-writer (pi) | agent | content | `canonical/agents/docs-writer/TEMPLATE.md`           | `.pi/agents/docs-writer.md`                    |
+| design (pi)      | skill | content | `canonical/skills/design/patterns/phase-sign-off.md` | `.pi/skills/design/patterns/phase-sign-off.md` |
+| design (pi)      | skill | content | `canonical/skills/design/references/02-ceremony.md`  | `.pi/skills/design/references/02-ceremony.md`  |
+| dev (pi)         | skill | content | `canonical/skills/dev/patterns/metrics.md`           | `.pi/skills/dev/patterns/metrics.md`           |
+| dev (pi)         | skill | content | `canonical/skills/dev/patterns/phase-sign-off.md`    | `.pi/skills/dev/patterns/phase-sign-off.md`    |
+| dev (pi)         | skill | content | `canonical/skills/dev/references/02-ceremony.md`     | `.pi/skills/dev/references/02-ceremony.md`     |
+| dev (pi)         | skill | content | `canonical/skills/dev/references/04-implement.md`    | `.pi/skills/dev/references/04-implement.md`    |
+| dev (pi)         | skill | content | `canonical/skills/dev/references/07-completion.md`   | `.pi/skills/dev/references/07-completion.md`   |
+| dev (pi)         | skill | content | `canonical/skills/dev/scripts/timing.mjs`            | `.pi/skills/dev/scripts/timing.mjs`            |
+| dev (pi)         | skill | content | `canonical/skills/dev/scripts/timing.test.mjs`       | `.pi/skills/dev/scripts/timing.test.mjs`       |
+| dev (pi)         | skill | content | `canonical/skills/dev/templates/plan.md`             | `.pi/skills/dev/templates/plan.md`             |
+| dev (pi)         | skill | content | `canonical/skills/dev/templates/stat.schema.json`    | `.pi/skills/dev/templates/stat.schema.json`    |

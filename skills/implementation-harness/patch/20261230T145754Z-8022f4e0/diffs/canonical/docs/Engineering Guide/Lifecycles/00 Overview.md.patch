@@ -1,0 +1,13 @@
+diff --git a/canonical/docs/Engineering Guide/Lifecycles/00 Overview.md b/canonical/docs/Engineering Guide/Lifecycles/00 Overview.md
+index d7259fc..57854ee 100644
+--- a/canonical/docs/Engineering Guide/Lifecycles/00 Overview.md	
++++ b/canonical/docs/Engineering Guide/Lifecycles/00 Overview.md	
+@@ -34,6 +34,8 @@ Each orchestrator runs its phases in order. Dev stops once per phase, at its end
+ 
+ **Design is optional.** Small, well-understood changes within a single container that introduce no new integrations or architecture decisions — skip Design, go straight to Dev.
+ 
++A large plain-chat request, with no lifecycle run active, gets one question before any code. Large means it changes an approved HLD decision or NFR, spans containers, adds infrastructure or a third-party service, or changes many permanent docs. The assistant stops and asks once: design lifecycle, dev lifecycle with a ticket, or continue in chat. The developer picks.
++
+ ---
+ 
+ ## Cross-lifecycle invariants

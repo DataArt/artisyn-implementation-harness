@@ -1,0 +1,16 @@
+diff --git a/references/patch/05-patch-apply.md b/references/patch/05-patch-apply.md
+index d62688a..c936672 100644
+--- a/references/patch/05-patch-apply.md
++++ b/references/patch/05-patch-apply.md
+@@ -142,8 +142,10 @@ are fixed recipe steps, not commands taken from a manifest.
+   `migrate-edges` runs, and `migrate-edges` prints its own steps to rebuild the legacy
+   graph when the nodes do not match.
+ - **`docs/.ogignore`:** when the project has none, write the bundle's file there.
+-  When one exists, the project owns it: never replace it. Append only the default
++  When one exists, the project owns it: never replace it. Add only the default
+   lines it lacks (`docs/**/index.md`, `docs/**/log.md`) and keep every other line.
++  Put them above the project's own lines: the last matching line decides, so a
++  default added at the end would undo a `!` line above it.
+ - **Legacy files:** never delete the project's SQLite or `graph.mmd` from the bundle.
+   They differ in every project, so no bundle entry can delete them by hash.
+   `migrate-edges` removes them itself, after it has verified and recorded the switch.

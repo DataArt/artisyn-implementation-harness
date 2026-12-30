@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "id": "60529aa3-0201-4ab2-b8aa-74ae3ab1d2f7",
+  "created_at": "2026-12-30T15:18:32.455Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "Root-instructions interface wording: the \"work outside a ticket\" rule now opens \"Code also lands in plain chat\" instead of \"Code often lands in plain chat\". The agnix linter (ambiguous-term rule) flags \"often\" in a root instruction file, and a root file written from the interface repeats the sentence. Meaning unchanged. No TEMPLATE.md changed, so no template version bump. 1 file updated (1 canonical-only). Requires 8022f4e0-0796-4fdc-bba5-1fb062d49d21.",
+  "package_version": "4.10.0",
+  "base_release": "4.9.0",
+  "requires": [
+    "8022f4e0-0796-4fdc-bba5-1fb062d49d21"
+  ],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "old_path": null,
+      "before_sha256": "a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b",
+      "after_sha256": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "payload": "diffs/canonical/root-instructions/INTERFACE.md.patch",
+      "payload_sha256": "9eaf1fc28dabd7ee8289a5607a9e2dae204a548a51b3110c69618bc0176657e0",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}

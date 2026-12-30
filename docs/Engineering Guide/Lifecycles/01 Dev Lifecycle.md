@@ -5,7 +5,7 @@ title: Dev Lifecycle — Context → Ceremony → Plan → Implement → Test �
 description: The Dev lifecycle's seven stages, invariants, patterns, and approval model for delivering a ticket
 tags: [dev lifecycle, plan, implement, test, document, completion, review findings ledger]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:26:47Z }
 ---
 
 # Dev Lifecycle — Context → Ceremony → Plan → Implement → Test → Document → Completion
@@ -44,7 +44,7 @@ flowchart TD
     C["📥 Context\nRequest, approved design, tracker evidence\n→ 0-intent.md + 2-report.md skeleton"]:::phase
     B["🌿 Ceremony\nBranch; authorized tracker setup"]:::phase
     P["📋 Plan\nIntent first → solution + ACs + steps\n→ 1-plan.md (immutable)"]:::phase
-    I["🔨 Implement\nOne step at a time"]:::phase
+    I["🔨 Implement\nStep by step; independent\nsteps in parallel"]:::phase
     ISTEP["Execute step → verify\n→ step checkpoint → report"]:::phase
     ILOOP{"more steps?"}:::gate
     T["🧪 Test\nMake it run → review → prove ACs"]:::phase
@@ -78,15 +78,15 @@ flowchart TD
 
 **Router:** `/dev <TICKET> <problem statement>` — runs all seven stages in one session. Each phase ends the same way: sign-off, report, commit. The sign-off also proposes the commits, and one "yes, commit it" approves both. The agent then makes and verifies the commits. Nothing else stops. Bail out at any point and resume with the individual command.
 
-| Stage          | Individual command                | What it produces                                                                          |
-| -------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| **Context**    | `/dev context <TICKET> <problem>` | Story folder, `2-report.md` skeleton, metrics, `0-intent.md` (signed off)                 |
-| **Ceremony**   | `/dev ceremony <TICKET>`          | Feature branch; authorized tracker transition                                             |
-| **Plan**       | `/dev plan <TICKET>`              | `1-plan.md` — solution (+ diagram), acceptance criteria, numbered steps                   |
-| **Implement**  | `/dev implement <TICKET>`         | Code, one step at a time with a checkpoint each; notes in `2-report.md`; commits by block |
-| **Test**       | `/dev test <TICKET>`              | Checks, review findings and AC evidence in `2-report.md`                                  |
-| **Document**   | `/dev document <TICKET>`          | `## Documentation` impact table, docs written by `@docs-writer`, ledgers closed           |
-| **Completion** | `/dev complete <TICKET>`          | Story archived, metrics final, commit + PR text, tracker/TD offers, done message          |
+| Stage          | Individual command                | What it produces                                                                                                   |
+| -------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Context**    | `/dev context <TICKET> <problem>` | Story folder, `2-report.md` skeleton, metrics, `0-intent.md` (signed off)                                          |
+| **Ceremony**   | `/dev ceremony <TICKET>`          | Feature branch; authorized tracker transition                                                                      |
+| **Plan**       | `/dev plan <TICKET>`              | `1-plan.md` — solution (+ diagram), acceptance criteria, numbered steps (+ step map)                               |
+| **Implement**  | `/dev implement <TICKET>`         | Code, step by step with a checkpoint each, independent steps in parallel; notes in `2-report.md`; commits by block |
+| **Test**       | `/dev test <TICKET>`              | Checks, review findings and AC evidence in `2-report.md`                                                           |
+| **Document**   | `/dev document <TICKET>`          | `## Documentation` impact table, docs written by `@docs-writer`, ledgers closed                                    |
+| **Completion** | `/dev complete <TICKET>`          | Story archived, metrics final, commit + PR text, tracker/TD offers, done message                                   |
 
 All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), alongside `stat.json`. The router's entry check finds that folder once, for every entry, and decides fresh vs. resume with one question.
 
@@ -104,7 +104,7 @@ All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), a
 
 **Ceremony:**
 
-- Inspect and reuse an existing feature branch before proposing one. Checkout is the developer's operation and the stage's sign-off; never discard unrelated local work.
+- Inspect and reuse an existing feature branch before proposing one. The stage's sign-off asks who checks out the branch: the assistant, the developer, or stay on the current non-default branch. The assistant runs the checkout only when the developer picks that; never discard unrelated local work.
 - Tracker setup is delegated by state name, and only when authorized. A local DEV identifier does not imply a tracker record.
 
 **Plan:**
@@ -115,6 +115,7 @@ All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), a
 - Steps are numbered and independently verifiable, with meaningful acceptance criteria and only checks the project actually has configured. Never assume a framework, test suite, linter or pre-commit hook exists.
 - The plan has a `## Solution` section: the approach in a short paragraph, plus a Mermaid diagram of the target state whenever the plan changes how things are wired together and the step list alone would not make that obvious. The plan links the intent; it never repeats problem, outcome or scope.
 - `1-plan.md` and `2-report.md` are strict templates; the intent is an interface. One fact lives in one document.
+- Every step after the first has a `Depends on` line: the steps that must be finished first, or `none`. A plan of four or more steps that is not one chain gets a step map: a Mermaid diagram with one node per step and one arrow per dependency. Two steps may run at the same time only when no dependency path links them and their file lists share no file.
 - Tests come first by default: when the project has a test setup for the touched layers, Step 1 writes one case per testable acceptance criterion in the existing framework, red for the expected reason; later steps turn them green. Skipping needs a stated reason in the plan.
 - **Architecture audit (optional):** for non-trivial plans — new cross-layer integration, infrastructure change, data-flow change, or scope spanning more than one NX project — audit the plan against the Target Architecture. Mechanical fixes are applied and recorded; anything else is carried into the one Plan sign-off, never a separate stop. Uses the **satellite-review** pattern. Skip for mechanical plans (single-layer rename, config value, dependency bump).
 - Approved deviations are RF rows in `2-report.md`, referenced from the plan by ID; never a second table.
@@ -124,6 +125,7 @@ All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), a
 **Implement:**
 
 - Execute one logical step at a time with observed verification — not a claim that a step should work. The orchestrator runs the plan's verification commands itself through the metrics wrapper.
+- **Parallel steps:** steps the step map shows as independent may run at the same time, one worker per step in one working tree, each limited to its step's files. The metrics recorder starts the second step with `step start --parallel`, and each check names its step with `--step`. A stop for the developer puts the whole group on wait. Steps run in sequence when the host cannot run workers at the same time, or when a step is implemented inline.
 - Each step ends with an intelligent checkpoint: when every verification item was runnable and passed and nothing diverged from the plan, the step is auto-approved and the next one starts. The developer is asked mid-phase only for a check needing their eyes or access, a guarded command, or a divergence.
 - After verification, follow **do → report → commit**: update `2-report.md` first (progress row, implementation note) and move on. The phase ends with one sign-off listing every step, what verified it and by whom, with the commits by step or logical block, exact messages and files. One yes approves both. The agent then makes the commits and checks them in Git.
 - Required checks passing is never optional; a self-run check is enough for a step checkpoint when a command can answer it, never for what only a human can see.
@@ -145,14 +147,14 @@ All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), a
 - The stage owns **where** and **what**, the writer owns **how**: it reads the Documentation Structure article for tiers and placement, never restates the doc principles.
 - **Deviation audit:** `@architect`, read-only, compares what was built against the active HLD and its NFRs, tagging each finding contradiction / extension / omission. LLD lag is a doc update, not a deviation. An intelligent checkpoint: anything critical, high or undecided is settled with the developer (fix / accept / retarget) before the docs are planned. Uses **review-gate**.
 - **Doc impact list:** one table in `2-report.md` (`## Documentation`): doc or section, tier, action (new / updated / retired), why. Every row traces to the plan's Solution, an implementation note or a finding. Approved-design impacts are rows too. An HLD row that changes a settled decision needs an authorising finding.
-- **Write:** the whole list goes to `@docs-writer` in one call, with the source material per row. It applies the doc principles and fixes navigation and references for retired docs.
+- **Write:** new and renamed terms are settled in the terminology registry first. Then the rows go to `@docs-writer` with the source material per row and one shared brief: split by tier across writers that run at the same time when there are five or more rows in more than one tier, otherwise to one writer in one call. It applies the doc principles and fixes navigation and references for retired docs.
 - **Consistency review:** `@architect` cross-checks the written docs against each other, the HLD and the code; routine fixes go back through `@docs-writer`, at most three rounds, then the developer decides.
 - Ends with one sign-off on the written table and the closed ledgers. Archiving is Completion's job.
 
 **Completion:**
 
 - The stage that makes "done" unambiguous. Closure checks (`quality validate`), then archive to `Stories/archive/[TICKET] name` keeping every artifact including `stat.json`, never overwriting an existing destination. Folder names stay ASCII: no emoji, no em dash.
-- One combined ask for the external actions (move the ticket to its next status, create tracker tickets for tech debt; declining is fine), then metrics are finalised, then the archive commit and a ready-to-paste PR title and body built from real evidence are handed over in one message.
+- One combined ask for the external actions (move the ticket to its next status, create tracker tickets for tech debt; declining is fine), then metrics are finalised, then the archive commit and a ready-to-paste PR title and body built from real evidence are handed over in one message. The same ask offers to open the PR: the developer pushes, and the assistant then opens it with that title and body. The assistant never pushes.
 - Close with a clear "ticket complete" message. `/dev complete <TICKET>` runs this stage alone for any story that reached Document but was never archived.
 
 ---

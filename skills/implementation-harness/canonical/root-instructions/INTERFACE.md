@@ -54,7 +54,7 @@ by host: `@docs-writer (Codex)` and `@docs-writer (pi)`.
 agent, never a skill directly), where story folders live, and how MCP servers are
 configured and enabled. No credentials, ever.
 
-**How: work outside a ticket.** Code often lands in plain chat with no lifecycle
+**How: work outside a ticket.** Code also lands in plain chat with no lifecycle
 run active (no dev story, no design or evolve session): a component, a fix, a
 refactor. The code is verified as usual, but nothing
 updates the permanent docs, so they drift. The root file must instruct the
@@ -67,6 +67,14 @@ into the operational graph; an index failure is reported in one line and never
 blocks. The developer reviews doc changes in the same diff as the code. Typo,
 formatting and comment edits are exempt. The dev lifecycle's Document stage is never
 used for this; it requires a story that passed Test.
+
+The root file must also make the assistant size a plain-chat request before coding.
+Large means any of: it changes an approved HLD decision or NFR, spans containers,
+adds infrastructure or a third-party service, or changes many permanent docs. The
+container's HLD doc and the NFR index tell. For a large request the assistant stops
+and asks once, naming the record each route leaves: the design lifecycle when an
+approved decision changes, the dev lifecycle with a ticket, or continue in chat. The
+developer picks. Name installed lifecycles only. A ticket still needs their yes.
 
 ## Must not contain
 

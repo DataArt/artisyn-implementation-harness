@@ -1,0 +1,58 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/templates/stat.schema.json b/skills/implementation-harness/canonical/skills/dev/templates/stat.schema.json
+index 36457d7..00e83f6 100644
+--- a/skills/implementation-harness/canonical/skills/dev/templates/stat.schema.json
++++ b/skills/implementation-harness/canonical/skills/dev/templates/stat.schema.json
+@@ -749,6 +749,26 @@
+                 }
+               ]
+             },
++            "steps": {
++              "description": "Present only while two or more steps are active (parallel steps): every active step attempt, the interval's own step included.",
++              "type": "array",
++              "minItems": 2,
++              "items": {
++                "type": "object",
++                "properties": {
++                  "id": {
++                    "type": "string",
++                    "minLength": 1
++                  },
++                  "attempt_id": {
++                    "type": "string",
++                    "minLength": 1
++                  }
++                },
++                "required": ["id", "attempt_id"],
++                "additionalProperties": true
++              }
++            },
+             "started_at": {
+               "type": "string",
+               "format": "date-time",
+@@ -834,6 +854,26 @@
+                 }
+               ]
+             },
++            "steps": {
++              "description": "Present only while two or more steps are active (parallel steps): every active step attempt, the interval's own step included.",
++              "type": "array",
++              "minItems": 2,
++              "items": {
++                "type": "object",
++                "properties": {
++                  "id": {
++                    "type": "string",
++                    "minLength": 1
++                  },
++                  "attempt_id": {
++                    "type": "string",
++                    "minLength": 1
++                  }
++                },
++                "required": ["id", "attempt_id"],
++                "additionalProperties": true
++              }
++            },
+             "started_at": {
+               "type": "string",
+               "format": "date-time",

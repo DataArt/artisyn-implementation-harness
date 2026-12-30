@@ -1,0 +1,75 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/references/07-completion.md b/skills/implementation-harness/canonical/skills/dev/references/07-completion.md
+index 337232e..b0055c6 100644
+--- a/skills/implementation-harness/canonical/skills/dev/references/07-completion.md
++++ b/skills/implementation-harness/canonical/skills/dev/references/07-completion.md
+@@ -6,8 +6,8 @@ Apply `{{provider:skills_root}}/dev/patterns/metrics.md`; this stage's metrics u
+ 
+ Routing and stage tracking live in `{{provider:skills_root}}/dev/SKILL.md`. This is the
+ last stage. It makes "done" unambiguous: archive the story, finalise metrics, hand
+-the developer the commit and the PR text, offer the tracker and tech-debt actions,
+-and say clearly that the ticket is finished.
++the developer the commit and the PR text, offer the tracker and tech-debt actions
++and to open the PR, and say clearly that the ticket is finished.
+ 
+ Run it directly with `{{provider:invoke:dev}} complete {TICKET}` for any story that
+ reached Document but was never archived.
+@@ -82,6 +82,10 @@ answer is a yes/no:
+   `docs({ticket-lowercase}): archive {TICKET} and close the story` and its files
+   (the moved story folder). Approval covers committing it in Step 6, after metrics
+   are final (`patterns/do-report-commit.md`, Commit on sign-off).
++- **Pull request:** offer to open it, only when a code-host CLI is installed and
++  signed in (for example `gh auth status` passes). The push stays the developer's.
++  Approval covers opening the PR in Step 6, after their push, with the title and
++  body written there.
+ - **Worklog**, only if the project requires one: ask for the human time; never
+   estimate it.
+ 
+@@ -92,6 +96,7 @@ answer is a yes/no:
+ >    {prerequisite} is verified. I recommend moving it to **{next status}** then.")_
+ > 2. Create tracker tickets for: TD-1 `{title}`, TD-2 `{title}`
+ > 3. Commit the archive on `{branch}`: `docs({ticket-lowercase}): archive {TICKET} and close the story`
++> 4. Open the pull request for `{branch}` after you push it
+ >
+ > (**all** / numbers / **none**)"
+ 
+@@ -151,9 +156,28 @@ Story: `docs/Stories/archive/[{TICKET}] {name}/impl/2-report.md`
+ Closes {TICKET}
+ ```
+ 
+-Pushing and opening the PR are the developer's (`git push` is guarded). When they
+-share the PR link, put it in the report's PR row; it can ride along in a small
+-follow-up commit.
++Pushing is the developer's (`git push` is guarded). Give the exact command,
++`git push -u origin {branch}`, and never run it.
++
++If opening the PR was not approved in Step 4, that is the developer's too. If it
++was, say you will open it when they tell you the push is done. The lifecycle does
++not wait for that: finish this step and send the closing message now. When they
++reply:
++
++1. Check the push with Git: `git ls-remote --heads origin {branch}` returns the
++   hash of the local `HEAD`. If it does not, say what differs and wait.
++2. Open the PR against the default branch with the code-host CLI, using the title
++   and body above. Open a draft only when they asked for one. For example:
++
++   ```sh
++   gh pr create --base {default} --head {branch} --title "<title>" --body-file <file>
++   ```
++
++3. Give them the PR link. If the command fails, show its message and leave the PR
++   to them. Do not retry with other settings.
++
++When a PR link exists, offer to put it in the report's PR row as a small follow-up
++commit. Make that commit only on a yes.
+ 
+ Mark the Completion stage's native task `completed` now (`patterns/task-tracking.md`):
+ the banner shows it done and no later stage exists to do it. Check the native tracker
+@@ -170,7 +194,7 @@ Then the closing message. This is the signal the team asked for; do not bury it.
+ >
+ > - Archive commit: {hash / not approved — run it yourself}
+ >
+-> Remaining on your side: push, open the PR with the text above.
++> Remaining on your side: {push, then tell me and I'll open the PR / push, open the PR with the text above}.
+ > If anything surprised you this ticket, `{{provider:invoke:evolve}} reflect <one sentence>` captures it."
+ 
+ Direct-stage entry ends here. For a full-flow request this is also the end; there is

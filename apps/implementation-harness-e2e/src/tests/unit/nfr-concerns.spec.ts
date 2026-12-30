@@ -349,7 +349,7 @@ describe('AC-9: consumers read index.md, else the whole folder', () => {
 });
 
 describe('AC-10: changed canonical templates bump their version', () => {
-  const EXPECTED = { war: '2.1.0', 'where-we-are': '1.1.0', dev: '4.2.1', design: '7.3.2' };
+  const EXPECTED = { war: '2.1.0', 'where-we-are': '1.1.0', dev: '4.2.1', design: '7.4.0' };
   for (const [skill, version] of Object.entries(EXPECTED))
     it(`${skill} TEMPLATE.md is ${version}`, () => {
       const source = read(path.join(canonical, 'skills', skill, 'TEMPLATE.md'));

@@ -5,7 +5,8 @@ Apply `.pi/skills/dev/patterns/metrics.md`; this stage's metrics unit is
 (`patterns/task-tracking.md`), then `stage start --stage implement`.
 
 Routing and stage tracking live in `.pi/skills/dev/SKILL.md`. This stage
-executes the approved `1-plan.md` one step at a time.
+executes the approved `1-plan.md` step by step. Steps the plan shows as independent
+may run at the same time (Step 3, "Steps in parallel").
 
 One stop in this stage: the sign-off in Step 4 (`patterns/phase-sign-off.md`). It
 also approves the commits by block made in Step 6. Report sits between them.
@@ -43,7 +44,7 @@ stage-level Implement task the router created.
 
 Announce the plan and step count, then start.
 
-## Step 3 — Execute one step at a time
+## Step 3 — Execute the steps
 
 Before each step, match its target paths against the Agents table in
 `AGENTS.md` and the installed role definitions. Use the
@@ -60,8 +61,8 @@ coordinate shared contracts yourself.
 
 For each step:
 
-1. **Register and start.** `step add` (stable ID, title, order, plan reference),
-   then `step start --id <ID>`. Mark the step's task `in_progress`. Say which step
+1. **Register and start.** `step add` (stable ID, title, order, plan reference,
+   `--depends-on` from the step's Depends on line), then `step start --id <ID>`. Mark the step's task `in_progress`. Say which step
    you are starting and whether you delegate or implement inline.
 
 2. **Implement (or delegate).** Workers run a satellite review after non-trivial
@@ -138,6 +139,32 @@ For each step:
 > sign-off approved (`patterns/do-report-commit.md`). Other local, reversible git
 > operations (`git mv` in Completion) are fine. Follow the project's guarded-command
 > rules for everything else.
+
+### Steps in parallel
+
+Run steps together only when the plan's step map shows them as independent: neither
+depends on the other, and their Changes lists share no file. Compare the file lists
+again before you dispatch; the plan may have missed an overlap. Then, for one group:
+
+1. `step add` every step of the group. `step start` the first as usual and each of
+   the others with `--parallel`. Mark their tasks `in_progress`.
+2. Dispatch one worker per step at the same time (runtime/delegation.md; respect the
+   host's limit on concurrent workers). Each brief names the files the worker may
+   edit, which is its step's Changes list, and says that other workers are editing
+   the same tree. A worker that needs a file outside its list stops and reports.
+3. When a worker returns, do items 2 to 6 above for its step while the others keep
+   running. Record each check with `--step <ID>`. If a verification builds or tests
+   more than the step's own files, run it after every worker of the group has
+   returned.
+4. A step checkpoint that needs the developer stops the whole group: `wait start`
+   puts every active step on wait. `resume` before you start, retry or complete any
+   of them. Run the recorder commands one at a time; they share one writer lock.
+5. If a worker changed a file outside its list, or two workers changed the same
+   file, stop the group. Finish those steps in sequence and note the overlap under
+   both steps.
+
+Run the steps in sequence when the host cannot run workers at the same time, or when
+you implement a step inline. Commits still follow plan order in Step 6.
 
 ### While working on a step: external blockers
 

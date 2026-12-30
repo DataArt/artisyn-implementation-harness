@@ -20,6 +20,13 @@
         "command": "node --test canonical/docs/.og/cli.test.mjs scripts/migrate-edges.test.mjs",
         "cwd": "{projectRoot}"
       }
+    },
+    "skill-scripts-test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --test canonical/skills/dev/scripts/timing.test.mjs canonical/skills/dev/scripts/quality.test.mjs canonical/skills/design/scripts/design-metrics.test.mjs",
+        "cwd": "{projectRoot}"
+      }
     }
   }
 }

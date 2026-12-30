@@ -5,7 +5,7 @@ title: Dev Lifecycle — Context → Ceremony → Plan → Implement → Test �
 description: Describe the dev lifecycle's phases for delivering an authorized ticket end to end
 tags: [dev lifecycle, context, plan, implement, test, document]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
 ---
 
 # Dev Lifecycle — Context → Ceremony → Plan → Implement → Test → Document
@@ -35,14 +35,14 @@ flowchart TD
 
 ## Stages and artifacts
 
-| Stage     | Required outcome                                                                                                                                                                                                                                                      |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Context   | Capture the request, approved design and relevant tracker evidence in `impl/intent.md`; create `2-report.md` and initialize metrics. Ask about material missing/conflicting intent only.                                                                              |
-| Ceremony  | Inspect/reuse or create a local feature branch safely. Delegate authorized tracker setup by state name; local DEV IDs do not imply tracker records.                                                                                                                   |
-| Plan      | Read the active HLD and relevant LLD/code. Prepare numbered steps, meaningful acceptance criteria and actual available checks. Resolve material design/scope choices; persist `1-plan.md`.                                                                            |
-| Implement | Execute logical steps with observed verification. Add/update tests when useful, choosing unit, integration, load or other types to fit the work and project setup. Test-first work is optional; required checks must pass. Record progress, notes, findings and debt. |
-| Test      | Run relevant existing checks, conduct scoped PR review, fix in-scope regressions, rerun affected checks and explicitly verify acceptance criteria. Preserve test evidence.                                                                                            |
-| Document  | Audit implementation against HLD, update permanent docs, review consistency, resolve findings, and archive only after closure checks.                                                                                                                                 |
+| Stage     | Required outcome                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Context   | Capture the request, approved design and relevant tracker evidence in `impl/intent.md`; create `2-report.md` and initialize metrics. Ask about material missing/conflicting intent only.                                                                                                                                                                                                                |
+| Ceremony  | Inspect/reuse or create a local feature branch safely. The sign-off asks who checks out the branch: the assistant, the developer, or stay on the current non-default branch. The assistant runs the one checkout command only when the developer picks that. It never stashes, resets, discards or forces. Delegate authorized tracker setup by state name; local DEV IDs do not imply tracker records. |
+| Plan      | Read the active HLD and relevant LLD/code. Prepare numbered steps, meaningful acceptance criteria and actual available checks. Every step after the first has a `Depends on` line. A plan of four or more steps that is not one chain has a Mermaid step map. Resolve material design/scope choices; persist `1-plan.md`.                                                                               |
+| Implement | Execute logical steps with observed verification. Steps the step map shows as independent, with no shared file, may run at the same time: one worker per step in one working tree. Add/update tests when useful, choosing unit, integration, load or other types to fit the work and project setup. Test-first work is optional; required checks must pass. Record progress, notes, findings and debt.  |
+| Test      | Run relevant existing checks, conduct scoped PR review, fix in-scope regressions, rerun affected checks and explicitly verify acceptance criteria. Preserve test evidence.                                                                                                                                                                                                                              |
+| Document  | Audit implementation against HLD, update permanent docs, review consistency, resolve findings, and archive only after closure checks.                                                                                                                                                                                                                                                                   |
 
 The approved plan is immutable. New authorized scope uses an explicit addendum.
 Use native Plan Mode when available and respect its write/approval restrictions;
@@ -86,13 +86,21 @@ Read project documentation principles and placement rules. Include implemented i
 from approved design in the same update list, then update app READMEs, LLD and Engineering
 Guide as appropriate. HLD changes require settled authorized target decisions; routine
 LLD updates describe actual built behavior. Review modified docs for contradictions and
-stale references. Resolve new findings before closure; escalate after three unsuccessful
+stale references. The Document stage lists new and renamed terms and settles them in the
+terminology registry first. It then sends tier groups (HLD, LLD, Engineering Guide, app
+READMEs) to several `@docs-writer` runs at the same time, with one shared brief. One writer
+in one call stays the rule for fewer than five rows, one tier, or no concurrent workers. A
+parallel writer adds no registry row and flags a missing term. Resolve new findings before closure; escalate after three unsuccessful
 review/fix rounds instead of looping indefinitely.
 
 Archive preserves all story artifacts, including `impl/stat.json`. Never overwrite an
 archive destination. The full-flow router owns tracker completion exactly once and
 keeps lifecycle metrics unfinished while required external completion work remains.
 Direct-stage entry reports only its own result; local IDs skip tracker worklogs/transitions.
+
+Completion's combined ask offers to open the pull request. The developer pushes. The
+assistant then checks that the remote branch equals local `HEAD` and opens the PR with the
+prepared title and body. The assistant never pushes.
 
 ## Shared patterns
 
@@ -115,10 +123,15 @@ trigger conditions. Keep the shared contract in the pattern, not repeated local 
 ## Delivery and quality metrics
 
 Each ticket keeps `impl/stat.json` beside `2-report.md`. The dependency-free Node.js
-CLI `scripts/dev-metrics.mjs` requires an explicit `--dir` and records observed work,
+CLI `scripts/timing.mjs` requires an explicit `--dir` and records observed work,
 waits, attempts, verification outcomes and available runtime token deltas. Unknown
 measurements remain null. Recovery bounds interrupted work at its last checkpoint.
 Direct-stage coverage is partial; the router finalizes full-flow completion metrics.
+
+A second step starts beside an active one only with `step start --parallel`. While several
+steps are active, `check` and `check record` take `--step <id>`. A shared interval lists all
+active steps in `steps`. Each step's row counts it; stage and ticket totals count it once. A
+wait puts every active step on wait. `schema_version` stays 2.
 
 `report` derives `quality` from Review Findings, Tech Debt and numerical Test Results
 and renders one summary line beside Stage Metrics. Breakdowns cover kind, deviation

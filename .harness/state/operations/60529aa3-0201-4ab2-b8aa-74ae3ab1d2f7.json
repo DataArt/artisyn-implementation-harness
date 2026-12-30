@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "bundle_id": "60529aa3-0201-4ab2-b8aa-74ae3ab1d2f7",
+  "mode": "prepare",
+  "status": "applied",
+  "providers": [],
+  "execution_host": "claude",
+  "created_at": "2026-12-30T15:18:32.455Z",
+  "decisions": [
+    "One direct canonical edit, uncommitted: canonical/root-instructions/INTERFACE.md line 57, \"Code often lands\" to \"Code also lands\". Its recorded checkpoint a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b is the after_sha256 of bundle 8022f4e0-0796-4fdc-bba5-1fb062d49d21 and equals HEAD, so the diff is taken against those bytes (read with scripts/resolve-base.mjs) and the bundle requires 8022f4e0-0796-4fdc-bba5-1fb062d49d21.",
+    "canonical/root-instructions/INTERFACE.md is canonical-only in the bundle, as in bundles 34eaba9b, 4705962e and 8022f4e0; the root instruction files are project-maintained structure rows that apply edits locally.",
+    "Two other checkpoints differ from the package files and are not packaged: SKILL.md and CHANGELOG.md. Their only change since bundle 8022f4e0 is the 4.10.0 version stamp of commit d8c2b8e (yarn harness:version), which is release work outside any bundle. Their checkpoints were left as they were.",
+    "INTERFACE.md has no metadata.version, so there is no template version to bump. Prepare changed no content.",
+    "Package version not bumped; it is already stamped 4.10.0 on this branch and base_release names the last released tag, v4.9.0."
+  ],
+  "files": [
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "operation": "update",
+      "canonical_before": "a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b",
+      "canonical_after": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "payload_sha256": "9eaf1fc28dabd7ee8289a5607a9e2dae204a548a51b3110c69618bc0176657e0",
+      "deployment": "canonical-only",
+      "provider": null,
+      "verification": "diff reconstructs after_sha256 from the state/objects baseline (git apply in a clean folder)",
+      "result": "verified"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+diff --git a/references/reindex-graph.md b/references/reindex-graph.md
+index 1e486b5..ee4a1e8 100644
+--- a/references/reindex-graph.md
++++ b/references/reindex-graph.md
+@@ -54,12 +54,14 @@ step's scope and Step 2's below.
+ - **`docs/.ogignore` (both install cases):** the package ships its defaults as
+   `package:canonical/docs/ogignore` (`deployRenames` maps it to `docs/.ogignore`).
+   When `project:docs/.ogignore` is absent, copy it there. When it exists, the
+-  project owns it: never overwrite it. Append only the default lines it lacks
+-  (`docs/**/index.md`, `docs/**/log.md`), and leave every other line as it is.
++  project owns it: never overwrite it. Add only the default lines it lacks
++  (`docs/**/index.md`, `docs/**/log.md`), and leave every other line as it is. Put
++  them above the project's own lines: the last matching line decides, so a default
++  added at the end would undo a `!` line above it.
+ 
+ This copy is idempotent: a verbatim file-for-file overwrite from the same
+ source, every run, not a merge or a diff-and-patch. The one exception is
+-`docs/.ogignore`, which only gains missing default lines. Running it twice in a row
++`docs/.ogignore`, which only gains missing default lines, at the top. Running it twice in a row
+ with no canonical change produces byte-identical files the second time — safe
+ to run on every `reindex-graph` invocation, never only "when something
+ changed," since there is no drift-detection step to get wrong or skip by
+@@ -106,6 +108,10 @@ line, `#` comments allowed:
+ - A line with `*` is a glob over the project-relative path. `**` matches any folders,
+   none included. `*` stays within one path segment. `docs/**/drafts/*.md` matches
+   `docs/drafts/a.md` and `docs/Guide/x/drafts/a.md`.
++- A line that starts with `!` puts matching docs back in scope. The last matching
++  line decides, so a `!` line goes after the rule it narrows. To keep only the
++  implementation report of each story: `docs/Stories/`, then
++  `!docs/Stories/**/impl/2-report.md`.
+ 
+ The package ships two defaults: `docs/**/index.md` and `docs/**/log.md`. Navigation
+ pages and logs are not graph nodes, and `docs/index.md`, the site home, is one of

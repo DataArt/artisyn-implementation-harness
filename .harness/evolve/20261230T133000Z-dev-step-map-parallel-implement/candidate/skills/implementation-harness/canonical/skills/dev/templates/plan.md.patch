@@ -1,0 +1,33 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/templates/plan.md b/skills/implementation-harness/canonical/skills/dev/templates/plan.md
+index a97d85f..036a9ee 100644
+--- a/skills/implementation-harness/canonical/skills/dev/templates/plan.md
++++ b/skills/implementation-harness/canonical/skills/dev/templates/plan.md
+@@ -82,6 +82,19 @@ by a live check, one-line fix covered by an existing case). Keep the heading bel
+ replace the body, or replace it with "Step 1 — Tests: skipped because <reason>".
+ -->
+ 
++```mermaid
++%% Step map. Required for four or more steps, unless they form one chain: one node
++%% per step, one arrow per "Depends on". Steps with no path between them and no
++%% shared file may run in parallel. Delete this block when it does not apply.
++flowchart LR
++    S1["Step 1 — Tests"] --> S2["Step 2"]
++    S1 --> S3["Step 3"]
++    S2 --> S4["Step 4"]
++    S3 --> S4
++```
++
++<!-- Under the map: independent steps that share a file, and so run in sequence. -->
++
+ ### Step 1 — Tests: <what the cases cover>
+ 
+ **Changes:**
+@@ -95,6 +108,8 @@ replace the body, or replace it with "Step 1 — Tests: skipped because <reason>
+ 
+ ### Step N — <Layer>: <What>
+ 
++**Depends on:** Step 1 <or `none`>
++
+ **Changes:**
+ 
+ - `<test location>` — only if this step needs cases Step 1 could not write yet

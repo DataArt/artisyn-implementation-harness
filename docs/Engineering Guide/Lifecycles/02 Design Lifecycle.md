@@ -5,7 +5,7 @@ title: Design Lifecycle — Context Gathering → Ceremony → Frame → Researc
 description: The Design lifecycle's phases, invariants, and patterns for producing an approved architectural design
 tags: [design lifecycle, frame, research, evaluate, solution, publish, two-track design]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: artisyn-harness/4.8, at: 2026-12-08T01:32:40Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:26:47Z }
 ---
 
 # Design Lifecycle — Context Gathering → Ceremony → Frame → Research → Evaluate → Solution → Review → Address Feedback → Publish → Completion
@@ -112,7 +112,7 @@ flowchart TD
 
 **Context Gathering:** Read-only. Resolves the ticket number or a local `DESIGN-YYYYMMDD-XXXX` ID, fetches tracker/Confluence context, and — this stage's responsibility — identifies the track (Product or Project), its subfolder, and the Stories root that follows from it, once, via `patterns/context-resolution.md`, writing it to `Report.md`'s `## Context` section — no later phase re-asks or re-derives this. Creates the story folder (under the resolved Stories root) and `design/Report.md` (so Ceremony has something to update), then reads the relevant docs under the resolved Source docs path and records each one in `Report.md`'s `## Evidence` table — the lifecycle's one context-reading pass. Writes no framing content.
 
-**Ceremony:** The only stage that mutates anything external. Tracker transition (assign + move to In Progress) is an intelligent checkpoint; auto-approved when unassigned-or-self-assigned, pre-work status, and In Progress is the obvious next transition, otherwise a sign-off. Branch checkout is always a sign-off — the AI proposes the exact `git checkout -b` command but never runs it; the developer confirms once they're on it.
+**Ceremony:** The only stage that mutates anything external. Tracker transition (assign + move to In Progress) is an intelligent checkpoint; auto-approved when unassigned-or-self-assigned, pre-work status, and In Progress is the obvious next transition, otherwise a sign-off. Branch checkout is always a sign-off — the AI proposes the exact `git checkout -b` command and asks who runs it: the AI, the developer, or stay on the current non-default branch. The AI runs it only when the developer picks that.
 
 **Frame:** Writes `design/00 Frame.md` using what Context Gathering already resolved — no re-fetching, no re-resolving track/subfolder. Requirements must include both known (from ticket) and proposed (gaps found by AI — NFRs, observability, GDPR). Proposed requirements are labelled `[proposed]`; these are confirmed at the phase sign-off, not asked about piecemeal. Frame also has its own dedicated step checking the Problem for bundled independent decisions (`patterns/multi-decision-split.md`, Step 2): at most one decision needs no section and no stop; two or more get a `## Decisions` section, written by `@docs-writer`, and their own sign-off right there — a material structural choice, since it decides how many times Research through Solution loop, not a content detail to fold into the main sign-off. These requirements become the evaluation criteria rows in the Requirements × Options matrix during Evaluate.
 

@@ -18,7 +18,7 @@ tags:
     check,
   ]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: artisyn-harness/4.5, at: 2026-12-04T16:00:00Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
 ---
 
 # Ops Model
@@ -184,11 +184,11 @@ flowchart LR
 
 A path is in scope only when it passes every rule. Rules run in order; the first failing rule wins.
 
-| Rule id        | A path passes when                     |
-| -------------- | -------------------------------------- |
-| `outside-docs` | It is under `docs/`                    |
-| `og-internal`  | It is not under `docs/.og/`            |
-| `ogignore`     | It matches no line in `docs/.ogignore` |
+| Rule id        | A path passes when                                                                    |
+| -------------- | ------------------------------------------------------------------------------------- |
+| `outside-docs` | It is under `docs/`                                                                   |
+| `og-internal`  | It is not under `docs/.og/`                                                           |
+| `ogignore`     | No `docs/.ogignore` line matches it, or the last line that matches it starts with `!` |
 
 The error message is `Out of scope [RULE]: PATH`.
 
@@ -209,13 +209,15 @@ Retired: the `AppReadme` tier and the `impl-to-readme` edge type. Edge validatio
 
 `docs/.ogignore` is the one place that keeps docs under `docs/` out of the graph. It has one rule per line, and `#` starts a comment.
 
-| Line form   | Meaning                                                                                                            | Example               |
-| ----------- | ------------------------------------------------------------------------------------------------------------------ | --------------------- |
-| Without `*` | A project-relative path prefix                                                                                     | `docs/vendor/`        |
-| With `*`    | A glob over the project-relative path. `**` matches any folders, none included. `*` stays within one path segment. | `docs/**/drafts/*.md` |
+| Line form       | Meaning                                                                                                            | Example                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| Without `*`     | A project-relative path prefix                                                                                     | `docs/vendor/`                      |
+| With `*`        | A glob over the project-relative path. `**` matches any folders, none included. `*` stays within one path segment. | `docs/**/drafts/*.md`               |
+| Starts with `!` | Puts matching docs back in scope. The last matching line decides, so a `!` line goes after the rule it narrows.    | `!docs/Stories/**/impl/2-report.md` |
 
 - The package ships two defaults, `docs/**/index.md` and `docs/**/log.md`. Navigation pages and logs are not nodes, and the docs-site home `docs/index.md` is one of them.
 - No rule is built into the code. A project that removes a default line makes those files ordinary docs.
+- This repo's file also has `docs/Stories/`, `!docs/Stories/**/impl/2-report.md` and `!docs/Stories/**/solution/Architecture.md`. Of each story, only the implementation report and the solution architecture are graph nodes. After the reindex of 2026-12-30 the graph has 139 nodes, 30 of them under `docs/Stories/`.
 - Matching is case-sensitive.
 - The project owns the file. Launch and `reindex-graph` create it from the package's `canonical/docs/ogignore` when it is absent. When it exists, they append only the default lines it lacks and keep every other line. `patch apply` follows the same rule.
 - `check` still reads every `index.md` as its folder's navigation page, by file name, whatever `.ogignore` says.
@@ -274,7 +276,7 @@ sequenceDiagram
     Script-->>Pub: graph updated as side effect of publish completing
 ```
 
-`/dev document` updates app READMEs through `@docs-writer` and records them in the story's `2-report.md` only. An app README is not a graph node and gets no edge.
+`/dev document` records each graduation edge from the story's `2-report.md`. It updates app READMEs through `@docs-writer` and records them in the story's `2-report.md` only. An app README is not a graph node and gets no edge.
 
 ## Bootstrap and upgrade wiring
 

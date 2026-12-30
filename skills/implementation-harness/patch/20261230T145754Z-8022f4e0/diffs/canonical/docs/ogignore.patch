@@ -1,0 +1,14 @@
+diff --git a/canonical/docs/ogignore b/canonical/docs/ogignore
+index 24f8e11..77477c6 100644
+--- a/canonical/docs/ogignore
++++ b/canonical/docs/ogignore
+@@ -1,6 +1,8 @@
+ # Docs the operational graph never indexes or stamps with an id. Deployed as docs/.ogignore.
+ # One line per rule. A line without * is a project-relative path prefix (docs/vendor/).
+ # A line with * is a glob over the project-relative path: ** matches any folders (none
+-# included), * stays within one path segment. The project owns this file after launch.
++# included), * stays within one path segment. A line that starts with ! puts matching
++# docs back in scope. The last matching line decides, so a ! line goes after the rule
++# it narrows. The project owns this file after launch.
+ docs/**/index.md
+ docs/**/log.md

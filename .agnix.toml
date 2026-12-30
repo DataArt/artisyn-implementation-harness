@@ -1,0 +1,37 @@
+# agnix lints the agent files of this repo: root instruction files, installed skills and
+# agents, hooks and MCP config. The pre-commit hook runs it; errors block a commit,
+# warnings are shown. Docs: https://agent-sh.github.io/agnix/docs/configuration
+
+# Trees that hold copies or templates, not live agent files.
+exclude = [
+  "node_modules/**",
+  ".git/**",
+  # Evolve candidates and reflections: patches and old snapshots of skills.
+  ".harness/**",
+  # Canonical agent templates: INTENT.md and TEMPLATE.md carry {{tokens}} and INTENT
+  # frontmatter, so they are not agent definitions until launch renders them.
+  "skills/implementation-harness/canonical/agents/**",
+  # Patch bundles are diffs of canonical files.
+  "skills/implementation-harness/patch/**",
+  # Test fixtures and recorded agent runs.
+  "apps/implementation-harness-e2e/fixtures/**",
+  "apps/implementation-harness-e2e/runs/**",
+]
+
+[rules]
+disabled_rules = [
+  # The same skills are installed for Claude (.claude/skills) and for Codex
+  # (.agents/skills) on purpose, one rendered copy per host.
+  "AS-025",
+  "AMP-SK-002",
+  # No tool or spec versions are pinned for the linter itself.
+  "VER-001",
+]
+
+# This repo's installed skills carry `metadata.internal: true`, which hides them from the
+# skills.sh listing. It is a boolean, and package-smoke.spec.ts asserts exactly `true`.
+# The Agent Skills spec wants string values, so agnix reports the frontmatter as
+# unparseable. The field is set in this repo only; the canonical templates do not have it.
+[[overrides]]
+paths = [".agents/skills/*/SKILL.md"]
+disabled_rules = ["AS-016"]

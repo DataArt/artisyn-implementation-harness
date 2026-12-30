@@ -1,0 +1,261 @@
+diff --git a/canonical/skills/dev/scripts/timing.mjs b/canonical/skills/dev/scripts/timing.mjs
+index 32e36ae..3e794a9 100644
+--- a/canonical/skills/dev/scripts/timing.mjs
++++ b/canonical/skills/dev/scripts/timing.mjs
+@@ -56,6 +56,7 @@ const names = [
+   'file',
+   'created-at',
+   'author',
++  'step',
+ ];
+ const argv = process.argv.slice(2);
+ const separator = argv.indexOf('--');
+@@ -63,7 +64,10 @@ const command = separator < 0 ? [] : argv.slice(separator + 1);
+ const { values: o, positionals: words } = parseArgs({
+   args: separator < 0 ? argv : argv.slice(0, separator),
+   allowPositionals: true,
+-  options: Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
++  options: {
++    ...Object.fromEntries(names.map((name) => [name, { type: 'string' }])),
++    parallel: { type: 'boolean' },
++  },
+ });
+ const [noun, verb] = words;
+ let lock, dir, data;
+@@ -141,6 +145,17 @@ function validateState(d) {
+         d.steps.some((s) => s.id === record.step.id && attempts.get(record.step.attempt_id) === s),
+         'Invalid step attempt reference'
+       );
++    // Parallel steps: the interval lists every active step attempt, its own `step` included.
++    if (record.steps !== undefined)
++      need(
++        Array.isArray(record.steps) &&
++          record.steps.length > 1 &&
++          record.steps.some((r) => r.attempt_id === record.step?.attempt_id) &&
++          record.steps.every((r) =>
++            d.steps.some((s) => s.id === r.id && attempts.get(r.attempt_id) === s)
++          ),
++        'Invalid parallel step references'
++      );
+   };
+   let end = -Infinity;
+   for (const interval of d.intervals) {
+@@ -236,11 +251,16 @@ function validateState(d) {
+     d.stages.length === STAGES.length && STAGES.every((id) => d.stages.some((s) => s.id === id)),
+     'Missing lifecycle stages'
+   );
+-  for (const group of [d.stages, d.steps])
+-    need(
+-      group.filter((s) => ['active', 'waiting'].includes(s.status)).length <= 1,
+-      'Multiple active units'
+-    );
++  need(
++    d.stages.filter((s) => ['active', 'waiting'].includes(s.status)).length <= 1,
++    'Multiple active units'
++  );
++  // Several steps may be active at once (parallel steps), but never a step and its dependency.
++  const running = d.steps.filter((s) => ['active', 'waiting'].includes(s.status));
++  need(
++    running.every((s) => s.depends_on.every((id) => !running.some((r) => r.id === id))),
++    'Active steps depend on each other'
++  );
+   for (const unit of units) {
+     const running = unit.attempts.filter((a) => a.ended_at === null);
+     need(
+@@ -303,11 +323,14 @@ function deriveMetrics(d, now) {
+             0
+           )
+     ),
++    // A shared interval of parallel steps is rework only when every one of them is.
+     rework_seconds: sum(
+       (i) =>
+         i.kind === 'work' &&
+-        ['verification_failure', 'review_feedback', 'scope_change'].includes(
+-          attempts.get(i.step?.attempt_id ?? i.stage_attempt_id)?.trigger
++        (i.steps ?? [{ attempt_id: i.step?.attempt_id ?? i.stage_attempt_id }]).every((ref) =>
++          ['verification_failure', 'review_feedback', 'scope_change'].includes(
++            attempts.get(ref.attempt_id)?.trigger
++          )
+         )
+     ),
+     blocked_seconds: sum(
+@@ -366,24 +389,47 @@ function activeStage() {
+     'Start a stage first'
+   );
+ }
++/** @returns {object[]} The active or waiting steps, in registration order. */
++const activeSteps = () => data.steps.filter((s) => ['active', 'waiting'].includes(s.status));
+ /**
+  * Attribution for new records: the current stage attempt, plus the current
+- * step attempt when a step is active.
+- * @returns {{stage_id: string, stage_attempt_id: string, step: object|null}}
++ * step attempt when a step is active. With parallel steps, `step` is the named
++ * step (or the first active one) and `steps` lists every active step attempt.
++ * @param {string} [stepId] Active step to attribute to.
++ * @returns {{stage_id: string, stage_attempt_id: string, step: object|null, steps?: object[]}}
+  */
+-function context() {
++function context(stepId) {
+   const stage = activeStage();
+-  const step = data.steps.find((s) => ['active', 'waiting'].includes(s.status));
++  const active = activeSteps();
++  const ref = (s) => ({ id: s.id, attempt_id: last(s).id });
++  const step = stepId
++    ? need(
++        active.find((s) => s.id === stepId),
++        `Step ${stepId} is not active`
++      )
++    : active[0];
+   return {
+     stage_id: stage.id,
+     stage_attempt_id: last(stage).id,
+-    step: step ? { id: step.id, attempt_id: last(step).id } : null,
++    step: step ? ref(step) : null,
++    ...(active.length > 1 ? { steps: active.map(ref) } : {}),
+   };
+ }
++/**
++ * Attribution for a check: exactly one step attempt. With parallel steps the
++ * caller names the step with `--step`.
++ * @returns {{stage_id: string, stage_attempt_id: string, step: object|null}}
++ */
++function checkContext() {
++  need(activeSteps().length <= 1 || o.step, 'Several steps are active; name one with --step <id>');
++  const refs = context(o.step);
++  delete refs.steps;
++  return refs;
++}
+ /**
+  * Open or extend an interval. Repeating the open interval's exact context only
+  * moves its checkpoint; anything else closes it and starts a new interval.
+- * Mirrors the interval kind onto the active stage/step status.
++ * Mirrors the interval kind onto the active stage and every active step.
+  * @param {'work'|'wait'} kind
+  * @param {string} value Activity (work) or reason (wait).
+  * @param {string} [now] UTC timestamp.
+@@ -399,6 +445,7 @@ function interval(kind, value, now = utc()) {
+     current[key] === value &&
+     current.stage_attempt_id === refs.stage_attempt_id &&
+     current.step?.attempt_id === refs.step?.attempt_id &&
++    JSON.stringify(current.steps ?? null) === JSON.stringify(refs.steps ?? null) &&
+     (kind === 'work' || current.detail === (o.detail ?? null))
+   )
+     current.last_observed_at = now;
+@@ -416,8 +463,7 @@ function interval(kind, value, now = utc()) {
+     });
+   }
+   activeStage().status = kind === 'work' ? 'active' : 'waiting';
+-  const step = data.steps.find((s) => ['active', 'waiting'].includes(s.status));
+-  if (step) step.status = kind === 'work' ? 'active' : 'waiting';
++  for (const step of activeSteps()) step.status = kind === 'work' ? 'active' : 'waiting';
+ }
+ /**
+  * Begin a new attempt on a unit, superseding an unfinished one. Any new
+@@ -562,11 +608,15 @@ function report() {
+       metricsRow(
+         s,
+         `${s.id}: ${s.title}`,
+-        (step) => data.intervals.filter((i) => i.step?.id === step.id),
++        (step) =>
++          data.intervals.filter((i) => (i.steps ?? [i.step]).some((r) => r?.id === step.id)),
+         (step) => data.checks.filter((c) => c.step?.id === step.id)
+       )
+     );
+-  const stepSection = metricsSection('Step', stepRows, STEP_REPORT_MARKERS, 'step');
++  const parallelNote = data.intervals.some((i) => i.steps)
++    ? '\n\nSteps that ran in parallel each count the intervals they shared, so their Work and Wait can add up to more than the Implement stage shows.'
++    : '';
++  const stepSection = metricsSection('Step', stepRows, STEP_REPORT_MARKERS, 'step', parallelNote);
+ 
+   const file = path.join(dir, FILES.report);
+   let content = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+@@ -610,7 +660,7 @@ function initialState(now) {
+ function newCheck(now) {
+   return {
+     id: o.id ?? randomUUID(),
+-    ...context(),
++    ...checkContext(),
+     name: o.name,
+     kind: o.kind,
+     started_at: now,
+@@ -672,8 +722,11 @@ function addStep(id, unit) {
+ }
+ 
+ /**
+- * Guard a start/retry: only one unit of each kind may be active, steps run
+- * only inside implement, and step dependencies must be complete.
++ * Guard a start/retry: only one stage may be active, steps run only inside
++ * implement, and step dependencies must be complete. A second step starts
++ * beside an active one only with `--parallel`. While other steps are active,
++ * nothing starts or retries during a wait, and a step that an active step
++ * depends on cannot be retried.
+  */
+ function ensureUnitCanStart(unit, isStage) {
+   if (!isStage) {
+@@ -684,10 +737,18 @@ function ensureUnitCanStart(unit, isStage) {
+     );
+   }
+   const units = isStage ? data.stages : data.steps;
++  const busy = units.some((s) => s !== unit && ['active', 'waiting'].includes(s.status));
++  const joins = !isStage && (o.parallel || ['active', 'waiting'].includes(unit.status));
+   need(
+-    !units.some((s) => s !== unit && ['active', 'waiting'].includes(s.status)),
+-    `Complete the active ${noun} first`
++    !busy || joins,
++    `Complete the active ${noun} first${isStage ? '' : ', or start an independent step with --parallel'}`
+   );
++  if (busy) need(open()?.kind !== 'wait', 'Resume before starting a parallel step');
++  if (!isStage)
++    need(
++      !activeSteps().some((s) => s.depends_on.includes(unit.id)),
++      'An active step depends on this step; complete that step first'
++    );
+   if (isStage)
+     need(
+       !data.steps.some((s) => ['active', 'waiting'].includes(s.status)),
+@@ -745,13 +806,23 @@ function ensureUnitCanComplete(unit, isStage) {
+   );
+ }
+ 
+-/** Complete a stage/step; repeating a completion is a no-op. */
++/**
++ * Complete a stage/step; repeating a completion is a no-op. When other
++ * parallel steps are still active, their work continues in a new interval.
++ */
+ function completeUnit(unit, isStage, now) {
+   if (unit.status === 'completed') return;
+   ensureUnitCanComplete(unit, isStage);
++  const current = open();
++  const others = !isStage && activeSteps().some((s) => s !== unit);
++  need(
++    !(others && current?.kind === 'wait'),
++    'Resume before completing a step while other steps are active'
++  );
+   close(now);
+   unit.status = 'completed';
+   Object.assign(last(unit), { ended_at: now, outcome: 'completed' });
++  if (others) interval('work', current?.activity ?? 'implementation', now);
+ }
+ 
+ /** Handle `stage`/`step` subcommands: add, start, retry, and complete. */
+@@ -854,7 +925,7 @@ function importUsage() {
+ function replayCheck() {
+   const previous = data.checks.find((c) => o.id && c.id === o.id);
+   if (!previous) return false;
+-  const current = context();
++  const current = checkContext();
+   need(
+     previous.name === o.name &&
+       previous.kind === o.kind &&
+@@ -1040,6 +1111,11 @@ function finishCommand() {
+ async function main() {
+   dir = path.resolve(need(o.dir, 'Every command requires --dir <ticket impl directory>'));
+   need(words.length <= 2, 'Unexpected positional arguments');
++  need(!o.step || noun === 'check', '--step applies to check only');
++  need(
++    !o.parallel || (noun === 'step' && ['start', 'retry'].includes(verb)),
++    '--parallel applies to step start and step retry only'
++  );
+   if (noun === 'init') fs.mkdirSync(dir, { recursive: true });
+   const lockPath = acquireLock();
+   try {

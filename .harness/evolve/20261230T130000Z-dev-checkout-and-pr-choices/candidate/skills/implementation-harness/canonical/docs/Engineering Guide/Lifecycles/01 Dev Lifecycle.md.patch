@@ -1,0 +1,22 @@
+diff --git a/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md b/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md
+index 632b77f..cb8d22b 100644
+--- a/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md	
++++ b/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md	
+@@ -94,7 +94,7 @@ All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), a
+ 
+ **Ceremony:**
+ 
+-- Inspect and reuse an existing feature branch before proposing one. Checkout is the developer's operation and the stage's sign-off; never discard unrelated local work.
++- Inspect and reuse an existing feature branch before proposing one. The stage's sign-off asks who checks out the branch: the assistant, the developer, or stay on the current non-default branch. The assistant runs the checkout only when the developer picks that; never discard unrelated local work.
+ - Tracker setup is delegated by state name, and only when authorized. A local DEV identifier does not imply a tracker record.
+ 
+ **Plan:**
+@@ -142,7 +142,7 @@ All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), a
+ **Completion:**
+ 
+ - The stage that makes "done" unambiguous. Closure checks (`quality validate`), then archive to `Stories/archive/[TICKET] name` keeping every artifact including `stat.json`, never overwriting an existing destination. Folder names stay ASCII: no emoji, no em dash.
+-- One combined ask for the external actions (move the ticket to its next status, create tracker tickets for tech debt; declining is fine), then metrics are finalised, then the archive commit and a ready-to-paste PR title and body built from real evidence are handed over in one message.
++- One combined ask for the external actions (move the ticket to its next status, create tracker tickets for tech debt; declining is fine), then metrics are finalised, then the archive commit and a ready-to-paste PR title and body built from real evidence are handed over in one message. The same ask offers to open the PR: the developer pushes, and the assistant then opens it with that title and body. The assistant never pushes.
+ - Close with a clear "ticket complete" message. `{{SKILL_PREFIX}}dev complete <TICKET>` runs this stage alone for any story that reached Document but was never archived.
+ 
+ ---
