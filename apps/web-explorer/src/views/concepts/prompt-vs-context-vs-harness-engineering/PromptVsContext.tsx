@@ -76,7 +76,7 @@ const SOURCES: Source[] = [
 export default function PromptVsContext() {
   return (
     <>
-      <main className="container section mc-page as-page cp-page">
+      <main id="main" tabIndex={-1} className="container section mc-page as-page cp-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">CONCEPT</span>
           <h1>Prompt Engineering vs Context Engineering vs Harness Engineering</h1>

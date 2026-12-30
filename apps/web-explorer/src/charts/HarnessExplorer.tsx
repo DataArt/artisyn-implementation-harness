@@ -217,7 +217,7 @@ function Box({
         y={y + h / 2 - 2}
         fontSize={14}
         fontWeight={700}
-        fill={selected ? '#1d4ed8' : ui.textPrimary}
+        fill={selected ? ui.textAccent : ui.textPrimary}
       >
         {c.title}
       </text>

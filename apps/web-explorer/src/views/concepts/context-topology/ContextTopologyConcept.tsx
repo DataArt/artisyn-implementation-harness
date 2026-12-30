@@ -28,7 +28,7 @@ const SOURCES: Source[] = [
 export default function ContextTopologyConcept() {
   return (
     <>
-      <main className="container section mc-page as-page cp-page">
+      <main id="main" tabIndex={-1} className="container section mc-page as-page cp-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">CONCEPT</span>
           <h1>What is Context Topology?</h1>

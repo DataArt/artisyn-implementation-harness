@@ -14,7 +14,7 @@ import './blog.css';
 export default function BlogPost({ post }: { post: Post }) {
   return (
     <>
-      <main className="container section mc-page">
+      <main id="main" tabIndex={-1} className="container section mc-page">
         <article className="bl-post">
           <header className="mc-hero">
             <span className="mc-eyebrow">BLOG</span>

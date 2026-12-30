@@ -16,6 +16,8 @@
   --comic-paper: var(--bg);
   --comic-cream: var(--surface2);
   --comic-cyan: var(--accent2);
+  /* Darker shade of the same teal for text on the light .comic-solution panel. */
+  --comic-cyan-ink: #0F766E;
   --comic-steel: var(--surface);
   --comic-red: #ebbe6e;
   --comic-line: var(--line);
@@ -87,7 +89,7 @@
 
 .comic-hero h1 span {
   display: block;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .comic-dek {
@@ -107,10 +109,10 @@
 .comic-read {
   font-weight: bold;
   text-decoration: none;
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--accentText);
   padding: 12px 22px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--accent-strong);
   box-shadow: 4px 4px 0 var(--comic-line);
   transition: transform 0.2s;
 }
@@ -227,7 +229,7 @@
 }
 .comic-solution em {
   font-style: normal;
-  color: var(--comic-cyan);
+  color: var(--comic-cyan-ink);
 }
 .comic-solution .comic-big-wire {
   color: var(--comic-cyan);
@@ -256,7 +258,7 @@
   line-height: 36px;
   min-width: 36px;
   text-align: center;
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--accentText);
   font-weight: bold;
 }

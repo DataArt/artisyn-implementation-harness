@@ -21,7 +21,9 @@ export const ui = {
   textPrimary: '#F3F6F9',
   textSecondary: '#A1AFBD',
   textMuted: '#8C9DAD',
-  textFaint: '#718399',
+  textFaint: '#8A9AAE',
+  /** Blue emphasis text (titles, selected labels) on the dark chart surfaces; ≥ 6.7:1 on #1A2433. */
+  textAccent: '#8AA8F8',
 } as const;
 
 /**

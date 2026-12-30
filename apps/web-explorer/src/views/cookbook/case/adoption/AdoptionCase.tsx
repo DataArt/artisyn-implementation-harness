@@ -68,7 +68,7 @@ function DeliveryCard({ d }: { d: Delivery }) {
 export default function AdoptionCase() {
   return (
     <>
-      <main className="container section mc-page ad-page">
+      <main id="main" tabIndex={-1} className="container section mc-page ad-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">ADOPTION CASE · ENTERPRISE WEB ESTATE</span>
           <h1>Denial, resistance, acceptance, advocacy: an enterprise team adopts the harness.</h1>

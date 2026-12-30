@@ -55,7 +55,7 @@ const RESOURCES = [
 export default function Agents() {
   return (
     <>
-      <main className="container section agents-page">
+      <main id="main" tabIndex={-1} className="container section agents-page">
         <div className="section-heading">
           <span className="eyebrow">FOR AI AGENTS</span>
           <h1>Use this site with AI agents.</h1>

@@ -286,7 +286,7 @@ export default function Comic() {
 
   return (
     <>
-      <main className="comic-page">
+      <main id="main" tabIndex={-1} className="comic-page">
         <div className="comic-shell">
           <section className="comic-hero">
             <div>

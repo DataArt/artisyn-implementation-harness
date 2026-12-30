@@ -266,8 +266,8 @@ export const GAINS: Gain[] = [
     area: 'Accessibility',
     metric: 'WCAG 2.2 AA',
     before: 'no automated check',
-    after: 'an axe check on every page, with a baseline that only shrinks',
-    value: 'Known gaps are listed and owned; new ones fail the build.',
+    after: 'an axe check on every page that fails on any serious or critical violation',
+    value: 'Every page meets the bar; any new violation fails the build.',
   },
 ];
 

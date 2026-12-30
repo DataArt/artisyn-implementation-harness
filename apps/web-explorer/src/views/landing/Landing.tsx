@@ -35,7 +35,7 @@ const pillarIcons = [
 export default function Landing() {
   return (
     <>
-      <main id="top">
+      <main id="main" tabIndex={-1}>
         <div className="hero-band">
           <section className="landing-hero container" aria-labelledby="hero-heading">
             <FadeIn className="hero-intro" y={14} duration={0.45}>

@@ -70,7 +70,7 @@ const EXAMPLES = [
 export default function WhatIsHarness() {
   return (
     <>
-      <main className="container section mc-page as-page">
+      <main id="main" tabIndex={-1} className="container section mc-page as-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">CONCEPT · DEFINITION</span>
           <h1>What is an AI agent harness?</h1>

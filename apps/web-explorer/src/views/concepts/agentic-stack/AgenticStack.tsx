@@ -185,7 +185,7 @@ function Families() {
 export default function AgenticStack() {
   return (
     <>
-      <main className="container section mc-page as-page">
+      <main id="main" tabIndex={-1} className="container section mc-page as-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">CONCEPT · AGENTIC STACK</span>
           <h1>Four shelves, not one product category.</h1>

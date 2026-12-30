@@ -61,14 +61,18 @@ export function Section({
   return (
     <div className="slide__section">
       {title && (
-        <button
-          className="slide__section-title slide__section-title--toggle"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-        >
-          {title}
-          <span className="slide__section-chev">{open ? '−' : '+'}</span>
-        </button>
+        // The heading wraps the toggle (disclosure pattern), so the outline keeps a level-2
+        // heading for each section and the panels' h3 titles never skip a level (NFR-A12).
+        <h2 className="slide__section-heading">
+          <button
+            className="slide__section-title slide__section-title--toggle"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+          >
+            {title}
+            <span className="slide__section-chev">{open ? '−' : '+'}</span>
+          </button>
+        </h2>
       )}
       {open && children}
     </div>
