@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import BlogMenu from './BlogMenu';
 import ConceptsMenu from './ConceptsMenu';
 import CookbookMenu from './CookbookMenu';
 import HarnessMenu from './HarnessMenu';
@@ -32,7 +31,7 @@ export default function Header() {
           <HarnessMenu />
           <CookbookMenu />
           <OnboardingMenu />
-          <BlogMenu />
+          <Link href={ROUTE_PATHS.blog}>Blog</Link>
           {/* The actions, grouped at the right end of the nav: the one filled button, then Docs. */}
           <span className="header-actions">
             <Link href={ROUTE_PATHS.getStarted} className="header-cta">

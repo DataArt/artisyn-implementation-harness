@@ -9,13 +9,14 @@ const header = (page: Page) => page.locator('header.site-header');
 /** The href a Next <Link> to a site path renders under the project base path. */
 const href = (sitePath: string) => `${BASE_PATH}${sitePath}`;
 
-const MENUS = ['Concepts', 'Harness', 'Cookbook', 'Onboarding', 'Blog'] as const;
+const MENUS = ['Concepts', 'Harness', 'Cookbook', 'Onboarding'] as const;
 
-/** Header order after the brand (AC-1): two landing shortcuts, five menus, then the actions. */
+/** Header order after the brand: two landing shortcuts, four menus, the Blog link, then the actions. */
 const HEADER_ORDER = [
   'How It Works',
   'Capabilities',
   ...MENUS,
+  'Blog',
   'Get Started',
   'Docs',
   'GitHub',
@@ -32,7 +33,7 @@ async function openMenu(page: Page, name: (typeof MENUS)[number]) {
 const hrefsOf = (scope: Locator) =>
   scope.getByRole('link').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
 
-test('the main navigation reads How It Works, Capabilities, then Concepts, Harness, Cookbook, Onboarding and Blog menus, all closed', async ({
+test('the main navigation reads How It Works, Capabilities, then Concepts, Harness, Cookbook and Onboarding menus, all closed, then the Blog link', async ({
   page,
 }) => {
   await page.goto(url('/'));
@@ -46,7 +47,11 @@ test('the main navigation reads How It Works, Capabilities, then Concepts, Harne
   }
   // Closed panels keep their links out of view.
   await expect(main.getByRole('link', { name: /Adoption \(Greenfield\)/ })).toBeHidden();
-  await expect(main.getByRole('link', { name: /^All posts/ })).toBeHidden();
+  await expect(main.getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute(
+    'href',
+    href('/blog/')
+  );
+  await expect(main.getByRole('button', { name: 'Blog', exact: true })).toHaveCount(0);
 });
 
 test('the header ends with Get Started as the button, then Docs, then GitHub last', async ({
@@ -192,15 +197,15 @@ test('Cookbook lists Context Topology, the path to a software factory and the fo
     await expect(panel.getByRole('link', { name })).toHaveCount(0);
 });
 
-test('Blog lists All posts and the first post', async ({ page }) => {
+test('Blog is a header link to a page of post cards', async ({ page }) => {
   await page.goto(url('/'));
-  const { panel } = await openMenu(page, 'Blog');
-  await expect(panel.getByRole('link')).toHaveCount(1 + BLOG_POST_SLUGS.length);
-  await expect(panel.getByRole('link', { name: /^All posts/ })).toHaveAttribute(
-    'href',
-    href('/blog/')
-  );
-  const post = panel.getByRole('link', { name: /^Rethinking the Unit of Work in the Age of AI/ });
+  await nav(page).getByRole('link', { name: 'Blog', exact: true }).click();
+  await expect(page).toHaveURL(url('/blog/'));
+  const cards = page.getByRole('list', { name: 'Posts' }).getByRole('listitem');
+  await expect(cards).toHaveCount(BLOG_POST_SLUGS.length);
+  const post = cards
+    .first()
+    .getByRole('link', { name: /^Rethinking the Unit of Work in the Age of AI/ });
   await expect(post).toHaveAttribute('href', href(`/blog/${BLOG_POST_SLUGS[0]}/`));
   await post.click();
   await expect(page).toHaveURL(url(`/blog/${BLOG_POST_SLUGS[0]}/`));
