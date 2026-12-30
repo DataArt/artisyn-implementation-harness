@@ -1,6 +1,17 @@
 # web-explorer
 
-Promotional site for the Artisyn Implementation Harness: a Next.js 16 App Router app exported to static HTML, one pre-rendered page per route. Its pages are the landing page, Get started, the comic, the privacy page `/privacy/`, and the Onboarding and Harness sections. The Cookbook pages sit under `/cookbook/`. The recipes are Context Topology, Knowledge Flow, Operational Graph and Agents. The case studies are Dogfood, Migration, the Team Adoption Path ("Adoption (Greenfield)" in the menu) and Adoption ("Adoption (Brownfield)"). The Onboarding section is `/onboarding/` and six step pages. Step 4, the Solution Design Protocol, has a written guide and is indexed. The hub and the other five steps are stubs and `noindex`. The Harness section is a visual feature overview at `/harness/` and four overview pages. They are What is a harness at `/harness/what-is-an-ai-agent-harness/` and the agentic stack at `/harness/stack/`. Then come the AI-native SDLC at `/harness/sdlc/` and Ground to cloud at `/harness/cloud-agents/`. Six stub comparison pages sit at `/harness/vs/<slug>/`. The comparison pages are `noindex`. Old paths such as `/inside-the-loop/` and the retired `/harness/vs/pi/` are redirect pages. Served at the GitHub Pages project-site root and composed with Web Docs by Web Portal. Browser agents get WebMCP tools; see `/cookbook/agents/`.
+Promotional site for the Artisyn Implementation Harness: a Next.js 16 App Router app exported to static HTML, one pre-rendered page per route. Served at the GitHub Pages project-site root and composed with Web Docs by Web Portal.
+
+The header has five sections, each a menu. Concepts (`/concepts/`) holds industry concepts and has no hub page. Harness (`/harness/`) is the product, and Cookbook (`/cookbook/`) shows how the harness is structured and used. Onboarding (`/onboarding/`) and Blog (`/blog/`) complete the set. Outside them sit the landing page, `/get-started/`, `/privacy/`, `/comic/` and `/agents/`. Only the footer links `/agents/`, which lists the WebMCP tools. No path redirects: a retired path serves the 404 page. The route groups are in the [HLD container doc](<../../docs/Target Architecture (HLD)/v1/Containers/Web Explorer.md>).
+
+## Layout
+
+| Path                                                                  | Holds                                                                                                           |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `src/paths.ts`, `src/routes.ts`                                       | Every path, then every route's title, description and index flag; the only place either is written              |
+| `src/app/<section>/…`                                                 | One `page.tsx` per route                                                                                        |
+| `src/views/<section>/<page>/`                                         | Page content; a page never imports another page's folder                                                        |
+| `src/components/`, `src/charts/shared/`, `src/format.ts`, `src/data/` | Parts, chart pieces, helpers and data used by more than one page (`scripts/check-imports.test.mjs` enforces it) |
 
 ## Run locally
 
@@ -66,4 +77,4 @@ and writes `.generated/dogfood-graph.json` (git-ignored). `build`, `typecheck`, 
 
 → `docs/Target Architecture (HLD)/v1/Containers/Web Explorer.md` — HLD for this container
 → `docs/Target Architecture (HLD)/v1/Containers/Analytics.md` — the consent-gated analytics it starts
-→ `docs/System Architecture (LLD)/Web Explorer/00. Overview.md` — LLD: components and rendering model, with links to 01 Build and Gates, 02 Agent Interface, 03 Pages and Design System, 04 Test Targets
+→ `docs/System Architecture (LLD)/Web Explorer/00. Overview.md` — LLD: components and rendering model, with links to 01 Build and Gates, 02 Agent Interface, 03 Pages and Design System, 04 Test Targets, 05 Concepts and Blog
