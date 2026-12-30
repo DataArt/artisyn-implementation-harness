@@ -49,8 +49,14 @@ Answers, mappings, operation histories, and deployment baselines belong to this 
 
 ## Portable bundle
 
-Store each portable bundle at `package-patch/<UTC timestamp>-<slug>-<uuid>/`. Use a full UUID as its
+Store each portable bundle at `package-patch/<UTC timestamp>-<uuid8>/`. `<uuid8>` is the
+first eight characters of the bundle UUID. The full UUID in `manifest.json` is its
 identity; timestamps, slugs, and numeric IDs alone can collide between projects.
+Keep the folder name this short. A bundle mirrors canonical paths under `diffs/` and
+`files/`, and a long folder name pushes them past the Windows path limit after
+install. The package's unit suite fails when a path inside the package is longer than
+190 characters. Bundles made before this rule keep their
+`<UTC timestamp>-<slug>-<uuid>` names; the registry's Folder column lists every name.
 A bundle contains `manifest.json`, `diffs/` for updates, and `files/` for additions.
 **Updated files carry unified diffs only, never full before/after files in the patch
 folder.** Diffs describe canonical, generalized content, never personalized output.

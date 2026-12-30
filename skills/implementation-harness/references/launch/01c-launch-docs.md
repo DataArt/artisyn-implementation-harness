@@ -207,11 +207,33 @@ installed Principles for claim challenges, Conventions for rule authority, HLD I
 for runtime boundaries and capacity comparisons, and NFR Intent for acceptance
 traceability. Inspect actual documents and contrary evidence, not just worker metadata.
 
+Split this review when the host can run workers at the same time and the documents
+span more than one scope below. Send each scope to its own read-only `@architect`.
+Dispatch them together, within the host's concurrency limit (the execution host's
+`delegation.md`, host-capabilities.md), and wait for all of them before you
+continue. Never leave a reviewer running in the background.
+
+- **HLD**: overview and sizing, container docs, budgets.
+- **LLD**: component docs and the LLD registry.
+- **NFRs**: concern docs, their index and acceptance traceability.
+- **Cross-document**: evidence consistency between HLD, LLD and NFR docs, shared
+  names and numbers, links, and each diagram against the text it illustrates. This
+  reviewer reads every in-scope document. The other three read only their own scope.
+
+Each reviewer returns its inspected paths and hashes, its findings and its own
+**go** or **reiterate**. The overall verdict is **go** only when every reviewer
+returned **go**. Record each scope verdict and the overall verdict. Use one
+reviewer for everything when the host cannot run workers at the same time, or when
+only one scope has documents.
+
 Keep author self-check, orchestrator verification and independent reviewer verdict
 as separate records. Each records actor/role, inspected paths and hashes, findings
 and disposition. Only the independent reviewer issues **go** or **reiterate**; an
 orchestrator's verified fix does not change the previous verdict. Fix and resubmit
-affected findings and cross-document impacts, up to three iterations. If review is
+affected findings and cross-document impacts, up to three iterations. After a split
+review, resubmit only to the reviewers whose scope the fix touches, and to the
+cross-document reviewer when the fix changes a shared name, number, link or diagram.
+A scope verdict stays valid for unchanged hashes. If review is
 unavailable or findings remain, record the limitation and obtain a developer decision
 as an explicit exception, never as an independent **go**.
 

@@ -98,6 +98,103 @@ test('step definitions and starts are idempotent; invalid transitions preserve s
     1
   );
 });
+test('parallel steps need --parallel, share intervals and name their checks with --step', (t) => {
+  const f = fixture(t);
+  step(f);
+  const add = (id, order, ...rest) =>
+    f.ok('step', 'add', '--id', id, '--title', id, '--order', order, '--plan-ref', 'p', ...rest);
+  const record = (id, ...rest) =>
+    f.run(
+      ...['check', 'record', '--id', id, '--kind', 'acceptance', '--name', 'Acceptance'],
+      ...['--result', 'passed', '--source', 'self', '--evidence', 'Observed', ...rest]
+    );
+  const statusOf = (id) => f.read().steps.find((s) => s.id === id).status;
+  add('step-2', '2');
+  add('step-3', '3', '--depends-on', 'step-1');
+
+  const serial = f.run('step', 'start', '--id', 'step-2');
+  assert.equal(serial.status, 1);
+  assert.match(serial.stderr, /Complete the active step first/);
+  assert.match(
+    f.run('step', 'start', '--id', 'step-3', '--parallel').stderr,
+    /Incomplete step dependencies/
+  );
+  f.ok('step', 'start', '--id', 'step-2', '--parallel');
+  const shared = f.read().intervals.at(-1);
+  assert.equal(shared.step.id, 'step-1');
+  assert.deepEqual(
+    shared.steps.map((s) => s.id),
+    ['step-1', 'step-2']
+  );
+  f.ok('step', 'start', '--id', 'step-2');
+  assert.equal(f.read().steps[1].attempts.length, 1, 'a repeated start is a checkpoint');
+
+  assert.match(record('a-0').stderr, /name one with --step/);
+  assert.match(record('a-0', '--step', 'step-3').stderr, /Step step-3 is not active/);
+  assert.equal(record('a-1', '--step', 'step-1').status, 0);
+  assert.equal(record('a-2', '--step', 'step-2').status, 0);
+  assert.deepEqual(
+    f.read().checks.map((c) => [c.step.id, c.steps]),
+    [
+      ['step-1', undefined],
+      ['step-2', undefined],
+    ]
+  );
+
+  assert.match(
+    f.run('wait', 'start', '--reason', 'user_input', '--step', 'step-1').stderr,
+    /--step applies to check only/
+  );
+  assert.match(
+    f.run('checkpoint', '--parallel').stderr,
+    /--parallel applies to step start and step retry only/
+  );
+  f.ok('wait', 'start', '--reason', 'user_input', '--detail', 'Step 1: look at the page');
+  assert.deepEqual([statusOf('step-1'), statusOf('step-2')], ['waiting', 'waiting']);
+  for (const args of [
+    ['step', 'start', '--id', 'step-1'],
+    ['step', 'retry', '--id', 'step-2', '--reason', 'review_feedback'],
+  ])
+    assert.match(f.run(...args).stderr, /Resume before starting a parallel step/);
+  assert.deepEqual([statusOf('step-1'), statusOf('step-2')], ['waiting', 'waiting']);
+  assert.match(
+    f.run('step', 'complete', '--id', 'step-1').stderr,
+    /Resume before completing a step while other steps are active/
+  );
+  f.ok('resume', '--activity', 'implementation');
+  f.ok('step', 'complete', '--id', 'step-1');
+  const after = f.read();
+  assert.deepEqual([statusOf('step-1'), statusOf('step-2')], ['completed', 'active']);
+  assert.equal(after.intervals.at(-1).ended_at, null, 'the other step keeps working');
+  assert.equal(after.intervals.at(-1).step.id, 'step-2');
+  assert.equal(after.intervals.at(-1).steps, undefined);
+  f.ok('step', 'complete', '--id', 'step-2');
+  f.ok('step', 'start', '--id', 'step-3');
+  assert.match(
+    f.run('step', 'retry', '--id', 'step-1', '--reason', 'review_feedback', '--parallel').stderr,
+    /An active step depends on this step/
+  );
+  f.ok('report');
+  const reportText = fs.readFileSync(path.join(f.dir, '2-report.md'), 'utf8');
+  assert.match(reportText, /Steps that ran in parallel each count the intervals they shared/);
+});
+
+test('a step and its dependency are never active together', (t) => {
+  const f = fixture(t);
+  step(f);
+  f.ok('step', 'add', '--id', 'step-2', '--title', 'B', '--order', '2', '--plan-ref', 'p');
+  f.ok('step', 'start', '--id', 'step-2', '--parallel');
+  const d = f.read();
+  d.steps[1].depends_on = ['step-1'];
+  f.write(d);
+  assert.match(f.run('validate').stderr, /Active steps depend on each other/);
+  const shared = f.read();
+  shared.steps[1].depends_on = [];
+  shared.intervals.at(-1).steps = [shared.intervals.at(-1).steps[1]];
+  f.write(shared);
+  assert.match(f.run('validate').stderr, /Invalid parallel step references/);
+});
+
 test('manual verification, duplicate event, completion and explicit retry', (t) => {
   const f = fixture(t);
   step(f);

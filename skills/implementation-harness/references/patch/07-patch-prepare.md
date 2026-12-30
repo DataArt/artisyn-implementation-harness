@@ -70,7 +70,8 @@ its recorded base and confirm the result hash matches `after_sha256`. A file tha
 fails reconstruction is unresolved — report it and exclude it from the bundle rather
 than shipping an unverifiable payload.
 
-Store the bundle immutably under `package-patch/<UTC timestamp>-<slug>-<uuid>/`.
+Store the bundle immutably under `package-patch/<UTC timestamp>-<uuid8>/`
+(06-patch-state.md, Portable bundle).
 Advance `state/index.json` canonical checkpoints only for verified entries (including
 checkpoint-only advances from Step 1). Append a `package-patch/REGISTRY.md` row.
 Write a local operation record under `state/operations/<uuid>.json` with per-file

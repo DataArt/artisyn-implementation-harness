@@ -94,7 +94,7 @@ subagent and end the turn expecting to resume from its completion notification l
 the session ending is exactly what "do not return" forbids, and a killed or orphaned
 background task leaves the run permanently stuck mid-stage. Execute every stage's work
 directly in this session; a delegated worker (per "Delegation safety" below) is
-acceptable only for a single stage's disjoint file writes, dispatched and awaited
+acceptable only for a single stage's disjoint file writes or read-only review, dispatched and awaited
 synchronously before moving on, never as a fire-and-forget handoff of the whole run.
 
 ## Progress and continuity

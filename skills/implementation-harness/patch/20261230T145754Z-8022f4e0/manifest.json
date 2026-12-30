@@ -1,0 +1,455 @@
+{
+  "schema_version": 2,
+  "id": "8022f4e0-0796-4fdc-bba5-1fb062d49d21",
+  "created_at": "2026-12-30T14:57:54.173Z",
+  "origin": "artisyn-harness",
+  "operation": "prepare",
+  "summary": "Seven evolve adoptions of 2026-12-30 (candidates 20261230T130000Z-dev-checkout-and-pr-choices, 20261230T130500Z-dev-document-terms-first-parallel-writers, 20261230T131000Z-root-large-request-routes-to-lifecycle, 20261230T131500Z-ogignore-negation-story-artifacts, 20261230T132000Z-windows-short-patch-folder-names, 20261230T132500Z-launch-parallel-review-and-audit, 20261230T133000Z-dev-step-map-parallel-implement) and their review fixes. Dev and design Ceremony ask a branch checkout choice and name the commit they make; dev Completion offers the PR with a guarded-command exit. Dev Plan writes a step map and Implement can run independent steps in parallel; timing.mjs records parallel groups (--step, --parallel) with a wait guard and a retry guard, and the stat schema and plan template carry them. Dev Document settles terminology first, then runs docs-writers in parallel; docs-writer leaves a settled registry alone. Root instructions route a large plain-chat request to a lifecycle. .ogignore accepts ! lines (last match decides) and apply adds default lines above the project's own. Patch bundle folders are named <UTC timestamp>-<uuid8>. Launch review and final audit run as parallel read-only workers. Lifecycle guides 00 Overview, 01 Dev Lifecycle and 02 Design Lifecycle updated. Design template 7.3.2 to 7.4.0. 31 files updated (20 mapped, 11 canonical-only).",
+  "package_version": "4.9.0",
+  "base_release": "4.9.0",
+  "requires": [],
+  "resolves": [],
+  "changes": [
+    {
+      "operation": "update",
+      "path": "SKILL.md",
+      "old_path": null,
+      "before_sha256": "cb288a0ad33e318b3451537d5036ea48178d9c294d42babce69886645f4fe7a9",
+      "after_sha256": "1846970c3dc20cd14f225b099f80dec886b942d4a1866de199020359a7f37570",
+      "payload": "diffs/SKILL.md.patch",
+      "payload_sha256": "983b2e10b6c1932dd00ea8f5ccc341a15ba088ad1af6f7f6332abc937113af1a",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/agents/docs-writer/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "ad66cbecf570c563d412acc33694a4356584f05d3cb6d6b8a41a50a9fd13e78e",
+      "after_sha256": "ad97a8d9789a3f22b1f366e3541889e05b502756915d305b8f0f39f272fa2f8f",
+      "payload": "diffs/canonical/agents/docs-writer/TEMPLATE.md.patch",
+      "payload_sha256": "d81945cce6f29826e1e8b5cef55b910564a4fd52d3ba45e8fc185ddf6ac1a2fa",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "agent",
+        "intent": "canonical/agents/docs-writer/INTENT.md",
+        "output_rule": "{{provider:agents_root}}/docs-writer.{{provider:agent_extension}}",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/cli.test.mjs",
+      "old_path": null,
+      "before_sha256": "4edb9f3853238a9d951aaedb50279e01d4647eaf260ba7e9a736e1f27f159173",
+      "after_sha256": "abd3d950d29610c67d8186c618ac0e2c21e5b797dc645c441d62988f69aa1656",
+      "payload": "diffs/canonical/docs/.og/cli.test.mjs.patch",
+      "payload_sha256": "3845034c1770f332fdccfe48860f4a6ccaf32aba4aeb3da63c4b5a72c7993560",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/.og/utils.mjs",
+      "old_path": null,
+      "before_sha256": "ed1fda4150c93d498d85a9bf54348ee200e7ea24f3eb22fd352092c5de5c1051",
+      "after_sha256": "ce3f322d46d65eca822c321041abd0582156f424b16ed2432bdaa1b487c8dd77",
+      "payload": "diffs/canonical/docs/.og/utils.mjs.patch",
+      "payload_sha256": "68a2b2989a7d8a9a5e8c4e76779c8ba571b669f0c6024015915b7d294eaa5d3f",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.og/utils.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/00 Overview.md",
+      "old_path": null,
+      "before_sha256": "2155b70e88f2b73934ba805f6be2bfcfa2f9a8b518a5fb967623e8f49043645b",
+      "after_sha256": "b2ee75d72c3306ef2cb8dc18b7fefe02186e189818b3452ebfc5f099f5fd30fa",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/00 Overview.md.patch",
+      "payload_sha256": "b3639df417a398d96a219fd75de11d39948c31320c99a2be5f127067d55ebd61",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/00 Overview.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "431c91e69b626fbbe1d0b6c98bd858481eae1763a473f0f9fc57887175c58cbd",
+      "after_sha256": "3ec99e5131b642f21f999470948a2312caec8fc7f9c06af26875d7bc500132a4",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md.patch",
+      "payload_sha256": "0b8ae43bb9d4faf174796e02a4eb5a3be911e556ac253e79612e34acb03cf1c3",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+      "old_path": null,
+      "before_sha256": "a75c3a595f451bbafc26d08194cca6ba9c14ef4ed9e936ebb8de977aa7c80a95",
+      "after_sha256": "576b3bf649bc68cde7a6e12c0c84e3c9d6f8e6d159e1611fa19c7f05e3b027a2",
+      "payload": "diffs/canonical/docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md.patch",
+      "payload_sha256": "7ab94e88a2ca8d8304f00bbceb4ca71eefa31ef99e1edf027177a50c9b3542e0",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/Engineering Guide/Lifecycles/02 Design Lifecycle.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/docs/ogignore",
+      "old_path": null,
+      "before_sha256": "df62ea1d3774883df45bfedaf9b59c8feee14b0f6533343f45b544471a192fb2",
+      "after_sha256": "d902fc5611068b5800606f3d753bba61dc853ff4ce24d3a977d0b12933c6b698",
+      "payload": "diffs/canonical/docs/ogignore.patch",
+      "payload_sha256": "eeda74a5c6dbf6944aefbaa9b4e800befbcda2c7fa7b7ce61120492ad4931329",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "doc",
+        "intent": null,
+        "output_rule": "docs/.ogignore (canonical/manifest.json deployRenames)",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "old_path": null,
+      "before_sha256": "60c1b13929686b60010f5648fefb6c9c6db37a98afa012a9b5ed4af9e9970951",
+      "after_sha256": "a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b",
+      "payload": "diffs/canonical/root-instructions/INTERFACE.md.patch",
+      "payload_sha256": "84282dbfc372897319c33cd119f19656fcffa8338537e30d1845338968bdaaf4",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/INTENT.md",
+      "old_path": null,
+      "before_sha256": "0b01236eba536cbad4fc3beab63fbdcbc458285d081709f647925e9ca9041786",
+      "after_sha256": "c64928ef3fdc59a7550af0b952b6d47d49e01972981fde62154316684ea797c8",
+      "payload": "diffs/canonical/skills/design/INTENT.md.patch",
+      "payload_sha256": "859d990d20f6c54e8624e6db1b6a108379f1567be0353c0c1671d974f6041ac3",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/TEMPLATE.md",
+      "old_path": null,
+      "before_sha256": "1ac14ea157c542fb88fbcde37eba2a52313716efeedfa87aaf18abce5583b819",
+      "after_sha256": "58be3ab65a8f4ce869c54d5a32b69e02e5a611c7ddf75bbcc89e716f869f71af",
+      "payload": "diffs/canonical/skills/design/TEMPLATE.md.patch",
+      "payload_sha256": "28202b1a310aa33bf3b2931715e610a088f04caec9cb064b20d0e6e20ffedc42",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/SKILL.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/patterns/phase-sign-off.md",
+      "old_path": null,
+      "before_sha256": "c1dbacc759e7d2ac08dd9069354536a8e27d0871e7c4c70c11bb4475cb80fbce",
+      "after_sha256": "d1d6f4014140f75142ba146d8fad7790c7bed6fd7b660a5037d36386ca3d1535",
+      "payload": "diffs/canonical/skills/design/patterns/phase-sign-off.md.patch",
+      "payload_sha256": "016ebdccc569f3a92b3632bd4ff547190718ed1a8ae0d3e09b456862b7363dd3",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/patterns/phase-sign-off.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/design/references/02-ceremony.md",
+      "old_path": null,
+      "before_sha256": "a5679f9d079656ffa770ae090fc0fe80757dbf2ad3193b2606df516c4b63b3e3",
+      "after_sha256": "1300faf46a9db20a7f48de2dc4086d988f0daf7fbcce62c93a061fba6d67863f",
+      "payload": "diffs/canonical/skills/design/references/02-ceremony.md.patch",
+      "payload_sha256": "c51703cab31a5f845cfeb6a6a7fc4e612df19e0a6244f1e85e034b1f3485db57",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/design/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/design/references/02-ceremony.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/INTENT.md",
+      "old_path": null,
+      "before_sha256": "3a2bf92bc9b7017942e04e888b63b385a30f0574ed7b3d2eabd2d889659d1774",
+      "after_sha256": "ca5b537df45402dacb44adb9c010038a06ee016905986b6c7ba94f4a190c96e8",
+      "payload": "diffs/canonical/skills/dev/INTENT.md.patch",
+      "payload_sha256": "44d993955139b21b2e0fbbb3c14eeceb3b641e56f9e437962ff656ece8747477",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/patterns/metrics.md",
+      "old_path": null,
+      "before_sha256": "02984f212928c25b48f3c95bb5837d9bb6913c884443c1fdb8ee97af5836456e",
+      "after_sha256": "f84a047405662b99d2a1ed440322bec31202404b933aea2c372880d6fb18285d",
+      "payload": "diffs/canonical/skills/dev/patterns/metrics.md.patch",
+      "payload_sha256": "c04e02b3d7b8e075e6f6cee75e520aa26e31b0e551f00e2d04eeab86dbb05b9a",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/metrics.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/patterns/phase-sign-off.md",
+      "old_path": null,
+      "before_sha256": "5e8cffaaf8856345243f9b4eef30d74392b6570c2d0c21935ea99d8974d96d44",
+      "after_sha256": "f90d5097fca3741340a0b5dc0914d13306fffbad8c52f0c8595a8a2756f1a9cf",
+      "payload": "diffs/canonical/skills/dev/patterns/phase-sign-off.md.patch",
+      "payload_sha256": "2951ab9036d775f612b06bed84aaf376c0acf07295cf59b97956d6f023bd4ce3",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/patterns/phase-sign-off.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/02-ceremony.md",
+      "old_path": null,
+      "before_sha256": "163318dc2917184d5a81cadf9d5a1487de98891af9277d581fe0adab363c8e20",
+      "after_sha256": "1bd4e128083fbbaf8149637a4bb6a0c3dd5d259adc8cf42ea528757881b73405",
+      "payload": "diffs/canonical/skills/dev/references/02-ceremony.md.patch",
+      "payload_sha256": "f6550c96c0804eaa0fd6c4502bdc27ae814eb382b2b679bdd51d411df35fa181",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/02-ceremony.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/03-plan.md",
+      "old_path": null,
+      "before_sha256": "e347b9ac52b6204cd83610eceb742f2174e4ff43978ce90265a590691d400512",
+      "after_sha256": "f9ab8f57c78d7849502738f84e7126b6f9cc624f8dd7b7997a0f3029dc290ab1",
+      "payload": "diffs/canonical/skills/dev/references/03-plan.md.patch",
+      "payload_sha256": "e8e770db77a5e5e27b4ffc7ae204f29c5b7a36a9786a758e2ef6e0f47119d09e",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/03-plan.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/04-implement.md",
+      "old_path": null,
+      "before_sha256": "aef783b6797bf34c885a1f33e8908c23960a08231cfb66760b0f5a77fe9c310e",
+      "after_sha256": "5c430589c22d265ae6b7e73130280bbf79b63e904a2dbec727b404632d808cfe",
+      "payload": "diffs/canonical/skills/dev/references/04-implement.md.patch",
+      "payload_sha256": "e42260236d441c8f08ddfd0157d245ed430cd24a815c1abc8dce9cc664b85f9b",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/04-implement.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/06-document.md",
+      "old_path": null,
+      "before_sha256": "58547305087a8650ebc94156cc2a1f7c901b597ac13b067188d178ab4c67de3a",
+      "after_sha256": "f071c9bac746dcde5e1fd028576d57fbdd228df575da6537b09f553e40957d23",
+      "payload": "diffs/canonical/skills/dev/references/06-document.md.patch",
+      "payload_sha256": "96e4847f2f625041efafed56a3da09519c011082be78f0daeee942b4bdeb95f8",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/06-document.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/references/07-completion.md",
+      "old_path": null,
+      "before_sha256": "ef5291f83b76abeaeed81526979829dd23f46390f6ede0d126565918d1da784a",
+      "after_sha256": "9535558a31bfeea6101cff67cba09ab9101f4196c3646dd46280cc5b25e0b2a7",
+      "payload": "diffs/canonical/skills/dev/references/07-completion.md.patch",
+      "payload_sha256": "bb2f7d20ea7aab3b49b1ec4e4e108f8bd92edb1c5c4270be1188d07e94544a33",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/references/07-completion.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/scripts/timing.mjs",
+      "old_path": null,
+      "before_sha256": "89e9189a8f4ddca11d19dbbf4ba817264afa59397cc743e379bef5b4c54c30aa",
+      "after_sha256": "c60f4837aed2090026955c1dd1168caa01b99638913b48916df75de382c601c1",
+      "payload": "diffs/canonical/skills/dev/scripts/timing.mjs.patch",
+      "payload_sha256": "c9534feffe4afc96433c04fdf776001d36aaad0940d2e20de71466fb3b1df324",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/scripts/timing.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/scripts/timing.test.mjs",
+      "old_path": null,
+      "before_sha256": "7a2345f5e964afd98b103451deabc2f0a22b466a1ab4876f48301b022ae8decb",
+      "after_sha256": "c3f84e50bdcfcfaf358ad00893f718e23d69fbfad326d511553ee143e5708f80",
+      "payload": "diffs/canonical/skills/dev/scripts/timing.test.mjs.patch",
+      "payload_sha256": "b1d3f4619012755812a59b9f17e2805905b5cff3e0202791cf2669aa00e4dcdc",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/scripts/timing.test.mjs",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/templates/plan.md",
+      "old_path": null,
+      "before_sha256": "674701ddfe9721f5851e497c81a00e583ddf2594d98598c1ffc9f0a914a70379",
+      "after_sha256": "566ec30e9ada8dc5ecf0779a8e9b210b460c1c127b68fa683a9094c07bb32412",
+      "payload": "diffs/canonical/skills/dev/templates/plan.md.patch",
+      "payload_sha256": "eb8afc2090c6d477f30b52c03a5a6f9ff8746f1131dd327000cf36e37e425a72",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/templates/plan.md",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "canonical/skills/dev/templates/stat.schema.json",
+      "old_path": null,
+      "before_sha256": "7a4a6ea46f6aebd560268c862faa673c95c6480a42502feb894504150a8d843b",
+      "after_sha256": "638126bb94c67517a4399fc72f82bd950bea552beb6a4db178bb729b0cc4ffd1",
+      "payload": "diffs/canonical/skills/dev/templates/stat.schema.json.patch",
+      "payload_sha256": "b739ac44f9843f265a6c28cfef03d883506c61c5d8694c441f1598dc4810cfa2",
+      "deployment": "mapped",
+      "mapping": {
+        "kind": "skill",
+        "intent": "canonical/skills/dev/INTENT.md",
+        "output_rule": "{{provider:skills_root}}/dev/templates/stat.schema.json",
+        "compare": "content"
+      }
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/01c-launch-docs.md",
+      "old_path": null,
+      "before_sha256": "03f669ee7f117732333bed7eea96b833e4343c269689df4204619dae69b96227",
+      "after_sha256": "29814550da30a0f8424660e8421458ff3743bb754b2f4f607d7fca636c21253b",
+      "payload": "diffs/references/launch/01c-launch-docs.md.patch",
+      "payload_sha256": "39f5c6be91efcae9ec1afaabf71fa59c3000f399412b268c6aa9ef8de88370c3",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/launch/01d-launch-graph-verify.md",
+      "old_path": null,
+      "before_sha256": "4684f415b0a866ae8f1aaec56982784ef4d297c6fe9cfdf42df5538317ae0c2c",
+      "after_sha256": "b79567eacf5f3188580a9b422cdd65a9797c8dab173f739e423be2efa52d246f",
+      "payload": "diffs/references/launch/01d-launch-graph-verify.md.patch",
+      "payload_sha256": "4de55062c21c2f3ef0753ae310dd1cef0eb869bf61c1da91320c7699052cad21",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/05-patch-apply.md",
+      "old_path": null,
+      "before_sha256": "02b5c5a737b6e351e456c86de5e8d9e501c17796b22bc42180071c5fa0ba3c14",
+      "after_sha256": "18009a0d17bfe58e474642fd5469fa274e2f890df8f696c3f081f6227e62f607",
+      "payload": "diffs/references/patch/05-patch-apply.md.patch",
+      "payload_sha256": "d924cce0ff9ad1bc58b1bbbda46e34521a028f65ceddbec514b33c07d832a41d",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/06-patch-state.md",
+      "old_path": null,
+      "before_sha256": "374ce09ce7b5b91b5462abd266c083a7474b9f1e6219ec665cf819b1bf4fb386",
+      "after_sha256": "5f9797e3d6166417d9ca195a9e80447eeaca3dc7d518ccf8150d7b6a99327474",
+      "payload": "diffs/references/patch/06-patch-state.md.patch",
+      "payload_sha256": "784950bbc90a9ffd20ff8aded8aea0e2cfffd859ea64a1cd0813ab58daedc1f3",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/patch/07-patch-prepare.md",
+      "old_path": null,
+      "before_sha256": "aa392ffa2b7645a0a2706a644671e5a36254662dbeff1b173eb80f6ca6ce218f",
+      "after_sha256": "bb4a4644a45782b618796cb8e0edf56b5a86431a3f68376ec773148ec1360d1e",
+      "payload": "diffs/references/patch/07-patch-prepare.md.patch",
+      "payload_sha256": "3a02055c1b6bf8c31b2c5aa805ac4a23c7a3cc5df6653d71ec2166720e058e8d",
+      "deployment": "canonical-only",
+      "mapping": null
+    },
+    {
+      "operation": "update",
+      "path": "references/reindex-graph.md",
+      "old_path": null,
+      "before_sha256": "a8b566142faa6910ecce25cb5895ebade5681f82d968d85edf893d583aea907c",
+      "after_sha256": "6e16a04a454d0d8d5e68c968988475abc8d459b89fead7ba2fb076523e443048",
+      "payload": "diffs/references/reindex-graph.md.patch",
+      "payload_sha256": "c350787ad76eba2012a0a6b7eeb887e6cc310c9bad7411cba06d8c73b60c8be9",
+      "deployment": "canonical-only",
+      "mapping": null
+    }
+  ]
+}

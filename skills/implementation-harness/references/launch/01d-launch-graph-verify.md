@@ -48,7 +48,29 @@ coverage claims alone never substitute for inspecting the generated files.
 
 ## Final audit
 
-Before marking complete, audit actual outputs against the selected plan:
+Before marking complete, audit actual outputs against the selected plan. Start
+only after Cleanup has ended, because Cleanup edits files the audit reads.
+
+When the host can run workers at the same time, split the evidence gathering.
+Dispatch read-only workers together, within the host's concurrency limit, and wait
+for all of them before you continue:
+
+- **Install outputs**: the first, second and fourth items below (copies and
+  companions, deferred cross-stage checks, root tables, settings, registry and MCP).
+- **Skill behaviour**: the third item (INTENT checks and runtime tokens).
+- **Documentation**: the fifth and sixth items (registries, pointers, evidence,
+  budgets, NFRs, app READMEs).
+- **Rendering and review records**: the seventh and eighth items (Mermaid
+  inventory, verdict records and content hashes).
+
+Each worker returns, per item, the paths it inspected, their hashes and what it
+found. A worker report is not a pass. For each item, open at least one path the
+worker cites, compare it with the report, and decide the item yourself. A gap sends
+the item back to the stage that owns it. Keep the last item, the Patch State
+records, for yourself and do it after the other items pass. Without concurrent
+workers, work through the list yourself as before.
+
+The items:
 
 - All copies, companions, reserved derivations and worker outputs verified; missing
   inputs, failed workers and unresolved executable placeholders are resolved.

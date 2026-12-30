@@ -92,6 +92,14 @@ by ID.
 
 Every step ends with evidence-based verification. Run available authorized checks; ask the developer only for checks requiring their access or judgment. Dependencies require passing verification, not a routine confirmation.
 
+**Step map.** When the plan has four or more steps, add a Mermaid diagram at the top
+of `## Steps`: one node per step, one arrow per `Depends on`. It shows at sign-off
+which steps can run at the same time. Two steps may run in parallel only when
+neither depends on the other, directly or through other steps, and their **Changes**
+lists share no file. When two such steps do share a file (a route registry, a test
+list), say so under the map; they run in sequence. Drop the map when the steps form
+one chain.
+
 **Acceptance Criteria.** A flat checklist of checkable assertions derived from:
 
 - The intent's outcome and out-of-scope boundaries
@@ -119,7 +127,9 @@ boundaries.
 Other rules:
 
 - Never bundle verification into the next step — it belongs at the end of the current one
-- If a step depends on a previous step, say so explicitly
+- Every step after the first has a `**Depends on:**` line: the steps that must be
+  finished first, or `none`. Name real dependencies only, not "the previous step" by
+  habit.
 - **One step = one {{BUILD_UNIT_LABEL}} or one cross-cutting concern.** Never mix layers in a single step (e.g. Terraform infra changes alongside `app-db` script changes). If the step title can't map cleanly to one {{BUILD_UNIT_LABEL}} name or one concern, split it. A commit message that would require two types to be honest is a reliable signal the step is too broad.
 - **Within that {{BUILD_UNIT_LABEL}}/concern, split further along testable units when more than one exists.** A step that bundles data/schema definition, core logic, and wiring/integration into one verification block is still too broad even though it maps to a single {{BUILD_UNIT_LABEL}} — favor several small steps, each independently verifiable (e.g. define the resource/type first, implement the behavior next, wire it into the caller last), over one step that only gets checked as a whole. A single genuinely atomic unit (e.g. provisioning one resource with no independent sub-behavior) stays one step — this is a decomposition floor, not a mandate to always split.
 - **Infra/config steps require at least one live operational verification item.** Static checks (grep, file inspection) are necessary but not sufficient. For any step that touches infrastructure or configuration, at least one verification item must prove the thing actually works — e.g. `terraform init` connects to the correct backend, `terraform plan` output matches expectations, CLI confirms an access policy exists, a health check or curl returns the expected response. Do not write a verification block that is grep-only for an infra step.
@@ -133,7 +143,8 @@ Draft in this order, each part from the intent:
    its constraints and the architecture read in Step 1. Diagram if wiring changes.
 2. `## Acceptance Criteria` — one per outcome and per out-of-scope boundary in the
    intent, plus the tracker's own ACs. Each traceable to a line in the intent.
-3. `## Steps` — the smallest set that delivers the Solution, per Step 2's rules.
+3. `## Steps` — the smallest set that delivers the Solution, per Step 2's rules,
+   with the step map when it applies.
 
 Then check the plan against the intent once more: anything in the plan with no
 reason in the intent, anything in the intent with no step or AC. List both for the
@@ -188,7 +199,7 @@ explicitly accepted as a lasting exception.
 
 Apply `patterns/phase-sign-off.md`. Nothing is written to `2-report.md`
 yet. Show `1-plan.md` in full if short, or a summary for a long one: step list and
-count, Acceptance Criteria, every open or auto-applied audit finding called out, any
+count, the steps the map lets run in parallel, Acceptance Criteria, every open or auto-applied audit finding called out, any
 open approach choice, and the intent check from Step 3 (scope creep or gaps, or
 "none").
 

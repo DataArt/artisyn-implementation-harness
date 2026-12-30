@@ -377,10 +377,12 @@ export function globToRegExp(glob) {
  * project-relative path prefix (`docs/vendor/`, `docs/agents/issue-tracker.md`).
  * A line with `*` is a glob over the project-relative path: `**` matches any
  * folders, `*` stays within one segment. Matching docs are never indexed and
- * never receive a frontmatter `id`. The package ships the defaults (every
- * `index.md` and `log.md` under `docs/`); the project owns the file. Empty when
- * the file is absent.
- * @returns {string[]} POSIX prefixes and globs relative to the project root
+ * never receive a frontmatter `id`. A line that starts with `!` puts matching
+ * docs back in scope; `inScope` lets the last matching line decide. The package
+ * ships the defaults (every `index.md` and `log.md` under `docs/`); the project
+ * owns the file. Empty when the file is absent.
+ * @returns {string[]} POSIX prefixes and globs relative to the project root,
+ *   each keeping its leading `!` when it has one
  */
 export function readIgnoreList(docsRoot) {
   const file = path.join(docsRoot, '.ogignore');
@@ -390,13 +392,18 @@ export function readIgnoreList(docsRoot) {
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'))
-    .map((line) => line.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, ''));
+    .map((line) => {
+      const keep = line.startsWith('!') ? '!' : '';
+      const rule = line.slice(keep.length).trim();
+      return keep + rule.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '');
+    })
+    .filter((line) => line !== '!');
 }
 
 /** Compiled `.ogignore` glob lines, by line. */
 const IGNORE_GLOBS = new Map();
 
-/** @returns {boolean} Whether `rel` matches one `.ogignore` line (glob or prefix). */
+/** @returns {boolean} Whether `rel` matches one `.ogignore` line (glob or prefix), without its `!`. */
 function ignoredBy(rel, line) {
   if (!line.includes('*')) return rel === line || rel.startsWith(line + '/');
   if (!IGNORE_GLOBS.has(line)) IGNORE_GLOBS.set(line, globToRegExp(line));
@@ -406,8 +413,9 @@ function ignoredBy(rel, line) {
 /**
  * The OG scope predicate, applied at every write path. Rules run in order and
  * the first failing rule wins: under `docs/`, outside the tool folder, not
- * matched by `.ogignore`. A pure string check, so it gives the same answer on
- * every file system.
+ * matched by `.ogignore`. Within `.ogignore` the last matching line decides, and
+ * a `!` line puts the doc back in scope. A pure string check, so it gives the
+ * same answer on every file system.
  * @param {string} relPath Project-relative path, POSIX separators.
  * @param {string[]} ignore `.ogignore` lines (`readIgnoreList`).
  * @returns {{ok: true}|{ok: false, rule: string, message: string}}
@@ -422,8 +430,8 @@ export function inScope(relPath, ignore = []) {
   if (!rel.startsWith('docs/') || rel.split('/').includes('..'))
     return fail('outside-docs', 'is not under docs/');
   if (rel.startsWith('docs/.og/')) return fail('og-internal', 'is inside the OG tool folder');
-  const line = ignore.find((entry) => ignoredBy(rel, entry));
-  if (line)
+  const line = ignore.findLast((entry) => ignoredBy(rel, entry.replace(/^!/, '')));
+  if (line && !line.startsWith('!'))
     return fail(
       'ogignore',
       `matches .ogignore ${line.includes('*') ? 'pattern' : 'prefix'} ${line}`

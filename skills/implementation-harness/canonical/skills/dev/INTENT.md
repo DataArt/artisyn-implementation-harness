@@ -102,6 +102,7 @@ resolves the ID from its own definition. Keeping that mapping in one place
 - [ ] The dev metrics CLI and its own `scripts/constants.mjs` / `scripts/utils.mjs` work when installed alone; its standalone-install test passes
 
 - [ ] One Review Findings ledger uses stable IDs across reviews; no separate live findings tables.
+- [ ] Document Step 3 lists new and renamed terms. Step 4 settles them in the terminology registry before any other row, then sends tier groups to parallel `@docs-writer` runs with one shared brief; fewer than five rows, one tier, or no concurrent workers means one writer. The orchestrator runs the graph `index` calls itself.
 - [ ] HLD-only deviation audit routes routine LLD updates directly to Documentation.
 - [ ] Every proposed commit message and branch name in `TEMPLATE.md` and `references/*.md` follows the project's own format from Q7 (no Conventional-Commits or `feat/` default left where the project uses another style); the Conventions article and the skill agree
 - [ ] One stop per phase: Context Step 5, Ceremony Step 2, Plan Step 5, Implement Step 4, Test Step 5, Document Step 6 are
@@ -116,12 +117,14 @@ resolves the ID from its own definition. Keeping that mapping in one place
       assistant, verified in Git, then `stage complete`; Implement by step/block) — with every stop preceded
       by `report` + `wait start`. Context Gathering is the one exception: it ends with Report →
       Close (`stage complete`, no commit); its files ride in Ceremony's first commit after checkout.
+- [ ] Ceremony Step 2 asks who checks out the feature branch (the assistant, the developer, or stay on a non-default branch); the assistant runs the checkout only on that choice. Completion Step 4 offers to open the PR after the developer's push; no stage runs `git push`.
 - [ ] Quality summary preserves unknown counts and distinguishes failed runs from cases.
 - [ ] Closure requires evidence for terminal resolutions; full-flow tracker completion has one owner.
 
 - [ ] Plan Step 3 does not use the host's native planning mode (the stage writes files and
       delegates); the Plan phase sign-off at Step 5 is its only gate.
 - [ ] Plan Step 1 writes tests by default when the project has a test setup for the touched layers (type chosen from the work, existing framework only); skipping it requires a stated reason in the plan. Its verification is "suite runs, new cases red as expected", recorded as a passed self-sourced acceptance check so the metrics gate can close the step.
+- [ ] Every plan step after the first has a `Depends on` line, and a plan of four or more steps that is not one chain has a step map. Implement starts a second step beside an active one only with `step start --parallel`, for steps the map shows as independent with no shared file, and names the step on each check with `--step`.
 
 ## Component-agent routing
 
