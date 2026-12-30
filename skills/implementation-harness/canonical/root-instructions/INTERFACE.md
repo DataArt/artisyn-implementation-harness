@@ -54,7 +54,7 @@ by host: `@docs-writer (Codex)` and `@docs-writer (pi)`.
 agent, never a skill directly), where story folders live, and how MCP servers are
 configured and enabled. No credentials, ever.
 
-**How: work outside a ticket.** Code often lands in plain chat with no lifecycle
+**How: work outside a ticket.** Code also lands in plain chat with no lifecycle
 run active (no dev story, no design or evolve session): a component, a fix, a
 refactor. The code is verified as usual, but nothing
 updates the permanent docs, so they drift. The root file must instruct the
