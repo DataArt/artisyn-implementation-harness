@@ -5,7 +5,7 @@ title: Sustainability
 description: 'Sustainability targets for the static site: 90-day artifact retention; compute and footprint targets do not apply'
 tags: [nfr, sustainability, well architected, artifact retention, github-actions, static site]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Sustainability
@@ -28,6 +28,14 @@ flowchart LR
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
     classDef gate fill:#D1FAE5,stroke:#059669,color:#064e3b
 ```
+
+::: details Text version
+
+- A GitHub Actions job runs on a runner that exists only for the job.
+- The job writes workflow artifacts and logs.
+- GitHub deletes them after 90 days (NFR-SU1).
+
+:::
 
 ## Requirements
 

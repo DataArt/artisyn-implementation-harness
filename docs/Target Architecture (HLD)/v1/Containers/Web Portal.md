@@ -5,7 +5,7 @@ title: Web Portal Container
 description: Design intent for the Web Portal container — the composition-only Nx project that assembles Web Explorer and Web Docs into one deployable artifact tree and asserts its entry points, agent indexes, sitemaps and size, and writes the sitemap index
 tags: [web-portal, nx composition, github-pages, agent-index, sitemap-index, hld]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Web Portal Container
@@ -45,6 +45,17 @@ flowchart TD
     style DOCS fill:#EEF2FF,stroke:#1D4ED8,color:#0f172a
     style PORTAL fill:#FAF5FF,stroke:#8E44AD,color:#0f172a
 ```
+
+::: details Text version
+
+1. In `apps/web-explorer`, `web-explorer:build` writes `out/`.
+2. In `apps/web-docs`, `web-docs:build` writes `.vitepress/dist/`.
+3. In `apps/web-portal`, which has no source, `portal-assemble.ts` copies both outputs and asserts them. It is `scripts/ci/portal-assemble.ts`, run with tsx.
+4. It writes `dist/` with `index.html`, `404.html`, `docs/index.html`, `.nojekyll`, `agent-index.json`, `docs/agent-index.json` and `sitemap-index.xml`.
+5. `upload-pages-artifact` uploads `apps/web-portal/dist`.
+6. `deploy-pages` deploys it to GitHub Pages: `/<repo>/` serves Web Explorer and `/<repo>/docs/` serves Web Docs.
+
+:::
 
 ## Responsibilities
 

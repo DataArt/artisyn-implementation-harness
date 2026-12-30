@@ -15,7 +15,7 @@ tags:
     rollback,
   ]
 generated: { by: process:okf-migration, at: 2026-10-16T07:57:26Z }
-updated: { by: process:okf-migration, at: 2026-11-17T20:43:24Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # Branching Strategy
@@ -40,6 +40,16 @@ gitGraph
     checkout main
     merge fix/ND-456-short-desc id: "ND-456 squash-merged"
 ```
+
+::: details Text version
+
+1. `main` has a commit "main".
+2. Branch `feat/ND-123-short-desc` starts from `main` and adds a commit "feature work".
+3. The branch is squash-merged into `main` as "ND-123 squash-merged".
+4. Branch `fix/ND-456-short-desc` starts from `main` and adds a commit "urgent fix".
+5. The branch is squash-merged into `main` as "ND-456 squash-merged".
+
+:::
 
 Each merge commit needs its own custom `id` — Mermaid's `gitGraph` rejects a duplicate commit id
 across the whole diagram, so reusing a generic label like `"PR squash-merged"` for every merge fails

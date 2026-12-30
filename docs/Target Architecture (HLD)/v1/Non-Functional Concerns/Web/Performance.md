@@ -6,7 +6,7 @@ description: 'Browser-side speed targets for Web Explorer: lab Core Web Vitals a
 tags:
   [nfr, web performance, core web vitals, lighthouse, bundle budget, web-explorer, lcp, tbt, ga4]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Web Performance
@@ -35,6 +35,14 @@ flowchart LR
     classDef fail fill:#FFE4E6,stroke:#E11D48,color:#881337
     classDef target fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```
+
+::: details Text version
+
+1. `web-explorer:build` runs `check-bundle-budget.mjs`: at most 300 KB gzip on `/` (NFR-19).
+2. Within budget, `out/` is ready to deploy. Over budget, the build fails.
+3. Lighthouse, mobile profile, measures LCP, INP, CLS and TBT on `out/` by hand (NFR-WP1 to WP4). It is a manual lab run, not a CI gate.
+
+:::
 
 ## Requirements
 

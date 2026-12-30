@@ -5,7 +5,7 @@ title: Quick Start
 description: Human-facing quick start for bringing the harness into a project — install the implementation-harness package through a channel, then run /implementation-harness launch
 tags: [quick start, onboarding, implementation-harness launch, install, channels, pi]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Quick Start
@@ -25,6 +25,18 @@ flowchart LR
     classDef install fill:#15803D,stroke:#14532D,color:#fff
     classDef stage fill:#D97706,stroke:#B45309,color:#fff
 ```
+
+::: details Text version
+
+1. Install: one channel.
+2. Context: read the project.
+3. Q&A: confirm what is unclear.
+4. Generation: install skills, agents and docs.
+5. Cleanup: verify and report.
+
+Install comes first and has its own colour. Steps 2 to 5 are the launch stages.
+
+:::
 
 ## Prerequisites
 

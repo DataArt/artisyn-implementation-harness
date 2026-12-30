@@ -21,7 +21,7 @@ tags:
     hld,
   ]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T07:51:52Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Web Explorer Container
@@ -60,6 +60,18 @@ flowchart LR
     classDef client fill:#DBEAFE,stroke:#93C5FD,color:#1E3A8A
     classDef lib    fill:#8E44AD,stroke:#6C3483,color:#fff
 ```
+
+::: details Text version
+
+- `src/app`, `src/views`, the route registry and `src/agent` feed `web-explorer:build`.
+- `libs/site-consent`, bundled with its `./csp` host list, also feeds the build.
+- `web-explorer:build` runs `next build`, then the post-export step, then the site gate, then the gzip budget.
+- The build writes `out/`: pages, `404.html`, `sitemap.xml`, `llms.txt` and `agent-index.json`.
+- Web Portal assembles and deploys `out/`.
+- A browser agent makes WebMCP tool calls to the pages from `out/`.
+- At runtime, the tools fetch `/docs/agent-index.json` from Web Docs.
+
+:::
 
 Any gate failure stops `web-explorer:build`, so Web Portal never assembles or deploys an unchecked site. Build and gates: [LLD 01](<../../../System Architecture (LLD)/Web Explorer/01. Build and Gates.md>).
 

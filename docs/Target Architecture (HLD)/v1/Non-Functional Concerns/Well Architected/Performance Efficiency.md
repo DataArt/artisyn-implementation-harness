@@ -5,7 +5,7 @@ title: Performance Efficiency
 description: Why server-side performance targets do not apply to this static site
 tags: [nfr, performance efficiency, well architected, not applicable, static site, github-pages]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Performance Efficiency
@@ -31,6 +31,14 @@ flowchart LR
     classDef pages fill:#CFFAFE,stroke:#67E8F9,color:#0E7490
     classDef gate fill:#D1FAE5,stroke:#059669,color:#064e3b
 ```
+
+::: details Text version
+
+- The Browser loads static files from GitHub Pages. No code runs at request time.
+- Web Performance sets the browser-side targets: LCP, INP, CLS, TBT and NFR-19.
+- Reliability NFR-17 sets the hosting ceiling on GitHub Pages: size, deploy time and bandwidth.
+
+:::
 
 ## Requirements
 

@@ -22,7 +22,7 @@ tags:
     deployed version,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Versioning and Releases
@@ -63,6 +63,23 @@ flowchart LR
     class T,GR,N,MK channel
     style OUT fill:#f0fdf4,stroke:#15803d
 ```
+
+::: details Text version
+
+1. PR: `yarn harness:version` bumps the version from commit types and updates the changelog and manifests.
+2. Required checks pass, including `version-gate`.
+3. Squash merge to protected `main`.
+4. Build: tarball and ZIP, attested.
+5. Approval in the `release` environment.
+6. Release: tag, then npm and Release in parallel.
+
+Release outputs:
+
+- Tag `v{version}`, which pins the marketplace entries.
+- GitHub Release: ZIP, `.sha256` and the build attestation.
+- npm version on GitHub Packages.
+
+:::
 
 ## One version
 

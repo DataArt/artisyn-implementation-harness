@@ -5,7 +5,7 @@ title: Web Docs Container
 description: Design intent for the Web Docs container — the VitePress static documentation site, served under the /docs/ subpath, which also publishes an agent index and starts the consent banner
 tags: [web-docs, vitepress, agent-index, csp, consent, hld]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:37Z }
-updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Web Docs Container
@@ -47,6 +47,20 @@ flowchart LR
     classDef portal  fill:#FAF5FF,stroke:#8E44AD,color:#0f172a
     classDef lib     fill:#8E44AD,stroke:#6C3483,color:#fff
 ```
+
+::: details Text version
+
+- Six build inputs feed the Vite build, `yarn nx run web-docs:build`:
+  - VitePress config, `.vitepress/config.ts`
+  - Markdown content, `docs/` (srcDir)
+  - Plain English rules JSON from the Dev skill
+  - Theme and components, `.vitepress/theme/`
+  - Graph inputs, `docs/.og/edges.tsv` and `docs/.ogignore`
+  - `libs/site-consent`, bundled, with its `./csp` host list
+- The build writes the static output to `.vitepress/dist/`, with `agent-index.json`, `plain-english.json` and `graph.json`.
+- The static output is an input to Web Portal, at `apps/web-portal/dist/docs/`.
+
+:::
 
 `apps/web-docs/.vitepress/dist/` is now an input to Web Portal's composition step (see `Containers/Web Portal.md`), not uploaded to GitHub Pages directly.
 

@@ -26,7 +26,7 @@ tags:
     playwright,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T15:40:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # CI/CD
@@ -80,6 +80,21 @@ flowchart LR
     style OUT fill:#F0FDF4,stroke:#15803D
 ```
 
+::: details Text version
+
+Triggers: a pull request to `main` (opened, synchronize, reopened) and a push to `main` (squash merge).
+
+- A pull request runs `ci-web.yml`: `build-and-test`, `docs-gate` and `gitleaks`. It reports status checks on the PR.
+- A pull request runs `ci-harness.yml` only when it touches the harness: `changes`, then `version-gate`, `harness-package` and `harness-unit`, then `harness-cli`. It reports status checks on the PR.
+- A push to `main` runs `ci-web.yml` with `gitleaks` only (advisory).
+- A push to `main` runs the `deploy-web.yml` build. The `deploy-web.yml` deploy runs only when the site was built. It publishes the GitHub Pages site from `apps/web-portal/dist`.
+- A push to `main` runs the `deploy-harness.yml` build and attest. It then waits for approval in environment `release`.
+- After approval, the `release` job tags via the API.
+- After the tag, `publish-github-packages` and `publish-github` produce the `v<version>` tag outputs: npm on GitHub Packages, ZIP + sha256 and build attestations.
+- After the tag, `publish-npmjs` runs as a stub and publishes nothing (advisory).
+
+:::
+
 Every job that installs dependencies uses the composite action `.github/actions/setup`: Node 24, `corepack enable`, a Yarn cache keyed on `yarn.lock`, then `yarn install --immutable`.
 
 ## Workflows
@@ -123,6 +138,18 @@ flowchart LR
     style WEB fill:#FFFBEB,stroke:#D97706
     style HAR fill:#FFFBEB,stroke:#D97706
 ```
+
+::: details Text version
+
+- `ci-web.yml` runs on every PR and every push to `main`, with no paths filter.
+- A pull request to `main` runs `build-and-test`, `docs-gate` and `gitleaks`.
+- `build-and-test` uses environment `web`: audit, then affected lint, typecheck, test, build, e2e and lighthouse.
+- `gitleaks` is a full-history secret scan (advisory). A push to `main` runs `gitleaks` only.
+- `ci-harness.yml` runs on every PR and filters in its `changes` job, which reports `harness=true` or not.
+- When `harness=true`, or when `changes` did not succeed, `version-gate`, `harness-package` and `harness-unit` run.
+- `harness-cli` runs after `version-gate` and `harness-package`, on ubuntu, macos and windows (advisory).
+
+:::
 
 | Job               | Workflow         | Needs                             | Runner                    | What it checks                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------------- | ---------------- | --------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

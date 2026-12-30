@@ -5,7 +5,7 @@ title: Implementation Harness — Lifecycle Overview
 description: Summarize the four harness lifecycles, how they interact, and when to use each
 tags: [lifecycle overview, dev, design, evolve, architecture]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Implementation Harness — Lifecycle Overview
@@ -99,6 +99,19 @@ flowchart TB
     classDef war     fill:#1D4ED8,stroke:#1e3a8a,color:#fff
     classDef wwa     fill:#0E7490,stroke:#0c4a6e,color:#fff
 ```
+
+::: details Text version
+
+- A Ticket takes one of two routes:
+  - Large or novel: the Design lifecycle (optional) runs Frame (problem and ECs) → Research (options through the resolved architect agent) → Evaluate (matrix and recommendation) → Solution (certainty artifacts) → Publish (MR, docs, tickets). Publish creates implementation tickets for the Dev lifecycle.
+  - Routine: straight to the Dev lifecycle.
+- The Dev lifecycle runs Plan (with architecture audit) → Implement (step by step) → Test (with PR review) → Document (with deviations).
+- Surprises from Dev go to the Evolve lifecycle: Reflect → Triage → Promote. Promote returns updated skills to Dev.
+- The Design lifecycle feeds the WAR Audit (`/war design` · `/war implementation`): is the architecture sound?
+- The Dev lifecycle feeds Where We Are (`/where-we-are`): designed vs implemented vs documented.
+- The WAR Audit and Where We Are both raise gap tickets as new tickets (dashed lines).
+
+:::
 
 ---
 

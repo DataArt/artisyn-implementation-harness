@@ -5,7 +5,7 @@ title: Discuss Container
 description: Design intent for the Discuss container — giscus-based comments widget with no infra of its own
 tags: [discuss, giscus, github-discussions, hld]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:37Z }
-updated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Discuss Container
@@ -42,6 +42,16 @@ flowchart LR
     classDef app fill:#0E7490,stroke:#0c4a6e,color:#fff
     classDef discussions fill:#065F46,stroke:#064e3b,color:#fff
 ```
+
+::: details Text version
+
+- In the reader's browser, the VitePress router watches `route.path` and updates `GiscusComments.vue` on each page change.
+- `Layout.vue` renders `GiscusComments.vue` in its `#doc-after` slot.
+- `GiscusComments.vue` injects and tears down the giscus script, with `data-term` set to the decoded pathname. The script comes from giscus.app (`client.js` and backend).
+- giscus.app works through the giscus GitHub App. Any visitor can read through the App install. Writes are gated by the viewer's own repo permission.
+- The giscus GitHub App reaches Discussions, in the Web Comments category of the public repo `GITHUB_ORG/GITHUB_REPO`.
+
+:::
 
 ## Responsibilities
 

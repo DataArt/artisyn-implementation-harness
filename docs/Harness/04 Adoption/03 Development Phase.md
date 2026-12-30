@@ -5,7 +5,7 @@ title: Development Phase
 description: Explain how the harness governs day-to-day delivery to keep AI output consistent and traceable
 tags: [development phase, delivery governance, context decay, consistency]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:dev-document, at: 2026-12-08T01:22:35Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Development Phase
@@ -55,6 +55,18 @@ flowchart LR
     classDef cmd fill:#4A90E2,stroke:#2E5C8A,color:#fff
     classDef doc fill:#27AE60,stroke:#1E8449,color:#fff
 ```
+
+::: details Text version
+
+- A Jira ticket (ACs, scope, linked to the HLD) enters the Dev lifecycle, which runs per ticket:
+  1. `/dev plan`: implementation plan, critical files, human gate.
+  2. `/dev implement`: scoped specialist agents `@web`, `@bff`, `@db`, `@infra`.
+  3. `/dev test`: build, tests, AC validation, PR review gate.
+  4. `/dev document`: LLD update, deviations, story archive.
+- The HLD governs the build and steers `/dev implement`.
+- `/dev document` updates the LLD, which records reality.
+
+:::
 
 ---
 

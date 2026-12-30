@@ -5,7 +5,7 @@ title: Analytics Container
 description: Design intent for the Analytics container — consent-gated Google Tag Manager and GA4, loaded in the visitor's browser only after Accept, with no infra of its own
 tags: [analytics, google-tag-manager, ga4, consent, consent-banner, privacy, site-consent, hld]
 generated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
-updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Analytics Container
@@ -50,6 +50,18 @@ flowchart LR
     style BROWSER fill:#F8FAFC,stroke:#CBD5E1,color:#1E293B
     style GOOGLE fill:#FFFBEB,stroke:#D97706,color:#1E293B
 ```
+
+::: details Text version
+
+- The Visitor opens a Web Explorer page (`ConsentManager`) or a Web Docs page (theme `onMounted`) in the visitor's browser, on the site origin.
+- Both pages import `libs/site-consent` (banner, stored choice, loader) after hydration, only when the build has the ID.
+- `libs/site-consent` reads and writes one choice for both apps in `localStorage`, key `artisyn-harness.analytics-consent`.
+- Only after Accept, `libs/site-consent` loads `gtm.js` (the Tag Manager container) from `www.googletagmanager.com`.
+- The GA4 tag sends data to GA4 collection at `*.google-analytics.com` and `*.google.com`.
+- The Web Docs footer Privacy link opens `/privacy/`, a Web Explorer route.
+- The GTM publisher / GA4 admin publishes Tag Manager container versions in Google, outside git.
+
+:::
 
 ## Responsibilities
 
@@ -106,6 +118,23 @@ sequenceDiagram
     L->>L: delete _ga and _ga_* on the base path
     L->>P: reload the page, so no GTM code keeps running
 ```
+
+::: details Text version
+
+1. The Page (Web Explorer or Web Docs) imports `libs/site-consent` and calls `initConsent`, only when the build has the ID.
+2. `libs/site-consent` reads the stored choice from `localStorage`.
+3. With no valid choice, `libs/site-consent` shows the banner to the Visitor.
+   - Accept: it stores "granted" and hides the banner. If the storage write fails, the banner stays and nothing loads.
+   - After Accept, with no giscus parameter in the URL: it pushes the tag restriction, consent defaults and `gtm.start`. Then it requests `gtm.js` from Google with the Tag Manager container ID, and the GA4 tag sends the page view.
+   - After Accept, with a giscus parameter in the URL: nothing loads on this page view.
+   - Decline: it stores "denied", deletes `_ga` and `_ga_*` on the base path and hides the banner.
+4. With stored "granted" and no giscus parameter, it pushes the tag restriction, consent defaults and `gtm.start`, then requests `gtm.js`. With a giscus parameter, nothing loads on this page view.
+5. With stored "denied", nothing loads.
+6. The Visitor withdraws consent on `/privacy/`, or declines after a load.
+7. `libs/site-consent` stores "denied" and deletes `_ga` and `_ga_*` on the base path.
+8. `libs/site-consent` reloads the page, so no GTM code keeps running.
+
+:::
 
 A withdrawal in one tab reloads every other open tab where Tag Manager runs.
 

@@ -17,7 +17,7 @@ tags:
     web-explorer,
   ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-document, at: 2026-12-30T01:40:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Agent Readiness
@@ -59,6 +59,16 @@ flowchart LR
     classDef gate fill:#D1FAE5,stroke:#059669,color:#064e3b
     classDef target fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```
+
+::: details Text version
+
+- A crawler or AI agent has three entry points: `/robots.txt`, `sitemap-index.xml` and `llms.txt`.
+- `/robots.txt` at the site path is a target, not published (NFR-AR1).
+- `sitemap-index.xml` (Web Portal) leads to `sitemap.xml` and `docs/sitemap.xml`. Both lead to the pre-rendered pages.
+- `llms.txt` also leads to the pre-rendered pages.
+- Each pre-rendered page has metadata and JSON-LD, and leads to the WebMCP tools (NFR-AR2).
+
+:::
 
 ## Requirements
 

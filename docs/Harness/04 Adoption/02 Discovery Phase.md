@@ -5,7 +5,7 @@ title: Discovery Phase
 description: Explain how the harness compresses client discovery into a working project skeleton
 tags: [discovery phase, project skeleton, context decay, implementation-harness launch]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:dev-document, at: 2026-12-08T01:30:03Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Discovery Phase
@@ -53,6 +53,17 @@ flowchart LR
     classDef doc fill:#27AE60,stroke:#1E8449,color:#fff
     classDef repo fill:#27AE60,stroke:#1E8449,color:#fff
 ```
+
+::: details Text version
+
+- Client conversations (RFP, workshops, stakeholder interviews) feed SA-led Discovery.
+- Inside SA-led Discovery, `/design frame` (problem, ACs, boundaries, sizing, open questions) produces three docs:
+  - HLD scaffold: target architecture and container stubs.
+  - Memory files: decisions, constraints, open questions, risks.
+  - `CLAUDE.md`: stack, conventions, NFRs, guarded commands.
+- All three docs land in the Repo, fully structured and ready for dev.
+
+:::
 
 ---
 

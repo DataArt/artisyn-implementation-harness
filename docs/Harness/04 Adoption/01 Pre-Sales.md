@@ -5,7 +5,7 @@ title: SA Pre-Sales Playbook
 description: Guide Solution Architects on using the harness to compress discovery and de-risk delivery during pre-sales
 tags: [pre-sales, solution architect, early context shaping]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:dev-document, at: 2026-12-08T01:22:35Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # SA Pre-Sales Playbook
@@ -57,6 +57,15 @@ flowchart LR
     classDef ai fill:#27AE60,stroke:#1E8449,color:#fff
 ```
 
+::: details Text version
+
+- Client conversations and the RFP go to the SA in pre-sales.
+- The SA runs `/init`, `/design frame` and `/design solution` to fill the Repo: `CLAUDE.md`, HLD, memory.
+- The Repo feeds the dev team on day one and the AI agent, which has full context loaded.
+- The dev team and the AI agent work together with no ramp-up.
+
+:::
+
 > Key talking points: <!-- TODO: quantify ramp-up time saved; discuss HLD fidelity achievable in pre-sales -->
 
 ---
@@ -83,6 +92,16 @@ flowchart LR
     classDef pain fill:#E74C3C,stroke:#C0392B,color:#fff
 ```
 
+::: details Text version
+
+1. The SA in pre-sales writes a Discovery doc in Word or Confluence.
+2. The Discovery doc gets lost in notes before the Kickoff meeting.
+3. After the Kickoff meeting, the Dev team re-derives the architecture and starts from scratch.
+
+The Discovery doc and Kickoff meeting are marked as waste. The Dev team starting from scratch is marked as the pain point.
+
+:::
+
 **With the harness**
 
 ```mermaid
@@ -105,6 +124,15 @@ flowchart LR
     classDef win fill:#27AE60,stroke:#1E8449,color:#fff
     classDef ai fill:#27AE60,stroke:#1E8449,color:#fff
 ```
+
+::: details Text version
+
+- The SA in pre-sales delivers the Repo as the work product: HLD, `CLAUDE.md`, memory files.
+- The Repo feeds `/where-we-are`, which shows the gaps.
+- The Repo feeds the Dev team, productive on day 1, and the AI agent, which has full context loaded.
+- The AI agent and the Dev team work together with no ramp-up.
+
+:::
 
 The SA's work product is the repo — not a document that gets filed and forgotten.
 
@@ -160,6 +188,16 @@ flowchart TD
     classDef cmd fill:#7F8C8D,stroke:#616A6B,color:#fff
     classDef output fill:#27AE60,stroke:#1E8449,color:#fff
 ```
+
+::: details Text version
+
+- The HLD (Target Architecture) is the input to three commands:
+  - `/design solution`: efforts per container.
+  - `/where-we-are`: gap matrix. It also feeds `/design publish`, which produces the ticket backlog.
+  - `/war design`: risk flags.
+- All four command outputs feed the Estimate: scoped, traceable and updatable.
+
+:::
 
 | Artefact        | Command            | Content                                                |
 | --------------- | ------------------ | ------------------------------------------------------ |

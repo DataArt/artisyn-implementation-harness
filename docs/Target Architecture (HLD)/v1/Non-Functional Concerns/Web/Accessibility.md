@@ -18,7 +18,7 @@ tags:
     consent-banner,
   ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T08:18:02Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Accessibility
@@ -95,6 +95,16 @@ flowchart LR
     classDef ci      fill:#D97706,stroke:#B45309,color:#fff
     classDef done    fill:#065F46,stroke:#064e3b,color:#fff
 ```
+
+::: details Text version
+
+1. The author runs keyboard, reduced-motion and 320px / 200% passes.
+2. The PR template checklist (NFR-A19).
+3. The CI axe audit (NFR-A18). Web Explorer has a ratchet in `web-explorer:e2e`. Web Docs has none yet. A serious or critical finding beyond the baseline goes back to the author.
+4. The reviewer runs a screen-reader check on request (NFR-A20). A barrier found goes back to the author.
+5. Merge.
+
+:::
 
 Reported barriers follow a second flow: issue form → severity triage per `ACCESSIBILITY.md` → fix → Known limitations updated.
 

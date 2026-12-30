@@ -5,7 +5,7 @@ title: Software Development Lifecycle
 description: Explains the industry-wide SDLC story and what the ADLC engagement does about it
 tags: [sdlc, story, adlc]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:okf-migration, at: 2026-11-03T09:43:19Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Software Development Lifecycle
@@ -75,6 +75,16 @@ flowchart TD
     classDef ai fill:#1B6CA8,color:#fff,stroke:none
     classDef gap fill:#FFEBEE,stroke:#E57373,color:#922B21
 ```
+
+::: details Text version
+
+- Three sources feed the AI Session:
+  - Ticket: what, why, acceptance criteria.
+  - Instructions: `CLAUDE.md`, system prompt.
+  - User Prompt: this session's task.
+- Project Context (architecture, conventions, decisions, current state) is the gap. Its dashed link to the AI Session reads "not kept: lives in Slack, heads, nowhere".
+
+:::
 
 Three things feed every AI session. The **ticket** carries intent — what to build and why.
 **Instructions** carry how the team works — when they exist and are current. The **user prompt**

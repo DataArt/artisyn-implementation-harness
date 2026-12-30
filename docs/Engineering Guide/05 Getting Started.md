@@ -5,7 +5,7 @@ title: Getting Started
 description: First-time workspace setup and the daily NX commands used to run and check this monorepo
 tags: [getting started, nx, yarn, workspace setup, local dev commands, module boundaries]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # Getting Started
@@ -38,6 +38,19 @@ flowchart TB
     class docs content
     class harness content
 ```
+
+::: details Text version
+
+The workspace root `@artisyn-harness/root` holds six projects:
+
+- `web-docs` in `apps/web-docs` (app)
+- `web-explorer` in `apps/web-explorer` (app)
+- `web-portal` in `apps/web-portal` (app)
+- `site-consent` in `libs/site-consent` (library)
+- `docs` in `docs/` (content)
+- `artisyn-implementation-harness` in `skills/implementation-harness` (content)
+
+:::
 
 | NX project                       | Path                              | Stack                               | Purpose                                                                     |
 | -------------------------------- | --------------------------------- | ----------------------------------- | --------------------------------------------------------------------------- |

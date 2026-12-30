@@ -19,7 +19,7 @@ tags:
     web-docs,
   ]
 generated: { by: process:docs-writer, at: 2026-12-29T19:00:00Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T08:18:02Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # SEO Strategy
@@ -87,6 +87,21 @@ flowchart LR
     style LIVE fill:#ECFEFF,stroke:#67E8F9,color:#0E7490
     style PLANNED fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```
+
+::: details Text version
+
+Each query cluster maps to the indexed pages that own its query. Target pages are not built yet.
+
+- P1 Harness engineering: `/`, `/concepts/harness-engineering/`, `/concepts/what-is-an-ai-agent-harness/`, `/concepts/agentic-stack/`, `/harness/`.
+- P1 Context engineering: `/concepts/prompt-vs-context-vs-harness-engineering/`, `/concepts/context-topology/`, `/cookbook/context-topology/`, `/cookbook/team-adoption-path/context/`, `/harness/knowledge-flow/`.
+- P1 AI SDLC: `/concepts/adlc/`.
+- P1 Practical implementation: `/get-started/`, `/cookbook/case/dogfood/`, `/cookbook/case/migration/`. Target pages: "How to build an AI harness", "AGENTS.md and CLAUDE.md practices" and "Claude Code, Codex, Copilot pages".
+- P2 AI software factory: `/cookbook/path-to-ai-software-factory/`.
+- P2 Agent governance and quality: `/concepts/human-ownership/`, `/blog/rethinking-the-unit-of-work-in-the-age-of-ai/`.
+- P2 AI adoption and productivity: `/cookbook/team-adoption-path/`, `/cookbook/case/adoption/`. Target page: Measurement guide.
+- P2 AI engineering blog: `/blog/`.
+
+:::
 
 Cluster P2 Agent governance and quality is held by the Human Ownership concept page and the first blog post.
 
@@ -245,6 +260,16 @@ flowchart LR
     classDef gate fill:#D1FAE5,stroke:#059669,color:#064e3b
     classDef source fill:#DBEAFE,stroke:#1D4ED8,color:#172554
 ```
+
+::: details Text version
+
+1. Pages and titles ship.
+2. Wait 2 to 4 weeks.
+3. Read Search Console, Performance, Queries: impressions, clicks and position per page.
+4. Review the intent map and cluster priorities, with Search Console and GA4 landing pages (consent-gated) as input.
+5. Repeat monthly from step 3.
+
+:::
 
 | Step       | When                         | Input                                                           | Output                                                                                 |
 | ---------- | ---------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |

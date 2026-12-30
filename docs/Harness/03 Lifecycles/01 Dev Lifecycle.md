@@ -5,7 +5,7 @@ title: Dev Lifecycle — Context → Ceremony → Plan → Implement → Test �
 description: Describe the dev lifecycle's phases for delivering an authorized ticket end to end
 tags: [dev lifecycle, context, plan, implement, test, document]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Dev Lifecycle — Context → Ceremony → Plan → Implement → Test → Document
@@ -32,6 +32,20 @@ flowchart TD
     classDef gate fill:#AD6200,stroke:#774400,color:#fff
     classDef decision fill:#674099,stroke:#452769,color:#fff
 ```
+
+::: details Text version
+
+1. Context: intent and report.
+2. Ceremony: branch and authorized tracker setup.
+3. Plan: scope, architecture and checks.
+4. Implement: change, verify, record.
+5. Test: review, fix, validate ACs.
+6. Document: HLD audit, doc updates, consistency review.
+7. Gate: are findings resolved and do the required checks pass?
+   - No: resolve fixes or human decisions, then return to Document.
+   - Yes: archive, then run the authorized completion actions.
+
+:::
 
 ## Stages and artifacts
 

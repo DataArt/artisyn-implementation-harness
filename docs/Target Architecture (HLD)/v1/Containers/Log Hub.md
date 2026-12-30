@@ -5,7 +5,7 @@ title: Log Hub Container
 description: 'Design intent for the Log Hub container: an opt-in, repo-managed local Log Hub server and local-scope Claude Code hook that capture session telemetry, with no presence in the deployed site'
 tags: [log-hub, hld, claude-code-hook, local-scope, dev-tooling, LOG_HUB_SERVER_URL]
 generated: { by: process:okf-migration, at: 2026-11-15T15:03:03Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Log Hub Container
@@ -57,6 +57,30 @@ flowchart LR
     style MACHINE fill:#F8FAFC,stroke:#CBD5E1,color:#1E293B
     style LOCALDIR fill:#FFFDF5,stroke:#D4A017,color:#5C4400
 ```
+
+::: details Text version
+
+Committed in the repo:
+
+- `apps/log-hub/project.json` with the targets `init`, `serve`, `stop`, `upgrade`, `install-hook`, `upgrade-hook`, `uninstall-hook`, `typecheck`, `lint` and `test`.
+- `apps/log-hub/.env.example`, which pins the release with `LOG_HUB_VERSION=1.4.1`.
+- The Engineering Guide article: disclosure and `yarn nx run log-hub:serve`.
+- This HLD doc, `Containers/Log Hub.md`.
+- `.gitignore` with `apps/log-hub/.local/` and `.artisyn/`.
+- `.claude/settings.json`, which adds `Read(./apps/log-hub/.local/**)` and `Read(./.artisyn/**)` to `permissions.deny`.
+
+On the contributor machine (opt-in), these files are not committed: the Hook config, `apps/log-hub/.local/` and `.claude/settings.local.json`.
+
+- `init` downloads from GitHub Releases of `DataArt/artisyn-log-hub` (`install.sh`, `docker-compose.yml`, `SHA256SUMS`). It verifies `SHA256SUMS` and scaffolds `.local/.env`. `.env.example` pins the release it downloads.
+- The download lands in `apps/log-hub/.local/` (gitignored): `docker-compose.yml` and `.env`, checksum-verified.
+- `serve` runs `docker compose pull` and `up -d`. The server listens on loopback `127.0.0.1:5003` with `AUTH_MODE=none`.
+- The server stores data in Postgres at `LOG_HUB_DATA_DIR`, outside the repo tree.
+- `install-hook` fetches the installer from the resolved server (loopback or `LOG_HUB_SERVER_URL`) and runs it. It restores `settings.json` from `.bak` and re-registers with `--scope local`.
+- The Hook reads `.artisyn/config/log-hub.local.json` (`apiKey`, `serverUrl`).
+- The Hook is registered in `.claude/settings.local.json` (`enabledPlugins`, `extraKnownMarketplaces`), local scope only.
+- The Claude Code session runs the Hook.
+
+:::
 
 ## Responsibilities
 

@@ -5,7 +5,7 @@ title: Design Lifecycle — Context Gathering → Ceremony → Frame → Researc
 description: The Design lifecycle's phases, invariants, and patterns for producing an approved architectural design
 tags: [design lifecycle, frame, research, evaluate, solution, publish, two-track design]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:26:47Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # Design Lifecycle — Context Gathering → Ceremony → Frame → Research → Evaluate → Solution → Review → Address Feedback → Publish → Completion
@@ -84,6 +84,30 @@ flowchart TD
     classDef human fill:#4A90E2,stroke:#2E5C8A,color:#fff
     classDef sat fill:#9B59B6,stroke:#7D3C98,color:#fff
 ```
+
+::: details Text version
+
+1. `/design TICKET` starts Context Gathering: resolve ticket → fetch tracker → resolve track/subfolder → create folder + `Report.md` → read sources into Evidence → sign-off → commit.
+2. Ceremony: tracker transition → branch checkout → sign-off → commit.
+3. Frame: write `00 Frame.md` (Problem/Success/Boundaries/Decisions?) → sign-off → commit.
+4. Research: delegate options → propose OQ triage → write `01 Research.md` → sign-off → commit.
+5. Evaluate: Requirements × Options matrix + tradeoffs → recommendation → closing WAF → sign-off → commit.
+6. Solution: draft Architecture/Design/Stack/Efforts back to back → WAF + quality gate → sign-off (drafts + estimates) → commit.
+7. Review: suggest MR → developer opens a draft MR.
+8. Human approval (out-of-band):
+   - On concerns, Address Feedback reiterates into an earlier phase. Re-approved returns to human approval. Declined goes to Completion.
+   - On approval, Publish: doc impact → doc updates → review → sign-off → commit. Then Completion.
+9. Completion: tickets? → archive (approved/declined) → tracker sync → sign-off → commit + PR.
+
+Helpers:
+
+- Research invokes {resolved architect agent}: 3–5 options, no recommendation.
+- Solution auto-triggers a {resolved architect agent} architecture review on a boundary or contract change.
+- Solution invokes the `waf-review` pattern: WAF, 6 pillars, graded against NFR concern docs.
+- Publish invokes `@docs-writer` for doc updates.
+- Publish invokes {resolved architect agent} for doc impact + review, max 2 passes.
+
+:::
 
 ## Phases
 

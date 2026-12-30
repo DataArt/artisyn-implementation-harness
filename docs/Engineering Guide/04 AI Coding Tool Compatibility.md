@@ -16,7 +16,7 @@ tags:
     install channels,
   ]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # AI Coding Tool Compatibility
@@ -119,6 +119,14 @@ flowchart LR
     T -- yes --> TRUSTED
     style TRUSTED fill:#F7FCF5,stroke:#5A8A5A,color:#2D4A2D
 ```
+
+::: details Text version
+
+- The pi host loads `AGENTS.md` with no trust needed.
+- The pi host then checks whether the project is trusted. To trust it, run `/trust`, then `/reload`.
+- When the project is trusted, the pi host loads the group "Loaded only after project trust": `.pi/skills`, `.agents/skills`, `.pi/agents`, `.pi/settings.json`, `.pi/mcp.json` and `.pi/harness-runtime`.
+
+:::
 
 | Topic             | Rule                                                                                                                                                                                                                                                                 |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -21,7 +21,7 @@ tags:
     pi,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T16:50:51Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Distribution
@@ -85,6 +85,21 @@ flowchart LR
     style CH fill:#f0fdf4,stroke:#15803d
     style CONS fill:#f5f3ff,stroke:#6d28d9
 ```
+
+::: details Text version
+
+- Source repo `DataArt/artisyn-implementation-harness` holds the harness source.
+- The release builds on merge and publishes after approval: version in the PR, build, approve, tag, publish.
+- The release publishes to five pinned channels:
+  - Plugin marketplace `dataart`.
+  - GitHub Packages npm and the install CLI.
+  - skills.sh, from the default branch with the commit recorded.
+  - `gh skill`, from the tag.
+  - GitHub Release ZIP.
+- Every channel delivers the installed package (read-only) into the consumer project.
+- The package runs `launch`, `patch apply` and `reindex-graph`, which write `.harness/state/` and the permanent project files.
+
+:::
 
 ## What is distributed
 

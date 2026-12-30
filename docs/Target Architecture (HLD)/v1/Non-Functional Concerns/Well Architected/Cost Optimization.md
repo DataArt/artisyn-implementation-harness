@@ -14,7 +14,7 @@ tags:
     engagement,
   ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Cost Optimization
@@ -41,6 +41,14 @@ flowchart LR
     classDef pages fill:#CFFAFE,stroke:#67E8F9,color:#0E7490
     classDef gate fill:#D1FAE5,stroke:#059669,color:#064e3b
 ```
+
+::: details Text version
+
+- The public repository runs GitHub Actions for CI and deploy.
+- GitHub Actions deploys to GitHub Pages hosting.
+- GitHub Actions and GitHub Pages are both at no charge.
+
+:::
 
 ## Requirements
 

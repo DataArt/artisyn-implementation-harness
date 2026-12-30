@@ -15,7 +15,7 @@ tags:
     consent-banner,
   ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Design System
@@ -52,6 +52,14 @@ flowchart LR
     classDef gate fill:#D1FAE5,stroke:#059669,color:#064e3b
     classDef target fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```
+
+::: details Text version
+
+- The token source is CSS custom properties. Component styles use the tokens.
+- The contrast check (NFR-A1) checks the tokens.
+- A raw-value lint rule on component styles (NFR-DS3) is a target, not in place.
+
+:::
 
 ## Requirements
 

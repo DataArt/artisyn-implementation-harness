@@ -6,7 +6,7 @@ description: 'Reliability targets for the static site: best-effort availability,
 tags:
   [nfr, reliability, well architected, rto, rpo, github-pages, limits, restore, google-tag-manager]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Reliability
@@ -93,3 +93,11 @@ flowchart LR
     classDef pages fill:#CFFAFE,stroke:#67E8F9,color:#0E7490
     classDef fail fill:#FFE4E6,stroke:#E11D48,color:#881337
 ```
+
+::: details Text version
+
+- When the site is down or wrong, re-run the last `main` run of `deploy-web.yml`.
+- The run builds from `main` in git (RPO 0).
+- It restores the GitHub Pages site within 1 hour.
+
+:::

@@ -5,7 +5,7 @@ title: Graph Explorer
 description: Describe the Web Docs graph, its validated graph.json input, its filters and its document list fallback.
 tags: [knowledge graph, graph explorer, operational graph, JSON projection, document list]
 generated: { by: process:okf-migration, at: 2026-11-02T21:23:06Z }
-updated: { by: process:dev-document, at: 2026-12-03T00:58:32Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Graph Explorer
@@ -23,6 +23,15 @@ flowchart LR
     classDef primary fill:#4A90D9,stroke:#2C5F8A,color:#fff
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
+
+::: details Text version
+
+- `web-docs:build` writes `graph.json` and the document list, grouped by tier, with the build revision.
+- The page fetches `graph.json` with `?rev=` and the revision, then checks: valid schema, revision, records and endpoints?
+  - Yes: the interactive Cytoscape graph.
+  - Missing, invalid or render error: a notice in a status region, with the document list still shown.
+
+:::
 
 ## Graph
 

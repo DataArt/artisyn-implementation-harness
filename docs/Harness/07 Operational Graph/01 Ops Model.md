@@ -18,7 +18,7 @@ tags:
     check,
   ]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Ops Model
@@ -98,6 +98,18 @@ flowchart TD
     style DOCS fill:#F8FAFC,stroke:#374151,color:#1F2937
 ```
 
+::: details Text version
+
+- The Developer / Agent runs the bootstrap and lifecycle skills: `/implementation-harness launch`, `/dev context` with `/design frame` and research, and `/dev document` with `/design publish`.
+- All three skills call `cli.mjs` and its satellites: build, index, query, search, list, migrate, check, resolve-edges, reindex, unedge.
+- `docs/.og/og.config.json` gives `cli.mjs` the Product folder tier prefix.
+- `cli.mjs` makes validated atomic writes to `docs/.og/edges.tsv` (authored edges, tracked).
+- `cli.mjs` rebuilds the ignored JSON cache in `docs/.og/` when it is stale.
+- `cli.mjs` reads and writes IDs and edges in the permanent `docs/` (HLD, LLD, Engineering Guide, and the Product folder, which is `docs/Harness/` in this repo). It reads and writes only IDs in `Stories/TICKET`. These links are dashed.
+- The site builds in this repository (`web-docs:build`, `web-explorer:build`) call the shared JSON adapter. The adapter applies the same graph rules through `cli.mjs` and writes versioned JSON for the graph pages in Web Docs and the Operational Graph.
+
+:::
+
 ## Node and edge model
 
 ```mermaid
@@ -128,6 +140,25 @@ flowchart LR
 
     style NODES fill:#F8FAFC,stroke:#374151,color:#1F2937
 ```
+
+::: details Text version
+
+Node types: HLD, LLD, EngineeringGuide, Story (with design, solution and impl as attributes), and Product (the Product folder from `og.config.json`; in this repo, `docs/Harness/`).
+
+Authored edges, all from Story (solid lines):
+
+- `story-to-product` → Product.
+- `story-to-hld` and `impl-to-hld` → HLD.
+- `impl-to-lld` → LLD.
+- `impl-to-engineering-guide` → EngineeringGuide.
+
+Edges the tool finds itself (dashed lines):
+
+- HLD → EngineeringGuide: `references`, scan-authored.
+- HLD → LLD: `mirrors-consistent` or `mirrors-gap`, derived.
+- LLD → EngineeringGuide: `keyword-match`, derived.
+
+:::
 
 A Story's `design/`, `solution/`, `impl/` subfolders are attributes of its single `Story` node, not separate sub-nodes. Each project bootstrapping the harness instantiates its own `Product` tier under its own name; this repo's instance is `docs/Harness/`.
 
@@ -181,6 +212,16 @@ flowchart LR
     G -->|"in scope"| GR
     G -->|"outside docs/ · .og/ · .ogignore match"| X
 ```
+
+::: details Text version
+
+1. Writers (`@docs-writer`, `/design publish`, `/dev document`) write a concept doc in a bundle, with the frontmatter contract and an `index.md` bullet.
+2. The writers register the doc with `index --doc`.
+3. `index --doc` passes the path to the scope guard at OG's single write path.
+   - In scope: the write reaches the graph (`edges.tsv` and the JSON cache).
+   - Outside `docs/`, inside `.og/`, or matching `.ogignore`: exit 1 with "Out of scope [RULE]".
+
+:::
 
 A path is in scope only when it passes every rule. Rules run in order; the first failing rule wins.
 
@@ -253,6 +294,23 @@ sequenceDiagram
     end
 ```
 
+::: details Text version
+
+1. Developer/Agent → `/dev context` · `/design frame`/research: start context gathering.
+2. The phase → `cli.mjs`: `query()`/`search()` by related edges.
+3. If the graph is available and current:
+   1. `cli.mjs` → Graph (JSON cache): read the graph, rebuild the cache if stale.
+   2. Graph → `cli.mjs`: related docs by edge.
+   3. `cli.mjs` → the phase: related docs surfaced.
+   4. The phase → Developer/Agent: context already in hand.
+4. If the graph inputs are invalid, a migration is pending, or the script is unavailable:
+   1. `cli.mjs` → the phase: unavailable.
+   2. The phase → grep/glob pattern: fall back to grep/glob.
+   3. grep/glob → the phase: context through the existing pattern.
+   4. The phase → Developer/Agent: proceeds unblocked.
+
+:::
+
 ```mermaid
 sequenceDiagram
     actor Dev as Developer/Agent
@@ -275,6 +333,19 @@ sequenceDiagram
     Script->>GR: write graduation edge atomically
     Script-->>Pub: graph updated as side effect of publish completing
 ```
+
+::: details Text version
+
+Participants: Developer/Agent; the writer `/design publish`; the OKF bundle (destination tier doc, folder `index.md`); the Operational Graph (`cli.mjs`, `edges.tsv`).
+
+1. Developer/Agent → `/design publish`: complete publish.
+2. `/design publish` → destination tier doc: write the doc with contract frontmatter.
+3. `/design publish` → folder `index.md`: add or update the doc's bullet.
+4. `/design publish` → `cli.mjs`: `index --doc`. It assigns the id, and the type when missing, and writes the graduation edge.
+5. `cli.mjs` → `edges.tsv`: write the graduation edge atomically.
+6. `cli.mjs` → `/design publish`: the graph is updated as a side effect of publish completing.
+
+:::
 
 `/dev document` records each graduation edge from the story's `2-report.md`. It updates app READMEs through `@docs-writer` and records them in the story's `2-report.md` only. An app README is not a graph node and gets no edge.
 
@@ -310,6 +381,17 @@ flowchart LR
     CFG -.->|"Product tier"| BU
 ```
 
+::: details Text version
+
+- `patch apply` deploys new OG code. As its closing step it tells you to run `reindex-graph` next (dashed).
+- On a legacy SQLite install, `patch apply` runs `migrate-edges` first, then `reindex-graph` (dashed).
+- `launch` writes the Product-folder answer to `og.config.json` (`productDir`) and runs `reindex-graph`.
+- `reindex-graph` runs `migrate` (`--check`, `--dry-run`, run) → `build` → `check` (conformance report).
+- `migrate` and `build` write the graph: `edges.tsv` and the JSON cache.
+- `og.config.json` gives `build` the Product tier (dashed).
+
+:::
+
 The script ships from the canonical shipping root `skills/implementation-harness/canonical/docs/.og/`. `/implementation-harness launch`'s Materialize stage deploys it into the project's `docs/.og/` and runs it proactively: it assigns deterministic, collision-safe frontmatter IDs to any doc missing one and builds the initial graph in the same pass, silently on success. The standalone `/implementation-harness reindex-graph` route deploys and runs the same script on demand, without a full launch. `/implementation-harness patch apply` deploys updated OG code into an installed project and runs no migration. On a legacy SQLite install it runs the installed `build` once before the 4.5.0 bundle.
 
 `/implementation-harness launch` invokes the same script to seed the graph for an existing doc tree:
@@ -339,6 +421,23 @@ sequenceDiagram
     Boot->>Script: check
     Script-->>Boot: conformance report
 ```
+
+::: details Text version
+
+Participants: Developer/Agent; the harness flow `/implementation-harness launch`; the Operational Graph (`cli.mjs`, JSON cache); the project files (existing `docs/`).
+
+1. Developer/Agent → launch: launch bootstrap.
+2. Launch → `cli.mjs`: run build.
+3. `cli.mjs` → existing `docs/`: scan the existing docs.
+4. `cli.mjs` → existing `docs/`: assign a deterministic ID, skipping docs that already have one.
+5. `cli.mjs` → JSON cache: build the initial graph from Markdown and `edges.tsv`.
+6. JSON cache → launch: graph built.
+7. Launch → `cli.mjs`: `migrate --check`.
+8. `cli.mjs` → launch: pending flag.
+9. Launch → `cli.mjs`: `check`.
+10. `cli.mjs` → launch: conformance report.
+
+:::
 
 | Flow                                 | Behaviour                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

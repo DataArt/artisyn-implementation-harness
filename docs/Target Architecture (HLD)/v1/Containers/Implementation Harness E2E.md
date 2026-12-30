@@ -5,7 +5,7 @@ title: Implementation Harness E2E Container
 description: Design intent for the Implementation Harness E2E container — the test harness validating the implementation-harness skill package and the repo's release tooling
 tags: [implementation-harness-e2e, implementation-harness, testing, release-tooling, hld]
 generated: { by: process:okf-migration, at: 2026-11-02T19:20:19Z }
-updated: { by: process:dev-document, at: 2026-11-23T10:00:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Implementation Harness E2E Container
@@ -57,6 +57,19 @@ flowchart LR
     style DET   fill:#ECFDF5,stroke:#059669,color:#064e3b
     style AGENT fill:#EEF2FF,stroke:#4338CA,color:#1e1b4b
 ```
+
+::: details Text version
+
+- Deterministic tests are Nx-cached and use no live agents. GitHub Actions (`ci-web.yml`, `ci-harness.yml`) runs them.
+- `nx affected --target=test` runs the unit tests: scripts, fixtures, graders, state root, baseline, CLI and release gates. CI also runs the integration tests, with stubbed launch and patch.
+- Unit and integration tests exercise the skill package under test, `skills/implementation-harness/`.
+- Agent E2E is uncached and uses live models. GitHub Actions has no link to it.
+- In Agent E2E, the engine (`CaseRun`, `ScenarioRun`, `StepRun`) calls `createFixture()` to make a scratch workspace copy in `fixtures/`.
+- The engine calls `launchAgent()` to start the agent-runners, the Claude/Codex CLI adapter.
+- The agent-runners drive the skill package and return the transcript to the engine.
+- The engine passes the run to the graders (filesystem, transcript and receipt checks) and writes `runs/<case>/report.json`.
+
+:::
 
 Agent E2E runs are not triggered by any CI workflow — they use the developer's own CLI authentication and model usage (`yarn nx run implementation-harness-e2e:agent-e2e`, a guarded command). The AWS region they configure `aws-mcp` for comes from the required `HARNESS_E2E_AWS_REGION` variable; a region is deployment configuration and never appears in source.
 

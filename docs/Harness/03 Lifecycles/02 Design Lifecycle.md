@@ -5,7 +5,7 @@ title: Design Lifecycle — Frame → Research → Evaluate → Solution → Rev
 description: Describe the design lifecycle's phases for producing an approved architectural design before implementation
 tags: [design lifecycle, frame, research, evaluate, solution, publish, two-track]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:27:20Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Design Lifecycle — Frame → Research → Evaluate → Solution → Review → Address Feedback → Publish
@@ -81,6 +81,31 @@ flowchart TD
     classDef human fill:#4A90E2,stroke:#2E5C8A,color:#fff
     classDef sat fill:#9B59B6,stroke:#7D3C98,color:#fff
 ```
+
+::: details Text version
+
+Main flow, starting from `/design TICKET`:
+
+1. Frame: tracker fetch → ceremony (transition and branch) → Resolve Context (track and subfolder) → write `00 Frame.md` → IDE review → confirm Requirements.
+2. Research: delegate options → OQ triage → write `01 Research.md`.
+3. Evaluate: Requirements × Options matrix and tradeoffs → write `02 Evaluate.md` → IDE review.
+4. WAF assessment → `Report.md`.
+5. Solution: `Architecture.md` → IDE review.
+6. `Design.md` → `Stack.md` → `Efforts.md`, each written, reviewed in the IDE and confirmed.
+7. WAF review gate (`patterns/waf-review.md`) → `Report.md`.
+8. Review: suggest an MR; the developer opens a draft MR.
+9. Human approval, out of band.
+   - Concerns: Address Feedback reiterates into an earlier phase, then returns to approval.
+   - Approved: Publish runs doc updates → archive → close-out.
+
+Helpers (dashed lines):
+
+- Research invokes the resolved architect agent for 3–5 options with no recommendation, and uses `design-oq-triage` for the V/E interactive loop.
+- Solution optionally calls the resolved architect agent for an architecture review.
+- The WAF review gate invokes the `waf-review` pattern: six WAF pillars graded against the NFR concern docs.
+- Publish invokes `@docs-writer` for doc updates and the resolved architect agent for doc impact and review, at most two passes.
+
+:::
 
 ## Phases
 

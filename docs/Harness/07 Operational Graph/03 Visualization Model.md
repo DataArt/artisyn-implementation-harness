@@ -5,7 +5,7 @@ title: Visualization Model
 description: Describe how this repository's two sites build versioned JSON graph projections, what each projection holds, and how the browser reads them.
 tags: [knowledge graph, visualization, graph page, JSON projection, data-access pattern]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: artisyn-harness/4.5, at: 2026-12-04T16:00:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Visualization Model
@@ -25,6 +25,15 @@ flowchart LR
     classDef primary fill:#4A90D9,stroke:#2C5F8A,color:#fff
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
+
+::: details Text version
+
+- The validated Markdown and tracked TSV graph feed a small shared JSON adapter.
+- The adapter feeds `web-docs:build`, which writes `graph.json`. The page gets a document list and the revision.
+- The adapter also feeds `web-explorer:graph-data`, which writes `.generated/dogfood-graph.json`. That file feeds `web-explorer:build`.
+- The `graph.json` output and the `web-explorer:build` output both go into the existing static composition.
+
+:::
 
 Web Docs and Web Explorer are the two dogfood graph views. Both call one repo-local adapter, `scripts/ci/graph-json.mjs`, in their own Nx targets.
 
@@ -75,6 +84,18 @@ sequenceDiagram
         Page-->>Browser: no canvas; document list stays, with a notice
     end
 ```
+
+::: details Text version
+
+1. Browser → docs-site graph page: navigate to the graph page.
+2. Page → Browser: the document list from the build.
+3. Page → same-origin graph JSON: fetch `graph.json?rev=` plus the revision, under the site base.
+4. Graph JSON → Page: the JSON payload.
+5. Page checks the schema version, revision, records and endpoints.
+6. If the payload is valid: Page → Browser: the interactive graph.
+7. If the payload is missing or invalid, or rendering fails: Page → Browser: no canvas; the document list stays, with a notice.
+
+:::
 
 The `?rev=` query gives each build its own URL, so a cached older file cannot fail the revision check after a deploy. The page decodes the JSON natively. No SQL runtime is involved.
 

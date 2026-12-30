@@ -5,7 +5,7 @@ title: Documents Flow
 description: How documentation is born in Stories, refined, and graduates to its permanent home
 tags: [documents flow, graduation rules, Stories, permanent docs]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: artisyn-harness/4.7, at: 2026-12-08T00:01:22Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # Documents Flow
@@ -55,6 +55,24 @@ flowchart LR
     classDef eg       fill:#065F46,stroke:#064e3b,color:#fff
     classDef readme   fill:#4B5563,stroke:#374151,color:#fff
 ```
+
+::: details Text version
+
+- A Ticket opens `Stories/<TICKET>/`, the working directory (ticket context only). It holds:
+  - `design/`: 00 Frame, 01 Research, 02 Evaluate, `Report.md`. It leads to `solution/`.
+  - `solution/`: Architecture, Design, Stack, Efforts.
+  - `impl/`: `0-intent.md`, `1-plan.md`, `2-report.md`, `stat.json`.
+- Permanent `docs/` is project context that accumulates over time. It holds:
+  - `docs/Harness`: product-level docs.
+  - Target Architecture (HLD): aspirational design intent.
+  - System Architecture (LLD): current implementation detail.
+  - Engineering Guide: operational procedures.
+  - `apps/*/README.md`: local dev quickstart.
+- `/design publish` (Product) writes `solution/` into `docs/Harness`.
+- `/design publish` (Project) writes `solution/` into Target Architecture (HLD).
+- `/dev document` writes from `impl/`: arch deviations into HLD, component detail into LLD, operational steps into Engineering Guide, env vars and targets into `apps/*/README.md`.
+
+:::
 
 > _Context sources: Research and Evaluate phases read existing docs as context before producing options — Product designs read `docs/Harness/`, Project designs read `Target Architecture (HLD)/`. The track is resolved once in Frame (`patterns/context-resolution.md`) and recorded in `Report.md`'s `## Context` section. This read direction is not shown above to keep the pipeline readable._
 

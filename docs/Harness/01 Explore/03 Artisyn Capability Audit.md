@@ -5,7 +5,7 @@ title: Artisyn Capability Audit
 description: Source-level audit of Artisyn's entry points, agents, and scripts, with evidence and implementation gaps
 tags: [capability audit, functional inventory, source evidence, implementation gaps]
 generated: { by: process:okf-migration, at: 2026-09-17T16:48:52Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 aside: false
 ---
 
@@ -50,6 +50,16 @@ flowchart TD
     classDef workflow fill:#1D4ED8,stroke:#1E3A8A,color:#fff
     classDef artifact fill:#047857,stroke:#064E3B,color:#fff
 ```
+
+::: details Text version
+
+- The Canonical harness goes through Bootstrap (personalize and materialize) and becomes the Project harness (agents, contracts, state).
+- The Project harness runs Design and Dev.
+- Design and Dev produce HLD, LLD and history, plus scripted checks and statistics.
+- HLD, LLD and history feed Evolve (validate, then adopt), which updates the Project harness.
+- An explicit harvest / patch carries Project harness changes back to the Canonical harness for cross-project reuse.
+
+:::
 
 ## Intake, scope, and design
 

@@ -14,7 +14,7 @@ tags:
     approval gate,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Harness Release Pipeline Container
@@ -59,6 +59,20 @@ flowchart LR
     style PIPE fill:#FFFBEB,stroke:#B45309
     style CH fill:#F0FDF4,stroke:#15803D
 ```
+
+::: details Text version
+
+1. On the feature branch, the developer runs `yarn harness:version` (Nx Release, stamp and changelog).
+2. `version-gate` runs `version-harness.mjs --check`.
+3. The change lands on protected `main` by squash merge.
+4. In `deploy-harness.yml`, which uses `GITHUB_TOKEN` only, the build job runs automatically. It makes the tarball, ZIP and sha256, attests them and stores a run artifact.
+5. The `release` job waits for approval, then tags through the API.
+6. `publish-github-packages` and `publish-github` run in parallel. Each one can be re-run.
+7. Publish writes to two channels: GitHub Packages npm (token-gated) and GitHub Release (ZIP, `.sha256`, attestations).
+
+Two channels read from git and get no push. Marketplace and `gh skill` read the stamped tag ref. skills.sh reads the default branch, `main`, and records the commit.
+
+:::
 
 ## Responsibilities
 
