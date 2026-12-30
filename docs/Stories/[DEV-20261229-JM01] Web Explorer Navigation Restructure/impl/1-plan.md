@@ -1,4 +1,5 @@
 ---
+id: d2d1c7e4
 type: Implementation Plan
 title: DEV-20261229-JM01 Web Explorer Navigation Restructure — Plan
 description: How the Web Explorer header, sections, routes and shared components are restructured
