@@ -15,16 +15,16 @@ updated: { by: process:dev-context, at: 2026-12-29T22:03:11Z }
 | Branch | `feat/dev-20261229-jm01-nav-restructure`                                                                       |
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
-| Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                    |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Context Sources
 
 | Source                                                                                                                                                    | How found                | What it supplied                                                                                                                                   | Gaps                                                                                |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Developer messages, this session (nav restructure discussion and `/dev` input)                                                                            | Developer                | Section definitions, header order, page moves, Concepts list, Docs/GitHub placement, refactor request ("Circle")                                   | No tracker ticket; "Circle" not matched to a component                              |
-| [SEO Strategy](<../../../Target Architecture (HLD)/v1/Non-Functional Concerns/Web/SEO Strategy.md>)                                                       | Search                   | Intent map, NFR-SEO1..6, query ownership per page                                                                                                  | Intent map will change with the moves                                               |
-| [HLD README](<../../../Target Architecture (HLD)/README.md>)                                                                                              | Search (Step 3.6)        | Active version v1; container Web Explorer                                                                                                          | —                                                                                   |
+| [SEO Strategy](<../../../../Target Architecture (HLD)/v1/Non-Functional Concerns/Web/SEO Strategy.md>)                                                    | Search                   | Intent map, NFR-SEO1..6, query ownership per page                                                                                                  | Intent map will change with the moves                                               |
+| [HLD README](<../../../../Target Architecture (HLD)/README.md>)                                                                                           | Search (Step 3.6)        | Active version v1; container Web Explorer                                                                                                          | —                                                                                   |
 | `node docs/.og/cli.mjs search --term "web explorer navigation"`                                                                                           | Graph query              | One unrelated hit                                                                                                                                  | Graph gave no related docs; fell back to grep over `apps/web-explorer/` and `docs/` |
 | `apps/web-explorer/src/components/Header.tsx`, `NavMenu.tsx`, `AlternativesMenu.tsx`, `CookbookMenu.tsx`, `OnboardingMenu.tsx`, `Footer.tsx`              | Search                   | Current header order and menu entries                                                                                                              | —                                                                                   |
 | `apps/web-explorer/src/routes.ts`, `paths.ts`, `components/Moved.tsx`, `app/*/page.tsx`                                                                   | Search                   | Route registry, `MOVED` map, redirect-stub pattern, current URLs and titles                                                                        | —                                                                                   |
@@ -74,17 +74,17 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2h 59m 45s · Wait: 18m 33s · Unclassified: 16m 14s
+Observed work: 3h 0m 34s · Wait: 19m 22s · Unclassified: 16m 14s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work       | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
-| ---------- | ------------------------ | ------------------------ | ----------- | ---------- | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
-| context    | 2026-12-29T22:03:12.047Z | 2026-12-29T22:14:56.066Z | 11m 44s     | 2m 28s     | 9m 16s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| ceremony   | 2026-12-29T22:15:04.845Z | 2026-12-29T22:17:01.532Z | 1m 57s      | 24s        | 1m 32s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| plan       | 2026-12-29T22:17:01.683Z | 2026-12-29T22:33:38.721Z | 16m 37s     | 11m 41s    | 4m 56s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| implement  | 2026-12-29T22:33:38.866Z | 2026-12-30T00:22:52.603Z | 1h 49m 14s  | 1h 32m 44s | 26s    | unavailable  | unavailable   | from_tracking_start | 1        | 4             | ⚠️ failed check |
-| test       | 2026-12-30T00:22:52.762Z | 2026-12-30T00:46:41.110Z | 23m 48s     | 23m 12s    | 37s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| document   | 2026-12-30T00:46:41.261Z | unavailable              | unavailable | 49m 15s    | 1m 46s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| completion | unavailable              | unavailable              | unavailable | 0s         | 0s     | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed    | Work       | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | ---------- | ---------- | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
+| context    | 2026-12-29T22:03:12.047Z | 2026-12-29T22:14:56.066Z | 11m 44s    | 2m 28s     | 9m 16s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| ceremony   | 2026-12-29T22:15:04.845Z | 2026-12-29T22:17:01.532Z | 1m 57s     | 24s        | 1m 32s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| plan       | 2026-12-29T22:17:01.683Z | 2026-12-29T22:33:38.721Z | 16m 37s    | 11m 41s    | 4m 56s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| implement  | 2026-12-29T22:33:38.866Z | 2026-12-30T00:22:52.603Z | 1h 49m 14s | 1h 32m 44s | 26s    | unavailable  | unavailable   | from_tracking_start | 1        | 4             | ⚠️ failed check |
+| test       | 2026-12-30T00:22:52.762Z | 2026-12-30T00:46:41.110Z | 23m 48s    | 23m 12s    | 37s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| document   | 2026-12-30T00:46:41.261Z | 2026-12-30T01:38:06.522Z | 51m 25s    | 49m 39s    | 1m 46s | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| completion | 2026-12-30T01:38:06.680Z | 2026-12-30T01:39:21.715Z | 1m 15s     | 26s        | 49s    | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
 
 Quality (recorded inventory): findings 63 · open 0 · PR findings 11 · critical 0 · debt 5 · tests written unavailable · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -95,7 +95,7 @@ Quality (recorded inventory): findings 63 · open 0 · PR findings 11 · critica
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2h 59m 45s · Wait: 18m 33s · Unclassified: 16m 14s
+Observed work: 3h 0m 34s · Wait: 19m 22s · Unclassified: 16m 14s
 
 | Step                                                  | Started (UTC)            | Completed (UTC)          | Elapsed | Work    | Wait | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
 | ----------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------- | ---- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
@@ -395,6 +395,15 @@ plan Solution, an implementation note or an RF row. Empty means no doc impact wa
 identified, not that docs were skipped; say so in a line below the table. -->
 
 Closure ran clean: consistency review clean after three rounds (2026-12-30); every RF row terminal; TD-1 to TD-5 have owners and next actions and none waives a required AC.
+
+## Completion
+
+- Date: 2026-12-30
+- Archive: `docs/Stories/archive/[DEV-20261229-JM01] Web Explorer Navigation Restructure/`
+- Tracker: skipped (local ID, no tracker record)
+- PR title: `feat(web-explorer): restructure navigation into concepts, harness, cookbook and blog`
+- External actions (developer, 2026-12-30): archive commit approved; tech-debt issues not created (TD-1 to TD-5 stay local rows); PR requested — the developer pushes the branch (guarded command), then the PR is opened with `gh pr create`
+- After merge (developer): re-point the Medium Context Topology article and other off-site links to retired URLs (SEO Strategy, NFR-SEO6)
 
 ## Efforts Spent
 
