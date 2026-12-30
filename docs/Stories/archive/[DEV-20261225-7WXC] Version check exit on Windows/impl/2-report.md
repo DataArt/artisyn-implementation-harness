@@ -14,18 +14,18 @@ updated: { by: process:dev-context, at: 2026-12-25T21:39:20Z }
 | ------ | -------------------------------------------------------------------------------------------------------------- |
 | Ticket | DEV-20261225-7WXC (local ID, no GitHub issue)                                                                  |
 | Branch | `fix/version-check-windows-crash`                                                                              |
-| PR     | —                                                                                                              |
+| PR     | [#63](https://github.com/DataArt/artisyn-implementation-harness/pull/63) (merged 2026-12-29)                   |
 | Author | savinnp                                                                                                        |
-| Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                    |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Context Sources
 
 | Source                                                                                                                                                                     | How found                                                | What it supplied                                                                    | Gaps                                                                 |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Developer request                                                                                                                                                          | Developer                                                | Fix the crash in the harness itself, on its own branch, with the full dev lifecycle | —                                                                    |
-| [Reflection](../../../../.harness/reflections/triaged/20261225T205458Z-version-check-windows-crash.md)                                                                     | Developer                                                | Crash text, exit code, first measurements, suggested direction                      | The suggested code ends with exit code 1 when stdout is closed early |
-| [Evolve candidate](../../../../.harness/evolve/20261225T211033Z-version-check-windows-exit/Report.md)                                                                      | Search                                                   | Existing fix, evidence, validation and the open DNS question                        | —                                                                    |
+| [Reflection](../../../../../.harness/reflections/triaged/20261225T205458Z-version-check-windows-crash.md)                                                                  | Developer                                                | Crash text, exit code, first measurements, suggested direction                      | The suggested code ends with exit code 1 when stdout is closed early |
+| [Evolve candidate](../../../../../.harness/evolve/20261225T211033Z-version-check-windows-exit/Report.md)                                                                   | Search                                                   | Existing fix, evidence, validation and the open DNS question                        | —                                                                    |
 | [GH-31 story](<../../archive/[GH-31] Detect a newer harness release before dev or design/impl/0-intent.md>)                                                                | Graph query                                              | Why the check exists; it must never block or fail a run                             | —                                                                    |
 | [Update](<../../../Harness/09 Distribution/02 Update.md>)                                                                                                                  | Graph query                                              | Documented behaviour of the check                                                   | —                                                                    |
 | [Versioning and Releases](<../../../Harness/09 Distribution/03 Versioning and Releases.md>), [Release Runbook](<../../../Engineering Guide/08 Harness Release Runbook.md>) | Graph query                                              | A harness branch carries its own version stamp                                      | —                                                                    |
@@ -64,19 +64,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 36m 26s · Wait: 46s · Unclassified: 16m 3s
+Observed work: 48m 12s · Wait: 105h 25m 3s · Unclassified: 4m 42s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags           |
-| ---------- | ------------------------ | ------------------------ | ----------- | ------- | ---- | ------------ | ------------- | -------- | -------- | ------------- | --------------- |
-| context    | 2026-12-25T21:39:21.942Z | 2026-12-25T21:40:22.384Z | 1m 0s       | 15s     | 46s  | unavailable  | unavailable   | partial  | 1        | 0             | —               |
-| ceremony   | 2026-12-25T21:40:22.717Z | 2026-12-25T21:42:12.540Z | 1m 50s      | 1m 50s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
-| plan       | 2026-12-25T21:42:13.458Z | 2026-12-25T21:45:02.233Z | 2m 49s      | 0s      | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
-| implement  | 2026-12-25T21:45:02.628Z | 2026-12-25T21:48:33.059Z | 3m 30s      | 1m 41s  | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
-| test       | 2026-12-25T21:48:33.575Z | 2026-12-25T22:10:30.685Z | 21m 57s     | 21m 57s | 0s   | unavailable  | unavailable   | partial  | 1        | 1             | ⚠️ failed check |
-| document   | 2026-12-25T22:10:31.537Z | 2026-12-25T22:21:15.374Z | 10m 44s     | 10m 44s | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
-| completion | 2026-12-25T22:21:15.577Z | unavailable              | unavailable | 0s      | 0s   | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work    | Wait         | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | ----------- | ------- | ------------ | ------------ | ------------- | -------- | -------- | ------------- | --------------- |
+| context    | 2026-12-25T21:39:21.942Z | 2026-12-25T21:40:22.384Z | 1m 0s       | 15s     | 46s          | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| ceremony   | 2026-12-25T21:40:22.717Z | 2026-12-25T21:42:12.540Z | 1m 50s      | 1m 50s  | 0s           | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| plan       | 2026-12-25T21:42:13.458Z | 2026-12-25T21:45:02.233Z | 2m 49s      | 0s      | 0s           | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| implement  | 2026-12-25T21:45:02.628Z | 2026-12-25T21:48:33.059Z | 3m 30s      | 1m 41s  | 0s           | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| test       | 2026-12-25T21:48:33.575Z | 2026-12-25T22:10:30.685Z | 21m 57s     | 21m 57s | 0s           | unavailable  | unavailable   | partial  | 1        | 1             | ⚠️ failed check |
+| document   | 2026-12-25T22:10:31.537Z | 2026-12-25T22:21:15.374Z | 10m 44s     | 10m 44s | 0s           | unavailable  | unavailable   | partial  | 1        | 0             | —               |
+| completion | 2026-12-25T22:21:15.577Z | 2026-12-30T07:57:19.019Z | 105h 36m 3s | 11m 46s | 105h 24m 17s | unavailable  | unavailable   | partial  | 1        | 0             | —               |
 
-Quality (recorded inventory): findings 8 · open 0 · PR findings 6 · critical 0 · debt 5 · tests written 4 · latest failed cases 11 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 8 · open 0 · PR findings 6 · critical 0 · debt 5 · tests written 4 · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -85,7 +85,7 @@ Quality (recorded inventory): findings 8 · open 0 · PR findings 6 · critical 
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 36m 26s · Wait: 46s · Unclassified: 16m 3s
+Observed work: 48m 12s · Wait: 105h 25m 3s · Unclassified: 4m 42s
 
 | Step                                            | Started (UTC)            | Completed (UTC)          | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | ----------------------------------------------- | ------------------------ | ------------------------ | ------- | ---- | ---- | ------------ | ------------- | -------- | -------- | ------------- | ----- |
@@ -147,10 +147,10 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 ## Test Results
 
-| Project                                 | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                                   |
-| --------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | ------------------------------------------------------------------------------------------ |
-| implementation-harness-e2e, unit        | —     | ❌    | ✅        | ✅   | 4       | 512    | 11     | 6       | Full run on Windows after the review fixes. All 11 cases also fail on the unchanged commit |
-| implementation-harness-e2e, integration | —     | ✅    | ✅        | ✅   | 0       | 5      | 0      | 0       | `stat.json` test-integration-run-01                                                        |
+| Project                                 | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence                                                                                                                                                                                                                            |
+| --------------------------------------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| implementation-harness-e2e, unit        | —     | ✅    | ✅        | ✅   | 4       | 531    | 0      | 0       | CI `harness-unit` (ubuntu-latest), run 52609402929, commit 63c86af: `Tests 531 passed (531)`, 40 files. The earlier Windows run (512 passed, 11 failed, 6 skipped) failed on platform limits that also fail on the unchanged commit |
+| implementation-harness-e2e, integration | —     | ✅    | ✅        | ✅   | 0       | 5      | 0      | 0       | `stat.json` test-integration-run-01                                                                                                                                                                                                 |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
@@ -197,8 +197,11 @@ identified, not that docs were skipped; say so in a line below the table. -->
 ## Completion
 
 - **Version:** stamped as 4.8.2 in `chore(harness-release): 4.8.2`.
-- **Open:** the story is not archived yet. Its closing check asks for a unit suite without failures, and this machine cannot give that. After the push, CI runs the suite on Linux. When it is green, its numbers replace the unit row and the story is archived.
-- **PR:** not opened yet; the developer wants to be asked first.
+- **PR:** [#63](https://github.com/DataArt/artisyn-implementation-harness/pull/63), merged into `main` on 2026-12-29 as `b946300`.
+- **Unit suite on Linux (the reference):** CI `harness-unit` passed with 531 of 531 cases (run 52609402929, commit 63c86af), which replaces the Windows row in Test Results.
+- **Other CI:** `harness-cli (macos-latest)` failed after 15 minutes in the same run; ubuntu and windows passed. The developer merged with it red; its cause was not inspected in this story.
+- **Archived:** 2026-12-30, `docs/Stories/archive/[DEV-20261225-7WXC] Version check exit on Windows/`, on the developer's instruction ("story 7wxc were merged … archive and mark as complete").
+- **Tracker:** skipped (local ID, no GitHub issue).
 
 ## Efforts Spent
 

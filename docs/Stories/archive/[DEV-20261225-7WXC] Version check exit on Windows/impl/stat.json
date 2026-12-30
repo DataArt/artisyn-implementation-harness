@@ -7,7 +7,7 @@
   "ticket_created_at": null,
   "ticket_created_source": null,
   "started_at": "2026-12-25T21:39:21.942Z",
-  "completed_at": null,
+  "completed_at": "2026-12-30T07:57:19.178Z",
   "coverage": "partial",
   "stages": [
     {
@@ -96,14 +96,14 @@
     },
     {
       "id": "completion",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
           "started_at": "2026-12-25T22:21:15.577Z",
-          "ended_at": null,
+          "ended_at": "2026-12-30T07:57:19.019Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
@@ -389,8 +389,19 @@
       "reason": "external_dependency",
       "detail": "Awaiting the push, CI on Linux and the PR",
       "started_at": "2026-12-25T22:32:52.147Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-25T22:32:52.147Z"
+      "ended_at": "2026-12-30T07:57:09.339Z",
+      "last_observed_at": "2026-12-30T07:57:09.339Z"
+    },
+    {
+      "id": "062e3a91-dd91-496e-a046-540b85cdbcbc",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T07:57:09.339Z",
+      "ended_at": "2026-12-30T07:57:19.019Z",
+      "last_observed_at": "2026-12-30T07:57:19.019Z"
     }
   ],
   "checks": [
@@ -784,20 +795,50 @@
       "source": "self",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "ci-unit-linux-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "name": "implementation-harness-e2e unit (CI Linux)",
+      "kind": "test",
+      "started_at": "2026-12-30T07:57:09.176Z",
+      "ended_at": "2026-12-30T07:57:09.176Z",
+      "result": "passed",
+      "evidence_ref": "CI harness-unit ubuntu-latest run 52609402929 commit 63c86af: Test Files 40 passed, Tests 531 passed (531); og-test 176/176",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "087f9015-4ea4-4e33-aae6-4611a542c8af",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T07:57:09.493Z",
+      "ended_at": "2026-12-30T07:57:09.493Z",
+      "result": "passed",
+      "evidence_ref": "Developer 2026-12-30: 'story 7wxc were merged https://github.com/DataArt/artisyn-implementation-harness/pull/63, archive and mark as complete'",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-25T22:32:52.148Z",
+    "as_of": "2026-12-30T07:57:19.356Z",
     "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 2882.729,
-    "observed_wait_seconds": 45.661,
+    "cycle_time_seconds": 382677.236,
+    "observed_work_seconds": 2892.4089999999997,
+    "observed_wait_seconds": 379502.853,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0.001,
-    "unclassified_seconds": 282.2090000000001,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 282.36800000001676,
     "rework_seconds": 0,
-    "blocked_seconds": 0,
+    "blocked_seconds": 379457.192,
     "approval_wait_seconds": 45.661,
     "failed_checks": 1,
     "first_pass_verification_rate": 1,
@@ -807,9 +848,9 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-25T22:32:36.795Z",
+    "as_of": "2026-12-30T07:57:19.343Z",
     "source": "2-report.md",
-    "source_sha256": "bbb163357ea730be713d179bae8098fd8ff5f1a9b28a8d35fb3e886a6b1fc768",
+    "source_sha256": "874191ba04749ca61bd9b280c6038c322d994c27892747e414538a80a7d73da0",
     "findings": {
       "total": 8,
       "by_kind": {
@@ -873,17 +914,17 @@
     },
     "tests": {
       "written": 4,
-      "passed": 517,
-      "failed": 11,
-      "skipped": 6,
+      "passed": 536,
+      "failed": 0,
+      "skipped": 0,
       "scopes": 2
     },
     "test_runs": {
-      "recorded": 5,
+      "recorded": 6,
       "failed": 1,
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": ["implementation-harness-e2e, unit: latest test case failures remain"]
+    "closure_issues": []
   }
 }

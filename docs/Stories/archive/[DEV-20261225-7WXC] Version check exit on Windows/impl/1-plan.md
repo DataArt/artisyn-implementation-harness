@@ -20,7 +20,7 @@ updated: { by: process:dev-plan, at: 2026-12-25T21:44:04Z }
 
 The script stops calling `process.exit()` directly after the request. It sets `process.exitCode = 0`, prints the message and lets Node.js end on its own. A 500 ms timer that does not hold the process ends a run that an open connection keeps alive. It starts after the message is written, so no text is lost. A handler for write errors keeps exit code 0 when the reader closes stdout early.
 
-The change stays inside the harness package and its tests. The only HLD container it touches is **Implementation Harness E2E**, which gets new unit tests. The plan reuses the work of the [evolve candidate](../../../../.harness/evolve/20261225T211033Z-version-check-windows-exit/Report.md). They are already in the working tree.
+The change stays inside the harness package and its tests. The only HLD container it touches is **Implementation Harness E2E**, which gets new unit tests. The plan reuses the work of the [evolve candidate](../../../../../.harness/evolve/20261225T211033Z-version-check-windows-exit/Report.md). They are already in the working tree.
 
 Decisions:
 
