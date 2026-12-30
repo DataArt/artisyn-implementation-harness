@@ -114,6 +114,9 @@ jobs:
       - name: Operational graph CLI tests
         run: yarn nx run artisyn-implementation-harness:og-test
 
+      - name: Dev and design metrics script tests
+        run: yarn nx run artisyn-implementation-harness:skill-scripts-test
+
   harness-cli:
     name: harness-cli (${{ matrix.os }})
     needs: [version-gate, harness-package]
