@@ -147,6 +147,33 @@ test('lighthouse evaluate: manual, notApplicable and informative accessibility a
   }
 });
 
+// An audit Lighthouse could not run has scoreDisplayMode 'error' and a null score; it must not
+// pass silently.
+test('lighthouse evaluate: an errored audit fails, naming the category and the audit', async () => {
+  const { evaluate } = await load();
+  for (const route of [indexable, noindex]) {
+    assert.deepEqual(
+      evaluate(
+        lhr({
+          audits: {
+            'color-contrast': audit(null, 'error'),
+            'agent-accessibility-tree': audit(null, 'error'),
+          },
+        }),
+        route
+      ),
+      [
+        'accessibility audit errored: color-contrast',
+        'agentic-browsing audit errored: agent-accessibility-tree',
+      ]
+    );
+  }
+  assert.deepEqual(
+    evaluate(lhr({ audits: { 'document-title': audit(null, 'error') } }), indexable),
+    ['SEO audit errored: document-title']
+  );
+});
+
 test('lighthouse evaluate: performance is asserted only with a minimum', async () => {
   const { evaluate } = await load();
   assert.deepEqual(evaluate(lhr({ performance: 0.5 }), indexable), []);

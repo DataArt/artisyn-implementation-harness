@@ -20,6 +20,12 @@ const failedAudits = (lhr, category) =>
     )
     .map(([id]) => id);
 
+/** Audits Lighthouse could not run (scoreDisplayMode 'error'): no score, so never a pass. */
+const erroredAudits = (lhr, category) =>
+  (lhr.categories[category]?.auditRefs ?? [])
+    .filter((ref) => lhr.audits[ref.id]?.scoreDisplayMode === 'error')
+    .map((ref) => ref.id);
+
 const registeredTools = (lhr) =>
   JSON.stringify(lhr.audits['webmcp-registered-tools']?.details ?? {}).match(/"tool":"[^"]+"/g)
     ?.length ?? 0;
@@ -37,6 +43,12 @@ export function evaluate(lhr, route, { minPerformance } = {}) {
     violations.push(`accessibility audit failed: ${id}`);
   for (const id of failedAudits(lhr, 'agentic-browsing'))
     violations.push(`agentic-browsing audit failed: ${id}`);
+  for (const [category, label] of [
+    ['seo', 'SEO'],
+    ['accessibility', 'accessibility'],
+    ['agentic-browsing', 'agentic-browsing'],
+  ])
+    for (const id of erroredAudits(lhr, category)) violations.push(`${label} audit errored: ${id}`);
   if (registeredTools(lhr) === 0) violations.push('webmcp-registered-tools lists no tools');
   const performance = Math.round((lhr.categories.performance?.score ?? 0) * 100);
   if (minPerformance !== undefined && performance < minPerformance)

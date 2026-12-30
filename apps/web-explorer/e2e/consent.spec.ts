@@ -379,6 +379,23 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
     if (!box) throw new Error('the banner has no bounding box');
     expect(box.height, 'banner height').toBeLessThanOrEqual(viewport.height * 0.4);
 
+    /** The edges of each banner button that fall outside the viewport; empty when both fit. */
+    const outsideViewport = async () => {
+      const problems: string[] = [];
+      for (const name of ['Accept', 'Decline'] as const) {
+        const b = await bannerButton(page, name).boundingBox();
+        if (!b) {
+          problems.push(`${name} has no bounding box`);
+          continue;
+        }
+        if (b.y < 0) problems.push(`${name} top is above the viewport`);
+        if (b.y + b.height > viewport.height) problems.push(`${name} bottom is below the viewport`);
+        if (b.x < 0) problems.push(`${name} left is outside the viewport`);
+        if (b.x + b.width > viewport.width) problems.push(`${name} right is outside the viewport`);
+      }
+      return problems;
+    };
+
     // The banner is last in the document, so Shift+Tab from the page start reaches Decline,
     // then Accept.
     for (const name of ['Decline', 'Accept'] as const) {
@@ -389,13 +406,12 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
         reached = await button.evaluate((el) => el === document.activeElement);
       }
       expect(reached, `Shift+Tab reaches ${name}`).toBe(true);
-      await page.waitForTimeout(300);
-      const b = await button.boundingBox();
-      if (!b) throw new Error(`${name} has no bounding box`);
-      expect(b.y, `${name} top is in the viewport`).toBeGreaterThanOrEqual(0);
-      expect(b.y + b.height, `${name} bottom is in the viewport`).toBeLessThanOrEqual(
-        viewport.height
-      );
+      // The focus scroll may still be running; poll until both buttons sit inside the viewport.
+      await expect
+        .poll(outsideViewport, {
+          message: `with ${name} focused, Accept and Decline are fully inside the viewport`,
+        })
+        .toEqual([]);
     }
   });
 

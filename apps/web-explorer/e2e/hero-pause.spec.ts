@@ -42,8 +42,8 @@ test.describe('hero terminal pause', () => {
     const lines = () => hero.locator('.code-rows p').count();
     const pausedText = await transcript();
     const pausedLines = await lines();
-    // One reveal is 0.8–1 s and the hold before the next flow is 5 s; 3 s covers several reveals.
-    await page.waitForTimeout(3000);
+    // One reveal is 0.8–1 s, so 1.5 s is longer than any single reveal.
+    await page.waitForTimeout(1500);
     expect(await lines(), 'no new line while paused').toBe(pausedLines);
     expect(await transcript(), 'the transcript does not change while paused').toBe(pausedText);
 
