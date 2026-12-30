@@ -18,7 +18,7 @@ export default function AiNativeSdlc() {
     <>
       <main className="container section mc-page as-page sl-page">
         <header className="mc-hero">
-          <span className="mc-eyebrow">HARNESS · AI-NATIVE SDLC</span>
+          <span className="mc-eyebrow">CONCEPT · AI-NATIVE SDLC</span>
           <h1>One lifecycle, many names, no standard yet.</h1>
           <p className="mc-hero-lead">
             SDLC, AI-DLC, ADLC, agentic development, product development. Every vendor now describes

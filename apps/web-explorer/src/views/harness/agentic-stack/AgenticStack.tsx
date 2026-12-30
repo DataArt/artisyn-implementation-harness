@@ -16,6 +16,7 @@ import {
 } from './data';
 import '../../../components/article.css';
 import '../../../components/concept-shell.css';
+import './agentic-stack.css';
 // After the page styles, so rings.css keeps the cascade position it had inside them.
 import Rings from '../../../components/Rings';
 
@@ -271,7 +272,7 @@ export default function AgenticStack() {
               ))}
               , on whatever model those agents run.
             </span>
-            <Link href="/get-started/" className="as-installs-link">
+            <Link href={ROUTE_PATHS.getStarted} className="as-installs-link">
               Get started <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>

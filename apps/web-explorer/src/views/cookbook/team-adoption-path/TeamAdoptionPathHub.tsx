@@ -97,7 +97,7 @@ export default function TeamAdoptionPathHub() {
         And this map isn't finished. There's still plenty of room for improvement, and a roadmap of
         ideas waiting for their turn to be explored.
       </Callout>
-      <EngineeringLoop />
+      <EngineeringLoop goToId={goToId} />
       {showAnalogy && (
         <Modal onClose={() => setShowAnalogy(false)}>
           <img

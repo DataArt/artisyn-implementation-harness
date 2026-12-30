@@ -30,10 +30,14 @@ export const ROUTE_PATHS = {
   adoption: '/cookbook/case/adoption/',
   onboarding: '/onboarding/',
   blog: '/blog/',
+  getStarted: '/get-started/',
   // Linked from the footer only.
   agents: '/agents/',
   privacy: '/privacy/',
 } as const;
+
+/** The Concepts section's path prefix. It has no hub page: there is no route at this path. */
+export const CONCEPTS_SECTION = '/concepts/';
 
 export type Concept = {
   path: string;

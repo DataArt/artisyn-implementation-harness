@@ -172,7 +172,7 @@ export const routes: RouteEntry[] = [
       'product-context',
       'mani',
     ],
-    sources: ['src/views/cookbook/context-topology'],
+    sources: ['src/views/cookbook/context-topology', 'src/data/context-topology.ts'],
   },
   {
     path: ROUTE_PATHS.pathToSoftwareFactory,
@@ -323,7 +323,11 @@ export const routes: RouteEntry[] = [
       'Context topology is the shape of the context an AI coding agent works in: which layers exist, who owns each, and which repositories form one project context.',
     index: true,
     keywords: ['context-topology', 'context-engineering', 'coding-agents'],
-    sources: ['src/views/concepts/context-topology', 'src/components/concept-shell.css'],
+    sources: [
+      'src/views/concepts/context-topology',
+      'src/data/context-topology.ts',
+      'src/components/concept-shell.css',
+    ],
   },
   {
     path: ROUTE_PATHS.humanOwnership,
@@ -367,7 +371,7 @@ export const routes: RouteEntry[] = [
     ],
   })),
   {
-    path: '/get-started/',
+    path: ROUTE_PATHS.getStarted,
     title: 'How to set up an AI engineering harness',
     description:
       'Install the open-source Artisyn Implementation Harness: pick a channel and an AI provider (Claude Code, Codex or GitHub Copilot), then copy the install, launch and update commands.',

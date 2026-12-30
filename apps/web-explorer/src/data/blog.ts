@@ -25,9 +25,12 @@ export type Post = {
   linkedinUrl?: string;
 };
 
+/** The Unit of Work post's slug; other pages link to it by this name. */
+export const UNIT_OF_WORK_SLUG = 'rethinking-the-unit-of-work-in-the-age-of-ai';
+
 export const POSTS: readonly Post[] = [
   {
-    slug: 'rethinking-the-unit-of-work-in-the-age-of-ai',
+    slug: UNIT_OF_WORK_SLUG,
     title: 'Rethinking the Unit of Work in the Age of AI',
     description:
       'How much software can one engineer responsibly own when agents do the implementation? Make the unit of ownership larger and the unit of verification smaller.',

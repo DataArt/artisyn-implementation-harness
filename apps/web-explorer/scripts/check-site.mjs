@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse, parseFragment } from 'parse5';
-import { breadcrumbTrail, buildPolicy, hashScript, isInlineExecutable } from './post-export.mjs';
+import { buildPolicy, hashScript, isInlineExecutable } from './post-export.mjs';
+import { CONCEPTS_SECTION } from '../src/paths.ts';
 
 // ---------- HTML helpers ----------
 
@@ -275,6 +276,27 @@ export function checkJsonLd(html) {
   return errors;
 }
 
+/**
+ * The breadcrumb a page should carry, worked out here rather than taken from post-export, so the
+ * gate checks the step instead of repeating it: Home, each registry route above the page, the
+ * page. A page in the Concepts section, which has no hub, gets Home › page. Other pages with no
+ * route above them get none.
+ */
+export function expectedTrail(pagePath, routes) {
+  if (pagePath === '/') return [];
+  const registered = new Set(routes.map((r) => r.path));
+  const parts = pagePath.split('/').filter(Boolean);
+  const above = [];
+  for (let i = 1; i < parts.length; i++) {
+    const p = `/${parts.slice(0, i).join('/')}/`;
+    if (registered.has(p)) above.push(p);
+  }
+  if (above.length) return ['/', ...above, pagePath];
+  if (pagePath.startsWith(CONCEPTS_SECTION) && pagePath !== CONCEPTS_SECTION)
+    return ['/', pagePath];
+  return [];
+}
+
 /** One JSON-LD block that parses, with the @types the page should carry and registry-only breadcrumbs. */
 export function checkStructuredData(html, entry, routes, siteUrl) {
   const blocks = [];
@@ -293,8 +315,7 @@ export function checkStructuredData(html, entry, routes, siteUrl) {
   const types = new Set(nodes.map((n) => n['@type']));
   // A blog post's entry carries `post`: it is a BlogPosting, not a WebPage.
   const pageType = entry.post ? 'BlogPosting' : 'WebPage';
-  const byPath = new Map(routes.map((r) => [r.path, r]));
-  const trail = entry.path === '/' ? [] : breadcrumbTrail(entry.path, byPath);
+  const trail = expectedTrail(entry.path, routes);
   const expected =
     entry.path === '/'
       ? ['WebSite', 'SoftwareSourceCode']

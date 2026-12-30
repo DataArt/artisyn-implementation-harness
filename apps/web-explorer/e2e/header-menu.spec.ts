@@ -259,15 +259,19 @@ test('For AI agents at /agents/ is linked from the footer and from no header men
   expect(headerHrefs.filter((h) => h?.endsWith('/agents/'))).toEqual([]);
 });
 
-test('the open menu has no serious WCAG or agent-accessibility violation', async ({ page }) => {
-  await page.goto(url('/get-started/'));
-  await nav(page).getByRole('button', { name: 'Cookbook' }).click();
-  const result = await new AxeBuilder({ page })
-    .include('.site-header')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  const serious = result.violations
-    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-    .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-  expect(serious).toEqual([]);
-});
+for (const name of MENUS) {
+  test(`the open ${name} menu has no serious WCAG or agent-accessibility violation`, async ({
+    page,
+  }) => {
+    await page.goto(url('/get-started/'));
+    await openMenu(page, name);
+    const result = await new AxeBuilder({ page })
+      .include('.site-header')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    const serious = result.violations
+      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+    expect(serious).toEqual([]);
+  });
+}

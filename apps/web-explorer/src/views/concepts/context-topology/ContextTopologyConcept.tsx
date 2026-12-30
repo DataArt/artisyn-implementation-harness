@@ -1,61 +1,10 @@
 import Footer from '../../../components/Footer';
+import { CONTEXT_LAYERS as LAYERS, TOPOLOGIES as SHAPES } from '../../../data/context-topology';
 import { ROUTE_PATHS } from '../../../paths';
 import { ClosingLinks, Sources, type Source } from '../ConceptParts';
 import '../../../components/article.css';
 import '../../../components/concept-shell.css';
 import '../concept-pages.css';
-
-/**
- * The four context layers, as the Cookbook's Context Topology recipe names them
- * (views/cookbook/context-topology/data.ts `CONTEXT_LAYERS`). Copied, not imported: a concept
- * page may not import another section's page folder.
- */
-const LAYERS = [
-  {
-    name: 'Business context',
-    question: 'Where are we going, and why this route?',
-    owner: 'Owned by the business',
-  },
-  {
-    name: 'Technical context',
-    question: 'What are the standards and platforms?',
-    owner: 'Governed centrally, or by a product-level harness',
-  },
-  {
-    name: 'Integration context',
-    question: 'How do the projects talk to each other?',
-    owner: 'Negotiated and documented, or kept by a product-level harness',
-  },
-  {
-    name: 'Project context',
-    question: 'What is the exact move to make right now?',
-    owner: 'Nobody owns it by default',
-  },
-];
-
-/** The four topology shapes, from the same recipe's data (name and summary). */
-const SHAPES = [
-  {
-    name: 'One workload, one monorepo',
-    summary:
-      'One repository around one workload: the same release cycle, the same team and the same task board, even when the apps use different technologies.',
-  },
-  {
-    name: 'One repo, the product inside',
-    summary:
-      'A single repository holds the product and its apps. One harness keeps two kinds of context: the shared product architecture and each project’s own.',
-  },
-  {
-    name: 'Many repos, a product on top',
-    summary:
-      'Legacy repositories, structured however history left them. Each gets its own project harness; a product harness on top designs and governs how they interact.',
-  },
-  {
-    name: 'Hundreds of repos, one workspace',
-    summary:
-      'A legacy estate with a repository per microservice. Launching a harness in each one does not scale; a workspace repo coordinates them by cluster instead.',
-  },
-];
 
 const SOURCES: Source[] = [
   {
@@ -133,17 +82,15 @@ export default function ContextTopologyConcept() {
 
         <section className="mc-block" aria-labelledby="ctc-shapes">
           <h2 id="ctc-shapes">Shapes a topology takes</h2>
-          <figure>
-            <ol className="as-rules" aria-labelledby="ctc-shapes">
-              {SHAPES.map((s, i) => (
-                <li key={s.name}>
-                  <span className="as-rule-num">{String(i + 1).padStart(2, '0')}</span>
-                  <b>{s.name}</b>
-                  <span>{s.summary}</span>
-                </li>
-              ))}
-            </ol>
-          </figure>
+          <ol className="as-rules cp-two-col">
+            {SHAPES.map((s, i) => (
+              <li key={s.id}>
+                <span className="as-rule-num">{String(i + 1).padStart(2, '0')}</span>
+                <b>{s.name}</b>
+                <span>{s.summary}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="mc-block" aria-labelledby="ctc-engineering">

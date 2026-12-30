@@ -46,9 +46,13 @@ test.describe('Concepts pages', () => {
   for (const slug of NEW_CONCEPT_SLUGS) {
     test(`Concepts ${conceptPath(slug)} cites at least two public sources`, async ({ page }) => {
       await page.goto(url(conceptPath(slug)));
-      const external = (await mainHrefs(page)).filter(
-        (h) => /^https:\/\//.test(h) && !h.startsWith(ORIGIN)
-      );
+      // Only the links in the Sources section count: a docs link in the body is not a source.
+      const sources = page.locator('main').getByRole('region', { name: 'Sources', exact: true });
+      const external = (
+        await sources
+          .locator('a')
+          .evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''))
+      ).filter((h) => /^https:\/\//.test(h) && !h.startsWith(ORIGIN));
       expect(new Set(external).size).toBeGreaterThanOrEqual(2);
     });
   }
@@ -115,17 +119,16 @@ test.describe('Concepts pages', () => {
   });
 
   // AC-20: there is no Concepts hub, and no page links to it.
-  test('Concepts: no page links to the removed /concepts/ hub', async ({ page }) => {
-    for (const sitePath of [
-      '/',
-      '/harness/',
-      '/blog/rethinking-the-unit-of-work-in-the-age-of-ai/',
-    ]) {
-      await page.goto(url(sitePath));
-      const hrefs = await page
-        .locator('a')
-        .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-      expect(hrefs, sitePath).not.toContain(href('/concepts/'));
-    }
+  test('Concepts: no exported page links to the removed /concepts/ hub', () => {
+    const htmlFiles = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const p = path.join(dir, e.name);
+        return e.isDirectory() ? htmlFiles(p) : e.name === 'index.html' ? [p] : [];
+      });
+    const hub = `href="${href('/concepts/')}"`;
+    const linking = htmlFiles(outDir)
+      .filter((file) => fs.readFileSync(file, 'utf8').includes(hub))
+      .map((file) => path.relative(outDir, file));
+    expect(linking).toEqual([]);
   });
 });

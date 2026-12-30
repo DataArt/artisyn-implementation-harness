@@ -7,6 +7,7 @@ import OnboardingMenu from './OnboardingMenu';
 import { ArrowUpRight } from 'lucide-react';
 import { siGithub } from 'simple-icons';
 import { repoUrl, docsUrl } from '../env';
+import { ROUTE_PATHS } from '../paths';
 import { asset, basePath } from '../site';
 
 export default function Header() {
@@ -34,11 +35,12 @@ export default function Header() {
           <BlogMenu />
           {/* The actions, grouped at the right end of the nav: the one filled button, then Docs. */}
           <span className="header-actions">
-            <Link href="/get-started/" className="header-cta">
+            <Link href={ROUTE_PATHS.getStarted} className="header-cta">
               Get Started
             </Link>
             <a className="header-docs" href={docsUrl} target="_blank" rel="noopener noreferrer">
               Docs <ArrowUpRight size={13} aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </span>
         </nav>

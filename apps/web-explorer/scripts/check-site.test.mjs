@@ -413,6 +413,19 @@ test('check-site structured data: a valid topic page passes; gaps fail', async (
   );
 });
 
+test('check-site expectedTrail: registry routes above the page, Home › page in Concepts, else none', async () => {
+  const { expectedTrail } = await load();
+  assert.deepEqual(expectedTrail('/cookbook/team-adoption-path/context/', ROUTES), [
+    '/',
+    '/cookbook/team-adoption-path/',
+    '/cookbook/team-adoption-path/context/',
+  ]);
+  assert.deepEqual(expectedTrail('/concepts/adlc/', ROUTES), ['/', '/concepts/adlc/']);
+  assert.deepEqual(expectedTrail('/concepts/', ROUTES), []);
+  assert.deepEqual(expectedTrail('/get-started/', ROUTES), []);
+  assert.deepEqual(expectedTrail('/', ROUTES), []);
+});
+
 test('check-site structured data: a concept page needs Home › page; a longer or missing trail fails', async () => {
   const { checkStructuredData } = await load();
   const concept = { path: '/concepts/harness-engineering/', index: true };

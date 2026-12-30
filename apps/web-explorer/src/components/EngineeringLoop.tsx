@@ -4,7 +4,6 @@ import { Section, Figure, Callout, Cols, Panel, KeyPoints } from './primitives';
 import { OnboardingChannels } from '../charts/OnboardingChannels';
 import { XrayAnatomy } from '../charts/XrayAnatomy';
 import { SkillLifecycle } from '../charts/SkillLifecycle';
-import { useNavigation } from '../views/cookbook/team-adoption-path/TeamAdoptionPathNav';
 
 const pillars = [
   {
@@ -75,9 +74,8 @@ const pillars = [
   },
 ];
 
-export function EngineeringLoop() {
-  const { goToId } = useNavigation();
-
+/** `goToId` opens a topic by its id; the page that renders the loop supplies its navigation. */
+export function EngineeringLoop({ goToId }: { goToId: (id: string) => void }) {
   return (
     <>
       <Section title="The team’s engineering loop">

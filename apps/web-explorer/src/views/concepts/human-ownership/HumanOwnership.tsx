@@ -2,10 +2,14 @@ import ExtLink from '../../../components/ExtLink';
 import Footer from '../../../components/Footer';
 import { docsPageUrl } from '../../../env';
 import { ROUTE_PATHS, blogPostPath } from '../../../paths';
+import { POSTS, UNIT_OF_WORK_SLUG } from '../../../data/blog';
 import { ClosingLinks, Sources, type Source } from '../ConceptParts';
 import '../../../components/article.css';
 import '../../../components/concept-shell.css';
 import '../concept-pages.css';
+
+/** The blog post this page draws on, from the posts module. */
+const UNIT_OF_WORK = POSTS.find((p) => p.slug === UNIT_OF_WORK_SLUG)!;
 
 const STAYS_HUMAN = [
   { name: 'Intent', text: 'what to build, for whom, and what is out of scope.' },
@@ -30,7 +34,7 @@ const SOURCES: Source[] = [
   {
     title: 'Rethinking the Unit of Work in the Age of AI',
     by: 'Anton Merkulov, Medium, 28 December 2026',
-    url: 'https://medium.com/@antonio.merkulov/rethinking-the-unit-of-work-in-the-age-of-ai-2d3b393ca2ca',
+    url: UNIT_OF_WORK.mediumUrl,
   },
   {
     title: 'Harness engineering for coding agent users',
@@ -132,8 +136,8 @@ export default function HumanOwnership() {
           <ClosingLinks
             links={[
               {
-                href: blogPostPath('rethinking-the-unit-of-work-in-the-age-of-ai'),
-                label: 'Rethinking the Unit of Work in the Age of AI',
+                href: blogPostPath(UNIT_OF_WORK.slug),
+                label: UNIT_OF_WORK.title,
               },
               {
                 href: ROUTE_PATHS.harness,

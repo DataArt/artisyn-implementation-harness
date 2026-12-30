@@ -9,6 +9,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse, serialize } from 'parse5';
 import { GTM_CSP_SOURCES } from '@artisyn-harness/site-consent/csp';
+import { CONCEPTS_SECTION } from '../src/paths.ts';
 
 // ---------- tree helpers ----------
 
@@ -236,7 +237,7 @@ export function registryAncestors(path, routesByPath) {
  * Sections with no hub page: their pages still get a breadcrumb, Home › page. A section that
  * has a hub route gets Home › hub › page from registryAncestors instead.
  */
-export const HUBLESS_SECTIONS = ['/concepts/'];
+export const HUBLESS_SECTIONS = [CONCEPTS_SECTION];
 
 /**
  * The breadcrumb trail for a page, Home first and the page last, or [] when it gets none: the

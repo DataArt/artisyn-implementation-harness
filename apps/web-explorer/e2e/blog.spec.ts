@@ -42,13 +42,15 @@ test.describe('blog', () => {
 
     await expect(main.locator('blockquote')).toHaveCount(1);
 
-    await expect(
-      main.getByRole('link', { name: /^Read the full article on Medium/ })
-    ).toHaveAttribute('href', MEDIUM_URL);
-    await expect(main.getByRole('link', { name: /^Discuss on LinkedIn/ })).toHaveAttribute(
-      'href',
-      LINKEDIN_URL
-    );
+    const medium = main.getByRole('link', { name: /^Read the full article on Medium/ });
+    const linkedin = main.getByRole('link', { name: /^Discuss on LinkedIn/ });
+    await expect(medium).toHaveAttribute('href', MEDIUM_URL);
+    await expect(linkedin).toHaveAttribute('href', LINKEDIN_URL);
+    // Both open in a new tab, and their names say so.
+    for (const link of [medium, linkedin]) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAccessibleName(/opens in a new tab/);
+    }
     await expect(main.getByRole('link', { name: /^What is harness engineering/ })).toHaveAttribute(
       'href',
       href('/concepts/harness-engineering/')

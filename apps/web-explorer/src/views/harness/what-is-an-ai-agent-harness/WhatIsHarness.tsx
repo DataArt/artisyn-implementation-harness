@@ -160,7 +160,7 @@ export default function WhatIsHarness() {
             .
           </p>
           <p className="as-back">
-            <Link href="/get-started/">
+            <Link href={ROUTE_PATHS.getStarted}>
               Get started: install the harness <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </p>

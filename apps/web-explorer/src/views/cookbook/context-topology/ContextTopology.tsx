@@ -2,16 +2,14 @@ import type React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Footer from '../../../components/Footer';
-import { docsUrl } from '../../../env';
+import { docsPageUrl } from '../../../env';
 import { ROUTE_PATHS } from '../../../paths';
-import { CHECKLIST, CONTEXT_LAYERS } from './data';
+import { CHECKLIST, CONTEXT_LAYERS } from '../../../data/context-topology';
 import TopologyExplorer from './TopologyExplorer';
 import './context-topology.css';
 
-const LANDSCAPE = 'Harness/00%20The%20Story/02%20Context%20Landscape.html';
-
 export default function ContextTopology() {
-  const landscape = `${docsUrl.replace(/\/?$/, '/')}${LANDSCAPE}`;
+  const landscape = docsPageUrl('Harness/00 The Story/02 Context Landscape');
   return (
     <>
       <main className="container section ct-page">
@@ -89,7 +87,7 @@ export default function ContextTopology() {
             ))}
           </ol>
           <div className="hero-actions">
-            <Link href="/get-started/" className="button button-primary">
+            <Link href={ROUTE_PATHS.getStarted} className="button button-primary">
               Get started <ArrowRight size={16} />
             </Link>
           </div>

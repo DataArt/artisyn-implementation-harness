@@ -236,7 +236,7 @@ export default function AdoptionCase() {
             <Link href={ROUTE_PATHS.teamAdoptionPath} className="button button-primary">
               Team Adoption Path <ArrowRight size={16} />
             </Link>
-            <Link href="/get-started/" className="button button-outline">
+            <Link href={ROUTE_PATHS.getStarted} className="button button-outline">
               Get started <ArrowRight size={16} />
             </Link>
           </div>

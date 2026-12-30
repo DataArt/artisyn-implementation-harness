@@ -1,7 +1,6 @@
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import Footer from '../../../components/Footer';
 import { CONCEPTS, ROUTE_PATHS } from '../../../paths';
+import { ClosingLinks } from '../ConceptParts';
 import '../../../components/article.css';
 import '../../../components/concept-shell.css';
 
@@ -28,22 +27,16 @@ export default function HarnessVsAgent() {
           <p className="mc-lead">
             Until it is ready, these pages explain the layers one at a time.
           </p>
-          <p className="as-back">
-            <Link href={ROUTE_PATHS.whatIsHarness}>
-              What is an AI agent harness? <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </p>
-          <p className="as-back">
-            <Link href={ROUTE_PATHS.agenticStack}>
-              The AI agentic stack <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </p>
-          <p className="as-back">
-            <Link href={ROUTE_PATHS.harness}>
-              AI agent harness features in Implementation Harness{' '}
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </p>
+          <ClosingLinks
+            links={[
+              { href: ROUTE_PATHS.whatIsHarness, label: 'What is an AI agent harness?' },
+              { href: ROUTE_PATHS.agenticStack, label: 'The AI agentic stack' },
+              {
+                href: ROUTE_PATHS.harness,
+                label: 'AI agent harness features in Implementation Harness',
+              },
+            ]}
+          />
         </section>
       </main>
       <Footer />

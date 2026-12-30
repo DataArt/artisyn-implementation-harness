@@ -464,7 +464,7 @@ export default function MigrationCase() {
             folder.
           </p>
           <div className="hero-actions">
-            <Link href="/get-started/" className="button button-primary">
+            <Link href={ROUTE_PATHS.getStarted} className="button button-primary">
               Get started <ArrowRight size={16} />
             </Link>
             <a href={story} className="button button-outline">

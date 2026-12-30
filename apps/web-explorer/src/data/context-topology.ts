@@ -1,9 +1,10 @@
 /**
- * Context topologies to choose between before `/implementation-harness launch`. The launch
- * options are the real ones: launch question Q10b asks for the design scope (Project-scoped,
- * Product-context-scoped or Two-track, skills/implementation-harness/references/launch/
- * 02-launch-questions.md), and Q2 detects the monorepo tool. The layers follow
- * docs/Harness/00 The Story/02 Context Landscape.md.
+ * Context topologies to choose between before `/implementation-harness launch`, and the context
+ * layers they keep. The Cookbook's Context Topology recipe and the Concepts' What is Context
+ * Topology? page both read this file. The launch options are the real ones: launch question Q10b
+ * asks for the design scope (Project-scoped, Product-context-scoped or Two-track,
+ * skills/implementation-harness/references/launch/02-launch-questions.md), and Q2 detects the
+ * monorepo tool. The layers follow docs/Harness/00 The Story/02 Context Landscape.md.
  */
 
 /** The map analogy from the Context Landscape: each layer is one zoom level of the same journey. */
@@ -69,6 +70,7 @@ export type Topology = {
   name: string;
   short: string;
   recommended?: boolean;
+  /** One sentence, vendor-neutral; the concept page shows it as is. */
   summary: string;
   /** Repos drawn from top to bottom; `above` sits over the others as the product layer. */
   above?: Repo;

@@ -1,6 +1,7 @@
 // AC-8 (DEV-20261229-JM01): a page's view folder imports only from itself, from its own
 // section-level files, or from outside src/views/. Shared parts live in src/components/,
-// src/charts/shared/, src/format.ts or src/data/, never in another page's folder.
+// src/charts/shared/, src/format.ts or src/data/, never in another page's folder, and those
+// shared folders never import from src/views/.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -88,6 +89,38 @@ export function violations(views = VIEWS) {
   }
   return found;
 }
+
+/** Shared code that pages import; it may not reach back into src/views/. */
+const SHARED_DIRS = [
+  path.join(APP, 'src', 'components'),
+  path.join(APP, 'src', 'charts', 'shared'),
+];
+
+/** Imports from the shared folders that resolve into src/views/. */
+export function sharedViolations(dirs = SHARED_DIRS, views = VIEWS) {
+  const found = [];
+  for (const dir of dirs.filter((d) => fs.existsSync(d))) {
+    for (const file of walk(dir).filter((f) => CODE.test(f) || CSS.test(f))) {
+      for (const spec of specifiers(file)) {
+        if (!spec.startsWith('.')) continue;
+        const target = path.resolve(path.dirname(file), spec);
+        const rel = path.relative(views, target);
+        if (rel && !rel.startsWith('..') && !path.isAbsolute(rel))
+          found.push(`${path.relative(APP, file)} → ${path.relative(APP, target)} ('${spec}')`);
+      }
+    }
+  }
+  return found;
+}
+
+test('check-imports: src/components and src/charts/shared never import from src/views', () => {
+  const found = sharedViolations();
+  assert.deepEqual(
+    found,
+    [],
+    `${found.length} shared module(s) import a view; move what they need out of src/views/:\n${found.join('\n')}`
+  );
+});
 
 test('check-imports: the owner and rule classify page folders, section files and outside paths', () => {
   const v = (rel) => path.join(VIEWS, ...rel.split('/'));

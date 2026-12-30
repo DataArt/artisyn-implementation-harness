@@ -1,7 +1,6 @@
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import Footer from '../../../components/Footer';
 import { CONCEPTS, ROUTE_PATHS } from '../../../paths';
+import { ClosingLinks } from '../ConceptParts';
 import '../../../components/article.css';
 import '../../../components/concept-shell.css';
 
@@ -32,17 +31,18 @@ export default function AiSoftwareFactory() {
             Until it is ready, the path below walks through how a team gets there, one level at a
             time.
           </p>
-          <p className="as-back">
-            <Link href={ROUTE_PATHS.pathToSoftwareFactory}>
-              The path to an AI software factory <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </p>
-          <p className="as-back">
-            <Link href={ROUTE_PATHS.harness}>
-              AI agent harness features in Implementation Harness{' '}
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </p>
+          <ClosingLinks
+            links={[
+              {
+                href: ROUTE_PATHS.pathToSoftwareFactory,
+                label: 'The path to an AI software factory',
+              },
+              {
+                href: ROUTE_PATHS.harness,
+                label: 'AI agent harness features in Implementation Harness',
+              },
+            ]}
+          />
         </section>
       </main>
       <Footer />

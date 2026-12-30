@@ -2,9 +2,9 @@ import { Suspense } from 'react';
 import Footer from '../../components/Footer';
 import GetStarted, { GetStartedView } from '../../views/get-started/GetStarted';
 import { channels, providers } from '../../views/get-started/commands';
-import { routeFor, toMetadata } from '../../routes';
+import { ROUTE_PATHS, routeFor, toMetadata } from '../../routes';
 
-export const metadata = toMetadata(routeFor('/get-started/'));
+export const metadata = toMetadata(routeFor(ROUTE_PATHS.getStarted));
 
 export default function GetStartedPage() {
   return (
