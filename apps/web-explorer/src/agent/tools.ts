@@ -14,7 +14,7 @@ import {
 } from '../views/get-started/commands.ts';
 import { scenarios as terminalScenarios } from '../views/landing/scenarios.ts';
 import { CAPABILITIES, PILLARS } from '../views/landing/capabilities.ts';
-import { routeFor } from '../routes.ts';
+import { ROUTE_PATHS, routeFor } from '../routes.ts';
 import { siteUrl } from '../site.ts';
 import { docsUrl, repoUrl } from '../env.ts';
 import { WORKFLOWS, workflowUrl } from './workflows.ts';
@@ -166,7 +166,7 @@ export function getInstallInstructions(
     install: installBlocks(channel, provider),
     launch: launchBlocks(channel, provider),
     update: updateBlocks(channel, provider),
-    url: `${site}/get-started/?channel=${channel.id}&provider=${provider.id}`,
+    url: `${site}${ROUTE_PATHS.getStarted}?channel=${channel.id}&provider=${provider.id}`,
   };
 }
 
@@ -216,7 +216,7 @@ export function getHarnessCapabilities(knowledgeFlowScenarios: KnowledgeFlowScen
       label,
       description: desc ?? '',
     })),
-    install: `${siteUrl}/get-started/`,
+    install: `${siteUrl}${ROUTE_PATHS.getStarted}`,
   };
 }
 
@@ -255,7 +255,7 @@ export async function runTool(
 ): Promise<unknown> {
   if (name === 'get_install_instructions') return getInstallInstructions(input);
   if (name === 'get_harness_capabilities') {
-    const { scenarios } = await import('../views/cookbook/knowledge-flow/flow');
+    const { scenarios } = await import('../views/harness/knowledge-flow/flow');
     return getHarnessCapabilities(scenarios);
   }
   if (name === 'open_workflow') {

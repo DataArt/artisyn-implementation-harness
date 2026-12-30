@@ -28,6 +28,12 @@ test('a header link navigates client-side with an RSC payload', async ({ page })
   expect(getStarted.every((p) => p.status === 200)).toBe(true);
 });
 
+test('a plain in-page anchor stays on the landing page', async ({ page }) => {
+  await page.goto(url('/#how-it-works'));
+  await page.waitForLoadState('networkidle');
+  await expect(page).toHaveURL(url('/#how-it-works'));
+});
+
 for (const start of ['/', '/get-started/']) {
   test(`header anchor links scroll to their section from ${start}`, async ({ page }) => {
     await page.goto(url(start));

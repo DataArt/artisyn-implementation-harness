@@ -26,35 +26,11 @@
  * Keep in sync if a lifecycle's stage list changes.
  */
 
-export type ScenarioLine =
-  | { kind: 'activity'; text: string }
-  | { kind: 'output'; text: string }
-  | { kind: 'wait'; text: string }
-  | { kind: 'input'; text: string }
-  /** A shell command typed at the prompt, and its raw output lines (used by CLI walkthroughs). */
-  | { kind: 'command'; text: string }
-  | { kind: 'result'; text: string };
-
-export type ScenarioStage = {
-  title: string;
-  explanation: string;
-  lines: ScenarioLine[];
-};
+import type { Scenario } from '../../components/terminal-scenario.ts';
 
 export type ScenarioId = 'bootstrap' | 'design' | 'dev';
 
-export type Scenario<Id extends string = ScenarioId> = {
-  id: Id;
-  label: string;
-  /** Text on the scenario's selector button; defaults to `/<id>`. */
-  tab?: string;
-  command: string;
-  storyUrl?: string;
-  storyLabel?: string;
-  stages: ScenarioStage[];
-};
-
-export const scenarios: Record<ScenarioId, Scenario> = {
+export const scenarios: Record<ScenarioId, Scenario<ScenarioId>> = {
   bootstrap: {
     id: 'bootstrap',
     label: 'bootstrap',

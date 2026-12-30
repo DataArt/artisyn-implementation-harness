@@ -1,14 +1,15 @@
 // Post-export step (runs inside web-explorer:build, right after `next build`). Gives every
 // exported HTML page its own <meta http-equiv="Content-Security-Policy"> with the SHA-256
 // hashes of that page's inline scripts (GitHub Pages sends no response headers, so the
-// meta tag is the only policy channel), and adds the landing's JSON-LD and the legacy
-// hash-redirect <script src>. `--resign` re-signs a copy for another origin (preview).
+// meta tag is the only policy channel), and adds each registry page's JSON-LD.
+// `--resign` re-signs a copy for another origin (preview).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse, serialize } from 'parse5';
 import { GTM_CSP_SOURCES } from '@artisyn-harness/site-consent/csp';
+import { CONCEPTS_SECTION } from '../src/paths.ts';
 
 // ---------- tree helpers ----------
 
@@ -117,21 +118,13 @@ const isJsonLd = (n) => n.nodeName === 'script' && attr(n, 'type') === 'applicat
 export const jsonForScript = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
 /**
- * Signs one page. `root` adds the landing's JSON-LD and redirect script; `jsonLd` adds a
- * page's own JSON-LD. With `resign`, earlier injections are removed first. `analytics` adds
- * the GTM/GA4 hosts to the policy.
+ * Signs one page. `jsonLd` adds the page's own JSON-LD before its first head script. With
+ * `resign`, earlier injections are removed first. `analytics` adds the GTM/GA4 hosts to the
+ * policy.
  */
 export function signPage(
   html,
-  {
-    site,
-    upgradeInsecure = true,
-    root,
-    jsonLd,
-    originTrialToken,
-    resign = false,
-    analytics = false,
-  }
+  { site, upgradeInsecure = true, jsonLd, originTrialToken, resign = false, analytics = false }
 ) {
   const document = parse(html);
   const head = find(document, (n) => n.nodeName === 'head');
@@ -141,32 +134,22 @@ export function signPage(
   );
   if (!charset) throw new Error('post-export: no <meta charset> in <head>');
 
-  const redirectSrc = root?.redirectSrc;
-  const pageJsonLd = root?.jsonLd ?? jsonLd;
   const stale = [];
   walk(document, (n) => {
-    if (
-      isCspMeta(n) ||
-      isOriginTrialMeta(n) ||
-      isJsonLd(n) ||
-      (n.nodeName === 'script' && redirectSrc && attr(n, 'src') === redirectSrc)
-    )
-      stale.push(n);
+    if (isCspMeta(n) || isOriginTrialMeta(n) || isJsonLd(n)) stale.push(n);
   });
   if (!resign && stale.some(isCspMeta))
     throw new Error('post-export: page already has a Content-Security-Policy meta');
   if (resign) stale.forEach(remove);
 
-  if (pageJsonLd !== undefined || redirectSrc) {
+  if (jsonLd !== undefined) {
     const firstScript = head.childNodes.findIndex((n) => n.nodeName === 'script');
-    let at = firstScript === -1 ? head.childNodes.length : firstScript;
-    if (pageJsonLd !== undefined)
-      insertAt(
-        head,
-        at++,
-        element('script', { type: 'application/ld+json' }, head, jsonForScript(pageJsonLd))
-      );
-    if (redirectSrc) insertAt(head, at, element('script', { src: redirectSrc }, head, ''));
+    const at = firstScript === -1 ? head.childNodes.length : firstScript;
+    insertAt(
+      head,
+      at,
+      element('script', { type: 'application/ld+json' }, head, jsonForScript(jsonLd))
+    );
   }
 
   const hashes = [];
@@ -239,10 +222,6 @@ function htmlFiles(dir) {
 }
 
 /**
- * schema.org JSON-LD for one registry page: the landing's WebSite + SoftwareSourceCode,
- * WebPage + BreadcrumbList when a route sits above it (registryAncestors), WebPage elsewhere, nothing when noindex.
- */
-/**
  * The registry pages above a path, nearest last: `/a/b/c/` → `/a/`, `/a/b/` where those are
  * routes. A page with none gets no breadcrumb.
  */
@@ -254,6 +233,28 @@ export function registryAncestors(path, routesByPath) {
     .filter((p) => routesByPath.has(p));
 }
 
+/**
+ * Sections with no hub page: their pages still get a breadcrumb, Home › page. A section that
+ * has a hub route gets Home › hub › page from registryAncestors instead.
+ */
+export const HUBLESS_SECTIONS = [CONCEPTS_SECTION];
+
+/**
+ * The breadcrumb trail for a page, Home first and the page last, or [] when it gets none: the
+ * registry pages above it, or Home › page for a page in a section with no hub.
+ */
+export function breadcrumbTrail(path, routesByPath) {
+  const ancestors = registryAncestors(path, routesByPath);
+  if (ancestors.length) return ['/', ...ancestors, path];
+  if (HUBLESS_SECTIONS.some((s) => path.startsWith(s) && path !== s)) return ['/', path];
+  return [];
+}
+
+/**
+ * schema.org JSON-LD for one registry page: the landing's WebSite + SoftwareSourceCode; for any
+ * other page a WebPage (a BlogPosting when the entry has `post`), plus a BreadcrumbList when it
+ * has a trail (breadcrumbTrail); nothing when noindex.
+ */
 export function pageJsonLd(entry, { siteUrl, routes, repoUrl }) {
   if (!entry.index) return undefined;
   const url = `${siteUrl}${entry.path}`;
@@ -275,18 +276,31 @@ export function pageJsonLd(entry, { siteUrl, routes, repoUrl }) {
       ],
     };
   }
-  const webPage = {
-    '@type': 'WebPage',
-    name: entry.title,
-    description: entry.description,
-    url,
-    isPartOf: { '@type': 'WebSite', url: `${siteUrl}/` },
-  };
+  const isPartOf = { '@type': 'WebSite', url: `${siteUrl}/` };
+  // A blog post's entry carries `post`; it is a BlogPosting, based on the full article.
+  const page = entry.post
+    ? {
+        '@type': 'BlogPosting',
+        headline: entry.title,
+        description: entry.description,
+        datePublished: entry.post.datePublished,
+        // The summary is not edited after publishing, so it was last modified on that day.
+        dateModified: entry.post.datePublished,
+        author: {
+          '@type': 'Person',
+          name: entry.post.author,
+          ...(entry.post.authorUrl ? { url: entry.post.authorUrl } : {}),
+        },
+        ...(entry.image ? { image: `${siteUrl}${entry.image.path}` } : {}),
+        url,
+        isBasedOn: entry.post.isBasedOn,
+        isPartOf,
+      }
+    : { '@type': 'WebPage', name: entry.title, description: entry.description, url, isPartOf };
   const byPath = new Map(routes.map((r) => [r.path, r]));
-  const ancestors = registryAncestors(entry.path, byPath);
-  if (!ancestors.length) return { '@context': context, ...webPage };
+  const trail = breadcrumbTrail(entry.path, byPath);
+  if (!trail.length) return { '@context': context, ...page };
 
-  const trail = ['/', ...ancestors, entry.path];
   const crumbs = {
     '@type': 'BreadcrumbList',
     itemListElement: trail.map((p, i) => ({
@@ -296,7 +310,7 @@ export function pageJsonLd(entry, { siteUrl, routes, repoUrl }) {
       item: `${siteUrl}${p}`,
     })),
   };
-  return { '@context': context, '@graph': [webPage, crumbs] };
+  return { '@context': context, '@graph': [page, crumbs] };
 }
 
 /** Registry path for an exported file: index.html → '/', a/b/index.html → '/a/b/'. */
@@ -320,7 +334,6 @@ async function main() {
   );
   const site = `${origin}${basePath}`;
   const ctx = { siteUrl: `${siteOrigin}${basePath}`, routes, repoUrl };
-  const redirectSrc = `${basePath}/legacy-hash-redirect.js`;
   // The WebMCP origin-trial token is bound to the production origin; a re-signed local copy gets none.
   const originTrialToken = resign ? undefined : process.env.WEBMCP_ORIGIN_TRIAL_TOKEN || undefined;
   // The analytics hosts follow the build's GTM ID, on both the normal and the --resign path.
@@ -332,14 +345,12 @@ async function main() {
     const routePath = routePathOf(path.relative(dir, file).split(path.sep).join('/'));
     const entry = routes.find((r) => r.path === routePath);
     const jsonLd = entry ? pageJsonLd(entry, ctx) : undefined;
-    const root = routePath === '/' ? { jsonLd, redirectSrc } : undefined;
     try {
       fs.writeFileSync(
         file,
         signPage(html, {
           site,
           upgradeInsecure: origin.startsWith('https:'),
-          root,
           jsonLd,
           resign,
           originTrialToken,

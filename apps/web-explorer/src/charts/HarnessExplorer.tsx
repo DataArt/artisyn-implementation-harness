@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ui, series } from '../theme';
 import { Glyph, type GlyphName } from '../components/glyphs';
 import { LoopDiagram, type LoopNode, type LoopFeed } from './LoopDiagram';
+import { DownArrow } from './shared/shapes';
 
 /**
  * Bird's-eye view of the harness plus a drill-down into the selected cycle.
@@ -164,10 +165,6 @@ const cx = (i: number) => i * (BOX_W + CHAIN_GAP);
 
 function Arrow({ x, y, color }: { x: number; y: number; color: string }) {
   return <path d={`M ${x - 8} ${y - 4.5} L ${x} ${y} L ${x - 8} ${y + 4.5} Z`} fill={color} />;
-}
-
-function DownArrow({ x, y, color }: { x: number; y: number; color: string }) {
-  return <path d={`M ${x - 4.5} ${y - 8} L ${x + 4.5} ${y - 8} L ${x} ${y} Z`} fill={color} />;
 }
 
 function UpArrow({ x, y, color }: { x: number; y: number; color: string }) {

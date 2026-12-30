@@ -7,12 +7,13 @@ import type { Metadata } from 'next';
 import {
   ALTERNATIVES,
   ONBOARDING_STEPS,
-  RETIRED_ALTERNATIVES,
   ROUTE_PATHS,
+  blogPostPath,
   vsPath,
   onboardingPath,
   topicPath,
 } from './paths.ts';
+import { POSTS } from './data/blog.ts';
 import { siteUrl } from './site.ts';
 
 export type RouteEntry = {
@@ -29,6 +30,8 @@ export type RouteEntry = {
   keywords?: string[];
   /** Source paths relative to apps/web-explorer; sitemap lastmod is their last commit date. */
   sources: string[];
+  /** Set on a blog post: its structured data is a BlogPosting based on the full article. */
+  post?: { datePublished: string; author: string; authorUrl?: string; isBasedOn: string };
 };
 
 export type SocialImage = { path: string; width: number; height: number; alt: string };
@@ -78,33 +81,7 @@ export const TEAM_ADOPTION_PATH_SLUGS = [
 
 export type TeamAdoptionPathSlug = (typeof TEAM_ADOPTION_PATH_SLUGS)[number];
 
-export {
-  ALTERNATIVES,
-  ONBOARDING_STEPS,
-  RETIRED_ALTERNATIVES,
-  ROUTE_PATHS,
-  vsPath,
-  onboardingPath,
-  topicPath,
-};
-
-/**
- * Paths published before the Cookbook restructure. Each stays as a noindex redirect page to its
- * new path, so shared links and search results keep working.
- */
-export const MOVED: Record<string, string> = {
-  '/inside-the-loop/': ROUTE_PATHS.teamAdoptionPath,
-  ...Object.fromEntries(
-    TEAM_ADOPTION_PATH_SLUGS.map((slug) => [`/inside-the-loop/${slug}/`, topicPath(slug)])
-  ),
-  '/docs-flow/': ROUTE_PATHS.knowledgeFlow,
-  '/agents/': ROUTE_PATHS.agents,
-  '/dogfood/': ROUTE_PATHS.dogfood,
-  '/migration-case/': ROUTE_PATHS.migration,
-  ...Object.fromEntries(
-    RETIRED_ALTERNATIVES.map((slug) => [vsPath(slug), ROUTE_PATHS.agenticStack])
-  ),
-};
+export { ALTERNATIVES, ONBOARDING_STEPS, ROUTE_PATHS, vsPath, onboardingPath, topicPath };
 
 const teamAdoptionPathFiles: Record<TeamAdoptionPathSlug, string> = {
   requirements: '01-requirements.tsx',
@@ -126,7 +103,7 @@ const teamAdoptionPath: Record<TeamAdoptionPathSlug, { title: string; descriptio
       "The center of gravity in an engineer's work moved from implementation to planning — and everyone the ticket passes through feels it.",
   },
   context: {
-    title: 'Context engineering vs prompt engineering',
+    title: 'Context in the repository: the main asset, not prompts',
     description:
       'A prompt lives for one session. Context lives with the repository — versioned, reviewed, and inherited by the whole team.',
   },
@@ -183,12 +160,35 @@ export const routes: RouteEntry[] = [
   },
   {
     path: ROUTE_PATHS.contextTopology,
-    title: 'Context topology: context engineering for coding agents',
+    title: 'Context topology in practice: shape your repositories before you launch',
     description:
       'Design the context before you launch the harness: monorepo, two-track, many repos with a product on top, or a mani workspace for hundreds of repos.',
     index: true,
-    keywords: ['context-topology', 'monorepo', 'multi-repo', 'product-context', 'mani'],
-    sources: ['src/views/cookbook/context-topology'],
+    keywords: [
+      'context-topology',
+      'context-topology-example',
+      'monorepo',
+      'multi-repo',
+      'product-context',
+      'mani',
+    ],
+    sources: ['src/views/cookbook/context-topology', 'src/data/context-topology.ts'],
+  },
+  {
+    path: ROUTE_PATHS.pathToSoftwareFactory,
+    title: 'The path to an AI software factory: from one local agent to cloud agents',
+    description:
+      'Add complexity when the work asks for it: the seven levels of system design, the adoption path from pilot to software factory, and six levels from one local agent to cloud agents that run validated SDLC flows on their own.',
+    index: true,
+    keywords: [
+      'ai-software-factory',
+      'cloud-agents',
+      'fit-for-purpose',
+      'system-design',
+      'ai-adoption',
+      'change-management',
+    ],
+    sources: ['src/views/cookbook/path-to-ai-software-factory', 'src/components/concept-shell.css'],
   },
   {
     path: ROUTE_PATHS.teamAdoptionPath,
@@ -214,7 +214,7 @@ export const routes: RouteEntry[] = [
       'Six steps that bring a team onto the Artisyn Implementation Harness, from the kick-off to the Well-Architected Review.',
     index: false,
     keywords: ['onboarding'],
-    sources: ['src/views/onboarding', 'src/views/cookbook/case/adoption/AdoptionJourney.tsx'],
+    sources: ['src/views/onboarding', 'src/components/AdoptionJourney.tsx'],
   },
   ...ONBOARDING_STEPS.map((step, i): RouteEntry => ({
     path: onboardingPath(step.slug),
@@ -226,9 +226,9 @@ export const routes: RouteEntry[] = [
   })),
   {
     path: ROUTE_PATHS.harness,
-    title: 'Harness engineering for AI coding agents',
+    title: 'AI agent harness features: Implementation Harness, feature by feature',
     description:
-      'Harness engineering for AI coding agents: what the open-source Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec and Kiro specs.',
+      'AI agent harness features: what the open-source Artisyn Implementation Harness does, feature by feature, and how it compares with Superpowers, GitHub Spec Kit, BMAD Method, AI-DLC Workflows, OpenSpec and Kiro specs.',
     index: true,
     keywords: [
       'features',
@@ -237,7 +237,14 @@ export const routes: RouteEntry[] = [
       'spec-driven-development',
       'claude-code-skills',
     ],
-    sources: ['src/views/alternatives'],
+    sources: [
+      'src/views/harness/HarnessHub.tsx',
+      'src/views/harness/HarnessIdeas.tsx',
+      'src/views/harness/visuals.tsx',
+      'src/views/harness/data.ts',
+      'src/views/harness/harness.css',
+      'src/data/migration-case.ts',
+    ],
   },
   {
     path: ROUTE_PATHS.whatIsHarness,
@@ -249,11 +256,14 @@ export const routes: RouteEntry[] = [
       'ai-harness',
       'agent-harness',
       'engineering-harness',
-      'harness-engineering',
       'open-source-agent-harness',
       'agent-harness-framework',
     ],
-    sources: ['src/views/alternatives/what-is', 'src/views/alternatives/stack/AgenticStack.tsx'],
+    sources: [
+      'src/views/harness/what-is-an-ai-agent-harness',
+      'src/components/concept-shell.css',
+      'src/components/Rings.tsx',
+    ],
   },
   {
     path: ROUTE_PATHS.agenticStack,
@@ -262,7 +272,11 @@ export const routes: RouteEntry[] = [
       'Engineering harnesses, coding agents, model access and models as four shelves, with IDEs and context platforms as side rails. Where Superpowers, Spec Kit, BMAD, AI-DLC, OpenSpec, Kiro, Pi and Glean sit.',
     index: true,
     keywords: ['agentic-stack', 'agent-harness', 'coding-agents', 'llm', 'comparison'],
-    sources: ['src/views/alternatives/stack'],
+    sources: [
+      'src/views/harness/agentic-stack',
+      'src/components/concept-shell.css',
+      'src/components/Rings.tsx',
+    ],
   },
   {
     path: ROUTE_PATHS.aiNativeSdlc,
@@ -278,22 +292,70 @@ export const routes: RouteEntry[] = [
       'lifecycle',
       'comparison',
     ],
-    sources: ['src/views/alternatives/sdlc'],
+    sources: ['src/views/concepts/adlc', 'src/components/concept-shell.css'],
+  },
+  // The written concept articles (DEV-20261229-JM01 Steps 10–13).
+  {
+    path: ROUTE_PATHS.harnessEngineering,
+    title: 'Harness engineering: designing the system around a coding agent',
+    description:
+      'Harness engineering is the practice of designing everything around the model so a coding agent produces reliable work: instructions, context, tools, workflows and checks.',
+    index: true,
+    keywords: ['harness-engineering', 'agentic-engineering', 'coding-agents'],
+    sources: ['src/views/concepts/harness-engineering', 'src/components/concept-shell.css'],
   },
   {
-    path: ROUTE_PATHS.cloudAgents,
-    title: 'From local AI agents to a software factory',
+    path: ROUTE_PATHS.promptVsContext,
+    title: 'Prompt engineering vs context engineering vs harness engineering',
     description:
-      'Add complexity when the work asks for it: the seven levels of system design, the adoption path from pilot to software factory, and six levels from one local agent to cloud agents that run validated SDLC flows on their own.',
+      'Context engineering vs prompt engineering, and where harness engineering fits: what each shapes, what it produces, who owns it and how it fails.',
     index: true,
-    keywords: [
-      'cloud-agents',
-      'fit-for-purpose',
-      'system-design',
-      'ai-adoption',
-      'change-management',
+    keywords: ['prompt-engineering', 'context-engineering', 'harness-engineering', 'comparison'],
+    sources: [
+      'src/views/concepts/prompt-vs-context-vs-harness-engineering',
+      'src/components/concept-shell.css',
     ],
-    sources: ['src/views/alternatives/cloud-agents'],
+  },
+  {
+    path: ROUTE_PATHS.contextTopologyConcept,
+    title: 'Context topology: how project context is shaped and owned',
+    description:
+      'Context topology is the shape of the context an AI coding agent works in: which layers exist, who owns each, and which repositories form one project context.',
+    index: true,
+    keywords: ['context-topology', 'context-engineering', 'coding-agents'],
+    sources: [
+      'src/views/concepts/context-topology',
+      'src/data/context-topology.ts',
+      'src/components/concept-shell.css',
+    ],
+  },
+  {
+    path: ROUTE_PATHS.humanOwnership,
+    title: 'Human ownership in agentic engineering: human-in-the-loop that holds',
+    description:
+      'Human-in-the-loop software development, made concrete: agents do the work, and a named person owns every decision and every result.',
+    index: true,
+    keywords: ['human-in-the-loop', 'human-ownership', 'agentic-engineering', 'governance'],
+    sources: ['src/views/concepts/human-ownership', 'src/components/concept-shell.css'],
+  },
+  // Placeholders until their articles are written; noindex so no thin page competes for the query.
+  {
+    path: ROUTE_PATHS.harnessVsAgent,
+    title: 'AI harness vs AI agent vs agent framework',
+    description:
+      'How an AI harness, an AI agent and an agent framework differ, in one sentence, while the full article is being written.',
+    index: false,
+    keywords: ['ai-harness', 'ai-agent', 'agent-framework'],
+    sources: ['src/views/concepts/ai-harness-vs-agent-vs-framework'],
+  },
+  {
+    path: ROUTE_PATHS.softwareFactory,
+    title: 'What is an AI software factory?',
+    description:
+      'What an AI software factory is, in two sentences, while the full article is being written.',
+    index: false,
+    keywords: ['ai-software-factory'],
+    sources: ['src/views/concepts/ai-software-factory'],
   },
   // Comparison pages are stubs until each one is researched; they stay out of search till then.
   ...ALTERNATIVES.map((alt): RouteEntry => ({
@@ -302,10 +364,14 @@ export const routes: RouteEntry[] = [
     description: `How ${alt.name} compares with the Artisyn Implementation Harness, feature by feature.`,
     index: false,
     keywords: ['alternatives', 'comparison', alt.slug],
-    sources: ['src/views/alternatives'],
+    sources: [
+      'src/views/harness/Comparison.tsx',
+      'src/views/harness/data.ts',
+      'src/views/harness/harness.css',
+    ],
   })),
   {
-    path: '/get-started/',
+    path: ROUTE_PATHS.getStarted,
     title: 'How to set up an AI engineering harness',
     description:
       'Install the open-source Artisyn Implementation Harness: pick a channel and an AI provider (Claude Code, Codex or GitHub Copilot), then copy the install, launch and update commands.',
@@ -320,7 +386,7 @@ export const routes: RouteEntry[] = [
       'An interactive walkthrough of how documentation is born with the work: working drafts per ticket, graduating to permanent docs.',
     index: true,
     keywords: ['documentation-lifecycle', 'docs-as-code'],
-    sources: ['src/views/cookbook/knowledge-flow'],
+    sources: ['src/views/harness/knowledge-flow'],
   },
   {
     path: ROUTE_PATHS.operationalGraph,
@@ -329,7 +395,7 @@ export const routes: RouteEntry[] = [
       "How the implementation harness connects its docs into a graph: authored and derived edges, this repo's graph to explore, and a replay of the CLI agents use to query it.",
     index: true,
     keywords: ['operational-graph', 'knowledge-graph', 'docs-as-code', 'cli'],
-    sources: ['src/views/cookbook/operational-graph'],
+    sources: ['src/views/harness/operational-graph'],
   },
   {
     path: ROUTE_PATHS.dogfood,
@@ -347,7 +413,7 @@ export const routes: RouteEntry[] = [
       'Use the Artisyn Implementation Harness site with AI agents: WebMCP tools to search the docs and get install instructions, plus llms.txt and content indexes.',
     index: true,
     keywords: ['webmcp', 'llms-txt', 'ai-agents', 'agentic-browsing'],
-    sources: ['src/views/cookbook/agents', 'src/agent'],
+    sources: ['src/views/agents', 'src/agent'],
   },
   {
     path: ROUTE_PATHS.migration,
@@ -356,7 +422,7 @@ export const routes: RouteEntry[] = [
       'How the harness migrated this site from Vite to Next.js in a working day: 31 steps, 58 findings closed, 151 tests and 25 docs, measured from the run itself.',
     index: true,
     keywords: ['case-study', 'framework-migration', 'vite', 'nextjs', 'static-export'],
-    sources: ['src/views/cookbook/case/migration'],
+    sources: ['src/views/cookbook/case/migration', 'src/data/migration-case.ts'],
   },
   {
     path: ROUTE_PATHS.adoption,
@@ -365,7 +431,7 @@ export const routes: RouteEntry[] = [
       'How an enterprise delivery team adopted the harness across 14 repositories: six weeks of workshops from denial to advocacy, up to 40% lower running cost and about 30% shorter lead time.',
     index: true,
     keywords: ['case-study', 'ai-adoption', 'team-adoption', 'enterprise', 'claude-code'],
-    sources: ['src/views/cookbook/case/adoption'],
+    sources: ['src/views/cookbook/case/adoption', 'src/components/AdoptionJourney.tsx'],
   },
   {
     path: ROUTE_PATHS.privacy,
@@ -376,6 +442,31 @@ export const routes: RouteEntry[] = [
     keywords: ['privacy', 'cookies', 'consent'],
     sources: ['src/views/privacy'],
   },
+  {
+    path: ROUTE_PATHS.blog,
+    title: 'AI engineering blog: notes on harness engineering and human ownership',
+    description:
+      'AI engineering blog: short posts on harness engineering, agentic delivery and human ownership, each a summary that links to the full article.',
+    index: true,
+    keywords: ['blog', 'ai-engineering', 'harness-engineering'],
+    sources: ['src/data/blog.ts', 'src/views/blog/BlogHub.tsx', 'src/views/blog/blog.css'],
+  },
+  // One page per post, from src/data/blog.ts; the cover is its social image.
+  ...POSTS.map((post): RouteEntry => ({
+    path: blogPostPath(post.slug),
+    title: post.title,
+    description: post.description,
+    image: post.cover,
+    index: true,
+    keywords: ['blog'],
+    sources: ['src/data/blog.ts', 'src/views/blog/BlogPost.tsx', 'src/views/blog/blog.css'],
+    post: {
+      datePublished: post.datePublished,
+      author: post.author,
+      ...(post.authorUrl ? { authorUrl: post.authorUrl } : {}),
+      isBasedOn: post.mediumUrl,
+    },
+  })),
   {
     path: '/comic/',
     title: 'The factory that remembers',

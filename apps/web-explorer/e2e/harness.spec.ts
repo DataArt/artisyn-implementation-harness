@@ -23,7 +23,7 @@ test('each lifecycle row opens to show its own gates', async ({ page }) => {
 test('the SDLC readings switch by tab, each on the stage, harness and organisation rows', async ({
   page,
 }) => {
-  await page.goto(url('/harness/sdlc/'));
+  await page.goto(url('/concepts/adlc/'));
   const tabs = page.getByRole('tablist', { name: 'Lifecycle readings' });
   const panel = page.getByRole('tabpanel');
 
@@ -73,7 +73,7 @@ test('the SDLC readings switch by tab, each on the stage, harness and organisati
 test('ground to cloud steps through system design, the adoption path and the cloud ladder', async ({
   page,
 }) => {
-  await page.goto(url('/harness/cloud-agents/'));
+  await page.goto(url('/cookbook/path-to-ai-software-factory/'));
 
   // System design: level 1 opens with one server; later parts wait as "add when needed".
   const levels = page.getByRole('group', { name: 'System design levels' }).getByRole('button');

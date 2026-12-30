@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse, parseFragment } from 'parse5';
-import { buildPolicy, hashScript, isInlineExecutable, registryAncestors } from './post-export.mjs';
+import { buildPolicy, hashScript, isInlineExecutable } from './post-export.mjs';
+import { CONCEPTS_SECTION } from '../src/paths.ts';
 
 // ---------- HTML helpers ----------
 
@@ -275,6 +276,27 @@ export function checkJsonLd(html) {
   return errors;
 }
 
+/**
+ * The breadcrumb a page should carry, worked out here rather than taken from post-export, so the
+ * gate checks the step instead of repeating it: Home, each registry route above the page, the
+ * page. A page in the Concepts section, which has no hub, gets Home › page. Other pages with no
+ * route above them get none.
+ */
+export function expectedTrail(pagePath, routes) {
+  if (pagePath === '/') return [];
+  const registered = new Set(routes.map((r) => r.path));
+  const parts = pagePath.split('/').filter(Boolean);
+  const above = [];
+  for (let i = 1; i < parts.length; i++) {
+    const p = `/${parts.slice(0, i).join('/')}/`;
+    if (registered.has(p)) above.push(p);
+  }
+  if (above.length) return ['/', ...above, pagePath];
+  if (pagePath.startsWith(CONCEPTS_SECTION) && pagePath !== CONCEPTS_SECTION)
+    return ['/', pagePath];
+  return [];
+}
+
 /** One JSON-LD block that parses, with the @types the page should carry and registry-only breadcrumbs. */
 export function checkStructuredData(html, entry, routes, siteUrl) {
   const blocks = [];
@@ -291,19 +313,32 @@ export function checkStructuredData(html, entry, routes, siteUrl) {
   }
   const nodes = data['@graph'] ?? [data];
   const types = new Set(nodes.map((n) => n['@type']));
+  // A blog post's entry carries `post`: it is a BlogPosting, not a WebPage.
+  const pageType = entry.post ? 'BlogPosting' : 'WebPage';
+  const trail = expectedTrail(entry.path, routes);
   const expected =
     entry.path === '/'
       ? ['WebSite', 'SoftwareSourceCode']
-      : registryAncestors(entry.path, new Map(routes.map((r) => [r.path, r]))).length
-        ? ['WebPage', 'BreadcrumbList']
-        : ['WebPage'];
+      : trail.length
+        ? [pageType, 'BreadcrumbList']
+        : [pageType];
   const errors = expected.filter((t) => !types.has(t)).map((t) => `JSON-LD has no ${t}`);
+  if (entry.post) {
+    const posting = nodes.find((n) => n['@type'] === 'BlogPosting');
+    for (const field of ['headline', 'datePublished', 'author', 'image', 'url', 'isBasedOn'])
+      if (posting && !posting[field]) errors.push(`BlogPosting has no ${field}`);
+    if (posting && posting.url !== `${siteUrl}${entry.path}`)
+      errors.push('BlogPosting url is not the page URL');
+  }
   const registryUrls = new Set(routes.map((r) => `${siteUrl}${r.path}`));
   const crumbs = nodes.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement ?? [];
   for (const c of crumbs)
     if (!registryUrls.has(c.item)) errors.push(`breadcrumb item is not a registry URL: ${c.item}`);
   if (crumbs.length && crumbs.at(-1).item !== `${siteUrl}${entry.path}`)
     errors.push('breadcrumb does not end at the page');
+  const expectedItems = trail.map((p) => `${siteUrl}${p}`).join(' › ');
+  if (crumbs.length && crumbs.map((c) => c.item).join(' › ') !== expectedItems)
+    errors.push(`breadcrumb is not ${expectedItems}`);
   return errors;
 }
 

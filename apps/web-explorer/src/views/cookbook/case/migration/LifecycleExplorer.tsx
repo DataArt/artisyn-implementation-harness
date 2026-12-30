@@ -3,8 +3,9 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { seriesDark } from '../../../../theme';
-import { LIFECYCLES, TIME } from './data';
-import { DataTable, Legend, dollars, minutes, pct } from './parts';
+import { LIFECYCLES, TIME } from '../../../../data/migration-case';
+import { dollars, minutes, pct } from '../../../../format';
+import { DataTable, Legend } from './parts';
 import { lifecycleCost } from './time';
 
 /**

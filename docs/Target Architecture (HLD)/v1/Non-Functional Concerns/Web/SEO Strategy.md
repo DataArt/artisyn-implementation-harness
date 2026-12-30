@@ -11,12 +11,15 @@ tags:
     keyword clusters,
     harness engineering,
     context engineering,
+    context topology,
+    concepts,
+    blog,
     search console,
     web-explorer,
     web-docs,
   ]
 generated: { by: process:docs-writer, at: 2026-12-29T19:00:00Z }
-updated: { by: process:docs-writer, at: 2026-12-29T19:00:00Z }
+updated: { by: process:dev-document, at: 2026-12-30T02:00:00Z }
 ---
 
 # SEO Strategy
@@ -36,21 +39,28 @@ flowchart LR
     C5["P2 AI software factory"]:::source
     C6["P2 Agent governance and quality"]:::source
     C7["P2 AI adoption and productivity"]:::source
+    C8["P2 AI engineering blog"]:::source
 
-    subgraph LIVE["Indexed pages today"]
+    subgraph LIVE["Indexed pages that own a query"]
         HOME["/"]:::pages
+        HE["/concepts/harness-engineering/"]:::pages
         WHAT["/harness/what-is-an-ai-agent-harness/"]:::pages
+        STACK["/harness/agentic-stack/"]:::pages
         HUB["/harness/"]:::pages
-        STACK["/harness/stack/"]:::pages
-        SDLC["/harness/sdlc/"]:::pages
-        CLOUD["/harness/cloud-agents/"]:::pages
+        PVC["/concepts/prompt-vs-context-vs-harness-engineering/"]:::pages
+        TOPOC["/concepts/context-topology/"]:::pages
         TOPO["/cookbook/context-topology/"]:::pages
-        CTX["/cookbook/team-adoption-path/context/"]:::pages
-        KF["/cookbook/knowledge-flow/"]:::pages
+        TAPC["/cookbook/team-adoption-path/context/"]:::pages
+        KF["/harness/knowledge-flow/"]:::pages
+        ADLC["/concepts/adlc/"]:::pages
         GS["/get-started/"]:::pages
         CASES["/cookbook/case/dogfood/\n/cookbook/case/migration/"]:::pages
+        PATH["/cookbook/path-to-ai-software-factory/"]:::pages
+        HO["/concepts/human-ownership/"]:::pages
+        POST["/blog/rethinking-the-unit-of-work-in-the-age-of-ai/"]:::pages
         TAP["/cookbook/team-adoption-path/"]:::pages
         ADOPT["/cookbook/case/adoption/"]:::pages
+        BLOG["/blog/"]:::pages
     end
 
     subgraph PLANNED["Target pages, not built"]
@@ -60,15 +70,16 @@ flowchart LR
         MEASURE["Measurement guide"]:::target
     end
 
-    C1 --> HOME & WHAT & HUB & STACK
-    C2 --> TOPO & CTX & KF
-    C3 --> SDLC
+    C1 --> HOME & HE & WHAT & STACK & HUB
+    C2 --> PVC & TOPOC & TOPO & TAPC & KF
+    C3 --> ADLC
     C4 --> GS & CASES
     C4 -.-> HOWTO & AGENTS & TOOLS
-    C5 --> CLOUD
+    C5 --> PATH
+    C6 --> HO & POST
     C7 --> TAP & ADOPT
     C7 -.-> MEASURE
-    C6 -.-> HUB
+    C8 --> BLOG
 
     classDef source fill:#DBEAFE,stroke:#1D4ED8,color:#172554
     classDef pages fill:#CFFAFE,stroke:#67E8F9,color:#0E7490
@@ -77,18 +88,18 @@ flowchart LR
     style PLANNED fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```
 
-Cluster P2 Agent governance and quality has no dedicated page. The landing page and the AI SDLC page cover it in visible copy only.
+Cluster P2 Agent governance and quality is held by the Human Ownership concept page and the first blog post.
 
 ## Market terms
 
 The site uses the names the market already uses. Each name has a public source.
 
-| Term                | Source                                                                                                                                                                                                                       | Use on the site                                                                     |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Harness engineering | OpenAI, Ryan Lopopolo, [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/), 11 Feb 2026                                                                           | Harness section hub, landing page                                                   |
-| Harness             | Birgitta Böckeler (Thoughtworks), [Harness engineering for coding agent users](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html), 2 Apr 2026: "everything in an AI agent except the model itself" | What is an AI agent harness page                                                    |
-| Context engineering | Anthropic Applied AI, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), 29 Sep 2025                                                          | Context topology page, Team Adoption Path context                                   |
-| Context topology    | The project author's Medium article already appears in Google results for it                                                                                                                                                 | `/cookbook/context-topology/` is the canonical page. The Medium article links to it |
+| Term                | Source                                                                                                                                                                                                                       | Use on the site                                                                                                                                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Harness engineering | OpenAI, Ryan Lopopolo, [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/), 11 Feb 2026                                                                           | Harness Engineering concept page, landing page                                                                                                                                                                                                   |
+| Harness             | Birgitta Böckeler (Thoughtworks), [Harness engineering for coding agent users](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html), 2 Apr 2026: "everything in an AI agent except the model itself" | What is an AI agent harness page                                                                                                                                                                                                                 |
+| Context engineering | Anthropic Applied AI, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), 29 Sep 2025                                                          | Prompt vs context vs harness engineering page, Context Topology concept page                                                                                                                                                                     |
+| Context topology    | The project author's Medium article already appears in Google results for it                                                                                                                                                 | `/concepts/context-topology/` is the canonical page since 2026-12-30. `/cookbook/context-topology/` stays live as the worked example. The Medium article links the cookbook page today; re-point it to the concept page, the new canonical owner |
 
 Google shows these "People also search for" queries for "AI harness" (observed 2026-12-29):
 
@@ -103,39 +114,64 @@ Google shows these "People also search for" queries for "AI harness" (observed 2
 
 Priority is a relevance judgement, not measured search volume. Search Console query data replaces it at the first review (see Review cadence).
 
-| Priority | Cluster                      | Keywords                                                                                                                                                                                       |
-| -------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P1       | Harness engineering          | harness engineering, AI harness, engineering harness, agent harness, AI coding harness, open-source AI harness, harness architecture                                                           |
-| P1       | Context engineering          | context engineering, context topology, context engineering for coding agents, AI context management, repository context, context engineering vs prompt engineering, agent knowledge management |
-| P1       | AI SDLC                      | AI SDLC, agentic SDLC, AI-driven development lifecycle, ADLC, AI-native software development, AI-assisted software engineering                                                                 |
-| P1       | Practical implementation     | how to build an AI harness, agent harness tutorial, harness engineering example, Claude Code harness, Codex harness, GitHub Copilot workflow, AGENTS.md best practices                         |
-| P2       | AI software factory          | AI software factory, agentic software factory, agent-first software engineering, autonomous software engineering                                                                               |
-| P2       | Agent governance and quality | AI coding agent governance, AI agent guardrails, human-in-the-loop software development, AI code verification                                                                                  |
-| P2       | AI adoption and productivity | AI adoption in software engineering, enterprise AI coding adoption, AI developer productivity, measuring AI coding productivity, DORA metrics for AI                                           |
+| Priority | Cluster                      | Keywords                                                                                                                                                                                                                 |
+| -------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| P1       | Harness engineering          | harness engineering, AI harness, engineering harness, agent harness, AI coding harness, open-source AI harness, harness architecture, AI agent harness features                                                          |
+| P1       | Context engineering          | context engineering, context topology, context engineering for coding agents, AI context management, repository context, context engineering vs prompt engineering, agent knowledge management, context topology example |
+| P1       | AI SDLC                      | AI SDLC, agentic SDLC, AI-driven development lifecycle, ADLC, AI-native software development, AI-assisted software engineering                                                                                           |
+| P1       | Practical implementation     | how to build an AI harness, agent harness tutorial, harness engineering example, Claude Code harness, Codex harness, GitHub Copilot workflow, AGENTS.md best practices                                                   |
+| P2       | AI software factory          | AI software factory, agentic software factory, agent-first software engineering, autonomous software engineering                                                                                                         |
+| P2       | Agent governance and quality | AI coding agent governance, AI agent guardrails, human-in-the-loop software development, AI code verification, human ownership                                                                                           |
+| P2       | AI adoption and productivity | AI adoption in software engineering, enterprise AI coding adoption, AI developer productivity, measuring AI coding productivity, DORA metrics for AI                                                                     |
+| P2       | AI engineering blog          | AI engineering blog                                                                                                                                                                                                      |
 
 ## Search intent map
 
 Each indexed page owns one primary query, so no two pages compete for it. The title template appends " | Implementation Harness". The landing title is absolute.
 
-| Intent          | Primary query                                | Page                                    | Title                                                                       |
-| --------------- | -------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------- |
-| Explore         | open-source agent harness                    | `/`                                     | Implementation Harness — open-source AI agent harness for engineering teams |
-| Learn / Compare | what is an AI harness; AI harness vs agent   | `/harness/what-is-an-ai-agent-harness/` | What is an AI agent harness?                                                |
-| Understand      | harness engineering; AI harness architecture | `/harness/`                             | Harness engineering for AI coding agents                                    |
-| Compare         | AI harness vs agent                          | `/harness/stack/`                       | The agentic stack: AI harness, coding agent, model                          |
-| Understand      | AI SDLC, ADLC                                | `/harness/sdlc/`                        | AI SDLC: the AI-native software development lifecycle                       |
-| Understand      | AI software factory                          | `/harness/cloud-agents/`                | From local AI agents to a software factory                                  |
-| Learn           | context topology                             | `/cookbook/context-topology/`           | Context topology: context engineering for coding agents                     |
-| Learn           | context engineering vs prompt engineering    | `/cookbook/team-adoption-path/context/` | Context engineering vs prompt engineering                                   |
-| Implement       | agent harness tutorial                       | `/get-started/`                         | How to set up an AI engineering harness                                     |
-| Adopt           | AI adoption in software engineering          | `/cookbook/team-adoption-path/`         | AI adoption roadmap for software engineering teams                          |
-| Adopt / Measure | enterprise AI coding adoption                | `/cookbook/case/adoption/`              | Enterprise AI coding adoption: a case study                                 |
-| Evaluate        | AI harness examples                          | `/cookbook/case/dogfood/`               | Dogfooding: an AI agent harness built with itself                           |
-| Evaluate        | AI harness examples                          | `/cookbook/case/migration/`             | Migration case: Vite to Next.js                                             |
-| Learn           | agent knowledge management                   | `/cookbook/knowledge-flow/`             | Knowledge Flow: AI agent knowledge management                               |
-| Learn           | none                                         | `/cookbook/operational-graph/`          | Operational Graph: a docs knowledge graph for agents                        |
+| Intent          | Primary query                              | Page                                                  | Title                                                                       |
+| --------------- | ------------------------------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------- |
+| Explore         | open-source agent harness                  | `/`                                                   | Implementation Harness — open-source AI agent harness for engineering teams |
+| Understand      | harness engineering                        | `/concepts/harness-engineering/`                      | Harness engineering: designing the system around a coding agent             |
+| Learn / Compare | what is an AI harness; AI harness vs agent | `/harness/what-is-an-ai-agent-harness/`               | What is an AI agent harness?                                                |
+| Compare         | AI harness vs agent                        | `/harness/agentic-stack/`                             | The agentic stack: AI harness, coding agent, model                          |
+| Evaluate        | AI agent harness features                  | `/harness/`                                           | AI agent harness features: Implementation Harness, feature by feature       |
+| Compare         | context engineering vs prompt engineering  | `/concepts/prompt-vs-context-vs-harness-engineering/` | Prompt engineering vs context engineering vs harness engineering            |
+| Learn           | context topology                           | `/concepts/context-topology/`                         | Context topology: how project context is shaped and owned                   |
+| Implement       | context topology example                   | `/cookbook/context-topology/`                         | Context topology in practice: shape your repositories before you launch     |
+| Understand      | AI SDLC, ADLC                              | `/concepts/adlc/`                                     | AI SDLC: the AI-native software development lifecycle                       |
+| Understand      | AI software factory                        | `/cookbook/path-to-ai-software-factory/`              | The path to an AI software factory: from one local agent to cloud agents    |
+| Understand      | human-in-the-loop software development     | `/concepts/human-ownership/`                          | Human ownership in agentic engineering: human-in-the-loop that holds        |
+| Implement       | agent harness tutorial                     | `/get-started/`                                       | How to set up an AI engineering harness                                     |
+| Adopt           | AI adoption in software engineering        | `/cookbook/team-adoption-path/`                       | AI adoption roadmap for software engineering teams                          |
+| Learn           | repository context                         | `/cookbook/team-adoption-path/context/`               | Context in the repository: the main asset, not prompts                      |
+| Adopt / Measure | enterprise AI coding adoption              | `/cookbook/case/adoption/`                            | Enterprise AI coding adoption: a case study                                 |
+| Evaluate        | AI harness examples                        | `/cookbook/case/dogfood/`                             | Dogfooding: an AI agent harness built with itself                           |
+| Evaluate        | AI harness examples                        | `/cookbook/case/migration/`                           | Migration case: Vite to Next.js                                             |
+| Learn           | agent knowledge management                 | `/harness/knowledge-flow/`                            | Knowledge Flow: AI agent knowledge management                               |
+| Learn           | none                                       | `/harness/operational-graph/`                         | Operational Graph: a docs knowledge graph for agents                        |
+| Read            | AI engineering blog                        | `/blog/`                                              | AI engineering blog: notes on harness engineering and human ownership       |
+| Read            | AI code verification                       | `/blog/rethinking-the-unit-of-work-in-the-age-of-ai/` | Rethinking the Unit of Work in the Age of AI                                |
 
 Two queries map to two pages each. For "AI harness vs agent", the What is page owns the definition and the agentic stack page owns the layer comparison. For "AI harness examples", each case page shows a different example. Comparison pages `/harness/vs/<slug>/` stay `noindex` until each tool is researched.
+
+The Concepts placeholders stay `noindex` until their articles are written. Indexed, `/concepts/ai-harness-vs-agent-vs-framework/` would be a third page for "AI harness vs agent". `/concepts/ai-software-factory/` would compete with the Cookbook page that holds "AI software factory".
+
+Five pages changed on 2026-12-30 have titles that do not start with their primary query. They keep their editorial titles, an exception to NFR-SEO2 accepted on 2026-12-30:
+
+| Page                                                  | Title starts                                           | Primary query                             |
+| ----------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- |
+| `/concepts/human-ownership/`                          | Human ownership in agentic engineering…                | human-in-the-loop software development    |
+| `/cookbook/path-to-ai-software-factory/`              | The path to an AI software factory…                    | AI software factory                       |
+| `/blog/rethinking-the-unit-of-work-in-the-age-of-ai/` | Rethinking the Unit of Work in the Age of AI           | AI code verification                      |
+| `/cookbook/team-adoption-path/context/`               | Context in the repository: the main asset, not prompts | repository context                        |
+| `/concepts/prompt-vs-context-vs-harness-engineering/` | Prompt engineering vs context engineering…             | context engineering vs prompt engineering |
+
+Older pages also have editorial titles. The landing `/` has the absolute title "Implementation Harness — open-source AI agent harness…" for "open-source agent harness". The Team Adoption Path hub is "AI adoption roadmap for software engineering teams" for "AI adoption in software engineering". `/get-started/`, `/cookbook/case/dogfood/`, `/cookbook/case/migration/`, `/harness/knowledge-flow/` and `/harness/agentic-stack/` are editorial too.
+
+Some indexed pages own no primary query: the Team Adoption Path topics other than `/context/`, `/onboarding/solution-design-protocol/`, `/agents/`, `/privacy/` and `/harness/operational-graph/`. NFR-SEO1 exempts them.
+
+The Concepts section took three queries from older pages on 2026-12-30. The Harness hub gave up "harness engineering" and now owns "AI agent harness features". The Team Adoption Path topic `/cookbook/team-adoption-path/context/` gave up "context engineering vs prompt engineering". Its title is now "Context in the repository: the main asset, not prompts". `/cookbook/context-topology/` gave up "context topology" and now owns "context topology example". The Harness hub also gave up "AI harness architecture"; no page owns it. The What is page covers it in visible copy and is its natural owner later.
 
 These target pages are approved but not built:
 
@@ -151,7 +187,7 @@ These target pages are approved but not built:
 
 | ID       | Requirement                                                                                                                                                                                                                                                                                                                                               | Priority |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| NFR-SEO1 | Every indexed Web Explorer page has one primary keyword from the intent map. No two pages share a primary keyword. The two split queries in the intent map are the exceptions                                                                                                                                                                             | P1       |
+| NFR-SEO1 | Every indexed Web Explorer page has one primary keyword from the intent map. No two pages share a primary keyword. The two split queries in the intent map are the exceptions. Indexed pages listed under the intent map as owning no query are exempt                                                                                                    | P1       |
 | NFR-SEO2 | Titles and descriptions live only in the route registry (`apps/web-explorer/src/routes.ts`). The keyword comes first in the title, because Google truncates title links to the device width ([title links](https://developers.google.com/search/docs/appearance/title-link)). The title template is `%s \| Implementation Harness` (`src/app/layout.tsx`) | P1       |
 | NFR-SEO3 | Every indexed page has exactly one H1 in the static HTML. H1s stay editorial; titles and descriptions carry the keyword. The keyword also appears in visible copy and in internal link text                                                                                                                                                               | P1       |
 | NFR-SEO4 | The landing H1 is "AI engineering harness. Structured by design." The hero copy says open source and names Claude Code, Codex and GitHub Copilot                                                                                                                                                                                                          | P1       |
@@ -162,16 +198,30 @@ These target pages are approved but not built:
 
 A new subpath site starts with low authority. So backlinks (NFR-SEO6) carry the most weight after the on-page rules.
 
+No retired path redirects (see [Agent Readiness](<Agent Readiness.md>) NFR-18), so an off-site link to one lands on the 404 page. Re-point each such link to the page that now holds its content.
+
+| Retired path                                               | Page that holds the content now                     |
+| ---------------------------------------------------------- | --------------------------------------------------- |
+| `/harness/stack/`, `/harness/vs/pi/`, `/harness/vs/glean/` | `/harness/agentic-stack/`                           |
+| `/harness/sdlc/`                                           | `/concepts/adlc/`                                   |
+| `/harness/cloud-agents/`                                   | `/cookbook/path-to-ai-software-factory/`            |
+| `/cookbook/knowledge-flow/`, `/docs-flow/`                 | `/harness/knowledge-flow/`                          |
+| `/cookbook/operational-graph/`                             | `/harness/operational-graph/`                       |
+| `/cookbook/agents/`                                        | `/agents/`                                          |
+| `/dogfood/`                                                | `/cookbook/case/dogfood/`                           |
+| `/migration-case/`                                         | `/cookbook/case/migration/`                         |
+| `/inside-the-loop/` and `/inside-the-loop/<slug>/`         | `/cookbook/team-adoption-path/` and its topic pages |
+
 ## Verification
 
-| ID       | Method                                                                                                                                  | Pass criteria                                                                      |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| NFR-SEO1 | Compare the route registry with the intent map at each review                                                                           | Each indexed page maps to one row; no duplicate primary keyword                    |
-| NFR-SEO2 | Inspect `src/routes.ts` and `src/app/layout.tsx`; the metadata gate in `check-site.mjs` checks every title and description is non-empty | Titles start with the keyword; no title or description is set outside the registry |
-| NFR-SEO3 | Count `<h1` in each indexed page's exported `out/<route>/index.html`. No build gate checks this                                         | Exactly one H1 per indexed page in the exported HTML                               |
-| NFR-SEO4 | Read the exported `out/index.html`                                                                                                      | The H1 text and the hero copy match the requirement                                |
-| NFR-SEO5 | Search Console, Sitemaps report                                                                                                         | `sitemap-index.xml` shows as read with both child sitemaps                         |
-| NFR-SEO6 | Search Console, Links report                                                                                                            | Each listed source links the matching page                                         |
+| ID       | Method                                                                                                                                  | Pass criteria                                                                            |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| NFR-SEO1 | Compare the route registry with the intent map at each review                                                                           | Each indexed page maps to one row, except the exempt pages; no duplicate primary keyword |
+| NFR-SEO2 | Inspect `src/routes.ts` and `src/app/layout.tsx`; the metadata gate in `check-site.mjs` checks every title and description is non-empty | Titles start with the keyword; no title or description is set outside the registry       |
+| NFR-SEO3 | Count `<h1` in each indexed page's exported `out/<route>/index.html`. No build gate checks this                                         | Exactly one H1 per indexed page in the exported HTML                                     |
+| NFR-SEO4 | Read the exported `out/index.html`                                                                                                      | The H1 text and the hero copy match the requirement                                      |
+| NFR-SEO5 | Search Console, Sitemaps report                                                                                                         | `sitemap-index.xml` shows as read with both child sitemaps                               |
+| NFR-SEO6 | Search Console, Links report                                                                                                            | Each listed source links the matching page                                               |
 
 ## Review cadence
 

@@ -1,4 +1,7 @@
 import { ui, series } from '../theme';
+import { PersonIcon, RobotIcon } from './shared/icons';
+// Every Diag here runs downward (y2 > y1), where the shared one draws exactly the old path.
+import { Diag } from './shared/shapes';
 
 /**
  * Companion to OnboardingCompare: not where conventions live, but which
@@ -16,41 +19,6 @@ const CH_W = 118;
 const PERSON_W = 150;
 
 const SOURCES = ['Jira', 'Context files', 'Skills', 'Arch docs', 'Tools'];
-
-function PersonIcon({ x, y, color }: { x: number; y: number; color: string }) {
-  return (
-    <g>
-      <circle cx={x + 9} cy={y + 11} r={2.6} fill="none" stroke={color} strokeWidth={1.3} />
-      <path
-        d={`M ${x + 4} ${y + 20} C ${x + 4} ${y + 15.5}, ${x + 14} ${y + 15.5}, ${x + 14} ${y + 20}`}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.3}
-      />
-    </g>
-  );
-}
-
-function RobotIcon({ x, y, color }: { x: number; y: number; color: string }) {
-  return (
-    <g>
-      <rect
-        x={x + 2}
-        y={y + 7}
-        width={12}
-        height={9}
-        rx={2.5}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.3}
-      />
-      <circle cx={x + 5.5} cy={y + 11.5} r={1} fill={color} />
-      <circle cx={x + 10.5} cy={y + 11.5} r={1} fill={color} />
-      <line x1={x + 8} y1={y + 7} x2={x + 8} y2={y + 4} stroke={color} strokeWidth={1.3} />
-      <circle cx={x + 8} cy={y + 3.2} r={1} fill={color} />
-    </g>
-  );
-}
 
 function Node({
   x,
@@ -126,34 +94,6 @@ function Chip({ x, y, w, label }: { x: number; y: number; w: number; label: stri
       >
         {label}
       </text>
-    </g>
-  );
-}
-
-function Diag({
-  x1,
-  y1,
-  x2,
-  y2,
-  color,
-}: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  color: string;
-}) {
-  const my = (y1 + y2) / 2;
-  return (
-    <g>
-      <path
-        d={`M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2 - 8}`}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.8}
-        strokeDasharray="5 4"
-      />
-      <path d={`M ${x2 - 4.5} ${y2 - 8} L ${x2} ${y2} L ${x2 + 4.5} ${y2 - 8} Z`} fill={color} />
     </g>
   );
 }

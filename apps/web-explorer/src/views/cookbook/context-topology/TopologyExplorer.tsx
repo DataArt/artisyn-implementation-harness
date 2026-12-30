@@ -2,7 +2,12 @@
 
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { HARNESS_LABEL, TOPOLOGIES, type Repo, type Topology } from './data';
+import {
+  HARNESS_LABEL,
+  TOPOLOGIES,
+  type Repo,
+  type Topology,
+} from '../../../data/context-topology';
 
 /** Inline `code` in data strings, rendered as <code>. */
 function Text({ value }: { value: string }) {

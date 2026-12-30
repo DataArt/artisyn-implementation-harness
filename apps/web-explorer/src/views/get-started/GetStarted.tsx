@@ -31,6 +31,7 @@ import {
   type CommandBlock,
   type ProviderId,
 } from './commands';
+import { ROUTE_PATHS } from '../../paths';
 import { siteUrl } from '../../site';
 import './getStarted.css';
 
@@ -231,7 +232,7 @@ export function GetStartedView({
             title={`Copy a link to ${channel.label} + ${provider.label}`}
             onClick={() => {
               onSelect?.(channel.id, provider.id);
-              const url = `${siteUrl}/get-started/?channel=${channel.id}&provider=${provider.id}`;
+              const url = `${siteUrl}${ROUTE_PATHS.getStarted}?channel=${channel.id}&provider=${provider.id}`;
               navigator.clipboard?.writeText(url).then(() => {
                 setShared(true);
                 setTimeout(() => setShared(false), 1600);
@@ -287,7 +288,7 @@ export default function GetStarted() {
       channelId={channel.id}
       providerId={provider.id}
       onSelect={(c, p) =>
-        router.replace(`/get-started/?channel=${c}&provider=${p}`, { scroll: false })
+        router.replace(`${ROUTE_PATHS.getStarted}?channel=${c}&provider=${p}`, { scroll: false })
       }
     />
   );

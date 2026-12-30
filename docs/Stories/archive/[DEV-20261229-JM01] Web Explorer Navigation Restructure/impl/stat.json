@@ -1,0 +1,4008 @@
+{
+  "schema_version": 2,
+  "lifecycle": "dev",
+  "ticket": "DEV-20261229-JM01",
+  "author": "Anton Merkulov",
+  "tracking_started_at": "2026-12-29T22:03:11.898Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-29T22:03:12.047Z",
+  "completed_at": "2026-12-30T01:39:21.876Z",
+  "coverage": "from_tracking_start",
+  "stages": [
+    {
+      "id": "context",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "d4c2a821-7435-48e1-b6bd-013aa6784984",
+          "started_at": "2026-12-29T22:03:12.047Z",
+          "ended_at": "2026-12-29T22:14:56.066Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ceremony",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "d38502e8-7da9-4e5f-ab10-4f5979e1e557",
+          "started_at": "2026-12-29T22:15:04.845Z",
+          "ended_at": "2026-12-29T22:17:01.532Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "plan",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+          "started_at": "2026-12-29T22:17:01.683Z",
+          "ended_at": "2026-12-29T22:33:38.721Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "implement",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+          "started_at": "2026-12-29T22:33:38.866Z",
+          "ended_at": "2026-12-30T00:22:52.603Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": ["failed_check"]
+    },
+    {
+      "id": "test",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "72def97e-cfea-445a-943f-39315f5730f3",
+          "started_at": "2026-12-30T00:22:52.762Z",
+          "ended_at": "2026-12-30T00:46:41.110Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "document",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+          "started_at": "2026-12-30T00:46:41.261Z",
+          "ended_at": "2026-12-30T01:38:06.522Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "completion",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "e7022f2a-3c65-4248-8cb4-33c001488609",
+          "started_at": "2026-12-30T01:38:06.680Z",
+          "ended_at": "2026-12-30T01:39:21.715Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Tests",
+      "order": 1,
+      "plan_ref": "1-plan.md#step-1",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d",
+          "started_at": "2026-12-29T22:34:49.369Z",
+          "ended_at": "2026-12-29T22:47:09.584Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": ["failed_check"]
+    },
+    {
+      "id": "step-02",
+      "title": "Refactor shared React parts",
+      "order": 2,
+      "plan_ref": "1-plan.md#step-2",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf",
+          "started_at": "2026-12-29T22:47:09.878Z",
+          "ended_at": "2026-12-29T22:58:20.469Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-03",
+      "title": "Refactor shared chart pieces",
+      "order": 3,
+      "plan_ref": "1-plan.md#step-3",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c",
+          "started_at": "2026-12-29T22:58:20.667Z",
+          "ended_at": "2026-12-29T23:00:40.486Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-04",
+      "title": "Views split",
+      "order": 4,
+      "plan_ref": "1-plan.md#step-4",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "1fee8adc-4fb7-4adf-87cc-49213dbae051",
+          "started_at": "2026-12-29T23:00:40.704Z",
+          "ended_at": "2026-12-29T23:03:44.909Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-05",
+      "title": "Routes and retire redirects",
+      "order": 5,
+      "plan_ref": "1-plan.md#step-5",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663",
+          "started_at": "2026-12-29T23:03:45.095Z",
+          "ended_at": "2026-12-29T23:09:57.527Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-06",
+      "title": "Concepts hub",
+      "order": 6,
+      "plan_ref": "1-plan.md#step-6",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "b59807f8-9d6e-4f0d-9885-af61ed81649c",
+          "started_at": "2026-12-29T23:09:58.126Z",
+          "ended_at": "2026-12-29T23:12:54.942Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-07",
+      "title": "Blog",
+      "order": 7,
+      "plan_ref": "1-plan.md#step-7",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb",
+          "started_at": "2026-12-29T23:12:55.148Z",
+          "ended_at": "2026-12-29T23:18:16.002Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-08",
+      "title": "Navigation",
+      "order": 8,
+      "plan_ref": "1-plan.md#step-8",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b",
+          "started_at": "2026-12-29T23:18:17.660Z",
+          "ended_at": "2026-12-29T23:29:44.705Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-09",
+      "title": "Cross-links",
+      "order": 9,
+      "plan_ref": "1-plan.md#step-9",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4",
+          "started_at": "2026-12-29T23:29:44.941Z",
+          "ended_at": "2026-12-29T23:33:44.947Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-10",
+      "title": "Concept Harness Engineering",
+      "order": 10,
+      "plan_ref": "1-plan.md#step-10",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "83a539e7-854a-4ec6-a654-cb2452a8ec77",
+          "started_at": "2026-12-29T23:42:54.989Z",
+          "ended_at": "2026-12-30T00:07:13.296Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": ["failed_check"]
+    },
+    {
+      "id": "step-11",
+      "title": "Concept Prompt vs Context vs Harness",
+      "order": 11,
+      "plan_ref": "1-plan.md#step-11",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "59efb61a-039c-4e87-afb8-00e3a7c8a8a3",
+          "started_at": "2026-12-30T00:07:13.501Z",
+          "ended_at": "2026-12-30T00:07:13.832Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-12",
+      "title": "Concept Context Topology",
+      "order": 12,
+      "plan_ref": "1-plan.md#step-12",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "9e64804c-59a2-44ac-be4f-423ea9765f6c",
+          "started_at": "2026-12-30T00:07:14.033Z",
+          "ended_at": "2026-12-30T00:07:14.359Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-13",
+      "title": "Concept Human Ownership",
+      "order": 13,
+      "plan_ref": "1-plan.md#step-13",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "49a20caf-13fa-4661-bd3d-2356edd2b9d5",
+          "started_at": "2026-12-30T00:07:14.555Z",
+          "ended_at": "2026-12-30T00:07:14.881Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-14",
+      "title": "Addendum 1: software factory to Cookbook",
+      "order": 14,
+      "plan_ref": "1-plan.md#addendum-1",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c",
+          "started_at": "2026-12-29T23:35:31.450Z",
+          "ended_at": "2026-12-29T23:42:54.243Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-15",
+      "title": "Addendum 2: agentic stack rename, blog width",
+      "order": 15,
+      "plan_ref": "1-plan.md#addendum-2",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "b220ef4d-b4c5-4d21-83a7-d14d72284597",
+          "started_at": "2026-12-29T23:42:54.445Z",
+          "ended_at": "2026-12-29T23:42:54.792Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-16",
+      "title": "Addendum 3: seven concepts, no hub",
+      "order": 16,
+      "plan_ref": "1-plan.md#addendum-3",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "76fe2c80-891b-46fe-87be-fe7948be21a4",
+          "started_at": "2026-12-30T00:07:15.092Z",
+          "ended_at": "2026-12-30T00:07:15.433Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "intervals": [
+    {
+      "id": "fc01364a-e574-4483-bc47-eddb8aeca10b",
+      "stage_id": "context",
+      "stage_attempt_id": "d4c2a821-7435-48e1-b6bd-013aa6784984",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-29T22:03:12.047Z",
+      "ended_at": "2026-12-29T22:05:40.329Z",
+      "last_observed_at": "2026-12-29T22:05:40.329Z"
+    },
+    {
+      "id": "cdfc4159-f4bc-44ed-a1e4-a6bc930582d4",
+      "stage_id": "context",
+      "stage_attempt_id": "d4c2a821-7435-48e1-b6bd-013aa6784984",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context sign-off",
+      "started_at": "2026-12-29T22:05:40.329Z",
+      "ended_at": "2026-12-29T22:14:56.066Z",
+      "last_observed_at": "2026-12-29T22:14:56.066Z"
+    },
+    {
+      "id": "6cd727db-5a10-4f7a-b325-520c07b325b0",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "d38502e8-7da9-4e5f-ab10-4f5979e1e557",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:15:04.845Z",
+      "ended_at": "2026-12-29T22:15:11.381Z",
+      "last_observed_at": "2026-12-29T22:15:11.381Z"
+    },
+    {
+      "id": "516da3b4-1848-4578-a237-edc49043cd30",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "d38502e8-7da9-4e5f-ab10-4f5979e1e557",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting ceremony sign-off (branch checkout)",
+      "started_at": "2026-12-29T22:15:11.381Z",
+      "ended_at": "2026-12-29T22:16:43.661Z",
+      "last_observed_at": "2026-12-29T22:16:43.661Z"
+    },
+    {
+      "id": "ad85932f-b6ae-4dcb-af14-26fe4de9280e",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "d38502e8-7da9-4e5f-ab10-4f5979e1e557",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:16:43.661Z",
+      "ended_at": "2026-12-29T22:17:01.532Z",
+      "last_observed_at": "2026-12-29T22:17:01.532Z"
+    },
+    {
+      "id": "efcefe5c-cebf-4173-8a16-b1caa292f19c",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:17:01.683Z",
+      "ended_at": "2026-12-29T22:17:29.934Z",
+      "last_observed_at": "2026-12-29T22:17:29.934Z"
+    },
+    {
+      "id": "1e428c60-36e4-433a-8bf6-d728001e364c",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Redirect approach: next.config redirects unsupported with output export",
+      "started_at": "2026-12-29T22:17:29.934Z",
+      "ended_at": "2026-12-29T22:19:05.533Z",
+      "last_observed_at": "2026-12-29T22:19:05.533Z"
+    },
+    {
+      "id": "08d9f45c-2f00-4c38-8c9e-eb6eea3f8c0f",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:19:05.533Z",
+      "ended_at": "2026-12-29T22:28:20.743Z",
+      "last_observed_at": "2026-12-29T22:28:20.743Z"
+    },
+    {
+      "id": "199f89af-6cf4-48a6-859d-95e5d0d7792f",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-29T22:28:20.743Z",
+      "ended_at": "2026-12-29T22:29:47.067Z",
+      "last_observed_at": "2026-12-29T22:29:47.067Z"
+    },
+    {
+      "id": "02197ab7-10f2-4e9d-be6e-ea4de17decc4",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:29:47.067Z",
+      "ended_at": "2026-12-29T22:30:39.552Z",
+      "last_observed_at": "2026-12-29T22:30:39.552Z"
+    },
+    {
+      "id": "41686558-629e-490a-b206-538e913966d4",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off (rework 1)",
+      "started_at": "2026-12-29T22:30:39.552Z",
+      "ended_at": "2026-12-29T22:32:06.328Z",
+      "last_observed_at": "2026-12-29T22:32:06.328Z"
+    },
+    {
+      "id": "0c1154bd-72bb-4c06-9c33-2fa631b691b1",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:32:06.328Z",
+      "ended_at": "2026-12-29T22:32:31.864Z",
+      "last_observed_at": "2026-12-29T22:32:31.864Z"
+    },
+    {
+      "id": "e9db1f15-0c9d-4a5d-b950-bfcf452ff796",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off (rework 2)",
+      "started_at": "2026-12-29T22:32:31.864Z",
+      "ended_at": "2026-12-29T22:32:59.519Z",
+      "last_observed_at": "2026-12-29T22:32:59.519Z"
+    },
+    {
+      "id": "9ec2e71f-71c6-4ae0-810f-5f165b588cb5",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-29T22:32:59.519Z",
+      "ended_at": "2026-12-29T22:33:38.721Z",
+      "last_observed_at": "2026-12-29T22:33:38.721Z"
+    },
+    {
+      "id": "434d4893-1278-4229-8364-fce7cd4ec6d7",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:33:38.866Z",
+      "ended_at": "2026-12-29T22:34:49.369Z",
+      "last_observed_at": "2026-12-29T22:34:49.369Z"
+    },
+    {
+      "id": "1fd4b6c2-58c8-423b-b71d-b4bce089c284",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:34:49.369Z",
+      "ended_at": "2026-12-29T22:44:10.970Z",
+      "last_observed_at": "2026-12-29T22:44:10.970Z"
+    },
+    {
+      "id": "ebe30c8a-d853-4d85-a536-2b0b7277f76c",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T22:44:10.970Z",
+      "ended_at": "2026-12-29T22:44:17.521Z",
+      "last_observed_at": "2026-12-29T22:44:17.521Z"
+    },
+    {
+      "id": "a4b3ea86-4e1b-4003-851d-676820f1d771",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:44:17.521Z",
+      "ended_at": "2026-12-29T22:44:17.567Z",
+      "last_observed_at": "2026-12-29T22:44:17.567Z"
+    },
+    {
+      "id": "45f45cc1-dc89-413b-9f43-ab1c508f6c56",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T22:44:17.567Z",
+      "ended_at": "2026-12-29T22:44:37.269Z",
+      "last_observed_at": "2026-12-29T22:44:37.269Z"
+    },
+    {
+      "id": "913f7031-d6a9-4af5-bd67-672b174af678",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:44:37.269Z",
+      "ended_at": "2026-12-29T22:47:09.584Z",
+      "last_observed_at": "2026-12-29T22:47:09.584Z"
+    },
+    {
+      "id": "28eae429-c10f-422d-ac5b-862ea253e3bf",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:47:09.878Z",
+      "ended_at": "2026-12-29T22:55:22.538Z",
+      "last_observed_at": "2026-12-29T22:55:22.538Z"
+    },
+    {
+      "id": "0e3be532-d565-4344-820d-b8ebac647474",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T22:55:22.538Z",
+      "ended_at": "2026-12-29T22:55:28.316Z",
+      "last_observed_at": "2026-12-29T22:55:28.316Z"
+    },
+    {
+      "id": "760d81d2-725e-4dfc-a864-e3add265dcd6",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:55:28.316Z",
+      "ended_at": "2026-12-29T22:55:28.364Z",
+      "last_observed_at": "2026-12-29T22:55:28.364Z"
+    },
+    {
+      "id": "61e57b5e-3a54-42e6-addf-3c51679fa6e3",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T22:55:28.364Z",
+      "ended_at": "2026-12-29T22:55:44.459Z",
+      "last_observed_at": "2026-12-29T22:55:44.459Z"
+    },
+    {
+      "id": "83fa6b8d-2f9d-4420-917a-9c3cb23ab331",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:55:44.459Z",
+      "ended_at": "2026-12-29T22:55:51.870Z",
+      "last_observed_at": "2026-12-29T22:55:51.870Z"
+    },
+    {
+      "id": "9b9453b5-6ff4-462a-b919-04e7151f753f",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T22:55:51.870Z",
+      "ended_at": "2026-12-29T22:56:05.442Z",
+      "last_observed_at": "2026-12-29T22:56:05.442Z"
+    },
+    {
+      "id": "fc26ddcb-989c-4815-a62b-63cb411f6649",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:56:05.442Z",
+      "ended_at": "2026-12-29T22:58:20.469Z",
+      "last_observed_at": "2026-12-29T22:58:20.469Z"
+    },
+    {
+      "id": "0b3395cb-4197-4461-a561-0b37d3b27104",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:58:20.667Z",
+      "ended_at": "2026-12-29T22:59:53.098Z",
+      "last_observed_at": "2026-12-29T22:59:53.098Z"
+    },
+    {
+      "id": "a77fa9e9-9d3e-410b-b312-e421e9fb0b31",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T22:59:53.098Z",
+      "ended_at": "2026-12-29T22:59:58.677Z",
+      "last_observed_at": "2026-12-29T22:59:58.677Z"
+    },
+    {
+      "id": "65d43f4d-d191-4549-89e1-0bf1837939dc",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T22:59:58.677Z",
+      "ended_at": "2026-12-29T22:59:58.718Z",
+      "last_observed_at": "2026-12-29T22:59:58.718Z"
+    },
+    {
+      "id": "81aae15e-8f41-40ac-866d-50c6dcc9459b",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T22:59:58.718Z",
+      "ended_at": "2026-12-29T23:00:03.261Z",
+      "last_observed_at": "2026-12-29T23:00:03.261Z"
+    },
+    {
+      "id": "eb8b6df1-d9ec-4495-bc96-09bcc537e595",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:00:03.261Z",
+      "ended_at": "2026-12-29T23:00:03.305Z",
+      "last_observed_at": "2026-12-29T23:00:03.305Z"
+    },
+    {
+      "id": "651ae7fd-2268-4b8e-8001-8a98b5d1a8e2",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:00:03.305Z",
+      "ended_at": "2026-12-29T23:00:17.380Z",
+      "last_observed_at": "2026-12-29T23:00:17.380Z"
+    },
+    {
+      "id": "6c919a91-ea4e-4d97-8787-1703e31f66e8",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:00:17.380Z",
+      "ended_at": "2026-12-29T23:00:40.486Z",
+      "last_observed_at": "2026-12-29T23:00:40.486Z"
+    },
+    {
+      "id": "68bc2486-82e8-4529-a531-f7cf52df7fa6",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "1fee8adc-4fb7-4adf-87cc-49213dbae051"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:00:40.704Z",
+      "ended_at": "2026-12-29T23:03:19.936Z",
+      "last_observed_at": "2026-12-29T23:03:19.936Z"
+    },
+    {
+      "id": "5eb52117-21da-4adc-8e91-1a4335cfc8e1",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "1fee8adc-4fb7-4adf-87cc-49213dbae051"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:03:19.936Z",
+      "ended_at": "2026-12-29T23:03:25.182Z",
+      "last_observed_at": "2026-12-29T23:03:25.182Z"
+    },
+    {
+      "id": "849b2213-f0c5-4d2f-b217-21322e82e546",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "1fee8adc-4fb7-4adf-87cc-49213dbae051"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:03:25.182Z",
+      "ended_at": "2026-12-29T23:03:25.226Z",
+      "last_observed_at": "2026-12-29T23:03:25.226Z"
+    },
+    {
+      "id": "d9a6ab8b-7a25-4238-a9d0-c279ca89bb35",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "1fee8adc-4fb7-4adf-87cc-49213dbae051"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:03:25.226Z",
+      "ended_at": "2026-12-29T23:03:30.830Z",
+      "last_observed_at": "2026-12-29T23:03:30.830Z"
+    },
+    {
+      "id": "9690bbec-1ad4-4c4b-b12e-d14fe0023ed1",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "1fee8adc-4fb7-4adf-87cc-49213dbae051"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:03:30.830Z",
+      "ended_at": "2026-12-29T23:03:44.909Z",
+      "last_observed_at": "2026-12-29T23:03:44.909Z"
+    },
+    {
+      "id": "c6c37811-370b-46ec-a593-db6a1fe8a1d7",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:03:45.095Z",
+      "ended_at": "2026-12-29T23:07:03.369Z",
+      "last_observed_at": "2026-12-29T23:07:03.369Z"
+    },
+    {
+      "id": "8a69760e-3467-42a5-a95f-f4d8c5df3e83",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:07:03.369Z",
+      "ended_at": "2026-12-29T23:07:08.669Z",
+      "last_observed_at": "2026-12-29T23:07:08.669Z"
+    },
+    {
+      "id": "00c61e5b-7247-4e0d-90f4-ebbd1ea6d8f8",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:07:08.669Z",
+      "ended_at": "2026-12-29T23:07:08.713Z",
+      "last_observed_at": "2026-12-29T23:07:08.713Z"
+    },
+    {
+      "id": "2f48ccb0-6fd2-4036-b946-4c4c819c55bf",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:07:08.713Z",
+      "ended_at": "2026-12-29T23:07:13.278Z",
+      "last_observed_at": "2026-12-29T23:07:13.278Z"
+    },
+    {
+      "id": "7dee710e-0cbe-4559-90ab-6fc960dd61fa",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:07:13.278Z",
+      "ended_at": "2026-12-29T23:07:13.459Z",
+      "last_observed_at": "2026-12-29T23:07:13.459Z"
+    },
+    {
+      "id": "1fe9a6a5-5e7f-402e-bd2c-7b885af0a4e4",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:07:13.459Z",
+      "ended_at": "2026-12-29T23:07:28.058Z",
+      "last_observed_at": "2026-12-29T23:07:28.058Z"
+    },
+    {
+      "id": "546c9b8a-5633-4ced-b7f2-8dbdf72f341f",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:07:28.058Z",
+      "ended_at": "2026-12-29T23:09:57.527Z",
+      "last_observed_at": "2026-12-29T23:09:57.527Z"
+    },
+    {
+      "id": "3fb7ad34-ea40-4361-b483-d87117b3e27d",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:09:58.126Z",
+      "ended_at": "2026-12-29T23:11:49.845Z",
+      "last_observed_at": "2026-12-29T23:11:49.845Z"
+    },
+    {
+      "id": "9ae3a8c5-fe4b-4deb-ae95-99ea6502b37c",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:11:49.845Z",
+      "ended_at": "2026-12-29T23:11:56.649Z",
+      "last_observed_at": "2026-12-29T23:11:56.649Z"
+    },
+    {
+      "id": "a720950d-13c8-403e-8140-4f7eab3eeeb9",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:11:56.649Z",
+      "ended_at": "2026-12-29T23:11:56.693Z",
+      "last_observed_at": "2026-12-29T23:11:56.693Z"
+    },
+    {
+      "id": "742f3224-4157-45e9-b1af-19308bfa826c",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:11:56.693Z",
+      "ended_at": "2026-12-29T23:12:13.913Z",
+      "last_observed_at": "2026-12-29T23:12:13.913Z"
+    },
+    {
+      "id": "c8939941-1e86-41f6-a3bf-7ed9e8ba88b2",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:12:13.913Z",
+      "ended_at": "2026-12-29T23:12:13.959Z",
+      "last_observed_at": "2026-12-29T23:12:13.959Z"
+    },
+    {
+      "id": "d8a07c60-cdc9-432e-90b7-1a52e1c6e724",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:12:13.959Z",
+      "ended_at": "2026-12-29T23:12:30.540Z",
+      "last_observed_at": "2026-12-29T23:12:30.540Z"
+    },
+    {
+      "id": "47d02b81-78cc-4987-8275-bee43e8dd2de",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:12:30.540Z",
+      "ended_at": "2026-12-29T23:12:54.942Z",
+      "last_observed_at": "2026-12-29T23:12:54.942Z"
+    },
+    {
+      "id": "0240328e-26e4-4613-878b-ebb3d37ba1ae",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:12:55.148Z",
+      "ended_at": "2026-12-29T23:16:00.086Z",
+      "last_observed_at": "2026-12-29T23:16:00.086Z"
+    },
+    {
+      "id": "a40624c3-d8ed-45bc-91bc-ba12b98cea8d",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:16:00.086Z",
+      "ended_at": "2026-12-29T23:16:07.326Z",
+      "last_observed_at": "2026-12-29T23:16:07.326Z"
+    },
+    {
+      "id": "5bf054fb-b260-4364-a761-bd9d05dc0f8e",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:16:07.326Z",
+      "ended_at": "2026-12-29T23:16:07.371Z",
+      "last_observed_at": "2026-12-29T23:16:07.371Z"
+    },
+    {
+      "id": "1e6f309d-0039-4b18-946c-8ccc4550aacd",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:16:07.371Z",
+      "ended_at": "2026-12-29T23:16:12.077Z",
+      "last_observed_at": "2026-12-29T23:16:12.077Z"
+    },
+    {
+      "id": "58f07064-8180-4e91-b262-4ed2f2ffda68",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:16:12.077Z",
+      "ended_at": "2026-12-29T23:16:12.128Z",
+      "last_observed_at": "2026-12-29T23:16:12.128Z"
+    },
+    {
+      "id": "f8af7e24-f7f4-45ef-91e5-703ad1e352fa",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:16:12.128Z",
+      "ended_at": "2026-12-29T23:16:13.462Z",
+      "last_observed_at": "2026-12-29T23:16:13.462Z"
+    },
+    {
+      "id": "f4b7cc56-e2d9-43b8-9991-b7dacc2f03e4",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:16:13.462Z",
+      "ended_at": "2026-12-29T23:16:13.509Z",
+      "last_observed_at": "2026-12-29T23:16:13.509Z"
+    },
+    {
+      "id": "615f4ddf-60b1-4de2-8e9d-dbe959556329",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:16:13.509Z",
+      "ended_at": "2026-12-29T23:16:27.028Z",
+      "last_observed_at": "2026-12-29T23:16:27.028Z"
+    },
+    {
+      "id": "03361763-758e-4944-bec3-278c6ab3a2be",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:16:27.028Z",
+      "ended_at": "2026-12-29T23:18:16.002Z",
+      "last_observed_at": "2026-12-29T23:18:16.002Z"
+    },
+    {
+      "id": "c734a457-a408-4b78-bf14-485ff4f4e414",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:18:17.660Z",
+      "ended_at": "2026-12-29T23:22:01.490Z",
+      "last_observed_at": "2026-12-29T23:22:01.490Z"
+    },
+    {
+      "id": "7998c566-2c87-45b0-89d8-a3d891f54a85",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:22:01.490Z",
+      "ended_at": "2026-12-29T23:22:08.041Z",
+      "last_observed_at": "2026-12-29T23:22:08.041Z"
+    },
+    {
+      "id": "a79d861b-5f30-4616-add9-44505c257978",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:22:08.041Z",
+      "ended_at": "2026-12-29T23:22:08.092Z",
+      "last_observed_at": "2026-12-29T23:22:08.092Z"
+    },
+    {
+      "id": "e218d5cf-e4c9-41a4-b3dd-b22bdae65349",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:22:08.092Z",
+      "ended_at": "2026-12-29T23:22:12.808Z",
+      "last_observed_at": "2026-12-29T23:22:12.808Z"
+    },
+    {
+      "id": "08d7aaf3-af10-45ae-80c1-012474e116e9",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:22:12.808Z",
+      "ended_at": "2026-12-29T23:22:12.855Z",
+      "last_observed_at": "2026-12-29T23:22:12.855Z"
+    },
+    {
+      "id": "a8144e32-9e4e-4802-b969-f82077611f1b",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:22:12.855Z",
+      "ended_at": "2026-12-29T23:22:14.136Z",
+      "last_observed_at": "2026-12-29T23:22:14.136Z"
+    },
+    {
+      "id": "b2b64712-93fa-47c6-afa0-dedd7d41de61",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:22:14.136Z",
+      "ended_at": "2026-12-29T23:22:14.187Z",
+      "last_observed_at": "2026-12-29T23:22:14.187Z"
+    },
+    {
+      "id": "934aa3a8-f20c-4b6d-b836-f7fe92319ae7",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:22:14.187Z",
+      "ended_at": "2026-12-29T23:22:26.559Z",
+      "last_observed_at": "2026-12-29T23:22:26.559Z"
+    },
+    {
+      "id": "4d09c146-17c6-4eb5-a5be-17628e8af9f0",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:22:26.559Z",
+      "ended_at": "2026-12-29T23:29:44.705Z",
+      "last_observed_at": "2026-12-29T23:29:44.705Z"
+    },
+    {
+      "id": "849bd601-88be-4966-a8b4-e3e34fd34387",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:29:44.941Z",
+      "ended_at": "2026-12-29T23:31:58.698Z",
+      "last_observed_at": "2026-12-29T23:31:58.698Z"
+    },
+    {
+      "id": "a5cda9f1-4640-411e-82a7-03a2d3f4130e",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:31:58.698Z",
+      "ended_at": "2026-12-29T23:32:05.871Z",
+      "last_observed_at": "2026-12-29T23:32:05.871Z"
+    },
+    {
+      "id": "cec3fce9-1478-4aff-8dd8-c8539625135b",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:32:05.871Z",
+      "ended_at": "2026-12-29T23:32:05.919Z",
+      "last_observed_at": "2026-12-29T23:32:05.919Z"
+    },
+    {
+      "id": "93216c57-130d-4b9e-8e52-8131830547c1",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:32:05.919Z",
+      "ended_at": "2026-12-29T23:32:11.447Z",
+      "last_observed_at": "2026-12-29T23:32:11.447Z"
+    },
+    {
+      "id": "c08c9f12-231c-4aae-8eb7-b684771d884a",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:32:11.447Z",
+      "ended_at": "2026-12-29T23:32:11.497Z",
+      "last_observed_at": "2026-12-29T23:32:11.497Z"
+    },
+    {
+      "id": "94d2f9c9-20c3-4ce4-ab62-4bed6050b2a4",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:32:11.497Z",
+      "ended_at": "2026-12-29T23:32:12.954Z",
+      "last_observed_at": "2026-12-29T23:32:12.954Z"
+    },
+    {
+      "id": "6dc02010-9be7-4ffb-82c5-187f4d25fc59",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:32:12.954Z",
+      "ended_at": "2026-12-29T23:32:13.000Z",
+      "last_observed_at": "2026-12-29T23:32:13.000Z"
+    },
+    {
+      "id": "24ccf7ef-363d-4d3b-9252-382f113e028a",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:32:13.000Z",
+      "ended_at": "2026-12-29T23:32:26.012Z",
+      "last_observed_at": "2026-12-29T23:32:26.012Z"
+    },
+    {
+      "id": "a236991f-4e40-480a-9aea-86bc3b70f042",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:32:26.012Z",
+      "ended_at": "2026-12-29T23:33:44.947Z",
+      "last_observed_at": "2026-12-29T23:33:44.947Z"
+    },
+    {
+      "id": "f621408d-d9e6-40b1-94cc-ab7961614756",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:35:31.450Z",
+      "ended_at": "2026-12-29T23:39:15.724Z",
+      "last_observed_at": "2026-12-29T23:39:15.724Z"
+    },
+    {
+      "id": "e6e30e9c-0370-47d4-b206-3a5f1faa7edb",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:39:15.724Z",
+      "ended_at": "2026-12-29T23:39:32.594Z",
+      "last_observed_at": "2026-12-29T23:39:32.594Z"
+    },
+    {
+      "id": "b656bc96-159d-47de-9db0-3db2fd1be017",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:39:32.594Z",
+      "ended_at": "2026-12-29T23:39:32.646Z",
+      "last_observed_at": "2026-12-29T23:39:32.646Z"
+    },
+    {
+      "id": "511e745c-6440-4584-91d9-4f502d119ca5",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:39:32.646Z",
+      "ended_at": "2026-12-29T23:39:51.149Z",
+      "last_observed_at": "2026-12-29T23:39:51.149Z"
+    },
+    {
+      "id": "90ad08a0-2b6b-45dd-8beb-54450f3a9dd8",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:39:51.149Z",
+      "ended_at": "2026-12-29T23:39:51.200Z",
+      "last_observed_at": "2026-12-29T23:39:51.200Z"
+    },
+    {
+      "id": "c291ca54-2601-43ea-91ab-331e05040ab7",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:39:51.200Z",
+      "ended_at": "2026-12-29T23:39:52.817Z",
+      "last_observed_at": "2026-12-29T23:39:52.817Z"
+    },
+    {
+      "id": "511f9b46-59c8-429d-9bd0-4b817ac75ce9",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:39:52.817Z",
+      "ended_at": "2026-12-29T23:39:52.864Z",
+      "last_observed_at": "2026-12-29T23:39:52.864Z"
+    },
+    {
+      "id": "27ce5b95-720b-4903-8079-2a1553fd95f8",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:39:52.864Z",
+      "ended_at": "2026-12-29T23:40:10.639Z",
+      "last_observed_at": "2026-12-29T23:40:10.639Z"
+    },
+    {
+      "id": "f2b655a2-f044-4388-890c-cd80c9d9b6a7",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:40:10.639Z",
+      "ended_at": "2026-12-29T23:41:50.188Z",
+      "last_observed_at": "2026-12-29T23:41:50.188Z"
+    },
+    {
+      "id": "0328a773-ffa9-488d-8f77-5c23f975ec6f",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:41:50.188Z",
+      "ended_at": "2026-12-29T23:41:57.298Z",
+      "last_observed_at": "2026-12-29T23:41:57.298Z"
+    },
+    {
+      "id": "31f70330-0f22-49c6-9753-d90dd1f558cc",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:41:57.298Z",
+      "ended_at": "2026-12-29T23:41:57.349Z",
+      "last_observed_at": "2026-12-29T23:41:57.349Z"
+    },
+    {
+      "id": "9ccc3dfa-da46-44e1-ac7a-fc19a5cd03e6",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:41:57.349Z",
+      "ended_at": "2026-12-29T23:42:10.861Z",
+      "last_observed_at": "2026-12-29T23:42:10.861Z"
+    },
+    {
+      "id": "3b956a94-6035-4866-8285-f6b7caccc58c",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:42:10.861Z",
+      "ended_at": "2026-12-29T23:42:54.243Z",
+      "last_observed_at": "2026-12-29T23:42:54.243Z"
+    },
+    {
+      "id": "bec73d1d-84f4-4962-b6fe-5a2ddc6af186",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-15",
+        "attempt_id": "b220ef4d-b4c5-4d21-83a7-d14d72284597"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:42:54.445Z",
+      "ended_at": "2026-12-29T23:42:54.792Z",
+      "last_observed_at": "2026-12-29T23:42:54.792Z"
+    },
+    {
+      "id": "dff39b8b-7c66-4199-a340-81b826a57518",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:42:54.989Z",
+      "ended_at": "2026-12-29T23:55:03.792Z",
+      "last_observed_at": "2026-12-29T23:55:03.792Z"
+    },
+    {
+      "id": "b5a65565-57bf-4a3d-a1a9-1190a83d2e78",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:55:03.792Z",
+      "ended_at": "2026-12-29T23:55:10.398Z",
+      "last_observed_at": "2026-12-29T23:55:10.398Z"
+    },
+    {
+      "id": "6eadabea-aa5f-46c1-8fdc-db9dafa6775d",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:55:10.398Z",
+      "ended_at": "2026-12-29T23:55:10.454Z",
+      "last_observed_at": "2026-12-29T23:55:10.454Z"
+    },
+    {
+      "id": "9d1a3984-4ccd-4cb4-bfe2-3db94317fad3",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:55:10.454Z",
+      "ended_at": "2026-12-29T23:55:15.316Z",
+      "last_observed_at": "2026-12-29T23:55:15.316Z"
+    },
+    {
+      "id": "8b6b1c92-f42e-46f1-89aa-e68562b8f6a1",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:55:15.316Z",
+      "ended_at": "2026-12-29T23:55:15.363Z",
+      "last_observed_at": "2026-12-29T23:55:15.363Z"
+    },
+    {
+      "id": "744b6eac-9188-4151-8a8a-01471cd4f351",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:55:15.363Z",
+      "ended_at": "2026-12-29T23:55:16.687Z",
+      "last_observed_at": "2026-12-29T23:55:16.687Z"
+    },
+    {
+      "id": "bce87161-044f-45fd-bd7a-e4261218ba97",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:55:16.687Z",
+      "ended_at": "2026-12-29T23:55:16.733Z",
+      "last_observed_at": "2026-12-29T23:55:16.733Z"
+    },
+    {
+      "id": "4bee71a8-1277-425f-9d36-9dca6b1f0d6c",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-29T23:55:16.733Z",
+      "ended_at": "2026-12-29T23:55:31.578Z",
+      "last_observed_at": "2026-12-29T23:55:31.578Z"
+    },
+    {
+      "id": "cfae9a31-7271-4cd9-9762-0067981c96b3",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-29T23:55:31.578Z",
+      "ended_at": "2026-12-30T00:03:16.462Z",
+      "last_observed_at": "2026-12-30T00:03:16.462Z"
+    },
+    {
+      "id": "ddd87c47-fe69-4a91-bbcc-fc82dec9413a",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:03:16.462Z",
+      "ended_at": "2026-12-30T00:03:23.382Z",
+      "last_observed_at": "2026-12-30T00:03:23.382Z"
+    },
+    {
+      "id": "3daa5878-07de-42cf-8b5a-42b1663a439a",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:03:23.382Z",
+      "ended_at": "2026-12-30T00:03:23.427Z",
+      "last_observed_at": "2026-12-30T00:03:23.427Z"
+    },
+    {
+      "id": "2f3bbdad-9fe9-4ee3-bba5-2650377f94f6",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:03:23.427Z",
+      "ended_at": "2026-12-30T00:03:27.890Z",
+      "last_observed_at": "2026-12-30T00:03:27.890Z"
+    },
+    {
+      "id": "53e099ad-e509-4e14-a4d4-28101dfa106c",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:03:27.890Z",
+      "ended_at": "2026-12-30T00:03:27.941Z",
+      "last_observed_at": "2026-12-30T00:03:27.941Z"
+    },
+    {
+      "id": "59542e06-bf11-432e-b87b-4658cfd718f1",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:03:27.941Z",
+      "ended_at": "2026-12-30T00:03:30.023Z",
+      "last_observed_at": "2026-12-30T00:03:30.023Z"
+    },
+    {
+      "id": "63aa7993-492b-4099-9efe-3dad39b626c7",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:03:30.023Z",
+      "ended_at": "2026-12-30T00:03:30.068Z",
+      "last_observed_at": "2026-12-30T00:03:30.068Z"
+    },
+    {
+      "id": "bbb4427a-fef6-43c0-88a6-7a3da1727d18",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:03:30.068Z",
+      "ended_at": "2026-12-30T00:03:38.724Z",
+      "last_observed_at": "2026-12-30T00:03:38.724Z"
+    },
+    {
+      "id": "986f89d8-60ce-4193-a613-2d1b0e104ecb",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:03:38.724Z",
+      "ended_at": "2026-12-30T00:05:17.122Z",
+      "last_observed_at": "2026-12-30T00:05:17.122Z"
+    },
+    {
+      "id": "456d9a2f-4f12-4d36-8261-8a3e0f6e157a",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:05:17.122Z",
+      "ended_at": "2026-12-30T00:05:23.149Z",
+      "last_observed_at": "2026-12-30T00:05:23.149Z"
+    },
+    {
+      "id": "19f645e1-18f7-4c57-8aca-f8fea0c0e399",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:05:23.149Z",
+      "ended_at": "2026-12-30T00:05:23.199Z",
+      "last_observed_at": "2026-12-30T00:05:23.199Z"
+    },
+    {
+      "id": "2a48f79f-afb6-49ac-8eff-7ba63df51845",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:05:23.199Z",
+      "ended_at": "2026-12-30T00:05:27.941Z",
+      "last_observed_at": "2026-12-30T00:05:27.941Z"
+    },
+    {
+      "id": "256c447b-58fa-4fbe-9f05-4e44459d6b17",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:05:27.941Z",
+      "ended_at": "2026-12-30T00:05:27.991Z",
+      "last_observed_at": "2026-12-30T00:05:27.991Z"
+    },
+    {
+      "id": "0eba676b-b28b-4f72-973a-f93375b9d169",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:05:27.991Z",
+      "ended_at": "2026-12-30T00:05:41.073Z",
+      "last_observed_at": "2026-12-30T00:05:41.073Z"
+    },
+    {
+      "id": "7ff13f79-101b-4add-a4f2-5f3814afc674",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:05:41.073Z",
+      "ended_at": "2026-12-30T00:07:13.296Z",
+      "last_observed_at": "2026-12-30T00:07:13.296Z"
+    },
+    {
+      "id": "6732ce5b-6783-4722-be4a-260d4fcccc4b",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-11",
+        "attempt_id": "59efb61a-039c-4e87-afb8-00e3a7c8a8a3"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:07:13.501Z",
+      "ended_at": "2026-12-30T00:07:13.832Z",
+      "last_observed_at": "2026-12-30T00:07:13.832Z"
+    },
+    {
+      "id": "22b455a3-0c51-493e-9c4d-f9d4eef191ed",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-12",
+        "attempt_id": "9e64804c-59a2-44ac-be4f-423ea9765f6c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:07:14.033Z",
+      "ended_at": "2026-12-30T00:07:14.359Z",
+      "last_observed_at": "2026-12-30T00:07:14.359Z"
+    },
+    {
+      "id": "62b6c96b-f93f-4757-8398-61f21297b070",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-13",
+        "attempt_id": "49a20caf-13fa-4661-bd3d-2356edd2b9d5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:07:14.555Z",
+      "ended_at": "2026-12-30T00:07:14.881Z",
+      "last_observed_at": "2026-12-30T00:07:14.881Z"
+    },
+    {
+      "id": "092b04da-e460-49b5-b38c-554775098e52",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-16",
+        "attempt_id": "76fe2c80-891b-46fe-87be-fe7948be21a4"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:07:15.092Z",
+      "ended_at": "2026-12-30T00:07:15.433Z",
+      "last_observed_at": "2026-12-30T00:07:15.433Z"
+    },
+    {
+      "id": "97dde359-a09c-4266-a2f5-4b592438e87c",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting implement sign-off",
+      "started_at": "2026-12-30T00:21:27.780Z",
+      "ended_at": "2026-12-30T00:21:53.602Z",
+      "last_observed_at": "2026-12-30T00:21:53.602Z"
+    },
+    {
+      "id": "019e7fa4-a964-4549-869b-96aac86dcd40",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-30T00:21:53.602Z",
+      "ended_at": "2026-12-30T00:22:52.603Z",
+      "last_observed_at": "2026-12-30T00:22:52.603Z"
+    },
+    {
+      "id": "b038bc93-7221-4269-acc2-a1fbb0643e31",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:22:52.762Z",
+      "ended_at": "2026-12-30T00:23:18.811Z",
+      "last_observed_at": "2026-12-30T00:23:18.811Z"
+    },
+    {
+      "id": "84500fd9-0508-4bd7-8428-fe0eb5868002",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:23:18.811Z",
+      "ended_at": "2026-12-30T00:23:24.565Z",
+      "last_observed_at": "2026-12-30T00:23:24.565Z"
+    },
+    {
+      "id": "53a020fa-1e70-49af-a1bc-c50722873b41",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:23:24.565Z",
+      "ended_at": "2026-12-30T00:23:28.990Z",
+      "last_observed_at": "2026-12-30T00:23:28.990Z"
+    },
+    {
+      "id": "586415ed-a316-4a9e-8868-ccef0bbb4a8d",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:23:28.990Z",
+      "ended_at": "2026-12-30T00:23:30.317Z",
+      "last_observed_at": "2026-12-30T00:23:30.317Z"
+    },
+    {
+      "id": "60e90649-7058-4150-847d-241e4df35de9",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:23:30.317Z",
+      "ended_at": "2026-12-30T00:24:53.597Z",
+      "last_observed_at": "2026-12-30T00:24:53.597Z"
+    },
+    {
+      "id": "6c5ee98d-8146-4d69-873d-2c86ab2b79f7",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:24:53.597Z",
+      "ended_at": "2026-12-30T00:33:59.883Z",
+      "last_observed_at": "2026-12-30T00:33:59.883Z"
+    },
+    {
+      "id": "68bd67c0-a234-45c0-925f-380b5930b7e9",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-30T00:33:59.883Z",
+      "ended_at": "2026-12-30T00:43:02.063Z",
+      "last_observed_at": "2026-12-30T00:43:02.063Z"
+    },
+    {
+      "id": "40e34bf0-d671-45cf-be44-f9a1ff0988b0",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:43:02.063Z",
+      "ended_at": "2026-12-30T00:43:14.877Z",
+      "last_observed_at": "2026-12-30T00:43:14.877Z"
+    },
+    {
+      "id": "42cd38ca-7994-498b-95aa-e239771a0298",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-30T00:43:14.877Z",
+      "ended_at": "2026-12-30T00:43:14.929Z",
+      "last_observed_at": "2026-12-30T00:43:14.929Z"
+    },
+    {
+      "id": "0be7560a-ad12-4d68-bf04-7950a4ebd634",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:43:14.929Z",
+      "ended_at": "2026-12-30T00:43:20.316Z",
+      "last_observed_at": "2026-12-30T00:43:20.316Z"
+    },
+    {
+      "id": "bc73be77-21d2-48e9-9b63-435236c6b667",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-30T00:43:20.316Z",
+      "ended_at": "2026-12-30T00:43:20.364Z",
+      "last_observed_at": "2026-12-30T00:43:20.364Z"
+    },
+    {
+      "id": "71385398-d0bf-4c96-92f4-2536d65de966",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:43:20.364Z",
+      "ended_at": "2026-12-30T00:43:25.960Z",
+      "last_observed_at": "2026-12-30T00:43:25.960Z"
+    },
+    {
+      "id": "f2951774-308b-4f50-b17b-aef4914f7f4a",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-30T00:43:25.960Z",
+      "ended_at": "2026-12-30T00:43:26.006Z",
+      "last_observed_at": "2026-12-30T00:43:26.006Z"
+    },
+    {
+      "id": "f0599b56-585e-4934-b0e4-01a6fbeaaee9",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:43:26.006Z",
+      "ended_at": "2026-12-30T00:43:27.321Z",
+      "last_observed_at": "2026-12-30T00:43:27.321Z"
+    },
+    {
+      "id": "a3d02fcb-92fa-484f-a9ce-2e0d8801a180",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-30T00:43:27.321Z",
+      "ended_at": "2026-12-30T00:43:27.636Z",
+      "last_observed_at": "2026-12-30T00:43:27.636Z"
+    },
+    {
+      "id": "a24b1c44-8a19-419e-840a-6350a35ee0ae",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:43:27.636Z",
+      "ended_at": "2026-12-30T00:44:50.429Z",
+      "last_observed_at": "2026-12-30T00:44:50.429Z"
+    },
+    {
+      "id": "c449ca81-68ae-4093-b4cc-fd73d2b7e581",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-30T00:44:50.429Z",
+      "ended_at": "2026-12-30T00:45:31.434Z",
+      "last_observed_at": "2026-12-30T00:45:31.434Z"
+    },
+    {
+      "id": "746d3d7b-4dca-45c7-96d2-60832aa042be",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting test sign-off",
+      "started_at": "2026-12-30T00:45:31.434Z",
+      "ended_at": "2026-12-30T00:46:07.992Z",
+      "last_observed_at": "2026-12-30T00:46:07.992Z"
+    },
+    {
+      "id": "c5bf152d-47b9-4c9b-b859-bda1692b9c93",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:46:07.992Z",
+      "ended_at": "2026-12-30T00:46:41.110Z",
+      "last_observed_at": "2026-12-30T00:46:41.110Z"
+    },
+    {
+      "id": "8547fd6d-6168-4d68-9fa2-37748d596ba7",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T00:46:41.261Z",
+      "ended_at": "2026-12-30T00:52:53.968Z",
+      "last_observed_at": "2026-12-30T00:52:53.968Z"
+    },
+    {
+      "id": "fc0aa5ef-e203-4f43-ba80-1a43479de5e9",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-30T00:52:53.968Z",
+      "ended_at": "2026-12-30T00:52:54.011Z",
+      "last_observed_at": "2026-12-30T00:52:54.011Z"
+    },
+    {
+      "id": "9db5a6d9-beca-439a-99db-fdb5740969e9",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-30T00:52:54.011Z",
+      "ended_at": "2026-12-30T00:58:00.614Z",
+      "last_observed_at": "2026-12-30T00:58:00.614Z"
+    },
+    {
+      "id": "400ec9e7-c42f-46d3-b6a2-7d71547afaad",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "kind": "work",
+      "activity": "review",
+      "started_at": "2026-12-30T00:58:00.614Z",
+      "ended_at": "2026-12-30T00:58:45.937Z",
+      "last_observed_at": "2026-12-30T00:58:45.937Z"
+    },
+    {
+      "id": "74656079-f4ea-437d-832e-21647a17b558",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Deviation decisions RF-046, RF-047, RF-051, RF-053",
+      "started_at": "2026-12-30T00:58:45.937Z",
+      "ended_at": "2026-12-30T01:00:05.609Z",
+      "last_observed_at": "2026-12-30T01:00:05.609Z"
+    },
+    {
+      "id": "5e7b484b-3b37-4d42-aa57-2cc58f1e2078",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T01:00:05.609Z",
+      "ended_at": "2026-12-30T01:37:16.117Z",
+      "last_observed_at": "2026-12-30T01:37:16.117Z"
+    },
+    {
+      "id": "4b0b9b6b-86a7-449b-b0d8-0417db61af6a",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting document sign-off",
+      "started_at": "2026-12-30T01:37:16.117Z",
+      "ended_at": "2026-12-30T01:37:42.684Z",
+      "last_observed_at": "2026-12-30T01:37:42.684Z"
+    },
+    {
+      "id": "f65dc286-ea1c-48b5-b194-d24191b07d6c",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T01:37:42.684Z",
+      "ended_at": "2026-12-30T01:38:06.522Z",
+      "last_observed_at": "2026-12-30T01:38:06.522Z"
+    },
+    {
+      "id": "2a840fec-ba46-40e1-8747-ba81ade0a897",
+      "stage_id": "completion",
+      "stage_attempt_id": "e7022f2a-3c65-4248-8cb4-33c001488609",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T01:38:06.680Z",
+      "ended_at": "2026-12-30T01:38:31.912Z",
+      "last_observed_at": "2026-12-30T01:38:31.912Z"
+    },
+    {
+      "id": "22b0b0ee-9007-49d8-a4ff-68a3dccd839c",
+      "stage_id": "completion",
+      "stage_attempt_id": "e7022f2a-3c65-4248-8cb4-33c001488609",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-12-30T01:38:31.912Z",
+      "ended_at": "2026-12-30T01:39:21.353Z",
+      "last_observed_at": "2026-12-30T01:39:21.353Z"
+    },
+    {
+      "id": "535015e2-35eb-4d60-9b97-d0592a5c6888",
+      "stage_id": "completion",
+      "stage_attempt_id": "e7022f2a-3c65-4248-8cb4-33c001488609",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T01:39:21.353Z",
+      "ended_at": "2026-12-30T01:39:21.715Z",
+      "last_observed_at": "2026-12-30T01:39:21.715Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-signoff-01",
+      "stage_id": "context",
+      "stage_attempt_id": "d4c2a821-7435-48e1-b6bd-013aa6784984",
+      "step": null,
+      "name": "Context sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T22:14:55.673Z",
+      "ended_at": "2026-12-29T22:14:55.673Z",
+      "result": "passed",
+      "evidence_ref": "Answered scope=Restructure + Blog shell, slugs=final keyword slugs, Circle=Rings and every cross-view reuse, shared=components/ + charts/shared/; then 'Yes, continue' on the intent incl. noindex blog hub",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "d38502e8-7da9-4e5f-ab10-4f5979e1e557",
+      "step": null,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T22:16:43.808Z",
+      "ended_at": "2026-12-29T22:16:43.808Z",
+      "result": "passed",
+      "evidence_ref": "Yes, I'm on it, commit — branch feat/dev-20261229-jm01-nav-restructure (verified with git)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "96cae767-a801-4364-b37b-6271cc2e5f09",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T22:32:59.663Z",
+      "ended_at": "2026-12-29T22:32:59.663Z",
+      "result": "passed",
+      "evidence_ref": "Yes, commit it — plan aligned with the pasted page drafts (13 steps, 17 ACs)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-01-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "name": "web-explorer node tests (expected red)",
+      "kind": "test",
+      "started_at": "2026-12-29T22:44:10.970Z",
+      "ended_at": "2026-12-29T22:44:17.521Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for web-explorer node tests (expected red)",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-12-29T22:44:17.521Z"
+    },
+    {
+      "id": "step-01-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "name": "web-explorer build (pre-change)",
+      "kind": "build",
+      "started_at": "2026-12-29T22:44:17.567Z",
+      "ended_at": "2026-12-29T22:44:37.269Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build (pre-change)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T22:44:37.269Z"
+    },
+    {
+      "id": "step-01-red-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "name": "Step 1 tests red for expected reason",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T22:46:41.317Z",
+      "ended_at": "2026-12-29T22:46:41.317Z",
+      "result": "passed",
+      "evidence_ref": "node: 53/55 pass; fails = check-imports (21 cross-page imports listed) and BlogPosting case. e2e: 281 pass, 89 fail only in route-dependent specs (concepts 18, retired 24, site 13, agent-accessibility 14, header-menu 9, webmcp 4, blog 3, harness 2, consent 2) — all for missing new routes/menus or existing old stubs",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-01-test-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4257ad45-0db8-42a1-9cfc-b6e26c45f73d"
+      },
+      "name": "web-explorer node tests (expected red)",
+      "kind": "test",
+      "started_at": "2026-12-29T22:47:09.431Z",
+      "ended_at": "2026-12-29T22:47:09.431Z",
+      "result": "passed",
+      "evidence_ref": "Plan Step 1 verification met: suite runs, exactly the 2 new cases fail for the stated reasons (check-imports lists 21 cross-page imports; BlogPosting not emitted); the other 53 pass",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-02-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T22:55:22.538Z",
+      "ended_at": "2026-12-29T22:55:28.316Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T22:55:28.316Z"
+    },
+    {
+      "id": "step-02-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T22:55:28.364Z",
+      "ended_at": "2026-12-29T22:55:44.459Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T22:55:44.459Z"
+    },
+    {
+      "id": "step-02-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T22:55:51.870Z",
+      "ended_at": "2026-12-29T22:56:05.442Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T22:56:05.442Z"
+    },
+    {
+      "id": "step-02-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "cfc91ee2-f467-4e28-8600-e8e68e0cafaf"
+      },
+      "name": "web-explorer node tests and e2e regression",
+      "kind": "test",
+      "started_at": "2026-12-29T22:58:20.310Z",
+      "ended_at": "2026-12-29T22:58:20.310Z",
+      "result": "passed",
+      "evidence_ref": "node 53/55, only expected reds (check-imports now 3 stack.css imports for Step 4; BlogPosting for Step 7); e2e 281 pass / 89 fail, failure set identical to Step 1 baseline (diff empty)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-03-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T22:59:53.098Z",
+      "ended_at": "2026-12-29T22:59:58.677Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T22:59:58.677Z"
+    },
+    {
+      "id": "step-03-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T22:59:58.718Z",
+      "ended_at": "2026-12-29T23:00:03.261Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:00:03.261Z"
+    },
+    {
+      "id": "step-03-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T23:00:03.305Z",
+      "ended_at": "2026-12-29T23:00:17.380Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:00:17.380Z"
+    },
+    {
+      "id": "step-03-svg-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "361d3a02-ecef-4ca9-ae8c-de1e21cf380c"
+      },
+      "name": "Rendered chart SVG unchanged",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T23:00:40.326Z",
+      "ended_at": "2026-12-29T23:00:40.326Z",
+      "result": "passed",
+      "evidence_ref": "Byte-identical <svg> markup before/after on team-adoption-path onboarding (10), harness (19), improvement (12)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-04-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "1fee8adc-4fb7-4adf-87cc-49213dbae051"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:03:19.936Z",
+      "ended_at": "2026-12-29T23:03:25.182Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:03:25.182Z"
+    },
+    {
+      "id": "step-04-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "1fee8adc-4fb7-4adf-87cc-49213dbae051"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T23:03:25.226Z",
+      "ended_at": "2026-12-29T23:03:30.830Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:03:30.830Z"
+    },
+    {
+      "id": "step-04-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "1fee8adc-4fb7-4adf-87cc-49213dbae051"
+      },
+      "name": "web-explorer node tests",
+      "kind": "test",
+      "started_at": "2026-12-29T23:03:44.759Z",
+      "ended_at": "2026-12-29T23:03:44.759Z",
+      "result": "passed",
+      "evidence_ref": "54/55; check-imports green (AC-8); remaining red = BlogPosting case owned by Step 7",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-05-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:07:03.369Z",
+      "ended_at": "2026-12-29T23:07:08.669Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:07:08.669Z"
+    },
+    {
+      "id": "step-05-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T23:07:08.713Z",
+      "ended_at": "2026-12-29T23:07:13.278Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:07:13.278Z"
+    },
+    {
+      "id": "step-05-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T23:07:13.459Z",
+      "ended_at": "2026-12-29T23:07:28.058Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:07:28.058Z"
+    },
+    {
+      "id": "step-05-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "84e4dd37-02e9-48c2-8ecc-f8a9e0b48663"
+      },
+      "name": "web-explorer node tests and e2e (step 5 scope)",
+      "kind": "test",
+      "started_at": "2026-12-29T23:09:57.348Z",
+      "ended_at": "2026-12-29T23:09:57.348Z",
+      "result": "passed",
+      "evidence_ref": "node 54/55 (Step 7 case); no retired index.html in out/; e2e retired.spec + webmcp.spec pass; 326/370; remaining fails owned by Steps 6-13 plus 2 pre-existing consent env cases",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-06-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:11:49.845Z",
+      "ended_at": "2026-12-29T23:11:56.649Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:11:56.649Z"
+    },
+    {
+      "id": "step-06-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T23:11:56.693Z",
+      "ended_at": "2026-12-29T23:12:13.913Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:12:13.913Z"
+    },
+    {
+      "id": "step-06-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T23:12:13.959Z",
+      "ended_at": "2026-12-29T23:12:30.540Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:12:30.540Z"
+    },
+    {
+      "id": "step-06-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "b59807f8-9d6e-4f0d-9885-af61ed81649c"
+      },
+      "name": "Concepts hub export and e2e",
+      "kind": "test",
+      "started_at": "2026-12-29T23:12:54.751Z",
+      "ended_at": "2026-12-29T23:12:54.751Z",
+      "result": "passed",
+      "evidence_ref": "out/concepts/index.html: 1 h1, links 4 concept pages, indexed; e2e '/concepts/ has' 3/3 (WCAG, CSP/console, agent accessibility)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-07-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:16:00.086Z",
+      "ended_at": "2026-12-29T23:16:07.326Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:16:07.326Z"
+    },
+    {
+      "id": "step-07-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T23:16:07.371Z",
+      "ended_at": "2026-12-29T23:16:12.077Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:16:12.077Z"
+    },
+    {
+      "id": "step-07-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "name": "web-explorer test",
+      "kind": "test",
+      "started_at": "2026-12-29T23:16:12.128Z",
+      "ended_at": "2026-12-29T23:16:13.462Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer test",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:16:13.462Z"
+    },
+    {
+      "id": "step-07-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T23:16:13.509Z",
+      "ended_at": "2026-12-29T23:16:27.028Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:16:27.028Z"
+    },
+    {
+      "id": "step-07-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "4ee2d16e-3869-40d3-82a2-2a67ca5fe7eb"
+      },
+      "name": "blog e2e",
+      "kind": "test",
+      "started_at": "2026-12-29T23:18:15.830Z",
+      "ended_at": "2026-12-29T23:18:15.830Z",
+      "result": "passed",
+      "evidence_ref": "e2e -g blog: blog.spec 3/3 + blog WCAG/site cases pass (15 passed); 3 fails are header Blog-menu cases owned by Step 8",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-08-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:22:01.490Z",
+      "ended_at": "2026-12-29T23:22:08.041Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:22:08.041Z"
+    },
+    {
+      "id": "step-08-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T23:22:08.092Z",
+      "ended_at": "2026-12-29T23:22:12.808Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:22:12.808Z"
+    },
+    {
+      "id": "step-08-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "name": "web-explorer test",
+      "kind": "test",
+      "started_at": "2026-12-29T23:22:12.855Z",
+      "ended_at": "2026-12-29T23:22:14.136Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer test",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:22:14.136Z"
+    },
+    {
+      "id": "step-08-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T23:22:14.187Z",
+      "ended_at": "2026-12-29T23:22:26.559Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:22:26.559Z"
+    },
+    {
+      "id": "step-08-layout-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "name": "Header fits at all widths",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T23:29:44.370Z",
+      "ended_at": "2026-12-29T23:29:44.370Z",
+      "result": "passed",
+      "evidence_ref": "Playwright measurement of built header at 390,701,750,781,860,901,1000,1141,1280,1440: scrollWidth == viewport, 0 overlaps; screenshots at 1280 and 860 inspected",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-08-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "7dc16e40-faa3-4d12-b1b7-66b631866e0b"
+      },
+      "name": "e2e after navigation",
+      "kind": "test",
+      "started_at": "2026-12-29T23:29:44.543Z",
+      "ended_at": "2026-12-29T23:29:44.543Z",
+      "result": "passed",
+      "evidence_ref": "344 pass / 26 fail; fails owned by Steps 9-13 + 2 pre-existing consent env cases; header-menu/navigation/a11y specs green except concept-page cases",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-09-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:31:58.698Z",
+      "ended_at": "2026-12-29T23:32:05.871Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:32:05.871Z"
+    },
+    {
+      "id": "step-09-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T23:32:05.919Z",
+      "ended_at": "2026-12-29T23:32:11.447Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:32:11.447Z"
+    },
+    {
+      "id": "step-09-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "name": "web-explorer test",
+      "kind": "test",
+      "started_at": "2026-12-29T23:32:11.497Z",
+      "ended_at": "2026-12-29T23:32:12.954Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer test",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:32:12.954Z"
+    },
+    {
+      "id": "step-09-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T23:32:13.000Z",
+      "ended_at": "2026-12-29T23:32:26.012Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:32:26.012Z"
+    },
+    {
+      "id": "step-09-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "e40a74e9-eaa0-44cb-99a8-b9f69ca176e4"
+      },
+      "name": "cross-links",
+      "kind": "test",
+      "started_at": "2026-12-29T23:33:44.777Z",
+      "ended_at": "2026-12-29T23:33:44.777Z",
+      "result": "passed",
+      "evidence_ref": "Each moved concept page out/*.html links /harness/ (1 each); Harness hub links /concepts/; e2e 346 pass, remaining fails owned by Steps 10-13 + 2 pre-existing consent",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-14-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:39:15.724Z",
+      "ended_at": "2026-12-29T23:39:32.594Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:39:32.594Z"
+    },
+    {
+      "id": "step-14-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-29T23:39:32.646Z",
+      "ended_at": "2026-12-29T23:39:51.149Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:39:51.149Z"
+    },
+    {
+      "id": "step-14-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "name": "web-explorer test",
+      "kind": "test",
+      "started_at": "2026-12-29T23:39:51.200Z",
+      "ended_at": "2026-12-29T23:39:52.817Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer test",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:39:52.817Z"
+    },
+    {
+      "id": "step-14-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T23:39:52.864Z",
+      "ended_at": "2026-12-29T23:40:10.639Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:40:10.639Z"
+    },
+    {
+      "id": "step-15-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:41:50.188Z",
+      "ended_at": "2026-12-29T23:41:57.298Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:41:57.298Z"
+    },
+    {
+      "id": "step-15-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-29T23:41:57.349Z",
+      "ended_at": "2026-12-29T23:42:10.861Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:42:10.861Z"
+    },
+    {
+      "id": "step-14-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-14",
+        "attempt_id": "4ac11b27-2337-4c34-ae8d-a5554b3b7d6c"
+      },
+      "name": "addendum 1 e2e",
+      "kind": "test",
+      "started_at": "2026-12-29T23:42:54.069Z",
+      "ended_at": "2026-12-29T23:42:54.069Z",
+      "result": "passed",
+      "evidence_ref": "e2e 355 pass; moved page + placeholder cases pass; remaining fails owned by Steps 10-13 + 2 pre-existing consent",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-15-layout-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-15",
+        "attempt_id": "b220ef4d-b4c5-4d21-83a7-d14d72284597"
+      },
+      "name": "agentic stack rename and blog width",
+      "kind": "acceptance",
+      "started_at": "2026-12-29T23:42:54.623Z",
+      "ended_at": "2026-12-29T23:42:54.623Z",
+      "result": "passed",
+      "evidence_ref": "No out/concepts/ai-harness-vs-agent-vs-framework; hub Terms lists agentic-stack; blog hero=text=1144px at 1440, 354px at 390, scrollWidth == viewport",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-16-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer typecheck (step 16)",
+      "kind": "typecheck",
+      "started_at": "2026-12-29T23:55:03.792Z",
+      "ended_at": "2026-12-29T23:55:10.398Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck (step 16)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:55:10.398Z"
+    },
+    {
+      "id": "step-16-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer lint (step 16)",
+      "kind": "lint",
+      "started_at": "2026-12-29T23:55:10.454Z",
+      "ended_at": "2026-12-29T23:55:15.316Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint (step 16)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:55:15.316Z"
+    },
+    {
+      "id": "step-16-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer test (step 16)",
+      "kind": "test",
+      "started_at": "2026-12-29T23:55:15.363Z",
+      "ended_at": "2026-12-29T23:55:16.687Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer test (step 16)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:55:16.687Z"
+    },
+    {
+      "id": "step-16-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer build (step 16)",
+      "kind": "build",
+      "started_at": "2026-12-29T23:55:16.733Z",
+      "ended_at": "2026-12-29T23:55:31.578Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build (step 16)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-29T23:55:31.578Z"
+    },
+    {
+      "id": "step-10-typecheck-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer typecheck (concept pages)",
+      "kind": "typecheck",
+      "started_at": "2026-12-30T00:03:16.462Z",
+      "ended_at": "2026-12-30T00:03:23.382Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck (concept pages)",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:03:23.382Z"
+    },
+    {
+      "id": "step-10-lint-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer lint (concept pages)",
+      "kind": "lint",
+      "started_at": "2026-12-30T00:03:23.427Z",
+      "ended_at": "2026-12-30T00:03:27.890Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for web-explorer lint (concept pages)",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:03:27.890Z"
+    },
+    {
+      "id": "step-10-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer test (concept pages)",
+      "kind": "test",
+      "started_at": "2026-12-30T00:03:27.941Z",
+      "ended_at": "2026-12-30T00:03:30.023Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer test (concept pages)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:03:30.023Z"
+    },
+    {
+      "id": "step-10-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer build (concept pages)",
+      "kind": "build",
+      "started_at": "2026-12-30T00:03:30.068Z",
+      "ended_at": "2026-12-30T00:03:38.724Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for web-explorer build (concept pages)",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:03:38.724Z"
+    },
+    {
+      "id": "step-10-typecheck-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer typecheck (concept pages)",
+      "kind": "typecheck",
+      "started_at": "2026-12-30T00:05:17.122Z",
+      "ended_at": "2026-12-30T00:05:23.149Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck (concept pages)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:05:23.149Z"
+    },
+    {
+      "id": "step-10-lint-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer lint (concept pages)",
+      "kind": "lint",
+      "started_at": "2026-12-30T00:05:23.199Z",
+      "ended_at": "2026-12-30T00:05:27.941Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint (concept pages)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:05:27.941Z"
+    },
+    {
+      "id": "step-10-build-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "web-explorer build (concept pages)",
+      "kind": "build",
+      "started_at": "2026-12-30T00:05:27.991Z",
+      "ended_at": "2026-12-30T00:05:41.073Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build (concept pages)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:05:41.073Z"
+    },
+    {
+      "id": "step-10-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "83a539e7-854a-4ec6-a654-cb2452a8ec77"
+      },
+      "name": "concept pages e2e",
+      "kind": "test",
+      "started_at": "2026-12-30T00:07:13.122Z",
+      "ended_at": "2026-12-30T00:07:13.122Z",
+      "result": "passed",
+      "evidence_ref": "e2e 378 pass / 2 pre-existing consent fails; typecheck, lint, test, build green after the unused-import fix",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-11-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-11",
+        "attempt_id": "59efb61a-039c-4e87-afb8-00e3a7c8a8a3"
+      },
+      "name": "step 11 verification",
+      "kind": "test",
+      "started_at": "2026-12-30T00:07:13.663Z",
+      "ended_at": "2026-12-30T00:07:13.663Z",
+      "result": "passed",
+      "evidence_ref": "e2e 378 pass / 2 pre-existing consent fails; typecheck, lint, test, build green after the unused-import fix (same run as Step 10)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-12-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-12",
+        "attempt_id": "9e64804c-59a2-44ac-be4f-423ea9765f6c"
+      },
+      "name": "step 12 verification",
+      "kind": "test",
+      "started_at": "2026-12-30T00:07:14.189Z",
+      "ended_at": "2026-12-30T00:07:14.189Z",
+      "result": "passed",
+      "evidence_ref": "e2e 378 pass / 2 pre-existing consent fails; typecheck, lint, test, build green after the unused-import fix (same run as Step 10)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-13-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-13",
+        "attempt_id": "49a20caf-13fa-4661-bd3d-2356edd2b9d5"
+      },
+      "name": "step 13 verification",
+      "kind": "test",
+      "started_at": "2026-12-30T00:07:14.716Z",
+      "ended_at": "2026-12-30T00:07:14.716Z",
+      "result": "passed",
+      "evidence_ref": "e2e 378 pass / 2 pre-existing consent fails; typecheck, lint, test, build green after the unused-import fix (same run as Step 10)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-16-e2e-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": {
+        "id": "step-16",
+        "attempt_id": "76fe2c80-891b-46fe-87be-fe7948be21a4"
+      },
+      "name": "step 16 verification",
+      "kind": "test",
+      "started_at": "2026-12-30T00:07:15.257Z",
+      "ended_at": "2026-12-30T00:07:15.257Z",
+      "result": "passed",
+      "evidence_ref": "e2e 378 pass / 2 pre-existing consent fails; typecheck, lint, test, build green after the unused-import fix (same run as Step 10)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "implement-signoff-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "c9af90eb-4976-42aa-b656-6bfa37f712b0",
+      "step": null,
+      "name": "Implement sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T00:21:53.762Z",
+      "ended_at": "2026-12-30T00:21:53.762Z",
+      "result": "passed",
+      "evidence_ref": "Answered 'Yes, commit it' to: after your header/keyboard/copy check, good to make the three commits and move to Test?",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-build-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-30T00:23:04.760Z",
+      "ended_at": "2026-12-30T00:23:18.811Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:23:18.811Z"
+    },
+    {
+      "id": "test-typecheck-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-30T00:23:18.873Z",
+      "ended_at": "2026-12-30T00:23:24.565Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:23:24.565Z"
+    },
+    {
+      "id": "test-lint-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-30T00:23:24.609Z",
+      "ended_at": "2026-12-30T00:23:28.990Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:23:28.990Z"
+    },
+    {
+      "id": "test-test-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer test",
+      "kind": "test",
+      "started_at": "2026-12-30T00:23:29.036Z",
+      "ended_at": "2026-12-30T00:23:30.317Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer test",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:23:30.317Z"
+    },
+    {
+      "id": "test-e2e-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer e2e",
+      "kind": "test",
+      "started_at": "2026-12-30T00:23:30.562Z",
+      "ended_at": "2026-12-30T00:24:53.597Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer e2e",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:24:53.597Z"
+    },
+    {
+      "id": "test-build-run-02",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer build",
+      "kind": "build",
+      "started_at": "2026-12-30T00:43:02.063Z",
+      "ended_at": "2026-12-30T00:43:14.877Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:43:14.877Z"
+    },
+    {
+      "id": "test-typecheck-run-02",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer typecheck",
+      "kind": "typecheck",
+      "started_at": "2026-12-30T00:43:14.929Z",
+      "ended_at": "2026-12-30T00:43:20.316Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:43:20.316Z"
+    },
+    {
+      "id": "test-lint-run-02",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer lint",
+      "kind": "lint",
+      "started_at": "2026-12-30T00:43:20.364Z",
+      "ended_at": "2026-12-30T00:43:25.960Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lint",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:43:25.960Z"
+    },
+    {
+      "id": "test-test-run-02",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer test",
+      "kind": "test",
+      "started_at": "2026-12-30T00:43:26.006Z",
+      "ended_at": "2026-12-30T00:43:27.321Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer test",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:43:27.321Z"
+    },
+    {
+      "id": "test-e2e-run-02",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "web-explorer e2e",
+      "kind": "test",
+      "started_at": "2026-12-30T00:43:27.636Z",
+      "ended_at": "2026-12-30T00:44:50.429Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer e2e",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:44:50.429Z"
+    },
+    {
+      "id": "test-acs-01",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "Acceptance criteria",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T00:45:31.056Z",
+      "ended_at": "2026-12-30T00:45:31.056Z",
+      "result": "passed",
+      "evidence_ref": "20/20 ACs pass (AC-2/6/17 hub parts superseded by AC-20 per intent Q12); evidence table in 2-report.md Implementation Notes",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "72def97e-cfea-445a-943f-39315f5730f3",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T00:46:08.145Z",
+      "ended_at": "2026-12-30T00:46:08.145Z",
+      "result": "passed",
+      "evidence_ref": "Yes, commit it — to: checks green, review fixed (TD-3, TD-4 logged), 20/20 ACs pass; make the two Test commits and move to Document?",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "doc-lighthouse-run-01",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "name": "web-explorer lighthouse (NFR-18)",
+      "kind": "test",
+      "started_at": "2026-12-30T00:52:54.011Z",
+      "ended_at": "2026-12-30T00:58:00.614Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for web-explorer lighthouse (NFR-18)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-30T00:58:00.614Z"
+    },
+    {
+      "id": "doc-voiceover-01",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "name": "NFR-A20 VoiceOver spot check",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T01:00:05.755Z",
+      "ended_at": "2026-12-30T01:00:05.755Z",
+      "result": "passed",
+      "evidence_ref": "Developer answered 'Done, it passed' for the VoiceOver spot check of the five header menus (RF-051), 2026-12-30",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "66ba40e3-c834-46ac-a737-ab5d2eebe84b",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T01:37:42.841Z",
+      "ended_at": "2026-12-30T01:37:42.841Z",
+      "result": "passed",
+      "evidence_ref": "Yes, commit it — docs current (1 new, 12 updated), consistency clean, ledgers closed",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "e7022f2a-3c65-4248-8cb4-33c001488609",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T01:39:21.509Z",
+      "ended_at": "2026-12-30T01:39:21.509Z",
+      "result": "passed",
+      "evidence_ref": "Commit the archive, and create pr please (TD issue creation not selected)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-30T01:39:22.073Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": 12969.829,
+    "observed_work_seconds": 10834.036999999997,
+    "observed_wait_seconds": 1162.4309999999998,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 973.5100000000027,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 1162.4309999999998,
+    "failed_checks": 4,
+    "first_pass_verification_rate": 0.875,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  },
+  "quality": {
+    "version": 1,
+    "as_of": "2026-12-30T01:39:22.050Z",
+    "source": "2-report.md",
+    "source_sha256": "d5ef7118144e2b176ce706b824c2c9615231428b2c02799e43992c1059002e55",
+    "findings": {
+      "total": 63,
+      "by_kind": {
+        "deviation": 14,
+        "bug": 2,
+        "design": 13,
+        "improve": 16,
+        "security": 0,
+        "performance": 2,
+        "docs": 16
+      },
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 20,
+        "low": 33,
+        "info": 10
+      },
+      "by_classification": {
+        "introduced": 56,
+        "pre-existing": 2,
+        "ruled-out": 0,
+        "advisory": 5
+      },
+      "by_resolution": {
+        "open": 0,
+        "fixed": 44,
+        "accepted": 2,
+        "tech-debt": 3,
+        "doc-updated": 14
+      },
+      "deviations_by_type": {
+        "contradiction": 7,
+        "extension": 3,
+        "omission": 4
+      },
+      "pr_review": {
+        "total": 11,
+        "by_kind": {
+          "deviation": 0,
+          "bug": 0,
+          "design": 5,
+          "improve": 5,
+          "security": 0,
+          "performance": 0,
+          "docs": 1
+        },
+        "by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 4,
+          "low": 5,
+          "info": 2
+        }
+      }
+    },
+    "tech_debt": {
+      "total": 5,
+      "ticketed": 0,
+      "unticketed": 5
+    },
+    "tests": {
+      "written": null,
+      "passed": 501,
+      "failed": 0,
+      "skipped": 2,
+      "scopes": 2
+    },
+    "test_runs": {
+      "recorded": 26,
+      "failed": 1,
+      "errors": 0,
+      "interrupted": 0
+    },
+    "closure_issues": []
+  }
+}

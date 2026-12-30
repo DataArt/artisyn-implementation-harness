@@ -1,4 +1,4 @@
-/** The 40 routes the export must contain, written independently of src/routes.ts. */
+/** The 48 routes the export must contain, written independently of src/routes.ts. */
 export const TEAM_ADOPTION_PATH_SLUGS = [
   'requirements',
   'context',
@@ -35,31 +35,53 @@ export const ALTERNATIVE_SLUGS = [
   'kiro',
 ] as const;
 
-/** Comparisons dropped because the tool is not an engineering harness; they redirect. */
-export const RETIRED_ALTERNATIVE_SLUGS = ['pi', 'glean'] as const;
+/**
+ * The seven concept pages under /concepts/, in the Concepts menu's order: industry terms, not
+ * about Implementation Harness. There is no /concepts/ hub page.
+ */
+export const CONCEPT_SLUGS = [
+  'harness-engineering',
+  'ai-harness-vs-agent-vs-framework',
+  'prompt-vs-context-vs-harness-engineering',
+  'context-topology',
+  'ai-software-factory',
+  'adlc',
+  'human-ownership',
+] as const;
+
+/** Concept pages that are noindex "coming soon" placeholders until their articles are written. */
+export const PLACEHOLDER_CONCEPT_SLUGS: readonly string[] = [
+  'ai-harness-vs-agent-vs-framework',
+  'ai-software-factory',
+];
+
+/** Blog posts under /blog/, newest first. */
+export const BLOG_POST_SLUGS = ['rethinking-the-unit-of-work-in-the-age-of-ai'] as const;
 
 export const ROUTES: string[] = [
   '/',
   '/cookbook/context-topology/',
+  '/cookbook/path-to-ai-software-factory/',
   '/cookbook/team-adoption-path/',
   ...TEAM_ADOPTION_PATH_SLUGS.map((slug) => `/cookbook/team-adoption-path/${slug}/`),
   '/get-started/',
   '/harness/',
   '/harness/what-is-an-ai-agent-harness/',
-  '/harness/stack/',
-  '/harness/sdlc/',
-  '/harness/cloud-agents/',
+  '/harness/agentic-stack/',
+  ...CONCEPT_SLUGS.map((slug) => `/concepts/${slug}/`),
   ...ALTERNATIVE_SLUGS.map((slug) => `/harness/vs/${slug}/`),
   '/onboarding/',
   ...ONBOARDING_SLUGS.map((slug) => `/onboarding/${slug}/`),
-  '/cookbook/knowledge-flow/',
-  '/cookbook/operational-graph/',
+  '/harness/knowledge-flow/',
+  '/harness/operational-graph/',
   '/cookbook/case/dogfood/',
-  '/cookbook/agents/',
+  '/agents/',
   '/cookbook/case/migration/',
   '/cookbook/case/adoption/',
   '/comic/',
   '/privacy/',
+  '/blog/',
+  ...BLOG_POST_SLUGS.map((slug) => `/blog/${slug}/`),
 ];
 
 export const NOINDEX_ROUTES = [
@@ -69,21 +91,29 @@ export const NOINDEX_ROUTES = [
     (slug) => `/onboarding/${slug}/`
   ),
   '/comic/',
+  ...PLACEHOLDER_CONCEPT_SLUGS.map((slug) => `/concepts/${slug}/`),
 ];
 
-/** Paths published before the Cookbook restructure, each a redirect page to its new path. */
-export const MOVED_ROUTES: [string, string][] = [
-  ['/inside-the-loop/', '/cookbook/team-adoption-path/'],
-  ...TEAM_ADOPTION_PATH_SLUGS.map((slug): [string, string] => [
-    `/inside-the-loop/${slug}/`,
-    `/cookbook/team-adoption-path/${slug}/`,
-  ]),
-  ['/docs-flow/', '/cookbook/knowledge-flow/'],
-  ['/agents/', '/cookbook/agents/'],
-  ['/dogfood/', '/cookbook/case/dogfood/'],
-  ['/migration-case/', '/cookbook/case/migration/'],
-  ...RETIRED_ALTERNATIVE_SLUGS.map((slug): [string, string] => [
-    `/harness/vs/${slug}/`,
-    '/harness/stack/',
-  ]),
+/**
+ * Paths published before, or created and removed during this story; no exported page exists for
+ * them, so GitHub Pages serves 404.html.
+ */
+export const RETIRED_PATHS: string[] = [
+  '/harness/stack/',
+  '/harness/sdlc/',
+  '/harness/cloud-agents/',
+  '/cookbook/knowledge-flow/',
+  '/cookbook/operational-graph/',
+  '/cookbook/agents/',
+  '/dogfood/',
+  '/docs-flow/',
+  '/migration-case/',
+  '/inside-the-loop/',
+  ...TEAM_ADOPTION_PATH_SLUGS.map((slug) => `/inside-the-loop/${slug}/`),
+  '/harness/vs/pi/',
+  '/harness/vs/glean/',
+  // The Concepts hub and the two pages that moved to Harness (AC-20).
+  '/concepts/',
+  '/concepts/what-is-an-ai-agent-harness/',
+  '/concepts/agentic-stack/',
 ];

@@ -1,4 +1,4 @@
-import type { Stage } from '../cookbook/case/adoption/data';
+import type { Stage } from '../../components/AdoptionJourney';
 
 /**
  * The adoption curve in plain words, for the Onboarding overview. Simplified from the

@@ -392,6 +392,14 @@
   color: var(--muted);
 }
 
+/* The link to the concept page in the opening paragraph: underlined, so it stands apart from the
+   text around it. */
+.ct-concept-link {
+  color: var(--accent2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .ct-link {
   font-size: 12px;
   color: var(--muted);

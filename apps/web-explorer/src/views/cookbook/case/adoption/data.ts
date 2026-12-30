@@ -4,6 +4,8 @@
  * its timing come from the people who ran the workshops.
  */
 
+import type { Stage } from '../../../../components/AdoptionJourney';
+
 export type Score = { label: string; value: string; detail: string };
 
 export const SCORES: Score[] = [
@@ -38,16 +40,6 @@ export const FACTS: Fact[] = [
   { value: '12+', label: 'brand websites', detail: 'served by one estate' },
   { value: '783', label: 'automated tests', detail: 'passed on the framework upgrade' },
 ];
-
-export type Stage = {
-  id: 'denial' | 'resistance' | 'acceptance' | 'advocacy';
-  name: string;
-  when: string;
-  /** The room's mood, summarised by the people who ran the workshops. */
-  mood: string;
-  happened: string;
-  moved: string;
-};
 
 /** The adoption curve the team went through, in order. */
 export const STAGES: Stage[] = [

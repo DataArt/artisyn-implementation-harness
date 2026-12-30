@@ -9,14 +9,15 @@ import {
   Sparkles,
   Workflow,
 } from 'lucide-react';
-import TerminalScenarios from './TerminalScenarios';
+import TerminalScenarios from '../../components/TerminalScenarios';
 import HeroPreview from './HeroPreview';
 import Footer from '../../components/Footer';
 import { repoUrl, docsUrl } from '../../env';
 import { ROUTE_PATHS } from '../../paths';
-import CopyCommand from './CopyCommand';
+import CopyCommand from '../../components/CopyCommand';
 import FadeIn from './FadeIn';
 import { CAPABILITIES, PILLARS } from './capabilities';
+import { scenarios } from './scenarios';
 
 const bootstrapCommand = '/implementation-harness launch';
 const capabilityIcons = [
@@ -93,7 +94,11 @@ export default function Landing() {
               implementing it. This is a simulated run—not a live agent execution.
             </p>
           </div>
-          <TerminalScenarios />
+          <TerminalScenarios
+            scenarios={scenarios}
+            order={['bootstrap', 'design', 'dev']}
+            initial="design"
+          />
         </section>
 
         <section id="capabilities" className="section container" aria-labelledby="cap-heading">

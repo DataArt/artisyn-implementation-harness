@@ -32,12 +32,13 @@ import {
   STANDARDS,
   STORY_FOLDER,
   type Comparison,
-} from './data';
+} from '../../../../data/migration-case';
+import { dollars, minutes, pct, sum } from '../../../../format';
 import LifecycleExplorer from './LifecycleExplorer';
-import { DataTable, Legend, dollars, minutes, pct, sum } from './parts';
+import { DataTable, Legend } from './parts';
 import TimeAndCost from './TimeAndCost';
 import { HUMAN_TIME, LANES, TOTAL_COST, TOTAL_TIME, laneTotal } from './time';
-import './migration-case.css';
+import '../../../../components/article.css';
 
 const GAIN_ICONS: Record<string, LucideIcon> = {
   'Static pages': Files,
@@ -463,7 +464,7 @@ export default function MigrationCase() {
             folder.
           </p>
           <div className="hero-actions">
-            <Link href="/get-started/" className="button button-primary">
+            <Link href={ROUTE_PATHS.getStarted} className="button button-primary">
               Get started <ArrowRight size={16} />
             </Link>
             <a href={story} className="button button-outline">

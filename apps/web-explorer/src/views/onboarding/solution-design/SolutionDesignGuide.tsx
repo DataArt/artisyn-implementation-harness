@@ -14,7 +14,7 @@ import {
   User,
   XCircle,
 } from 'lucide-react';
-import { onboardingPath } from '../../../paths';
+import { ROUTE_PATHS, onboardingPath } from '../../../paths';
 import DecisionMatrix from './DecisionMatrix';
 import StageExplorer from './StageExplorer';
 import {
@@ -502,7 +502,7 @@ export default function SolutionDesignGuide() {
             <code className="mono">/design TKT-123</code>
           </div>
           <div className="sd-cta-links">
-            <Link href="/get-started/">
+            <Link href={ROUTE_PATHS.getStarted}>
               Install the harness <ArrowRight size={14} aria-hidden="true" />
             </Link>
             <Link href={onboardingPath('engineering-protocol')}>

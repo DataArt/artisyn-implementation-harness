@@ -22,7 +22,6 @@ const ROOT = {
     name: 'A <b> site',
     description: 'Uses </script> safely',
   },
-  redirectSrc: '/artisyn-implementation-harness/legacy-hash-redirect.js',
 };
 
 const cspMetas = (html) => html.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/g) ?? [];
@@ -54,13 +53,15 @@ test('post-export: hashes inline executable scripts, not JSON data blocks', asyn
   assert.ok(!policy.includes(sha('{"data":true}')));
 });
 
-test('post-export: JSON-LD and the redirect script go before the first head script, escaped', async () => {
+test('post-export: the landing JSON-LD goes before the first head script, escaped, with no redirect script', async () => {
   const { signPage } = await load();
-  const out = signPage(PAGE, { site: SITE, upgradeInsecure: true, root: ROOT });
+  const out = signPage(PAGE, { site: SITE, upgradeInsecure: true, jsonLd: ROOT.jsonLd });
   const ld = out.indexOf('<script type="application/ld+json">');
-  const redirect = out.indexOf(`<script src="${ROOT.redirectSrc}"></script>`);
   const firstOriginal = out.indexOf('<script>self.__boot=1</script>');
-  assert.ok(ld > 0 && redirect > ld && firstOriginal > redirect);
+  assert.ok(ld > 0 && firstOriginal > ld);
+  // The legacy #/ hash redirect is retired (DEV-20261229-JM01): no script is injected for it.
+  assert.ok(!out.includes('legacy-hash-redirect'));
+  assert.equal(out.match(/<script src=/g).length, 1);
   const ldText = out
     .slice(ld)
     .match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
@@ -87,13 +88,18 @@ test('post-export: --resign replaces the earlier injections and drops upgrade-in
   const prod = signPage(PAGE, {
     site: SITE,
     upgradeInsecure: true,
-    root: ROOT,
+    jsonLd: ROOT.jsonLd,
     originTrialToken: 'tok',
   });
-  const local = signPage(prod, { site: LOCAL, upgradeInsecure: false, root: ROOT, resign: true });
+  const local = signPage(prod, {
+    site: LOCAL,
+    upgradeInsecure: false,
+    jsonLd: ROOT.jsonLd,
+    resign: true,
+  });
   assert.equal(cspMetas(local).length, 1);
   assert.equal(local.match(/application\/ld\+json/g).length, 1);
-  assert.equal(local.split(ROOT.redirectSrc).length - 1, 1);
+  assert.equal(local.match(/<script src=/g).length, 1);
   const policy = policyOf(local);
   assert.ok(policy.includes(`${LOCAL}/`));
   assert.ok(!policy.includes(SITE));
@@ -186,6 +192,63 @@ test('post-export structured data: pages with no route above them get WebPage, l
   assert.deepEqual(typesOf(pageJsonLd(REGISTRY[3], ctx)), ['WebPage']);
   assert.deepEqual(typesOf(pageJsonLd(REGISTRY[0], ctx)), ['SoftwareSourceCode', 'WebSite']);
   assert.equal(pageJsonLd(REGISTRY[4], ctx), undefined);
+});
+
+// DEV-20261229-JM01: a blog post's registry entry carries `post`, and gets BlogPosting, not WebPage.
+
+const MEDIUM =
+  'https://medium.com/@antonio.merkulov/rethinking-the-unit-of-work-in-the-age-of-ai-2d3b393ca2ca';
+const BLOG_HUB = {
+  path: '/blog/',
+  title: 'AI engineering blog',
+  description: 'Posts.',
+  index: true,
+  sources: [],
+};
+const BLOG_POST = {
+  path: '/blog/rethinking-the-unit-of-work-in-the-age-of-ai/',
+  title: 'Rethinking the Unit of Work in the Age of AI',
+  description: 'Summary of the article.',
+  image: { path: '/images/blog/unit-of-work.png', width: 1400, height: 788, alt: 'Cover' },
+  index: true,
+  sources: [],
+  post: {
+    datePublished: '2026-12-28',
+    author: 'Anton Merkulov',
+    authorUrl: 'https://medium.com/@antonio.merkulov',
+    isBasedOn: MEDIUM,
+  },
+};
+
+test('post-export structured data: a blog post gets BlogPosting with its BreadcrumbList; the hub stays a WebPage', async () => {
+  const { pageJsonLd } = await load();
+  const blogCtx = { ...ctx, routes: [...REGISTRY, BLOG_HUB, BLOG_POST] };
+  const ld = pageJsonLd(BLOG_POST, blogCtx);
+  assert.deepEqual(typesOf(ld), ['BlogPosting', 'BreadcrumbList']);
+  const posting = ld['@graph'].find((n) => n['@type'] === 'BlogPosting');
+  assert.equal(posting.headline, BLOG_POST.title);
+  assert.equal(posting.description, BLOG_POST.description);
+  assert.equal(posting.datePublished, '2026-12-28');
+  assert.equal(posting.dateModified, '2026-12-28');
+  assert.deepEqual(posting.author, {
+    '@type': 'Person',
+    name: 'Anton Merkulov',
+    url: 'https://medium.com/@antonio.merkulov',
+  });
+  // Without authorUrl the author is the name only.
+  const noUrl = { ...BLOG_POST.post };
+  delete noUrl.authorUrl;
+  const plain = pageJsonLd({ ...BLOG_POST, post: noUrl }, blogCtx)['@graph'][0];
+  assert.deepEqual(plain.author, { '@type': 'Person', name: 'Anton Merkulov' });
+  assert.equal(posting.image, `${SITE}/images/blog/unit-of-work.png`);
+  assert.equal(posting.url, `${SITE}${BLOG_POST.path}`);
+  assert.equal(posting.isBasedOn, MEDIUM);
+  const crumbs = ld['@graph'].find((n) => n['@type'] === 'BreadcrumbList').itemListElement;
+  assert.deepEqual(
+    crumbs.map((c) => c.item),
+    [`${SITE}/`, `${SITE}/blog/`, `${SITE}${BLOG_POST.path}`]
+  );
+  assert.deepEqual(typesOf(pageJsonLd(BLOG_HUB, blogCtx)), ['WebPage']);
 });
 
 // RF-036: Lighthouse reads <origin>/robots.txt and <origin>/llms.txt under the page CSP.
@@ -286,4 +349,41 @@ test('post-export registryAncestors: only route paths above the page, nearest la
   assert.deepEqual(registryAncestors('/cookbook/team-adoption-path/', byPath), []);
   assert.deepEqual(registryAncestors('/cookbook/case/migration/', byPath), []);
   assert.deepEqual(registryAncestors('/', byPath), []);
+});
+
+// RF-025: a section with no hub page (Concepts) still gives its pages Home › page.
+
+const CONCEPT = {
+  path: '/concepts/harness-engineering/',
+  title: 'Harness engineering',
+  description: 'Concept.',
+  index: true,
+  sources: [],
+};
+
+test('post-export breadcrumbTrail: registry ancestors, Home › page in a hubless section, else none', async () => {
+  const { breadcrumbTrail } = await load();
+  const byPath = new Map([...REGISTRY, CONCEPT].map((r) => [r.path, r]));
+  assert.deepEqual(breadcrumbTrail('/cookbook/team-adoption-path/context/', byPath), [
+    '/',
+    '/cookbook/team-adoption-path/',
+    '/cookbook/team-adoption-path/context/',
+  ]);
+  assert.deepEqual(breadcrumbTrail(CONCEPT.path, byPath), ['/', CONCEPT.path]);
+  assert.deepEqual(breadcrumbTrail('/get-started/', byPath), []);
+  assert.deepEqual(breadcrumbTrail('/concepts/', byPath), []);
+});
+
+test('post-export structured data: a concept page gets WebPage + a 2-item BreadcrumbList, Home › page', async () => {
+  const { pageJsonLd } = await load();
+  const ld = pageJsonLd(CONCEPT, { ...ctx, routes: [...REGISTRY, CONCEPT] });
+  assert.deepEqual(typesOf(ld), ['BreadcrumbList', 'WebPage']);
+  const crumbs = ld['@graph'].find((n) => n['@type'] === 'BreadcrumbList').itemListElement;
+  assert.deepEqual(
+    crumbs.map((c) => [c.position, c.name, c.item]),
+    [
+      [1, 'Home', `${SITE}/`],
+      [2, CONCEPT.title, `${SITE}${CONCEPT.path}`],
+    ]
+  );
 });

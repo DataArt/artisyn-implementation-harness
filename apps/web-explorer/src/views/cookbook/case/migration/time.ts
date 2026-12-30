@@ -1,6 +1,6 @@
 import { seriesDark } from '../../../../theme';
-import { COST, TIME } from './data';
-import { sum } from './parts';
+import { COST, TIME } from '../../../../data/migration-case';
+import { sum } from '../../../../format';
 
 export type Lane = 'agent' | 'developer' | 'other';
 
