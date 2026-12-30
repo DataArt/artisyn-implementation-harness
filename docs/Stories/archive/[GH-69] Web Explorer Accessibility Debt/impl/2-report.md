@@ -16,8 +16,8 @@ updated: { by: process:dev-context, at: 2026-12-30T15:53:42Z }
 | Branch | `feat/gh-69-web-explorer-accessibility-debt`                                                                   |
 | PR     | —                                                                                                              |
 | Author | Anton Merkulov                                                                                                 |
-| Status | 🔄 In Progress                                                                                                 |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete                                                                                                    |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Context Sources
 
@@ -79,17 +79,17 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2h 56m 54s · Wait: 49m 6s · Unclassified: 2m 30s
+Observed work: 3h 0m 11s · Wait: 52m 13s · Unclassified: 2m 30s
 
-| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed     | Work       | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
-| ---------- | ------------------------ | ------------------------ | ----------- | ---------- | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
-| context    | 2026-12-30T15:53:34.706Z | 2026-12-30T16:01:03.065Z | 7m 28s      | 1m 27s     | 6m 1s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| ceremony   | 2026-12-30T16:01:14.563Z | 2026-12-30T16:02:43.934Z | 1m 29s      | 48s        | 42s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| plan       | 2026-12-30T16:02:43.986Z | 2026-12-30T16:19:39.185Z | 16m 55s     | 16m 17s    | 38s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| implement  | 2026-12-30T16:19:39.227Z | 2026-12-30T18:16:05.028Z | 1h 56m 26s  | 1h 40m 39s | 13m 28s | unavailable  | unavailable   | from_tracking_start | 1        | 1             | ⚠️ failed check |
-| test       | 2026-12-30T18:16:05.073Z | 2026-12-30T19:01:09.006Z | 45m 4s      | 20m 56s    | 24m 8s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| document   | 2026-12-30T19:01:09.051Z | unavailable              | unavailable | 36m 46s    | 4m 9s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
-| completion | unavailable              | unavailable              | unavailable | 0s         | 0s      | unavailable  | unavailable   | from_tracking_start | 0        | 0             | —               |
+| Stage      | Started (UTC)            | Completed (UTC)          | Elapsed    | Work       | Wait    | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
+| ---------- | ------------------------ | ------------------------ | ---------- | ---------- | ------- | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
+| context    | 2026-12-30T15:53:34.706Z | 2026-12-30T16:01:03.065Z | 7m 28s     | 1m 27s     | 6m 1s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| ceremony   | 2026-12-30T16:01:14.563Z | 2026-12-30T16:02:43.934Z | 1m 29s     | 48s        | 42s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| plan       | 2026-12-30T16:02:43.986Z | 2026-12-30T16:19:39.185Z | 16m 55s    | 16m 17s    | 38s     | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| implement  | 2026-12-30T16:19:39.227Z | 2026-12-30T18:16:05.028Z | 1h 56m 26s | 1h 40m 39s | 13m 28s | unavailable  | unavailable   | from_tracking_start | 1        | 1             | ⚠️ failed check |
+| test       | 2026-12-30T18:16:05.073Z | 2026-12-30T19:01:09.006Z | 45m 4s     | 20m 56s    | 24m 8s  | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| document   | 2026-12-30T19:01:09.051Z | 2026-12-30T19:42:38.216Z | 41m 29s    | 37m 20s    | 4m 9s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
+| completion | 2026-12-30T19:42:38.289Z | 2026-12-30T19:48:28.864Z | 5m 51s     | 2m 43s     | 3m 7s   | unavailable  | unavailable   | from_tracking_start | 1        | 0             | —               |
 
 Quality (recorded inventory): findings 81 · open 0 · PR findings 14 · critical 0 · debt 6 · tests written unavailable · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -100,7 +100,7 @@ Quality (recorded inventory): findings 81 · open 0 · PR findings 14 · critica
 
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2h 56m 54s · Wait: 49m 6s · Unclassified: 2m 30s
+Observed work: 3h 0m 11s · Wait: 52m 13s · Unclassified: 2m 30s
 
 | Step                                                              | Started (UTC)            | Completed (UTC)          | Elapsed | Work    | Wait   | Input tokens | Output tokens | Coverage            | Attempts | Failed checks | Flags           |
 | ----------------------------------------------------------------- | ------------------------ | ------------------------ | ------- | ------- | ------ | ------------ | ------------- | ------------------- | -------- | ------------- | --------------- |
@@ -290,14 +290,14 @@ By `@web-explorer`; the orchestrator deleted the baseline file (the worker has n
 
 ## Tech Debt
 
-| #    | Description                                                                                                                                                                                                                           | Type    | Tracker | Finding | Owner     | Next action                                                                                                                                                 |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- | ------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TD-1 | The shipped canonical `01 Principles.md` and the canonical template docs do not carry the Mermaid text-version rule; harness scope, out of GH-69                                                                                      | cleanup | —       | RF-018  | Developer | Carry the rule into `skills/implementation-harness/canonical/` in a harness change (offer a ticket at Completion)                                           |
-| TD-2 | Raw colour literals outside the rules GH-69 touched, page-local literal tokens and dead CSS (RF-027, RF-033, RF-034); tokenise them onto `--accent`, `--accent-ink` and `--accent-strong`                                             | cleanup | —       | RF-027  | Developer | One sweep of the listed files (plus the TAP/comic-local tokens and dead CSS in RF-033/034), with a raw-value lint rule if NFR-DS3's CI target lands         |
-| TD-3 | Knowledge Flow on phones: the inspector is a fixed 275 px and drag-to-pan only starts between cards                                                                                                                                   | ux      | —       | RF-042  | Developer | Narrow-screen inspector (overlay or bottom sheet) and pan from anywhere except a button                                                                     |
-| TD-4 | Diagram text versions: a unit check that every Knowledge Flow node is listed once (RF-043); opening the text version refits the canvas and drops the visitor's pan and zoom; Team Adoption Path text topics could link to their pages | cleanup | —       | RF-043  | Developer | One small follow-up in `KnowledgeFlow.tsx` and `TeamAdoptionPathHub.tsx`                                                                                    |
-| TD-5 | About 18 SVG charts in `src/charts/` have no role, name or adjacent text version (NFR-A2)                                                                                                                                             | ux      | —       | RF-059  | Developer | Add a text equivalent to each chart (reuse the shared Text version component); listed as a known failure in the conformance record                          |
-| TD-6 | NFR-A19 findings on GH-69 pages: unmarked focus on the Team Adoption Path map edges (RF-065), 320 px reflow on the hub, `/quality/` (RF-066) and `/agents/` (RF-067), reduced-motion iteration count (RF-068)                         | ux      | —       | RF-065  | Developer | `edgesFocusable={false}` or an edge focus style; `.cols--2/--3` stack below ~600 px; badge wraps; `animation-iteration-count: 1` in the reduced-motion rule |
+| #    | Description                                                                                                                                                                                                                           | Type    | Tracker                                                                      | Finding | Owner     | Next action                                                                                                                                                 |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------- | ------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TD-1 | The shipped canonical `01 Principles.md` and the canonical template docs do not carry the Mermaid text-version rule; harness scope, out of GH-69                                                                                      | cleanup | [GH-71](https://github.com/DataArt/artisyn-implementation-harness/issues/71) | RF-018  | Developer | Carry the rule into `skills/implementation-harness/canonical/` in a harness change (offer a ticket at Completion)                                           |
+| TD-2 | Raw colour literals outside the rules GH-69 touched, page-local literal tokens and dead CSS (RF-027, RF-033, RF-034); tokenise them onto `--accent`, `--accent-ink` and `--accent-strong`                                             | cleanup | [GH-71](https://github.com/DataArt/artisyn-implementation-harness/issues/71) | RF-027  | Developer | One sweep of the listed files (plus the TAP/comic-local tokens and dead CSS in RF-033/034), with a raw-value lint rule if NFR-DS3's CI target lands         |
+| TD-3 | Knowledge Flow on phones: the inspector is a fixed 275 px and drag-to-pan only starts between cards                                                                                                                                   | ux      | [GH-71](https://github.com/DataArt/artisyn-implementation-harness/issues/71) | RF-042  | Developer | Narrow-screen inspector (overlay or bottom sheet) and pan from anywhere except a button                                                                     |
+| TD-4 | Diagram text versions: a unit check that every Knowledge Flow node is listed once (RF-043); opening the text version refits the canvas and drops the visitor's pan and zoom; Team Adoption Path text topics could link to their pages | cleanup | [GH-71](https://github.com/DataArt/artisyn-implementation-harness/issues/71) | RF-043  | Developer | One small follow-up in `KnowledgeFlow.tsx` and `TeamAdoptionPathHub.tsx`                                                                                    |
+| TD-5 | About 18 SVG charts in `src/charts/` have no role, name or adjacent text version (NFR-A2)                                                                                                                                             | ux      | [GH-71](https://github.com/DataArt/artisyn-implementation-harness/issues/71) | RF-059  | Developer | Add a text equivalent to each chart (reuse the shared Text version component); listed as a known failure in the conformance record                          |
+| TD-6 | NFR-A19 findings on GH-69 pages: unmarked focus on the Team Adoption Path map edges (RF-065), 320 px reflow on the hub, `/quality/` (RF-066) and `/agents/` (RF-067), reduced-motion iteration count (RF-068)                         | ux      | [GH-71](https://github.com/DataArt/artisyn-implementation-harness/issues/71) | RF-065  | Developer | `edgesFocusable={false}` or an edge focus style; `.cols--2/--3` stack below ~600 px; badge wraps; `animation-iteration-count: 1` in the reduced-motion rule |
 
 <!--
 Type values: blocker · dependency · cleanup · security · performance · ux
@@ -359,6 +359,17 @@ plan Solution, an implementation note or an RF row. Empty means no doc impact wa
 identified, not that docs were skipped; say so in a line below the table. -->
 
 Closure (Document stage): deviation audit ran (RF-059–RF-068; the developer decided RF-039/059/060/061/062 and TD-6). Three consistency rounds ran (RF-069–RF-081); the last returned no findings. Every RF row is fixed, accepted, tech-debt or doc-updated. No critical or high finding was accepted or deferred. Every TD row (TD-1–TD-6) has an owner and a next action, and none waives a required AC. `quality validate` passes. The developer chose to fix RF-039, RF-061 and RF-062 in code during this stage; they were verified with build, typecheck, lint, e2e 597/597 and Lighthouse, with a satellite review (go).
+
+## Completion
+
+- **Date:** 2026-12-30
+- **Archive:** `docs/Stories/archive/[GH-69] Web Explorer Accessibility Debt/`
+- **PR title:** `fix(web-explorer): meet WCAG 2.2 AA across Web Explorer and add diagram text versions`
+- **External actions (developer: "1 Tracker, 3 Archive commit, 4 Open the PR, create 1 new ticket for TDs and web-docs leftovers"):**
+  - GH-69: all 18 checkboxes ticked; the Web Docs palette answer recorded under Open questions. The move to **Testing** (a comment with the PR link) waits for the PR; **Done** follows the merge via `Closes #69`.
+  - One consolidated follow-up, [GH-71](https://github.com/DataArt/artisyn-implementation-harness/issues/71): TD-1 to TD-6, the remaining Web Explorer known failures (NFR-A15 copy announce, header menus ≤700 px) and Web Docs accessibility (axe and Lighthouse checks, theme contrast, keyboard pass).
+  - Other accessibility tickets to close: none open. #25 was already closed; #40 and #41 are feature tickets with an accessibility criterion pointing at #69, so they stay open.
+  - Archive commit made on `feat/gh-69-web-explorer-accessibility-debt`. The PR opens after the developer pushes.
 
 ## Efforts Spent
 

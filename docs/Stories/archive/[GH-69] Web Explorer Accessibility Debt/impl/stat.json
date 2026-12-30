@@ -7,7 +7,7 @@
   "ticket_created_at": "2026-12-30T12:35:32Z",
   "ticket_created_source": "GitHub issue createdAt",
   "started_at": "2026-12-30T15:53:34.706Z",
-  "completed_at": null,
+  "completed_at": "2026-12-30T19:48:28.913Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -82,22 +82,30 @@
     },
     {
       "id": "document",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "22ad7f4f-db09-4f73-8018-f6de1653f944",
           "started_at": "2026-12-30T19:01:09.051Z",
-          "ended_at": null,
+          "ended_at": "2026-12-30T19:42:38.216Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "f9bc8d6a-ae72-4cfe-b79f-9cf2e91cfe02",
+          "started_at": "2026-12-30T19:42:38.289Z",
+          "ended_at": "2026-12-30T19:48:28.864Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     }
   ],
@@ -3076,8 +3084,42 @@
       "kind": "work",
       "activity": "documentation",
       "started_at": "2026-12-30T19:42:04.017Z",
-      "ended_at": null,
-      "last_observed_at": "2026-12-30T19:42:04.017Z"
+      "ended_at": "2026-12-30T19:42:38.216Z",
+      "last_observed_at": "2026-12-30T19:42:38.216Z"
+    },
+    {
+      "id": "a9673dbd-fa7a-49ff-bd88-1da3911993f1",
+      "stage_id": "completion",
+      "stage_attempt_id": "f9bc8d6a-ae72-4cfe-b79f-9cf2e91cfe02",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T19:42:38.289Z",
+      "ended_at": "2026-12-30T19:43:25.196Z",
+      "last_observed_at": "2026-12-30T19:43:25.196Z"
+    },
+    {
+      "id": "86561063-f3d8-44ff-92d7-1c8dc49caaab",
+      "stage_id": "completion",
+      "stage_attempt_id": "f9bc8d6a-ae72-4cfe-b79f-9cf2e91cfe02",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-12-30T19:43:25.196Z",
+      "ended_at": "2026-12-30T19:46:32.469Z",
+      "last_observed_at": "2026-12-30T19:46:32.469Z"
+    },
+    {
+      "id": "18ea6118-905f-4866-8d28-c274a3fc2649",
+      "stage_id": "completion",
+      "stage_attempt_id": "f9bc8d6a-ae72-4cfe-b79f-9cf2e91cfe02",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-30T19:46:32.469Z",
+      "ended_at": "2026-12-30T19:48:28.864Z",
+      "last_observed_at": "2026-12-30T19:48:28.864Z"
     }
   ],
   "checks": [
@@ -4998,21 +5040,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "f9bc8d6a-ae72-4cfe-b79f-9cf2e91cfe02",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T19:46:32.521Z",
+      "ended_at": "2026-12-30T19:46:32.521Z",
+      "result": "passed",
+      "evidence_ref": "Developer: '1 Tracker, 3 Archive commit, 4 Open the PR, create 1 new ticket for TDs and web-docs leftovers'; then: 'create please 1 ticket from all TDs and all remaining accessibility activities post in this ticket, other acc tickets needs to be closed... we also have to fix acc for web-docs, add this to the new ticket'",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-30T19:42:04.129Z",
-    "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 10613.518999999995,
-    "observed_wait_seconds": 2945.528,
+    "as_of": "2026-12-30T19:48:28.996Z",
+    "lead_time_seconds": 25976.913,
+    "cycle_time_seconds": 14094.207,
+    "observed_work_seconds": 10811.019999999995,
+    "observed_wait_seconds": 3132.801,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 150.41500000000497,
+    "unclassified_seconds": 150.42500000000427,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1476.085,
+    "approval_wait_seconds": 1663.358,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.9375,
     "human_reported_seconds": null,
@@ -5021,9 +5078,9 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-30T19:42:04.122Z",
+    "as_of": "2026-12-30T19:48:28.988Z",
     "source": "2-report.md",
-    "source_sha256": "af399e4dc27951035378ffdcf20fe49024263be9e5b6d32216d01891f6794521",
+    "source_sha256": "be7ec947adf39e0e362fddb354f6e703e46f2e479614d9e28530a862c0592eda",
     "findings": {
       "total": 81,
       "by_kind": {
@@ -5082,8 +5139,8 @@
     },
     "tech_debt": {
       "total": 6,
-      "ticketed": 0,
-      "unticketed": 6
+      "ticketed": 6,
+      "unticketed": 0
     },
     "tests": {
       "written": null,
