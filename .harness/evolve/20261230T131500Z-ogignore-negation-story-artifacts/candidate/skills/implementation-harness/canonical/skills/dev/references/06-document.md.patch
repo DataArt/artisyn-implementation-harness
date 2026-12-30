@@ -1,0 +1,15 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/references/06-document.md b/skills/implementation-harness/canonical/skills/dev/references/06-document.md
+index 978a31a..d3b678c 100644
+--- a/skills/implementation-harness/canonical/skills/dev/references/06-document.md
++++ b/skills/implementation-harness/canonical/skills/dev/references/06-document.md
+@@ -137,8 +137,8 @@ affected rows.
+ For each row marked done (new or updated — this doc just graduated), call
+ `node docs/.og/cli.mjs index --dir . --doc <source-path> --edge <type> --to
+ <destination-path>` automatically — edge direction is source-first, matching the
+-edge-type names (`impl-to-hld` etc.): `<source-path>` is this ticket's `1-plan.md`
+-or `2-report.md`, whichever is the source of the change; `<destination-path>` is
++edge-type names (`impl-to-hld` etc.): `<source-path>` is this ticket's `2-report.md`
++(it stays in the graph when `docs/.ogignore` drops story working files); `<destination-path>` is
+ the HLD/LLD/Engineering Guide doc that just graduated (the row marked done
+ above); `<type>` is the matching graduation edge
+ (`impl-to-hld`/`impl-to-lld`/`impl-to-engineering-guide`). An app README is outside

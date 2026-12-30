@@ -1,0 +1,15 @@
+diff --git a/skills/implementation-harness/references/reindex-graph.md b/skills/implementation-harness/references/reindex-graph.md
+index 1e486b5..7ee415a 100644
+--- a/skills/implementation-harness/references/reindex-graph.md
++++ b/skills/implementation-harness/references/reindex-graph.md
+@@ -106,6 +106,10 @@ line, `#` comments allowed:
+ - A line with `*` is a glob over the project-relative path. `**` matches any folders,
+   none included. `*` stays within one path segment. `docs/**/drafts/*.md` matches
+   `docs/drafts/a.md` and `docs/Guide/x/drafts/a.md`.
++- A line that starts with `!` puts matching docs back in scope. The last matching
++  line decides, so a `!` line goes after the rule it narrows. To keep only the
++  implementation report of each story: `docs/Stories/`, then
++  `!docs/Stories/**/impl/2-report.md`.
+ 
+ The package ships two defaults: `docs/**/index.md` and `docs/**/log.md`. Navigation
+ pages and logs are not graph nodes, and `docs/index.md`, the site home, is one of

@@ -1,0 +1,13 @@
+diff --git a/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md b/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md
+index 632b77f..ee967bb 100644
+--- a/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md	
++++ b/skills/implementation-harness/canonical/docs/Engineering Guide/Lifecycles/01 Dev Lifecycle.md	
+@@ -135,7 +135,7 @@ All artifacts live in `Stories/[TICKET] name/impl/` (ASCII folder names only), a
+ - The stage owns **where** and **what**, the writer owns **how**: it reads the Documentation Structure article for tiers and placement, never restates the doc principles.
+ - **Deviation audit:** `@architect`, read-only, compares what was built against the active HLD and its NFRs, tagging each finding contradiction / extension / omission. LLD lag is a doc update, not a deviation. An intelligent checkpoint: anything critical, high or undecided is settled with the developer (fix / accept / retarget) before the docs are planned. Uses **review-gate**.
+ - **Doc impact list:** one table in `2-report.md` (`## Documentation`): doc or section, tier, action (new / updated / retired), why. Every row traces to the plan's Solution, an implementation note or a finding. Approved-design impacts are rows too. An HLD row that changes a settled decision needs an authorising finding.
+-- **Write:** the whole list goes to `@docs-writer` in one call, with the source material per row. It applies the doc principles and fixes navigation and references for retired docs.
++- **Write:** new and renamed terms are settled in the terminology registry first. Then the rows go to `@docs-writer` with the source material per row and one shared brief: split by tier across writers that run at the same time when there are five or more rows in more than one tier, otherwise to one writer in one call. It applies the doc principles and fixes navigation and references for retired docs.
+ - **Consistency review:** `@architect` cross-checks the written docs against each other, the HLD and the code; routine fixes go back through `@docs-writer`, at most three rounds, then the developer decides.
+ - Ends with one sign-off on the written table and the closed ledgers. Archiving is Completion's job.
+ 

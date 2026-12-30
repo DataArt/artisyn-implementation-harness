@@ -1,0 +1,12 @@
+diff --git a/skills/implementation-harness/canonical/skills/dev/INTENT.md b/skills/implementation-harness/canonical/skills/dev/INTENT.md
+index 99d00e7..a6f93df 100644
+--- a/skills/implementation-harness/canonical/skills/dev/INTENT.md
++++ b/skills/implementation-harness/canonical/skills/dev/INTENT.md
+@@ -122,6 +122,7 @@ resolves the ID from its own definition. Keeping that mapping in one place
+ - [ ] Plan Step 3 does not use the host's native planning mode (the stage writes files and
+       delegates); the Plan phase sign-off at Step 5 is its only gate.
+ - [ ] Plan Step 1 writes tests by default when the project has a test setup for the touched layers (type chosen from the work, existing framework only); skipping it requires a stated reason in the plan. Its verification is "suite runs, new cases red as expected", recorded as a passed self-sourced acceptance check so the metrics gate can close the step.
++- [ ] Every plan step after the first has a `Depends on` line, and a plan of four or more steps that is not one chain has a step map. Implement starts a second step beside an active one only with `step start --parallel`, for steps the map shows as independent with no shared file, and names the step on each check with `--step`.
+ 
+ ## Component-agent routing
+ 

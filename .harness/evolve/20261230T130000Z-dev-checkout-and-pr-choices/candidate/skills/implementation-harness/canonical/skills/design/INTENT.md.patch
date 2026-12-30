@@ -1,0 +1,12 @@
+diff --git a/skills/implementation-harness/canonical/skills/design/INTENT.md b/skills/implementation-harness/canonical/skills/design/INTENT.md
+index 6835d9a..08e3876 100644
+--- a/skills/implementation-harness/canonical/skills/design/INTENT.md
++++ b/skills/implementation-harness/canonical/skills/design/INTENT.md
+@@ -158,6 +158,7 @@ resolves the ID from its own definition. Keeping that mapping in one place
+ 
+ ## Verify checklist
+ 
++- [ ] Ceremony Step 2 asks who checks out the feature branch (the assistant, the developer, or stay on a non-default branch); the assistant runs the checkout only on that choice
+ - [ ] Every proposed commit message and branch name in `TEMPLATE.md` and `references/*.md` follows the project's own format from Q7; the Conventions article and the skill agree
+ - [ ] TEMPLATE.md starts with `---` frontmatter containing `name:` (skill name) and `description:` (trigger conditions for this skill)
+ - [ ] Route section covers all ten entry forms: `context-gathering`, `ceremony`, `frame`, `research`, `evaluate`, `solution`, `review-gate`, `address-feedback`, `publish`, `complete`, and bare-ticket full chain, plus the ambiguous-stage-word ask
