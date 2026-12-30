@@ -158,8 +158,8 @@ test('check-imports: the owner and rule classify page folders, section files and
     ['landing/Landing.tsx', 'landing/scenarios.ts', true],
     // Another page folder, same section or not; another section's level files.
     [
-      'harness/what-is-an-ai-agent-harness/WhatIsHarness.tsx',
-      'harness/agentic-stack/AgenticStack.tsx',
+      'concepts/what-is-an-ai-agent-harness/WhatIsHarness.tsx',
+      'concepts/agentic-stack/AgenticStack.tsx',
       false,
     ],
     ['cookbook/case/adoption/AdoptionCase.tsx', 'cookbook/case/migration/parts.tsx', false],

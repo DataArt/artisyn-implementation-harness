@@ -260,7 +260,7 @@ export const routes: RouteEntry[] = [
       'agent-harness-framework',
     ],
     sources: [
-      'src/views/harness/what-is-an-ai-agent-harness',
+      'src/views/concepts/what-is-an-ai-agent-harness',
       'src/components/concept-shell.css',
       'src/components/Rings.tsx',
     ],
@@ -273,7 +273,7 @@ export const routes: RouteEntry[] = [
     index: true,
     keywords: ['agentic-stack', 'agent-harness', 'coding-agents', 'llm', 'comparison'],
     sources: [
-      'src/views/harness/agentic-stack',
+      'src/views/concepts/agentic-stack',
       'src/components/concept-shell.css',
       'src/components/Rings.tsx',
     ],

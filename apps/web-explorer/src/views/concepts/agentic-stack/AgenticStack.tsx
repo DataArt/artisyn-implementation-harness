@@ -187,7 +187,7 @@ export default function AgenticStack() {
     <>
       <main className="container section mc-page as-page">
         <header className="mc-hero">
-          <span className="mc-eyebrow">HARNESS · AGENTIC STACK</span>
+          <span className="mc-eyebrow">CONCEPT · AGENTIC STACK</span>
           <h1>Four shelves, not one product category.</h1>
           <p className="mc-hero-lead">
             Skills frameworks, coding agents, IDEs, model APIs and enterprise AI platforms get

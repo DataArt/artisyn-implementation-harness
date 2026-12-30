@@ -72,7 +72,7 @@ export default function WhatIsHarness() {
     <>
       <main className="container section mc-page as-page">
         <header className="mc-hero">
-          <span className="mc-eyebrow">HARNESS · DEFINITION</span>
+          <span className="mc-eyebrow">CONCEPT · DEFINITION</span>
           <h1>What is an AI agent harness?</h1>
           <p className="mc-hero-lead">
             A model on its own only turns text into text. A harness is everything around it that

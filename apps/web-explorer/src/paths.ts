@@ -7,6 +7,8 @@
 export const ROUTE_PATHS = {
   // Concepts: industry terms, not about Implementation Harness. No hub page; the menu lists them.
   harnessEngineering: '/concepts/harness-engineering/',
+  whatIsHarness: '/concepts/what-is-an-ai-agent-harness/',
+  agenticStack: '/concepts/agentic-stack/',
   /** A placeholder until its article is written. */
   harnessVsAgent: '/concepts/ai-harness-vs-agent-vs-framework/',
   promptVsContext: '/concepts/prompt-vs-context-vs-harness-engineering/',
@@ -15,12 +17,10 @@ export const ROUTE_PATHS = {
   softwareFactory: '/concepts/ai-software-factory/',
   aiNativeSdlc: '/concepts/adlc/',
   humanOwnership: '/concepts/human-ownership/',
-  // Harness: the product's features, the background pages and the comparisons under vs.
+  // Harness: the product's features and the comparisons under vs.
   harness: '/harness/',
   knowledgeFlow: '/harness/knowledge-flow/',
   operationalGraph: '/harness/operational-graph/',
-  whatIsHarness: '/harness/what-is-an-ai-agent-harness/',
-  agenticStack: '/harness/agentic-stack/',
   // Cookbook: recipes, then case studies.
   contextTopology: '/cookbook/context-topology/',
   pathToSoftwareFactory: '/cookbook/path-to-ai-software-factory/',
@@ -42,54 +42,78 @@ export const CONCEPTS_SECTION = '/concepts/';
 export type Concept = {
   path: string;
   label: string;
-  /** One neutral sentence, shown as the entry's description in the Concepts menu. */
+  /** A few words, shown as the entry's description in the Concepts menu. */
+  summary: string;
+  /** One neutral sentence; the placeholder pages open with it. */
   definition: string;
 };
 
 /**
- * The concept pages, in the developer's order: 1 Harness Engineering, 2 AI Harness vs AI Agent
- * vs Agent Framework, 3 Prompt vs Context vs Harness Engineering, 4 Context Topology, 5 AI
- * Software Factory, 6 ADLC, 7 Human Ownership. Adding an entry adds it to the Concepts menu.
+ * The concept pages, in menu order: Harness Engineering, What is an AI agent harness, AI Harness
+ * vs AI Agent vs Agent Framework, AI agentic stack, Prompt vs Context vs Harness Engineering,
+ * Context Topology, AI Software Factory, ADLC, Human Ownership. Adding an entry adds it to the
+ * Concepts menu.
  */
 export const CONCEPTS: readonly Concept[] = [
   {
     path: ROUTE_PATHS.harnessEngineering,
+    summary: 'Designing the system around a coding agent',
     label: 'What is Harness Engineering?',
     definition:
       'Harness engineering is the practice of designing everything around a model so that a coding agent produces reliable work.',
   },
   {
+    path: ROUTE_PATHS.whatIsHarness,
+    summary: 'Everything around the model',
+    label: 'What is an AI agent harness?',
+    definition:
+      'An AI agent harness is everything around a model that turns its text into useful work, from tools to process.',
+  },
+  {
     path: ROUTE_PATHS.harnessVsAgent,
+    summary: 'Three layers, three different jobs',
     label: 'AI Harness vs AI Agent vs Agent Framework',
     definition:
       'An AI harness, an AI agent and an agent framework are different layers: the framework builds agents, the agent acts, and the harness shapes how it works.',
   },
   {
+    path: ROUTE_PATHS.agenticStack,
+    summary: 'Which tool sits on which shelf',
+    label: 'AI agentic stack',
+    definition:
+      'The AI agentic stack is the set of layers an AI coding setup is built from: models, model access, coding agents and engineering harnesses.',
+  },
+  {
     path: ROUTE_PATHS.promptVsContext,
+    summary: 'One request, one task, one system',
     label: 'Prompt Engineering vs Context Engineering vs Harness Engineering',
     definition:
       'Prompt engineering shapes one request, context engineering shapes what the model sees across a task, and harness engineering shapes the system the agent works in.',
   },
   {
     path: ROUTE_PATHS.contextTopologyConcept,
+    summary: 'How project context is shaped and owned',
     label: 'What is Context Topology?',
     definition:
       'Context topology is the shape of the context an agent works in: its layers, who owns each, and where the boundaries fall.',
   },
   {
     path: ROUTE_PATHS.softwareFactory,
+    summary: 'Agents run the flows, people own results',
     label: 'What is an AI Software Factory?',
     definition:
       'An AI software factory is a delivery setup where agents run validated software lifecycle flows on their own, with people setting intent, approving decisions and owning results.',
   },
   {
     path: ROUTE_PATHS.aiNativeSdlc,
+    summary: 'The lifecycle with agents inside it',
     label: 'What is ADLC?',
     definition:
       'The ADLC, or AI-driven development lifecycle, is the software lifecycle with AI agents working inside its stages, still described differently by every vendor.',
   },
   {
     path: ROUTE_PATHS.humanOwnership,
+    summary: 'A named person owns every result',
     label: 'Human Ownership in Agentic Engineering',
     definition:
       'Agents do the work; a named person owns every decision and every result, and the process makes that ownership visible.',
@@ -154,31 +178,37 @@ export const ALTERNATIVES = [
     slug: 'superpowers',
     name: 'Superpowers',
     summary: 'A popular skills framework for Claude Code',
+    menu: 'Skills framework for Claude Code',
   },
   {
     slug: 'spec-kit',
     name: 'GitHub Spec Kit',
     summary: "GitHub's toolkit for spec-driven development: specify, plan, tasks, implement",
+    menu: "GitHub's spec-driven toolkit",
   },
   {
     slug: 'bmad-method',
     name: 'BMAD Method',
     summary: 'A multi-agent method that runs an AI team from brief and PRD to stories',
+    menu: 'A multi-agent AI team',
   },
   {
     slug: 'aidlc-workflows',
     name: 'AI-DLC Workflows',
     summary: 'A gated, phase-based method for AI-driven development, from the awslabs repository',
+    menu: 'Gated, phase-based AI-DLC',
   },
   {
     slug: 'openspec',
     name: 'OpenSpec',
     summary: 'A lightweight, change-centric spec workflow that works across AI tools',
+    menu: 'Lightweight change-based specs',
   },
   {
     slug: 'kiro',
     name: 'Kiro specs',
     summary: "The spec-driven workflow built into AWS's Kiro IDE",
+    menu: "Kiro IDE's spec workflow",
   },
 ] as const;
 

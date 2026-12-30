@@ -86,7 +86,7 @@ test('the header ends with Get Started as the button, then Docs, then GitHub las
   await expect(docs).toHaveAttribute('target', '_blank');
 });
 
-test('Concepts lists exactly the seven concept pages in order, with no hub link', async ({
+test('Concepts lists exactly the nine concept pages in order, with no hub link', async ({
   page,
 }) => {
   await page.goto(url('/'));
@@ -99,34 +99,23 @@ test('Concepts lists exactly the seven concept pages in order, with no hub link'
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
 });
 
-test('Harness lists the feature overview, Operational Graph, Knowledge Flow, the two background pages and six comparisons under vs, and no concept page', async ({
+test('Harness lists the feature overview, Operational Graph, Knowledge Flow and six comparisons under vs, and no concept page', async ({
   page,
 }) => {
   await page.goto(url('/'));
   const { trigger, panel } = await openMenu(page, 'Harness');
   const hrefs = await hrefsOf(panel);
-  expect(hrefs).toHaveLength(11);
+  expect(hrefs).toHaveLength(9);
   expect([...hrefs].sort()).toEqual(
     [
       href('/harness/'),
       href('/harness/operational-graph/'),
       href('/harness/knowledge-flow/'),
-      href('/harness/what-is-an-ai-agent-harness/'),
-      href('/harness/agentic-stack/'),
       ...ALTERNATIVE_SLUGS.map((slug) => href(`/harness/vs/${slug}/`)),
     ].sort()
   );
   expect(hrefs.filter((h) => h?.includes('/concepts/'))).toEqual([]);
-  const background = panel.getByRole('list', { name: 'Background' });
-  expect(await hrefsOf(background)).toEqual([
-    href('/harness/what-is-an-ai-agent-harness/'),
-    href('/harness/agentic-stack/'),
-  ]);
-  // A moved page keeps its H1.
-  await background.getByRole('link', { name: /^What is an AI agent harness\?/ }).click();
-  await expect(page).toHaveURL(url('/harness/what-is-an-ai-agent-harness/'));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What is an AI agent harness?');
-  await trigger.click();
+  await expect(panel.getByRole('list', { name: 'Background' })).toHaveCount(0);
   const vs = panel.getByRole('list', { name: 'vs' });
   await expect(vs.getByRole('link')).toHaveCount(6);
   await expect(panel.getByRole('link', { name: /^Operational Graph/ })).toHaveAttribute(

@@ -2,7 +2,7 @@
    pages, two Harness pages (what is an AI agent harness, the agentic stack) and the Cookbook
    path to a software factory. Colour tokens, chips, as-of pill, rules, back link and
    screen-reader text. The agentic stack page's own diagram and tables are in
-   views/harness/agentic-stack/agentic-stack.css. Hero, kicker and lead come from
+   views/concepts/agentic-stack/agentic-stack.css. Hero, kicker and lead come from
    components/article.css. */
 
 .as-page {

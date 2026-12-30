@@ -1,4 +1,4 @@
-import WhatIsHarness from '../../../views/harness/what-is-an-ai-agent-harness/WhatIsHarness';
+import WhatIsHarness from '../../../views/concepts/what-is-an-ai-agent-harness/WhatIsHarness';
 import { ROUTE_PATHS, routeFor, toMetadata } from '../../../routes';
 
 export const metadata = toMetadata(routeFor(ROUTE_PATHS.whatIsHarness));

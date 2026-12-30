@@ -4,7 +4,7 @@ import NavMenu, { type NavEntry } from './NavMenu';
 const ENTRIES: NavEntry[] = CONCEPTS.map((c) => ({
   href: c.path,
   label: c.label,
-  description: c.definition,
+  description: c.summary,
 }));
 
 /** Concepts entry of the main navigation: the concept pages in order, with no hub page. */

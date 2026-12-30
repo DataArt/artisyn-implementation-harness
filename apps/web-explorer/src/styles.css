@@ -219,7 +219,7 @@ h2{font-size:clamp(32px,4.1vw,52px);line-height:1.15;letter-spacing:-.02em;margi
 @media(max-width:1100px){.main-nav{gap:14px}}
 @media(max-width:1140px){.main-nav .nav-landing{display:none}}
 /* A long panel scrolls inside the window instead of running past it. */
-.nav-menu-panel{max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain}
+.nav-menu-panel{max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;color-scheme:dark;scrollbar-width:thin;scrollbar-color:var(--card-line) transparent}
 @media(max-width:960px){.main-nav{gap:10px}}
 @media(max-width:900px){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
 @media(max-width:860px){.header-actions{gap:8px}.main-nav a.header-cta{padding:7px 10px}.main-nav a.header-docs{padding:6px 8px}}

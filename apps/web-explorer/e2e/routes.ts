@@ -36,12 +36,14 @@ export const ALTERNATIVE_SLUGS = [
 ] as const;
 
 /**
- * The seven concept pages under /concepts/, in the Concepts menu's order: industry terms, not
+ * The nine concept pages under /concepts/, in the Concepts menu's order: industry terms, not
  * about Implementation Harness. There is no /concepts/ hub page.
  */
 export const CONCEPT_SLUGS = [
   'harness-engineering',
+  'what-is-an-ai-agent-harness',
   'ai-harness-vs-agent-vs-framework',
+  'agentic-stack',
   'prompt-vs-context-vs-harness-engineering',
   'context-topology',
   'ai-software-factory',
@@ -66,8 +68,6 @@ export const ROUTES: string[] = [
   ...TEAM_ADOPTION_PATH_SLUGS.map((slug) => `/cookbook/team-adoption-path/${slug}/`),
   '/get-started/',
   '/harness/',
-  '/harness/what-is-an-ai-agent-harness/',
-  '/harness/agentic-stack/',
   ...CONCEPT_SLUGS.map((slug) => `/concepts/${slug}/`),
   ...ALTERNATIVE_SLUGS.map((slug) => `/harness/vs/${slug}/`),
   '/onboarding/',
@@ -112,8 +112,8 @@ export const RETIRED_PATHS: string[] = [
   ...TEAM_ADOPTION_PATH_SLUGS.map((slug) => `/inside-the-loop/${slug}/`),
   '/harness/vs/pi/',
   '/harness/vs/glean/',
-  // The Concepts hub and the two pages that moved to Harness (AC-20).
+  // The Concepts hub, and the two pages that sat under Harness before moving back to Concepts.
   '/concepts/',
-  '/concepts/what-is-an-ai-agent-harness/',
-  '/concepts/agentic-stack/',
+  '/harness/what-is-an-ai-agent-harness/',
+  '/harness/agentic-stack/',
 ];

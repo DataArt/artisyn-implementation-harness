@@ -67,7 +67,7 @@ test.describe('Concepts pages', () => {
     expect(await mainHrefs(page)).toContain(href('/cookbook/path-to-ai-software-factory/'));
   });
 
-  test('Concepts: the harness vs agent vs framework placeholder links the two Harness background pages', async ({
+  test('Concepts: the harness vs agent vs framework placeholder links the what-is and agentic stack concept pages', async ({
     page,
   }) => {
     await page.goto(url(conceptPath('ai-harness-vs-agent-vs-framework')));
@@ -75,8 +75,8 @@ test.describe('Concepts pages', () => {
       'AI Harness vs AI Agent vs Agent Framework'
     );
     const hrefs = await mainHrefs(page);
-    expect(hrefs).toContain(href('/harness/what-is-an-ai-agent-harness/'));
-    expect(hrefs).toContain(href('/harness/agentic-stack/'));
+    expect(hrefs).toContain(href('/concepts/what-is-an-ai-agent-harness/'));
+    expect(hrefs).toContain(href('/concepts/agentic-stack/'));
   });
 
   test('Concepts: the three-way comparison has a table of the three disciplines', async ({
@@ -104,7 +104,7 @@ test.describe('Concepts pages', () => {
 
   test('Concepts: Harness Engineering links to What is an AI agent harness', async ({ page }) => {
     await page.goto(url(conceptPath('harness-engineering')));
-    expect(await mainHrefs(page)).toContain(href('/harness/what-is-an-ai-agent-harness/'));
+    expect(await mainHrefs(page)).toContain(href('/concepts/what-is-an-ai-agent-harness/'));
   });
 
   test('Concepts: Human Ownership links to the sign-off and guarded-command docs', async ({
