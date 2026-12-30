@@ -2,7 +2,7 @@
 
 Promotional site for the Artisyn Implementation Harness: a Next.js 16 App Router app exported to static HTML, one pre-rendered page per route. Served at the GitHub Pages project-site root and composed with Web Docs by Web Portal.
 
-The header has five sections, each a menu. Concepts (`/concepts/`) holds industry concepts and has no hub page. Harness (`/harness/`) is the product, and Cookbook (`/cookbook/`) shows how the harness is structured and used. Onboarding (`/onboarding/`) and Blog (`/blog/`) complete the set. Outside them sit the landing page, `/get-started/`, `/privacy/`, `/comic/` and `/agents/`. Only the footer links `/agents/`, which lists the WebMCP tools. No path redirects: a retired path serves the 404 page. The route groups are in the [HLD container doc](<../../docs/Target Architecture (HLD)/v1/Containers/Web Explorer.md>).
+The header has five sections. Concepts (`/concepts/`) holds industry concepts and has no hub page. Harness (`/harness/`) is the product, and Cookbook (`/cookbook/`) shows how the harness is structured and used. Onboarding (`/onboarding/`) completes the four header menus. Blog (`/blog/`) is a plain header link to its page of post cards. Outside them sit the landing page, `/get-started/`, `/privacy/`, `/comic/` and `/agents/`. Only the footer links `/agents/`, which lists the WebMCP tools. No path redirects: a retired path serves the 404 page. The route groups are in the [HLD container doc](<../../docs/Target Architecture (HLD)/v1/Containers/Web Explorer.md>).
 
 ## Layout
 

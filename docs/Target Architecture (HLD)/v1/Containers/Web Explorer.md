@@ -21,20 +21,20 @@ tags:
     hld,
   ]
 generated: { by: process:okf-migration, at: 2026-11-09T02:09:56Z }
-updated: { by: process:dev-document, at: 2026-12-30T01:40:00Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T07:51:52Z }
 ---
 
 # Web Explorer Container
 
-Promotional multi-route site at `apps/web-explorer`: a Next.js 16.4 App Router app exported to static files, one `<route>/index.html` per route at a trailing-slash path URL. It has 48 routes and the root `404.html`. The routes are `/`, `/get-started/`, `/comic/`, `/privacy/`, `/agents/` (linked from the footer only) and five sections. Each section is a header menu, in this order:
+Promotional multi-route site at `apps/web-explorer`: a Next.js 16.4 App Router app exported to static files, one `<route>/index.html` per route at a trailing-slash path URL. It has 48 routes and the root `404.html`. The routes are `/`, `/get-started/`, `/comic/`, `/privacy/`, `/agents/` (linked from the footer only) and five sections, in header order. Concepts, Harness, Cookbook and Onboarding are header menus; Blog is a header link to its page of post cards:
 
-| Section    | What it holds                                                          | Routes                                                                                                                                                                                                                                |
-| ---------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Concepts   | Industry concepts, vendor-neutral; no hub page                         | 7 pages under `/concepts/`: `harness-engineering/`, `ai-harness-vs-agent-vs-framework/`, `prompt-vs-context-vs-harness-engineering/`, `context-topology/`, `ai-software-factory/`, `adlc/`, `human-ownership/`                        |
-| Harness    | The product: its features, background pages and comparisons            | `/harness/`, `/harness/operational-graph/`, `/harness/knowledge-flow/`, `/harness/what-is-an-ai-agent-harness/`, `/harness/agentic-stack/` plus 6 comparison pages `/harness/vs/<slug>/`                                              |
-| Cookbook   | How the harness is structured and used                                 | `/cookbook/context-topology/`, `/cookbook/path-to-ai-software-factory/`, and the case studies `/cookbook/case/dogfood/`, `/cookbook/case/migration/`, `/cookbook/team-adoption-path/` plus 10 topic pages, `/cookbook/case/adoption/` |
-| Onboarding | Taking a team onto the harness, step by step                           | `/onboarding/` plus 6 step pages                                                                                                                                                                                                      |
-| Blog       | Short posts that summarise and link a full article published elsewhere | `/blog/` plus one page per post                                                                                                                                                                                                       |
+| Section    | Concern                                                       | What it holds                                                          | Routes                                                                                                                                                                                                                                |
+| ---------- | ------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Concepts   | What do the industry terms mean, independent of any tool?     | Industry concepts, vendor-neutral; no hub page                         | 7 pages under `/concepts/`: `harness-engineering/`, `ai-harness-vs-agent-vs-framework/`, `prompt-vs-context-vs-harness-engineering/`, `context-topology/`, `ai-software-factory/`, `adlc/`, `human-ownership/`                        |
+| Harness    | What does Implementation Harness do, and how does it compare? | The product: its features, background pages and comparisons            | `/harness/`, `/harness/operational-graph/`, `/harness/knowledge-flow/`, `/harness/what-is-an-ai-agent-harness/`, `/harness/agentic-stack/` plus 6 comparison pages `/harness/vs/<slug>/`                                              |
+| Cookbook   | How do I structure the harness and apply it to real work?     | How the harness is structured and used                                 | `/cookbook/context-topology/`, `/cookbook/path-to-ai-software-factory/`, and the case studies `/cookbook/case/dogfood/`, `/cookbook/case/migration/`, `/cookbook/team-adoption-path/` plus 10 topic pages, `/cookbook/case/adoption/` |
+| Onboarding | How does my team adopt the harness, step by step?             | Taking a team onto the harness, step by step                           | `/onboarding/` plus 6 step pages                                                                                                                                                                                                      |
+| Blog       | What has been written about the harness, and where?           | Short posts that summarise and link a full article published elsewhere | `/blog/` plus one page per post                                                                                                                                                                                                       |
 
 A page belongs in Concepts when it still makes sense without Implementation Harness. Route paths mirror the menus, except the Team Adoption Path, a case study at `/cookbook/team-adoption-path/`. These routes are `noindex`: `/comic/`, the Onboarding hub, the Onboarding steps without a written guide and the 6 comparison pages. So are the two Concepts "coming soon" placeholders, `ai-harness-vs-agent-vs-framework/` and `ai-software-factory/`. All other routes are indexable. `404.html` is `noindex`. No path redirects: a retired path has no exported page, so GitHub Pages serves `404.html`. Next.js `redirects` do not work with `output: 'export'`. Implementation: [LLD Overview](<../../../System Architecture (LLD)/Web Explorer/00. Overview.md>).
 
@@ -89,27 +89,27 @@ Browser agents call five WebMCP tools — `search_documentation`, `get_page`, `g
 
 ## Technology
 
-| Component  | Choice                                                                         |
-| ---------- | ------------------------------------------------------------------------------ |
-| Framework  | Next.js `~16.4.6` (App Router, `output: 'export'`, Turbopack), React 19        |
-| Styling    | Tailwind CSS 4, vendored Inter and DM Sans via `next/font/local`, Motion       |
-| Agent API  | Browser-native WebMCP, no SDK                                                  |
-| Build-time | `parse5` for the post-export step and gates                                    |
-| Checks     | Playwright + axe-core (`e2e`), Lighthouse 13.4.1 (`lighthouse`), Chromium only |
+| Component | Choice |
+| ---------- | ------- | ------------------------------------------------------------------------------ |
+| Framework | Next.js `~16.4.6` (App Router, `output: 'export'`, Turbopack), React 19 |
+| Styling | Tailwind CSS 4, vendored Inter and DM Sans via `next/font/local`, Motion |
+| Agent API | Browser-native WebMCP, no SDK |
+| Build-time | `parse5` for the post-export step and gates |
+| Checks | Playwright + axe-core (`e2e`), Lighthouse 13.4.1 (`lighthouse`), Chromium only |
 
 ## Boundary contracts
 
-| Kind      | Contract                                                                                                                                                                                                                                                                                                                                                   |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Input     | App source, route registry, vendored fonts, the harness version from `skills/implementation-harness/package.json`                                                                                                                                                                                                                                          |
-| Input     | Operational graph data for the Operational Graph page, generated at build time by the cached `graph-data` target through the shared adapter `scripts/ci/graph-json.mjs` from `docs/` Markdown, `docs/.og/edges.tsv`, `docs/.ogignore` and `og.config.json`; never committed. An implicit dependency on `docs` makes a docs-only change affect Web Explorer |
-| Input     | Build variables `NEXT_PUBLIC_REPO_URL`, `NEXT_PUBLIC_DOCS_URL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_GTM_ID`, `WEBMCP_ORIGIN_TRIAL_TOKEN`; each invalidates the Nx cache                                                                                                                                                                   |
-| Input     | `@artisyn-harness/site-consent`, a workspace library bundled into the build as its own dynamic-import chunk; `/` does not reference it for first load. The post-export step and the site gate read its `./csp` host list ([Analytics](Analytics.md))                                                                                                       |
-| Input     | At runtime, Web Docs's `/docs/agent-index.json` (optional)                                                                                                                                                                                                                                                                                                 |
-| Output    | `/privacy/`, linked by the Web Docs footer and its **Cookie settings** fallback                                                                                                                                                                                                                                                                            |
-| Output    | `out/` for Web Portal: pages, `404.html`, `sitemap.xml`, `llms.txt`, `agent-index.json` (entries `{ path, url, title, description, headings, text }`, shared with Web Docs), `.nojekyll`, `_next/`                                                                                                                                                         |
-| Guarantee | No raw `<script>` or `dangerouslySetInnerHTML` in source (NFR-7); `build` fails on any metadata, security-policy, structured-data, agent-index or budget gate                                                                                                                                                                                              |
-| Guarantee | `e2e` fails the PR on CSP violations, hydration errors, broken routing, WebMCP regressions and WCAG regressions beyond the baseline (NFR-A17); `lighthouse` fails it below SEO 100 or on a failed agentic-browsing audit                                                                                                                                   |
+| Kind | Contract |
+| --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input | App source, route registry, vendored fonts, the harness version from `skills/implementation-harness/package.json` |
+| Input | Operational graph data for the Operational Graph page, generated at build time by the cached `graph-data` target through the shared adapter `scripts/ci/graph-json.mjs` from `docs/` Markdown, `docs/.og/edges.tsv`, `docs/.ogignore` and `og.config.json`; never committed. An implicit dependency on `docs` makes a docs-only change affect Web Explorer |
+| Input | Build variables `NEXT_PUBLIC_REPO_URL`, `NEXT_PUBLIC_DOCS_URL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_GTM_ID`, `WEBMCP_ORIGIN_TRIAL_TOKEN`; each invalidates the Nx cache |
+| Input | `@artisyn-harness/site-consent`, a workspace library bundled into the build as its own dynamic-import chunk; `/` does not reference it for first load. The post-export step and the site gate read its `./csp` host list ([Analytics](Analytics.md)) |
+| Input | At runtime, Web Docs's `/docs/agent-index.json` (optional) |
+| Output | `/privacy/`, linked by the Web Docs footer and its **Cookie settings** fallback |
+| Output | `out/` for Web Portal: pages, `404.html`, `sitemap.xml`, `llms.txt`, `agent-index.json` (entries `{ path, url, title, description, headings, text }`, shared with Web Docs), `.nojekyll`, `_next/` |
+| Guarantee | No raw `<script>` or `dangerouslySetInnerHTML` in source (NFR-7); `build` fails on any metadata, security-policy, structured-data, agent-index or budget gate |
+| Guarantee | `e2e` fails the PR on CSP violations, hydration errors, broken routing, WebMCP regressions and WCAG regressions beyond the baseline (NFR-A17); `lighthouse` fails it below SEO 100 or on a failed agentic-browsing audit |
 
 ## Constraints
 
