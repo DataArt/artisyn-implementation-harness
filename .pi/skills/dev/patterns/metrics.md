@@ -59,6 +59,8 @@ The commands below all use the same script and require `--dir "$IMPL_DIR"`:
 | Add an approved plan step                 | `step add --id step-01 --title "Implement feature" --order 1 --plan-ref "1-plan.md#step-1"`                                    |
 | Optional dependencies                     | Add `--depends-on step-01,step-02`; referenced steps must already exist                                                        |
 | Implementation step entry                 | `step start --id step-01 --activity implementation`                                                                            |
+| Start an independent step beside another  | `step start --id step-02 --parallel`; refused for a step whose dependency is still open, and during a wait                     |
+| Check while several steps are active      | Add `--step step-02` to `check` and `check record`                                                                             |
 | After long-running work / before yielding | `checkpoint`                                                                                                                   |
 | Change activity / resume a wait           | `resume --activity verification`                                                                                               |
 | Before asking approval                    | `wait start --reason approval --detail "Awaiting plan approval"`                                                               |
@@ -84,6 +86,17 @@ Activities: `investigation`, `planning`, `implementation`, `verification`, `revi
 finish the current stage before entering another. Add steps in dependency order.
 Stable step IDs survive plan reordering. Conflicting repeated definitions fail;
 this version does not support editing/removing approved step definitions.
+
+Parallel steps. One step is active at a time unless a second one starts with
+`--parallel`. Use it only for steps the plan's step map shows as independent. While
+several steps are active, each work or wait interval lists all of them, and every
+step's row counts it. So the Work of parallel steps can add up to more than the
+Implement stage shows; the stage and ticket totals count each interval once. A wait
+puts every active step on wait. `resume` before you start, retry or complete one of
+them. A check belongs to one step, so name it with `--step`. A step that an active
+step depends on cannot be retried until that step is complete. Run recorder commands
+one at a time: each holds the writer lock, and a wrapped `check` holds it for the
+whole command.
 
 Start/resume closes the previous interval automatically. Repeating a start or wait
 with the same context is a checkpoint, not a new attempt. Call checkpoint before

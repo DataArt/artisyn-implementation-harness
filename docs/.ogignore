@@ -1,6 +1,13 @@
 # Docs the operational graph never indexes or stamps with an id. Deployed as docs/.ogignore.
 # One line per rule. A line without * is a project-relative path prefix (docs/vendor/).
 # A line with * is a glob over the project-relative path: ** matches any folders (none
-# included), * stays within one path segment. The project owns this file after launch.
+# included), * stays within one path segment. A line that starts with ! puts matching
+# docs back in scope. The last matching line decides, so a ! line goes after the rule
+# it narrows. The project owns this file after launch.
 docs/**/index.md
 docs/**/log.md
+# Story folders hold the working files of one lifecycle run. Only the implementation
+# report and the solution architecture stay in the graph: its authored edges start there.
+docs/Stories/
+!docs/Stories/**/impl/2-report.md
+!docs/Stories/**/solution/Architecture.md

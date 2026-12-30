@@ -8,7 +8,7 @@ Routing and stage tracking live in `.agents/skills/dev/SKILL.md`. This stage is
 the official start of work: assign and transition the ticket via `@scrum-master`,
 and get onto the right branch. It reads and writes no intent or plan content.
 
-One stop in this stage: the branch checkout in Step 2. It is the phase sign-off and
+One stop in this stage: the branch choice in Step 2. It is the phase sign-off and
 also approves the first commit, made in Step 4.
 Step 1 is an intelligent checkpoint (`patterns/approval-intelligent.md`).
 
@@ -48,28 +48,42 @@ on the answer.
 
 Apply `patterns/phase-sign-off.md`. If you are already on the feature branch
 for this ticket, say so; that is a fact from Git, not a decision, and the sign-off is
-just "we're on `{branch}`; commit the story folder now?" with the two choices. Otherwise the branch is where all the work
-lands, so the developer confirms it. Checkout is their operation; never run
-`git checkout`/`git switch` yourself. Propose the exact command:
+just "we're on `{branch}`; commit the story folder now?" with the two choices.
 
-> "Ticket is {assigned / transitioned / unchanged}. Please check out the feature
-> branch for this work:
+Otherwise the branch is where all the work lands, so the developer chooses it.
+Check Git first: the current branch, the default branch, and whether the worktree
+has changes. Then name the branch:
+
+> "Ticket is {assigned / transitioned / unchanged}. The feature branch for this
+> work:
 >
 > ```bash
 > git checkout -b feat/{ticket-or-local-id}-{slug}
 > ```
 >
-> or tell me a different name. Once you're on it, I'll commit the story folder as
-> `docs({ticket-lowercase}): capture intent and record branch`.
->
-> **Yes, I'm on it, commit** / **No, I'll explain**"
+> Tell me if you want a different name. On the branch you choose, I'll commit the
+> story folder as `docs({ticket-lowercase}): capture intent and record branch`."
 
-If the worktree has unrelated changes, say so in the same message instead of
-proposing a switch that would conflict. Never discard or stash the developer's
-changes. On the reply, check the branch with Git before continuing; if it is not the
-one agreed, say so and wait again. Then record the acceptance check (`--name
-"Ceremony sign-off"`, `--source developer`, evidence: the branch name they confirmed);
-without it `stage complete` is refused. If you were already on the branch, record it with `--source developer` and their
+Ask who checks it out, through `.agents/skills/dev/runtime/interaction.md`,
+with these choices:
+
+- **Check it out for me, commit**: you run the command above.
+- **I'm on it, commit**: the developer ran it themselves.
+- **Stay on `{current}`, commit**: the work lands on the current branch. Leave this
+  choice out on the default branch.
+- **No, I'll explain**
+
+You run the checkout only on the first choice, and only that one command: create
+the branch and switch to it, or `git switch <branch>` when it already exists.
+Never stash, reset, discard or force. Uncommitted changes move to the new branch
+with the switch. If the worktree has unrelated changes, say so in the same message,
+before the question. If Git refuses the switch, report its message and wait. Leave
+the first choice out when the project's guarded commands include the checkout.
+
+On the reply, check the branch with Git before continuing; if it is not the one
+agreed, say so and wait again. Then record the acceptance check (`--name
+"Ceremony sign-off"`, `--source developer`, evidence: their choice and the branch
+name); without it `stage complete` is refused. If you were already on the branch, record it with `--source developer` and their
 answer: the reply approves the commit too.
 
 ## Step 3 — Report
@@ -81,7 +95,7 @@ Add a one-line note if the ticket was auto-assigned. Then metrics `report`.
 
 ## Step 4 — Commit
 
-The lifecycle's first commit, on the branch just checked out. Step 2's sign-off lists
+The lifecycle's first commit, on the branch chosen in Step 2. Step 2's sign-off lists
 `docs({ticket-lowercase}): capture intent and record branch` covering
 `docs/Stories/[{TICKET}] {name}/impl/` (intent, report, stat.json) and this stage's
 rows. If the story folder was already committed earlier (a resumed ticket), list

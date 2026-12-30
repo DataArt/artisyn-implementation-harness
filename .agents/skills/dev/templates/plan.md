@@ -82,6 +82,19 @@ by a live check, one-line fix covered by an existing case). Keep the heading bel
 replace the body, or replace it with "Step 1 — Tests: skipped because <reason>".
 -->
 
+```mermaid
+%% Step map. Required for four or more steps, unless they form one chain: one node
+%% per step, one arrow per "Depends on". Steps with no path between them and no
+%% shared file may run in parallel. Delete this block when it does not apply.
+flowchart LR
+    S1["Step 1 — Tests"] --> S2["Step 2"]
+    S1 --> S3["Step 3"]
+    S2 --> S4["Step 4"]
+    S3 --> S4
+```
+
+<!-- Under the map: independent steps that share a file, and so run in sequence. -->
+
 ### Step 1 — Tests: <what the cases cover>
 
 **Changes:**
@@ -94,6 +107,8 @@ replace the body, or replace it with "Step 1 — Tests: skipped because <reason>
 > Expected: suite runs; new cases fail for the expected reason (`<assertion>`), nothing else breaks
 
 ### Step N — <Layer>: <What>
+
+**Depends on:** Step 1 <or `none`>
 
 **Changes:**
 
