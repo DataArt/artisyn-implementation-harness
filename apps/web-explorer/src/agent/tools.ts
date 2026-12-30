@@ -255,7 +255,7 @@ export async function runTool(
 ): Promise<unknown> {
   if (name === 'get_install_instructions') return getInstallInstructions(input);
   if (name === 'get_harness_capabilities') {
-    const { scenarios } = await import('../views/cookbook/knowledge-flow/flow');
+    const { scenarios } = await import('../views/harness/knowledge-flow/flow');
     return getHarnessCapabilities(scenarios);
   }
   if (name === 'open_workflow') {

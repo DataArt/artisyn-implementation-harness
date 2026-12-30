@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse, parseFragment } from 'parse5';
-import { buildPolicy, hashScript, isInlineExecutable, registryAncestors } from './post-export.mjs';
+import { breadcrumbTrail, buildPolicy, hashScript, isInlineExecutable } from './post-export.mjs';
 
 // ---------- HTML helpers ----------
 
@@ -291,19 +291,33 @@ export function checkStructuredData(html, entry, routes, siteUrl) {
   }
   const nodes = data['@graph'] ?? [data];
   const types = new Set(nodes.map((n) => n['@type']));
+  // A blog post's entry carries `post`: it is a BlogPosting, not a WebPage.
+  const pageType = entry.post ? 'BlogPosting' : 'WebPage';
+  const byPath = new Map(routes.map((r) => [r.path, r]));
+  const trail = entry.path === '/' ? [] : breadcrumbTrail(entry.path, byPath);
   const expected =
     entry.path === '/'
       ? ['WebSite', 'SoftwareSourceCode']
-      : registryAncestors(entry.path, new Map(routes.map((r) => [r.path, r]))).length
-        ? ['WebPage', 'BreadcrumbList']
-        : ['WebPage'];
+      : trail.length
+        ? [pageType, 'BreadcrumbList']
+        : [pageType];
   const errors = expected.filter((t) => !types.has(t)).map((t) => `JSON-LD has no ${t}`);
+  if (entry.post) {
+    const posting = nodes.find((n) => n['@type'] === 'BlogPosting');
+    for (const field of ['headline', 'datePublished', 'author', 'image', 'url', 'isBasedOn'])
+      if (posting && !posting[field]) errors.push(`BlogPosting has no ${field}`);
+    if (posting && posting.url !== `${siteUrl}${entry.path}`)
+      errors.push('BlogPosting url is not the page URL');
+  }
   const registryUrls = new Set(routes.map((r) => `${siteUrl}${r.path}`));
   const crumbs = nodes.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement ?? [];
   for (const c of crumbs)
     if (!registryUrls.has(c.item)) errors.push(`breadcrumb item is not a registry URL: ${c.item}`);
   if (crumbs.length && crumbs.at(-1).item !== `${siteUrl}${entry.path}`)
     errors.push('breadcrumb does not end at the page');
+  const expectedItems = trail.map((p) => `${siteUrl}${p}`).join(' › ');
+  if (crumbs.length && crumbs.map((c) => c.item).join(' › ') !== expectedItems)
+    errors.push(`breadcrumb is not ${expectedItems}`);
   return errors;
 }
 

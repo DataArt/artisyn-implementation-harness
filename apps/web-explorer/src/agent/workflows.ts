@@ -4,6 +4,8 @@
  * docs/Harness/03 Lifecycles/; names and phases follow those articles' titles.
  * Plain Node imports this file in tests, so it keeps to erasable TypeScript.
  */
+import { docsPageUrl } from '../env.ts';
+
 export const WORKFLOW_IDS = ['dev', 'design', 'evolve', 'architecture', 'documents-flow'] as const;
 export type WorkflowId = (typeof WORKFLOW_IDS)[number];
 
@@ -61,6 +63,6 @@ export const WORKFLOWS: Workflow[] = [
   },
 ];
 
-/** Web Docs URL of a workflow's article (VitePress serves pages as .html). */
+/** Web Docs URL of a workflow's article. */
 export const workflowUrl = (workflow: Workflow, docsUrl: string): string =>
-  `${docsUrl.replace(/\/?$/, '/')}${workflow.docsSource.split('/').map(encodeURIComponent).join('/')}.html`;
+  docsPageUrl(workflow.docsSource, docsUrl);

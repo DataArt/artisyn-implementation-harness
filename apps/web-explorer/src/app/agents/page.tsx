@@ -1,7 +1,8 @@
-import Moved, { movedMetadata } from '../../components/Moved';
+import Agents from '../../views/agents/Agents';
+import { ROUTE_PATHS, routeFor, toMetadata } from '../../routes';
 
-export const metadata = movedMetadata('/agents/');
+export const metadata = toMetadata(routeFor(ROUTE_PATHS.agents));
 
-export default function MovedPage() {
-  return <Moved from="/agents/" />;
+export default function AgentsPage() {
+  return <Agents />;
 }

@@ -5,6 +5,12 @@
   --bg: #090D12; --surface: #0F151D; --surface2: #131B26; --line: #27313D; --ink: #F3F6F9;
   --muted: #A1AFBD; --subtle: #718399; --accent: #7C6CF0; --accentText: #FFFFFF;
   --accent2: #2DD4BF; --accent2Text: #04201C; --deck-zoom: 1; --footer-link: #C7D2DD;
+  /* The accent dark enough for white text at AA (5:1); the shade the article pages' buttons use. */
+  --accent-strong: #6A59E8;
+  /* Article cards and the harness / agent / model hues, shared by components/article.css (mc-),
+     concept-shell.css (as-), rings.css and adoption-journey.css; text shades are ≥ 7:1 on cards. */
+  --harness-tone: #a99ff7; --agent-tone: #7db2f0; --model-tone: #e8b04a;
+  --card-bg: #111821; --card-line: #293541;
   /* Cookie consent banner (libs/site-consent), mapped from the site tokens. */
   --consent-bg: var(--surface); --consent-fg: var(--ink); --consent-border: var(--line); --consent-accent: var(--accent); --consent-focus: var(--accent);
 }
@@ -18,8 +24,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .site-header{position:sticky;top:0;z-index:20;background:rgba(9,13,18,.90);backdrop-filter:blur(16px);border-bottom:1px solid #1A222D}
 .header-inner{height:70px;display:flex;align-items:center;gap:32px;padding:0 28px}.brand{display:flex;align-items:center;gap:10px;font-weight:760;font-size:20px;letter-spacing:-.045em}
 .brand img{width:34px;height:34px}.brand-muted{font-weight:500;color:#96A3B4;letter-spacing:-.025em;font-size:15px}.main-nav{display:flex;align-items:center;gap:29px;margin-left:auto}
-.main-nav a,.header-github{font-size:13px;color:#B5BFCD;font-weight:580;display:inline-flex;align-items:center;gap:4px}.main-nav a{white-space:nowrap}.brand{flex:none;white-space:nowrap}@media(max-width:960px){.main-nav{gap:20px}.brand-muted{display:none}}@media(max-width:800px){.header-github{padding:9px}.header-github span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.header-github svg:last-child{display:none}}.nav-menu{position:relative}.nav-menu-trigger{all:unset;cursor:pointer;font-size:13px;color:#B5BFCD;font-weight:580;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.nav-menu-trigger:hover,.nav-menu-trigger[aria-expanded=true],.nav-menu-trigger.is-current{color:#fff}.nav-menu-trigger:focus-visible,.nav-menu-item:focus-visible{outline:2px solid #A99FF7;outline-offset:2px;border-radius:4px}.nav-menu-trigger svg{transition:transform .15s}.nav-menu-trigger[aria-expanded=true] svg{transform:rotate(180deg)}.nav-menu-panel{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:340px;background:#111821;border:1px solid #293541;border-radius:11px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:50}.nav-menu-panel[hidden]{display:none}.nav-menu-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}.main-nav .nav-menu-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:8px;white-space:normal}.main-nav .nav-menu-item:hover,.main-nav .nav-menu-item[aria-current=page]{background:#1A2433}.nav-menu-label{font-size:13.5px;font-weight:620;color:#F3F6F9}.nav-menu-desc{font-size:12.5px;font-weight:450;line-height:1.4;color:#A1AFBD}.nav-menu-group{margin:10px 12px 4px;padding-top:10px;border-top:1px solid #1E2835;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#A1AFBD;font-weight:650}@media(prefers-reduced-motion:reduce){.nav-menu-trigger svg{transition:none}}.main-nav a:hover,.header-github:hover{color:#fff}
-.header-github{border:1px solid #313B48;padding:9px 12px;border-radius:7px;gap:8px}
+.main-nav a,.header-github{font-size:13px;color:#B5BFCD;font-weight:580;display:inline-flex;align-items:center;gap:4px}.main-nav a{white-space:nowrap}.brand{flex:none;white-space:nowrap}@media(max-width:960px){.main-nav{gap:20px}.brand-muted{display:none}}.nav-menu{position:relative}.nav-menu-trigger{all:unset;cursor:pointer;font-size:13px;color:#B5BFCD;font-weight:580;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.nav-menu-trigger:hover,.nav-menu-trigger[aria-expanded=true],.nav-menu-trigger.is-current{color:#fff}.nav-menu-trigger:focus-visible,.nav-menu-item:focus-visible{outline:2px solid #A99FF7;outline-offset:2px;border-radius:4px}.nav-menu-trigger svg{transition:transform .15s}.nav-menu-trigger[aria-expanded=true] svg{transform:rotate(180deg)}.nav-menu-panel{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:340px;background:#111821;border:1px solid #293541;border-radius:11px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:50}.nav-menu-panel[hidden]{display:none}.nav-menu-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}.main-nav .nav-menu-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:8px;white-space:normal}.main-nav .nav-menu-item:hover,.main-nav .nav-menu-item[aria-current=page]{background:#1A2433}.nav-menu-label{font-size:13.5px;font-weight:620;color:#F3F6F9}.nav-menu-desc{font-size:12.5px;font-weight:450;line-height:1.4;color:#A1AFBD}.nav-menu-group{margin:10px 12px 4px;padding-top:10px;border-top:1px solid #1E2835;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#A1AFBD;font-weight:650}@media(prefers-reduced-motion:reduce){.nav-menu-trigger svg{transition:none}}.main-nav a:hover,.header-github:hover{color:#fff}
+.header-github{padding:7px;border-radius:7px;line-height:0}.header-github:focus-visible{outline:2px solid #A99FF7;outline-offset:2px}.header-github-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 /* First viewport: gradient band behind the hero and the three pillars, fading into the page background.
    Class names are prefixed (landing-hero, lc-stage) because the lazily loaded team-adoption-path.css defines
    unscoped .hero and .stage rules that stay active after a visitor returns from that route. */
@@ -197,12 +203,24 @@ h2{font-size:clamp(32px,4.1vw,52px);line-height:1.15;letter-spacing:-.02em;margi
 
 @media(max-width:700px){.engineering-loop__pillars{grid-template-columns:1fr}.cols--2,.cols--3{grid-template-columns:1fr}.keypoints--spaced{grid-template-columns:1fr}.slide__title{font-size:30px}.hubmap{aspect-ratio:4/3;max-height:420px}}
 
-/* Seven nav entries: tighter gaps and smaller text as the header narrows; the brand subtitle goes
-   at 1300px and the landing-page shortcuts at 960px. */
+/* Header actions at the end of the nav: Get Started is the header's one filled button, Docs is
+   outlined like the GitHub link. White on --accent-strong is 5:1 (WCAG AA for 13px text). */
+.header-actions{display:inline-flex;align-items:center;gap:10px}
+.main-nav a.header-cta{background:var(--accent-strong);color:var(--accentText);padding:8px 14px;border-radius:7px;font-weight:700}
+.main-nav a.header-cta:hover{color:var(--accentText);box-shadow:0 0 0 1px var(--accent)}
+.main-nav a.header-docs{border:1px solid #313B48;padding:7px 11px;border-radius:7px}
+.main-nav a.header-docs:hover{border-color:#788596}
+
+/* Seven nav entries and two actions: tighter gaps and smaller text as the header narrows. The
+   brand subtitle goes at 1300px, the landing-page shortcuts at 1140px, the brand word at 900px
+   (the mark stays, and the link keeps its name), and at 700px the nav hides. */
 @media(max-width:1300px){.brand-muted{display:none}}
-@media(max-width:1100px){.main-nav{gap:16px}.header-inner{gap:20px}}
-@media(max-width:960px){.main-nav .nav-landing{display:none}}
+@media(max-width:1240px){.main-nav{gap:18px}.header-inner{gap:20px}}
+@media(max-width:1100px){.main-nav{gap:14px}}
+@media(max-width:1140px){.main-nav .nav-landing{display:none}}
 /* A long panel scrolls inside the window instead of running past it. */
 .nav-menu-panel{max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain}
-@media(max-width:960px){.main-nav{gap:12px}}
-@media(max-width:780px){.main-nav{gap:9px}.main-nav a,.main-nav .nav-menu-trigger{font-size:12.5px}}
+@media(max-width:960px){.main-nav{gap:10px}}
+@media(max-width:900px){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media(max-width:860px){.header-actions{gap:8px}.main-nav a.header-cta{padding:7px 10px}.main-nav a.header-docs{padding:6px 8px}}
+@media(max-width:780px){.main-nav{gap:9px}.main-nav a,.main-nav .nav-menu-trigger{font-size:12.5px}.header-inner{gap:12px}}

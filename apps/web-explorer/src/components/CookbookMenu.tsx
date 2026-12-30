@@ -8,19 +8,9 @@ const RECIPES: NavEntry[] = [
     description: 'Shape your repositories and context before you launch the harness',
   },
   {
-    href: ROUTE_PATHS.knowledgeFlow,
-    label: 'Knowledge Flow',
-    description: 'How docs are born with the work and graduate to permanent architecture docs',
-  },
-  {
-    href: ROUTE_PATHS.operationalGraph,
-    label: 'Operational Graph',
-    description: 'Every doc a node: explore the graph and query it from a terminal',
-  },
-  {
-    href: ROUTE_PATHS.agents,
-    label: 'Agents',
-    description: 'How AI agents search and use this site through WebMCP and llms.txt',
+    href: ROUTE_PATHS.pathToSoftwareFactory,
+    label: 'Path to a Software Factory',
+    description: 'From one local agent to cloud agents running validated flows',
   },
 ];
 
@@ -47,7 +37,10 @@ const CASE_STUDIES: NavEntry[] = [
   },
 ];
 
-/** Cookbook entry of the main navigation: recipes, then case studies. */
+/**
+ * Cookbook entry of the main navigation: recipes (Context Topology, the path to a software
+ * factory), then case studies of the harness in use. Features sit under Harness; the agents page is in the footer.
+ */
 export default function CookbookMenu() {
   return (
     <NavMenu

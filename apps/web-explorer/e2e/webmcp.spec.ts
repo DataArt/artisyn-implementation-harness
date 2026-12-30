@@ -152,7 +152,7 @@ for (const host of ['document', 'navigator'] as const) {
 
     test('the agents page lists exactly the registered tools', async ({ page }) => {
       await installStub(page, host);
-      await page.goto(url('/cookbook/agents/'));
+      await page.goto(url('/agents/'));
       await expect.poll(() => toolNames(page)).toEqual(EXPECTED_TOOLS);
       const listed = await page
         .locator('[data-tool-name]')

@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import Footer from '../../../../components/Footer';
 import { ROUTE_PATHS } from '../../../../paths';
-import { pct } from '../migration/parts';
+import { pct } from '../../../../format';
 import {
   DELIVERIES,
   FACTS,
@@ -23,9 +23,9 @@ import {
   STAGES,
   type Delivery,
 } from './data';
-import '../migration/migration-case.css';
+import '../../../../components/article.css';
 import './adoption-case.css';
-import AdoptionJourney from './AdoptionJourney';
+import AdoptionJourney from '../../../../components/AdoptionJourney';
 
 const PILLAR_ICONS: Record<string, LucideIcon> = {
   Build: Hammer,

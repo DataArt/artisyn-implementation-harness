@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Footer from '../../../components/Footer';
 import { docsUrl } from '../../../env';
+import { ROUTE_PATHS } from '../../../paths';
 import { CHECKLIST, CONTEXT_LAYERS } from './data';
 import TopologyExplorer from './TopologyExplorer';
 import './context-topology.css';
@@ -20,7 +21,10 @@ export default function ContextTopology() {
           <p>
             The harness builds and keeps your project context, but it can only keep what you give it
             a shape for. Decide which repositories form one context, and where product decisions
-            live, before you run the launch. That preparation is most of the work of a good start.
+            live, before you run the launch. That preparation is most of the work of a good start.{' '}
+            <Link href={ROUTE_PATHS.contextTopologyConcept} className="ct-concept-link">
+              What is context topology?
+            </Link>
           </p>
         </div>
 

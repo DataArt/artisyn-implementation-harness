@@ -1,0 +1,132 @@
+/* Rings — model inside agent harness inside engineering harness. as- prefix, from the agentic
+   stack page; it maps the site's card and hue tokens (src/styles.css) so it renders the same on
+   any page. */
+
+.as-rings-wrap {
+  --as-harness: var(--harness-tone);
+  --as-agent: var(--agent-tone);
+  --as-model: var(--model-tone);
+  --as-card: var(--card-bg);
+  --as-line: var(--card-line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.as-rings {
+  margin: 0;
+}
+
+.as-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+}
+
+.as-ring-label {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.as-ring.is-engineering {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 22px 34px 34px;
+  border: 2px solid var(--as-harness);
+  background: radial-gradient(circle, rgba(124, 108, 240, 0.06), rgba(124, 108, 240, 0.16));
+}
+
+.as-ring.is-engineering > .as-ring-label {
+  color: var(--as-harness);
+}
+
+.as-ring.is-agent {
+  width: 100%;
+  margin-top: 12px;
+  padding: 20px 32px 32px;
+  border: 2px solid var(--as-agent);
+  background: radial-gradient(circle, rgba(57, 135, 229, 0.06), rgba(57, 135, 229, 0.18));
+}
+
+.as-ring.is-agent > .as-ring-label {
+  color: var(--as-agent);
+}
+
+.as-ring.is-model {
+  width: 100%;
+  margin-top: 12px;
+  justify-content: center;
+  border: 2px solid var(--as-model);
+  background: radial-gradient(circle, rgba(232, 176, 74, 0.32), rgba(232, 176, 74, 0.1));
+}
+
+.as-ring.is-model > .as-ring-label {
+  color: var(--as-model);
+}
+
+.as-ring-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.as-ring-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--as-line);
+  border-left: 4px solid;
+  background: var(--as-card);
+}
+
+.as-ring-list .is-engineering {
+  border-left-color: var(--as-harness);
+}
+
+.as-ring-list .is-agent {
+  border-left-color: var(--as-agent);
+}
+
+.as-ring-list .is-model {
+  border-left-color: var(--as-model);
+}
+
+.as-ring-list b {
+  font-size: 15px;
+}
+
+.as-ring-list span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.as-ring-list small {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .as-rings-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .as-ring.is-engineering {
+    padding: 18px 20px 24px;
+  }
+  .as-ring.is-agent {
+    padding: 16px 18px 22px;
+  }
+}

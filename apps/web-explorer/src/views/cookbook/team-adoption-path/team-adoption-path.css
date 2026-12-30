@@ -1,7 +1,7 @@
 /**
  * Ported wholesale from the source deck's styles.css (frontline-report),
- * scoped to /inside-the-loop/* only — imported inside TeamAdoptionPathRoutes.tsx
- * so Vite code-splits it into its own chunk, never loaded by Home.
+ * scoped to /cookbook/team-adoption-path/* only — imported by
+ * app/cookbook/team-adoption-path/layout.tsx, so it is never loaded by Home.
  *
  * The source file's own `:root` block (deck-zoom, sidebar/header shell
  * tokens, light-mode colors) was stripped and replaced by this one block,

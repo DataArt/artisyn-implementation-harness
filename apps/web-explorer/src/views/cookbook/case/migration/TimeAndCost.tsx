@@ -1,5 +1,6 @@
-import { CALENDAR, COST, TIME } from './data';
-import { DataTable, dollars, minutes, pct } from './parts';
+import { CALENDAR, COST, TIME } from '../../../../data/migration-case';
+import { dollars, minutes, pct } from '../../../../format';
+import { DataTable } from './parts';
 import {
   HUMAN_TIME,
   LANES,

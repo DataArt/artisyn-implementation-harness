@@ -412,3 +412,63 @@ test('check-site structured data: a valid topic page passes; gaps fail', async (
     'missing BreadcrumbList on a topic page'
   );
 });
+
+test('check-site structured data: a concept page needs Home › page; a longer or missing trail fails', async () => {
+  const { checkStructuredData } = await load();
+  const concept = { path: '/concepts/harness-engineering/', index: true };
+  const routes = [...ROUTES, concept];
+  const page = (graph) =>
+    signed({ head: ld({ '@context': 'https://schema.org', '@graph': graph }) });
+  const webPage = { '@type': 'WebPage', url: `${SITE}${concept.path}` };
+  assert.deepEqual(
+    checkStructuredData(page([webPage, crumb(['/', concept.path])]), concept, routes, SITE),
+    []
+  );
+  assert.notDeepEqual(
+    checkStructuredData(page([webPage]), concept, routes, SITE),
+    [],
+    'no BreadcrumbList'
+  );
+  assert.notDeepEqual(
+    checkStructuredData(page([webPage, crumb([concept.path])]), concept, routes, SITE),
+    [],
+    'trail without Home'
+  );
+});
+
+test('check-site structured data: a blog post needs a complete BlogPosting, not a WebPage', async () => {
+  const { checkStructuredData } = await load();
+  const post = {
+    path: '/blog/a-post/',
+    index: true,
+    post: { datePublished: '2026-12-28', author: 'A', isBasedOn: 'https://medium.com/x' },
+  };
+  const routes = [...ROUTES, { path: '/blog/', index: true }, post];
+  const posting = {
+    '@type': 'BlogPosting',
+    headline: 'A post',
+    datePublished: '2026-12-28',
+    author: { '@type': 'Person', name: 'A' },
+    image: `${SITE}/images/blog/a.png`,
+    url: `${SITE}/blog/a-post/`,
+    isBasedOn: 'https://medium.com/x',
+  };
+  const page = (node) =>
+    signed({
+      head: ld({
+        '@context': 'https://schema.org',
+        '@graph': [node, crumb(['/', '/blog/', '/blog/a-post/'])],
+      }),
+    });
+  assert.deepEqual(checkStructuredData(page(posting), post, routes, SITE), []);
+  assert.notDeepEqual(
+    checkStructuredData(page({ ...posting, isBasedOn: undefined }), post, routes, SITE),
+    [],
+    'no isBasedOn'
+  );
+  assert.notDeepEqual(
+    checkStructuredData(page({ '@type': 'WebPage', url: posting.url }), post, routes, SITE),
+    [],
+    'a WebPage instead of a BlogPosting'
+  );
+});

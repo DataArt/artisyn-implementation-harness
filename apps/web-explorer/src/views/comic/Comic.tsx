@@ -11,7 +11,7 @@ import './comic.css';
  * Kept its own paper/ink/speech-bubble visual register rather than forcing
  * it into this site's dark terminal palette — a comic reads as a comic
  * because of that look, the same reasoning that kept the ported
- * /inside-the-loop content's own design system distinct. Scoped entirely
+ * Team Adoption Path content's own design system distinct. Scoped entirely
  * under .comic-page (see comic.css) so nothing here can collide with the
  * rest of the site's tokens.
  *

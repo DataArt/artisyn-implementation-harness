@@ -1,0 +1,85 @@
+/* Concept article pages — cp- prefix, shared by the four written concept pages (a section-level
+   stylesheet). The page shell is components/article.css (mc-) and components/concept-shell.css
+   (as-); this adds only what an article needs on top: body lists, a quote, a table modifier and
+   the sources list. Colours are site and mc- tokens. */
+
+/* Links inside running text are underlined so they stand apart from the words around them. */
+.cp-page .mc-lead a,
+.cp-list a {
+  color: var(--mc-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cp-list {
+  margin: 0 0 24px;
+  padding-left: 22px;
+  list-style: disc;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.cp-list li + li {
+  margin-top: 6px;
+}
+
+.cp-list b {
+  color: var(--ink);
+}
+
+.cp-quote {
+  margin: 8px 0 28px;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--mc-accent);
+}
+
+.cp-quote p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.cp-quote footer {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* On mc-practices the last column carries the case study's accent; these tables have none. */
+.mc-practices.cp-table td:last-child {
+  color: var(--muted);
+}
+
+.cp-table {
+  margin-bottom: 20px;
+}
+
+.cp-sources {
+  margin: 0;
+  padding-left: 22px;
+  list-style: decimal;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.cp-sources li + li {
+  margin-top: 8px;
+}
+
+.cp-sources a {
+  color: var(--mc-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cp-sources svg,
+.cp-list svg {
+  display: inline;
+  margin-left: 2px;
+  vertical-align: -2px;
+}

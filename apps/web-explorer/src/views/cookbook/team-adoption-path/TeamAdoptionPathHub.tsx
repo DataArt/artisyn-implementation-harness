@@ -21,7 +21,7 @@ const InsideLoopMap = dynamic(
 // Left-to-right dependency graph — InsideLoopMap computes the actual
 // positions from dependsOn, so this is just the graph structure, not
 // coordinates. Ported verbatim from the source deck's Inside The Loop slide.
-// Each id has a matching route under /inside-the-loop/{id}/ (app/inside-the-loop/[slug]) —
+// Each id has a matching route under /cookbook/team-adoption-path/{id}/ (its [slug] route) —
 // the real detail slide goToId used to jump to in the source 10-slide deck.
 const nodes: (HubNode & { id: TeamAdoptionPathSlug })[] = [
   { id: 'requirements', label: 'Mental Model Shift', sub: 'planning ↔ code' },

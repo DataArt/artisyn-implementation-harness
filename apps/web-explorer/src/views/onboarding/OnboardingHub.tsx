@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Footer from '../../components/Footer';
 import { ONBOARDING_STEPS, ROUTE_PATHS, onboardingPath } from '../../paths';
-import AdoptionJourney from '../cookbook/case/adoption/AdoptionJourney';
+import AdoptionJourney from '../../components/AdoptionJourney';
 import { LOOP, STAGES } from './journey';
 import './onboarding.css';
 
