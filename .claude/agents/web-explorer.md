@@ -26,7 +26,7 @@ Owns the promotional site (`apps/web-explorer`) — the Web Explorer container: 
 - Apply these layer-specific enforcement rules:
   - `yarn nx run web-explorer:build` is green only when `next build`, the post-export step, `check-site.mjs` and `check-bundle-budget.mjs` all pass (Build and Gates; NFR-19 gzip budget for `/`).
   - No inline script without its CSP hash and no subresource outside the site (the site gate's security check).
-  - Accessibility per `Web/Accessibility.md`: heading order, labelled lists and controls, link text that names its target, keyboard use. The axe WCAG baseline (`e2e/wcag-baseline.json`) only shrinks; never add a page or a count to it.
+  - Accessibility per `Web/Accessibility.md`: heading order, labelled lists and controls, link text that names its target, keyboard use. The WCAG check in `web-explorer:e2e` allows zero serious or critical axe violations; there is no baseline, so a change that adds a violation must fix it.
   - Design system per `Web/Design System.md`: use the `src/styles.css` tokens (`var(--accent2)`, `var(--surface2)` …) instead of new hex colours; keep each page's CSS prefix (`al-`, `mc-` …).
   - Before adding a CSS class, grep the page's stylesheets and the ones it imports for the name. Several pages share stylesheets (the Harness hub imports `migration-case.css`), so a reused name silently restyles the new markup.
   - Agent interface per `Web/Agent Readiness.md` and the Agent Interface LLD: `agent-index.json` and `llms.txt` list exactly the indexable routes; `src/agent/tools.ts`, `workflows.ts` and their imports stay erasable TypeScript (`node --test` imports them).
