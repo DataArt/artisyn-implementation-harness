@@ -19,7 +19,7 @@ tags:
     web-docs,
   ]
 generated: { by: process:docs-writer, at: 2026-12-29T19:00:00Z }
-updated: { by: process:dev-document, at: 2026-12-30T02:00:00Z }
+updated: { by: artisyn-harness/4.9, at: 2026-12-30T08:18:02Z }
 ---
 
 # SEO Strategy
@@ -44,8 +44,8 @@ flowchart LR
     subgraph LIVE["Indexed pages that own a query"]
         HOME["/"]:::pages
         HE["/concepts/harness-engineering/"]:::pages
-        WHAT["/harness/what-is-an-ai-agent-harness/"]:::pages
-        STACK["/harness/agentic-stack/"]:::pages
+        WHAT["/concepts/what-is-an-ai-agent-harness/"]:::pages
+        STACK["/concepts/agentic-stack/"]:::pages
         HUB["/harness/"]:::pages
         PVC["/concepts/prompt-vs-context-vs-harness-engineering/"]:::pages
         TOPOC["/concepts/context-topology/"]:::pages
@@ -133,8 +133,8 @@ Each indexed page owns one primary query, so no two pages compete for it. The ti
 | --------------- | ------------------------------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------- |
 | Explore         | open-source agent harness                  | `/`                                                   | Implementation Harness — open-source AI agent harness for engineering teams |
 | Understand      | harness engineering                        | `/concepts/harness-engineering/`                      | Harness engineering: designing the system around a coding agent             |
-| Learn / Compare | what is an AI harness; AI harness vs agent | `/harness/what-is-an-ai-agent-harness/`               | What is an AI agent harness?                                                |
-| Compare         | AI harness vs agent                        | `/harness/agentic-stack/`                             | The agentic stack: AI harness, coding agent, model                          |
+| Learn / Compare | what is an AI harness; AI harness vs agent | `/concepts/what-is-an-ai-agent-harness/`              | What is an AI agent harness?                                                |
+| Compare         | AI harness vs agent                        | `/concepts/agentic-stack/`                            | The agentic stack: AI harness, coding agent, model                          |
 | Evaluate        | AI agent harness features                  | `/harness/`                                           | AI agent harness features: Implementation Harness, feature by feature       |
 | Compare         | context engineering vs prompt engineering  | `/concepts/prompt-vs-context-vs-harness-engineering/` | Prompt engineering vs context engineering vs harness engineering            |
 | Learn           | context topology                           | `/concepts/context-topology/`                         | Context topology: how project context is shaped and owned                   |
@@ -167,7 +167,7 @@ Five pages changed on 2026-12-30 have titles that do not start with their primar
 | `/cookbook/team-adoption-path/context/`               | Context in the repository: the main asset, not prompts | repository context                        |
 | `/concepts/prompt-vs-context-vs-harness-engineering/` | Prompt engineering vs context engineering…             | context engineering vs prompt engineering |
 
-Older pages also have editorial titles. The landing `/` has the absolute title "Implementation Harness — open-source AI agent harness…" for "open-source agent harness". The Team Adoption Path hub is "AI adoption roadmap for software engineering teams" for "AI adoption in software engineering". `/get-started/`, `/cookbook/case/dogfood/`, `/cookbook/case/migration/`, `/harness/knowledge-flow/` and `/harness/agentic-stack/` are editorial too.
+Older pages also have editorial titles. The landing `/` has the absolute title "Implementation Harness — open-source AI agent harness…" for "open-source agent harness". The Team Adoption Path hub is "AI adoption roadmap for software engineering teams" for "AI adoption in software engineering". `/get-started/`, `/cookbook/case/dogfood/`, `/cookbook/case/migration/`, `/harness/knowledge-flow/` and `/concepts/agentic-stack/` are editorial too.
 
 Some indexed pages own no primary query: the Team Adoption Path topics other than `/context/`, `/onboarding/solution-design-protocol/`, `/agents/`, `/privacy/` and `/harness/operational-graph/`. NFR-SEO1 exempts them.
 
@@ -200,17 +200,18 @@ A new subpath site starts with low authority. So backlinks (NFR-SEO6) carry the 
 
 No retired path redirects (see [Agent Readiness](<Agent Readiness.md>) NFR-18), so an off-site link to one lands on the 404 page. Re-point each such link to the page that now holds its content.
 
-| Retired path                                               | Page that holds the content now                     |
-| ---------------------------------------------------------- | --------------------------------------------------- |
-| `/harness/stack/`, `/harness/vs/pi/`, `/harness/vs/glean/` | `/harness/agentic-stack/`                           |
-| `/harness/sdlc/`                                           | `/concepts/adlc/`                                   |
-| `/harness/cloud-agents/`                                   | `/cookbook/path-to-ai-software-factory/`            |
-| `/cookbook/knowledge-flow/`, `/docs-flow/`                 | `/harness/knowledge-flow/`                          |
-| `/cookbook/operational-graph/`                             | `/harness/operational-graph/`                       |
-| `/cookbook/agents/`                                        | `/agents/`                                          |
-| `/dogfood/`                                                | `/cookbook/case/dogfood/`                           |
-| `/migration-case/`                                         | `/cookbook/case/migration/`                         |
-| `/inside-the-loop/` and `/inside-the-loop/<slug>/`         | `/cookbook/team-adoption-path/` and its topic pages |
+| Retired path                                                                          | Page that holds the content now                     |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `/harness/stack/`, `/harness/vs/pi/`, `/harness/vs/glean/`, `/harness/agentic-stack/` | `/concepts/agentic-stack/`                          |
+| `/harness/what-is-an-ai-agent-harness/`                                               | `/concepts/what-is-an-ai-agent-harness/`            |
+| `/harness/sdlc/`                                                                      | `/concepts/adlc/`                                   |
+| `/harness/cloud-agents/`                                                              | `/cookbook/path-to-ai-software-factory/`            |
+| `/cookbook/knowledge-flow/`, `/docs-flow/`                                            | `/harness/knowledge-flow/`                          |
+| `/cookbook/operational-graph/`                                                        | `/harness/operational-graph/`                       |
+| `/cookbook/agents/`                                                                   | `/agents/`                                          |
+| `/dogfood/`                                                                           | `/cookbook/case/dogfood/`                           |
+| `/migration-case/`                                                                    | `/cookbook/case/migration/`                         |
+| `/inside-the-loop/` and `/inside-the-loop/<slug>/`                                    | `/cookbook/team-adoption-path/` and its topic pages |
 
 ## Verification
 
