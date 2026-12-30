@@ -328,3 +328,94 @@ Depends on Step 10.
 > Expected: the full suite passes, including `concepts.spec.ts` for all eight pages (AC-15) and the WCAG baseline with no new violations. Each new page's `index.html` has one `<h1`.
 >
 > Developer: read the four new pages in `yarn nx run web-explorer:dev` and confirm the definitions and tone.
+
+## Addendum 1 — Software factory page back to Cookbook (2026-12-30)
+
+Requested by the developer during Implement (intent Q8). The plan above stays as approved; this adds Step 14.
+
+Decisions:
+
+- The former ground-to-cloud page moves to `/cookbook/path-to-ai-software-factory/`, titled "The path to an AI software factory: from one local agent to cloud agents". Its H1 and content stay. It holds the "AI software factory" query until the concept article exists.
+- `/concepts/ai-software-factory/` becomes a placeholder: H1 "What is an AI Software Factory?", a two-sentence neutral definition, a "Coming soon" note, links to the Cookbook page and the Harness hub. It is `noindex` until its article is written, so no thin page competes for the query.
+- The Cookbook menu lists it as a recipe ("Path to a Software Factory") after Context Topology, so the panel has six links.
+
+Acceptance:
+
+- [ ] `AC-18` — `/cookbook/path-to-ai-software-factory/` serves the former ground-to-cloud page with its H1 unchanged and an indexed registry entry; the Cookbook menu lists it after Context Topology. `/concepts/ai-software-factory/` has one H1, a definition paragraph, the text "Coming soon", links to the Cookbook page and `/harness/`, and carries `noindex`. Both pass the WCAG and production-policy e2e cases.
+
+### Step 14 — Move the software factory page to Cookbook; concept placeholder
+
+Depends on Step 9.
+
+**Changes:**
+
+- `views/concepts/ai-software-factory/` → `views/cookbook/path-to-ai-software-factory/` and `app/concepts/ai-software-factory/` → `app/cookbook/path-to-ai-software-factory/` (`git mv`); its section stylesheet import changes from `concepts.css` to a page-local copy of the rules it uses, so `check-imports` stays green.
+- `src/paths.ts`: `pathToSoftwareFactory` path; `cloudAgents` keeps `/concepts/ai-software-factory/` for the placeholder. `src/routes.ts`: the Cookbook entry (moved title, description, sources) and the placeholder entry (`index: false`).
+- `views/concepts/ai-software-factory/AiSoftwareFactory.tsx` + its app route: the placeholder page.
+- `CookbookMenu.tsx`: the new recipe. `e2e/header-menu.spec.ts` (Cookbook has six links), `e2e/harness.spec.ts` (its software-factory cases follow the page to the Cookbook path), `e2e/routes.ts` (new route; placeholder in `NOINDEX_ROUTES`), `e2e/concepts.spec.ts` (placeholder case).
+
+**Verification:**
+
+> Run: `yarn nx run web-explorer:build && yarn nx run web-explorer:e2e`
+> Expected: build and `check-site` pass; `check-imports` green; the moved page and the placeholder pass their cases (AC-18); no new failure beyond those owned by Steps 10 to 13.
+
+## Addendum 2 — Agentic stack rename and blog width (2026-12-30)
+
+Requested by the developer during Implement (intent Q9). Adds Step 15.
+
+Decisions:
+
+- `/concepts/ai-harness-vs-agent-vs-framework/` becomes `/concepts/agentic-stack/`; the Concepts entry label becomes "AI agentic stack" (still in Comparisons). The page title "The agentic stack: AI harness, coding agent, model" and its H1 already match, so they stay. AC-2's path list changes accordingly. No redirect, per intent Q5; the old path was never published.
+- The blog post page capped the whole article at 760px and pinned it left, which looked cut off on wide screens. The hero and cover now span the container like the other article pages; only the reading text keeps the 760px line length.
+
+Acceptance:
+
+- [ ] `AC-19` — `/concepts/agentic-stack/` serves the agentic stack page; the Concepts menu and hub label it "AI agentic stack"; no exported page exists at `/concepts/ai-harness-vs-agent-vs-framework/`. The blog post's hero and cover are as wide as the container at 1440px, with no horizontal scroll at 390px.
+
+### Step 15 — Rename the agentic stack page; blog post width
+
+Depends on Step 14.
+
+**Changes:**
+
+- `views/concepts/ai-harness-vs-agent-vs-framework/` → `views/concepts/agentic-stack/` and `app/concepts/ai-harness-vs-agent-vs-framework/` → `app/concepts/agentic-stack/` (`git mv`); `ROUTE_PATHS.agenticStack`; the `CONCEPTS` label; `routes.ts` sources; every import; `e2e/routes.ts`, `e2e/header-menu.spec.ts`, `e2e/concepts.spec.ts`, `e2e/harness.spec.ts` and the WCAG baseline key if any.
+- `views/blog/blog.css`: drop the 760px cap on `.bl-post`; cap `.bl-summary`, `.bl-quote`, `.bl-links`, `.bl-related` instead.
+
+**Verification:**
+
+> Run: `yarn nx run web-explorer:build && yarn nx run web-explorer:e2e`
+> Expected: build, `check-site` and `check-imports` pass; AC-19 holds (checked by export inspection and a screenshot at 1440px and 390px); no new failure beyond those owned by Steps 10 to 13.
+
+## Addendum 3 — Seven concepts, no hub (2026-12-30)
+
+Requested by the developer during Implement (intent Q12). Adds Step 16; supersedes the Concepts hub parts of AC-2, AC-6 and AC-17, and the Concepts hub of Step 6.
+
+Decisions:
+
+- Concepts holds exactly seven pages, in the developer's order: Harness Engineering, AI Harness vs AI Agent vs Agent Framework, Prompt vs Context vs Harness Engineering, Context Topology, AI Software Factory, ADLC, Human Ownership. The Concepts menu lists them flat, with no "All concepts" entry.
+- `/concepts/` (the hub) is removed with its registry entry; it returns 404 like the other removed pages. Concept pages get a Home › page breadcrumb.
+- `/concepts/ai-harness-vs-agent-vs-framework/` is a new `noindex` "coming soon" placeholder, like the software factory one.
+- "What is an AI agent harness?" returns to its original published URL `/harness/what-is-an-ai-agent-harness/`; the AI agentic stack page moves to `/harness/agentic-stack/`. Both appear in the Harness menu in their own group.
+- The `as-` concept shell stylesheet is now shared across three sections (concepts, harness, cookbook), so `views/concepts/concepts.css` moves to `src/components/concept-shell.css` and the Cookbook page's local copy (`as-shell.css`) is deleted.
+- The blog post's and the Harness hub's links to `/concepts/` now point to `/concepts/harness-engineering/`.
+
+Acceptance:
+
+- [ ] `AC-20` — The Concepts menu lists exactly the seven concept pages in the developer's order and no hub link. No exported page exists at `/concepts/`. `/concepts/ai-harness-vs-agent-vs-framework/` has one H1, a definition paragraph, "Coming soon", a link to `/harness/`, and `noindex`. `/harness/what-is-an-ai-agent-harness/` and `/harness/agentic-stack/` serve the moved pages and are listed in the Harness menu. No page links to `/concepts/`.
+
+### Step 16 — Seven concepts, hub removed, two pages to Harness
+
+Depends on Step 15.
+
+**Changes:**
+
+- `git mv`: `views/concepts/what-is/` → `views/harness/what-is-an-ai-agent-harness/`, `views/concepts/agentic-stack/` → `views/harness/agentic-stack/`, the matching `app/` route folders, `views/concepts/concepts.css` → `components/concept-shell.css`; `git rm` the hub (`views/concepts/ConceptsHub.tsx`, `app/concepts/page.tsx`) and `views/cookbook/path-to-ai-software-factory/as-shell.css`.
+- `src/paths.ts`: paths for the moved pages, `CONCEPTS` reduced to the seven in order (new entries for pages written in Steps 10 to 13 are added by those steps), the vs placeholder path. `src/routes.ts`: hub entry removed, moved entries, placeholder entry (`index: false`).
+- `views/concepts/ai-harness-vs-agent-vs-framework/` + its app route: the placeholder.
+- `ConceptsMenu.tsx` (flat list from `CONCEPTS`), `HarnessMenu.tsx` (new group with the two moved pages), the blog post and Harness hub links.
+- e2e: `routes.ts` (routes, `NOINDEX_ROUTES`, `RETIRED_PATHS` gains `/concepts/`, `/concepts/what-is-an-ai-agent-harness/`, `/concepts/agentic-stack/` and loses `/harness/what-is-an-ai-agent-harness/` and `/concepts/ai-harness-vs-agent-vs-framework/`), `header-menu.spec.ts`, `concepts.spec.ts` (hub cases removed, seven pages), `blog.spec.ts` (related link), WCAG baseline keys if any.
+
+**Verification:**
+
+> Run: `yarn nx run web-explorer:build && yarn nx run web-explorer:e2e`
+> Expected: build, `check-site` and `check-imports` pass; AC-20 holds; remaining fails only those owned by Steps 10 to 13 and the two pre-existing consent cases.
