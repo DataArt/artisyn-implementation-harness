@@ -12,6 +12,7 @@ export default function SkipLink() {
     const main = document.getElementById('main');
     if (!main) return;
     event.preventDefault();
+    // defensive: every <main> already has tabIndex={-1}
     if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
     main.focus({ preventScroll: true });
     main.scrollIntoView({ block: 'start' });

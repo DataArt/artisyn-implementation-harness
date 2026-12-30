@@ -65,12 +65,15 @@ export function Section({
         // heading for each section and the panels' h3 titles never skip a level (NFR-A12).
         <h2 className="slide__section-heading">
           <button
+            type="button"
             className="slide__section-title slide__section-title--toggle"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
           >
             {title}
-            <span className="slide__section-chev">{open ? '−' : '+'}</span>
+            <span className="slide__section-chev" aria-hidden="true">
+              {open ? '−' : '+'}
+            </span>
           </button>
         </h2>
       )}

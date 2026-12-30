@@ -267,7 +267,8 @@ export const GAINS: Gain[] = [
     metric: 'WCAG 2.2 AA',
     before: 'no automated check',
     after: 'an axe check on every page that fails on any serious or critical violation',
-    value: 'Every page meets the bar; any new violation fails the build.',
+    value:
+      'Every page passes the automated axe check; any new serious or critical violation fails the build.',
   },
 ];
 

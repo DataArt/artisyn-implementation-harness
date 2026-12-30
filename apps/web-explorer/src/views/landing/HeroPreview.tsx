@@ -127,6 +127,7 @@ export default function HeroPreview() {
   return (
     <div
       className={'hero-preview' + (paused ? ' is-paused' : '')}
+      role="group"
       aria-label="Simulated harness run"
     >
       <div className="demo-topline">
