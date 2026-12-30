@@ -26,22 +26,30 @@
     },
     {
       "id": "ceremony",
-      "status": "active",
+      "status": "completed",
       "attempts": [
         {
           "id": "858e527e-be09-4e69-b129-d034d9687dfd",
           "started_at": "2026-12-30T16:01:14.563Z",
-          "ended_at": null,
+          "ended_at": "2026-12-30T16:02:43.934Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "plan",
-      "status": "pending",
-      "attempts": [],
+      "status": "active",
+      "attempts": [
+        {
+          "id": "e41df082-fbc4-4254-8a3c-0b95a1eaf39d",
+          "started_at": "2026-12-30T16:02:43.986Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -159,8 +167,42 @@
       "kind": "work",
       "activity": "planning",
       "started_at": "2026-12-30T16:02:05.885Z",
+      "ended_at": "2026-12-30T16:02:43.934Z",
+      "last_observed_at": "2026-12-30T16:02:43.934Z"
+    },
+    {
+      "id": "a4c397ef-1592-4f56-93f1-fa67e0126f9a",
+      "stage_id": "plan",
+      "stage_attempt_id": "e41df082-fbc4-4254-8a3c-0b95a1eaf39d",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-30T16:02:43.986Z",
+      "ended_at": "2026-12-30T16:18:49.941Z",
+      "last_observed_at": "2026-12-30T16:18:49.941Z"
+    },
+    {
+      "id": "df2527a2-780c-493b-b90e-608738134da6",
+      "stage_id": "plan",
+      "stage_attempt_id": "e41df082-fbc4-4254-8a3c-0b95a1eaf39d",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off",
+      "started_at": "2026-12-30T16:18:49.941Z",
+      "ended_at": "2026-12-30T16:19:27.772Z",
+      "last_observed_at": "2026-12-30T16:19:27.772Z"
+    },
+    {
+      "id": "a3699dfe-a0d5-4692-9dc7-4e9e3c5b19fc",
+      "stage_id": "plan",
+      "stage_attempt_id": "e41df082-fbc4-4254-8a3c-0b95a1eaf39d",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-30T16:19:27.772Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-30T16:02:05.885Z"
+      "last_observed_at": "2026-12-30T16:19:27.772Z"
     }
   ],
   "checks": [
@@ -193,21 +235,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "plan-signoff-01",
+      "stage_id": "plan",
+      "stage_attempt_id": "e41df082-fbc4-4254-8a3c-0b95a1eaf39d",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-30T16:19:27.718Z",
+      "ended_at": "2026-12-30T16:19:27.718Z",
+      "result": "passed",
+      "evidence_ref": "Developer chose 'Yes, commit it' on the 15-step plan after audit round 2 go",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-30T16:02:33.645Z",
+    "as_of": "2026-12-30T16:19:27.885Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 96.72800000000001,
-    "observed_wait_seconds": 402.95300000000003,
+    "observed_work_seconds": 1100.732,
+    "observed_wait_seconds": 440.78400000000005,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 39.29699999999991,
+    "unclassified_seconds": 11.702000000000055,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 349.697,
+    "approval_wait_seconds": 387.528,
     "failed_checks": 0,
     "first_pass_verification_rate": null,
     "human_reported_seconds": null,
@@ -216,43 +273,43 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-30T16:02:33.644Z",
+    "as_of": "2026-12-30T16:19:27.882Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "61109303eb25809f68e022755f4dac0f97581ea663cbd4c690e436aa639205e0",
     "findings": {
-      "total": 0,
+      "total": 24,
       "by_kind": {
-        "deviation": 0,
-        "bug": 0,
-        "design": 0,
-        "improve": 0,
+        "deviation": 1,
+        "bug": 3,
+        "design": 11,
+        "improve": 1,
         "security": 0,
-        "performance": 0,
-        "docs": 0
+        "performance": 1,
+        "docs": 7
       },
       "by_severity": {
         "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0,
-        "info": 0
+        "high": 3,
+        "medium": 10,
+        "low": 10,
+        "info": 1
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 18,
         "pre-existing": 0,
-        "ruled-out": 0,
-        "advisory": 0
+        "ruled-out": 1,
+        "advisory": 5
       },
       "by_resolution": {
-        "open": 0,
-        "fixed": 0,
-        "accepted": 0,
+        "open": 4,
+        "fixed": 18,
+        "accepted": 2,
         "tech-debt": 0,
         "doc-updated": 0
       },
       "deviations_by_type": {
         "contradiction": 0,
-        "extension": 0,
+        "extension": 1,
         "omission": 0
       },
       "pr_review": {
@@ -276,9 +333,9 @@
       }
     },
     "tech_debt": {
-      "total": 0,
+      "total": 1,
       "ticketed": 0,
-      "unticketed": 0
+      "unticketed": 1
     },
     "tests": {
       "written": null,
@@ -293,6 +350,6 @@
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": []
+    "closure_issues": ["RF-006: open", "RF-009: open", "RF-015: open", "RF-018: open"]
   }
 }
