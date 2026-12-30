@@ -1,11 +1,8 @@
 import { series, ui } from '../theme';
+import { DownArrow } from './shared/shapes';
 
 export type LoopNode = { id: string; label: string; sub?: string };
 export type LoopFeed = { from: number; label: string; into?: 'top' | 'right' };
-
-function DownArrow({ x, y, color }: { x: number; y: number; color: string }) {
-  return <path d={`M ${x - 4.5} ${y - 8} L ${x + 4.5} ${y - 8} L ${x} ${y} Z`} fill={color} />;
-}
 
 function LeftArrow({ x, y, color }: { x: number; y: number; color: string }) {
   return <path d={`M ${x + 8} ${y - 4.5} L ${x + 8} ${y + 4.5} L ${x} ${y} Z`} fill={color} />;

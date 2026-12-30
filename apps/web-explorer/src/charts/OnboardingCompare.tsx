@@ -1,4 +1,6 @@
 import { ui, series } from '../theme';
+import { PersonIcon, RobotIcon } from './shared/icons';
+import { Diag } from './shared/shapes';
 
 /**
  * Where project conventions live, before and after. Left: conventions living
@@ -13,41 +15,6 @@ const RX = W - COL_W;
 
 const NODE_W = 150;
 const NODE_H = 46;
-
-function PersonIcon({ x, y, color }: { x: number; y: number; color: string }) {
-  return (
-    <g>
-      <circle cx={x + 9} cy={y + 11} r={2.6} fill="none" stroke={color} strokeWidth={1.3} />
-      <path
-        d={`M ${x + 4} ${y + 20} C ${x + 4} ${y + 15.5}, ${x + 14} ${y + 15.5}, ${x + 14} ${y + 20}`}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.3}
-      />
-    </g>
-  );
-}
-
-function RobotIcon({ x, y, color }: { x: number; y: number; color: string }) {
-  return (
-    <g>
-      <rect
-        x={x + 2}
-        y={y + 7}
-        width={12}
-        height={9}
-        rx={2.5}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.3}
-      />
-      <circle cx={x + 5.5} cy={y + 11.5} r={1} fill={color} />
-      <circle cx={x + 10.5} cy={y + 11.5} r={1} fill={color} />
-      <line x1={x + 8} y1={y + 7} x2={x + 8} y2={y + 4} stroke={color} strokeWidth={1.3} />
-      <circle cx={x + 8} cy={y + 3.2} r={1} fill={color} />
-    </g>
-  );
-}
 
 function PersonAgentNode({ x, y, w }: { x: number; y: number; w: number }) {
   const half = w / 2;
@@ -162,37 +129,6 @@ function Node({
           {sub}
         </text>
       )}
-    </g>
-  );
-}
-
-function Diag({
-  x1,
-  y1,
-  x2,
-  y2,
-  color,
-}: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  color: string;
-}) {
-  const my = (y1 + y2) / 2;
-  // arrowhead base sits 8px back from the tip, on whichever side the line is arriving from
-  const dir = y2 >= y1 ? 1 : -1;
-  const baseY = y2 - 8 * dir;
-  return (
-    <g>
-      <path
-        d={`M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${baseY}`}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.8}
-        strokeDasharray="5 4"
-      />
-      <path d={`M ${x2 - 4.5} ${baseY} L ${x2} ${y2} L ${x2 + 4.5} ${baseY} Z`} fill={color} />
     </g>
   );
 }
