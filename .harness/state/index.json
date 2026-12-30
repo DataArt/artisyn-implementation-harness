@@ -1076,10 +1076,10 @@
       "note": "release ZIP v3.2.0 (first observed support-file baseline)"
     },
     "canonical/root-instructions/INTERFACE.md": {
-      "recorded_sha256": "a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b",
-      "snapshot": "bundle:8022f4e0-0796-4fdc-bba5-1fb062d49d21",
-      "bundle_id": "8022f4e0-0796-4fdc-bba5-1fb062d49d21",
-      "note": "prepare: seven evolve adoptions of 2026-12-30 (checkout and PR choices, step map and parallel steps, parallel docs-writers, large request routing, .ogignore ! lines, short bundle folder names, parallel launch review)"
+      "recorded_sha256": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "snapshot": "bundle:60529aa3-0201-4ab2-b8aa-74ae3ab1d2f7",
+      "bundle_id": "60529aa3-0201-4ab2-b8aa-74ae3ab1d2f7",
+      "note": "prepare: work-outside-a-ticket rule opens \"Code also lands in plain chat\" (agnix ambiguous-term rule)"
     },
     "canonical/docs/.og/gitignore": {
       "recorded_sha256": "0e67409ff6fc3bb57f8ba0f8d197f1dcdb08d723595b5861399189cffff3c177",
@@ -4090,10 +4090,10 @@
     "AGENTS.md": {
       "provider": "shared",
       "canonical_source": "canonical/root-instructions/INTERFACE.md",
-      "canonical_sha256": "a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b",
-      "rendered_base": "598432734950441f12f034a7836edf5b5d3c0349b693e84e6637c6ddc2b5c6fd",
-      "deployed_sha256": "598432734950441f12f034a7836edf5b5d3c0349b693e84e6637c6ddc2b5c6fd",
-      "note": "apply 8022f4e0 (seven evolve adoptions of 2026-12-30): structure row; large plain-chat request paragraph present",
+      "canonical_sha256": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "rendered_base": "76447d3eb39299d5c78487c8a6611ccf4c80077c28895ee15613be5ae3ba82f8",
+      "deployed_sha256": "76447d3eb39299d5c78487c8a6611ccf4c80077c28895ee15613be5ae3ba82f8",
+      "note": "apply 60529aa3 (root-instructions wording): structure row; \"Code also lands in plain chat\" present. Project edit of commit 3044d78 kept: the WAF gate line names .agents/skills/design/patterns/waf-review.md",
       "providers": ["codex", "pi"]
     },
     ".claude/skills/dev/scripts/check-plain-english.mjs": {
@@ -4115,10 +4115,10 @@
     "CLAUDE.md": {
       "provider": "claude",
       "canonical_source": "canonical/root-instructions/INTERFACE.md",
-      "canonical_sha256": "a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b",
-      "rendered_base": "63e915434e488c42bd332833781f5983d989996a4fd5b7c0c3e416b84e8c4834",
-      "deployed_sha256": "63e915434e488c42bd332833781f5983d989996a4fd5b7c0c3e416b84e8c4834",
-      "note": "apply 8022f4e0 (seven evolve adoptions of 2026-12-30): structure row; large plain-chat request paragraph present"
+      "canonical_sha256": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "rendered_base": "633fc223eef905b6df0aff7a357b955f379a53571877de79ccc74cb083ee3ab2",
+      "deployed_sha256": "633fc223eef905b6df0aff7a357b955f379a53571877de79ccc74cb083ee3ab2",
+      "note": "apply 60529aa3 (root-instructions wording): structure row; \"Code also lands in plain chat\" present. Project edit of commit 3044d78 kept: the WAF gate line names .claude/skills/design/patterns/waf-review.md"
     },
     ".claude/skills/dev/scripts/plain-english.json": {
       "provider": "claude",

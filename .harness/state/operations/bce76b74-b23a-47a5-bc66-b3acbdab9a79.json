@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "bundle_id": "60529aa3-0201-4ab2-b8aa-74ae3ab1d2f7",
+  "mode": "apply",
+  "status": "applied",
+  "providers": ["claude", "codex", "pi"],
+  "execution_host": "claude",
+  "created_at": "2026-12-30T15:19:32.969Z",
+  "decisions": [
+    "Current-source apply limited to the unapplied prepare bundle 60529aa3-0201-4ab2-b8aa-74ae3ab1d2f7, used as-is. Canonical already equals its after_sha256, so no canonical write. Its prerequisite 8022f4e0-0796-4fdc-bba5-1fb062d49d21 is applied here (operation 2f624386-7c92-4e21-9679-18b837ef6b67).",
+    "Provider scope claude, codex, pi from canonical/manifest.json, the recorded answers and the installed outputs. Copilot is not installed.",
+    "canonical/root-instructions/INTERFACE.md is canonical-only in the bundle. Its two structure rows, CLAUDE.md (claude) and AGENTS.md (shared by codex and pi), already carried the wording: commit 3044d78 made the same edit in both when the agnix linter was added. Nothing was written to either file.",
+    "Both rows are advanced to the current bytes. Besides the wording, commit 3044d78 changed one more line in each file: the WAF gate path in the Design phases line now gives the full installed path instead of patterns/waf-review.md. That is a project edit with no canonical source in this bundle. It is kept and recorded as a retained customization.",
+    ".claude/settings.json (two Read(./.env) deny rules from commit 3044d78) is project-local and not an output of this bundle; it was not read for deployment and not written.",
+    "AGENTS.md is written in Codex form for both of its hosts, as the file itself says. Its WAF gate path names .agents/skills/, the Codex skills folder; pi reads the same file.",
+    "Scoped to this bundle: the NFR concern docs step and record-version.mjs were not run. .harness/state/VERSION already reads 4.10.0, the package version."
+  ],
+  "unresolved": [],
+  "retained": [
+    {
+      "output": "CLAUDE.md",
+      "provider": "claude",
+      "item": "Design phases line: WAF gate path is .claude/skills/design/patterns/waf-review.md (project edit of commit 3044d78 for the agnix linter)"
+    },
+    {
+      "output": "AGENTS.md",
+      "provider": "shared",
+      "providers": ["codex", "pi"],
+      "item": "Design phases line: WAF gate path is .agents/skills/design/patterns/waf-review.md (project edit of commit 3044d78 for the agnix linter)"
+    }
+  ],
+  "verification": "See the report of this run: check-pack, e2e unit, agnix, index row check.",
+  "files": [
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "output": null,
+      "provider": null,
+      "result": "verified-no-op",
+      "canonical_pre_sha256": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "canonical_post_sha256": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "verification": "canonical file equals the bundle after_sha256; payload hash and reconstruction from the stored base verified"
+    },
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "output": "CLAUDE.md",
+      "provider": "claude",
+      "result": "verified-no-op",
+      "canonical_pre_sha256": "a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b",
+      "canonical_post_sha256": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "permanent_pre_sha256": "633fc223eef905b6df0aff7a357b955f379a53571877de79ccc74cb083ee3ab2",
+      "permanent_post_sha256": "633fc223eef905b6df0aff7a357b955f379a53571877de79ccc74cb083ee3ab2",
+      "baseline_before_sha256": "63e915434e488c42bd332833781f5983d989996a4fd5b7c0c3e416b84e8c4834",
+      "verification": "structure row: line under \"Work outside a ticket\" opens \"Code also lands in plain chat\"; \"Code often lands\" is absent. Against the recorded baseline the file differs in two lines only: that sentence and the WAF gate path. Project-maintained file, not regenerated, not written by this run"
+    },
+    {
+      "path": "canonical/root-instructions/INTERFACE.md",
+      "output": "AGENTS.md",
+      "provider": "shared",
+      "providers": ["codex", "pi"],
+      "result": "verified-no-op",
+      "canonical_pre_sha256": "a444542366119db091c06b5c23cb4fd15caa1a5c139bf2f9b69fd770cc7f988b",
+      "canonical_post_sha256": "2d8eeee48d19f0bccea9e3dd817fe8b00130850d9b0508b38b2d3211cdfd959a",
+      "permanent_pre_sha256": "51e86dceedb2c09972cfd885303900e47ff879c7e3148171b3315a92fafce549",
+      "permanent_post_sha256": "51e86dceedb2c09972cfd885303900e47ff879c7e3148171b3315a92fafce549",
+      "baseline_before_sha256": "598432734950441f12f034a7836edf5b5d3c0349b693e84e6637c6ddc2b5c6fd",
+      "verification": "structure row: line under \"Work outside a ticket\" opens \"Code also lands in plain chat\"; \"Code often lands\" is absent. Against the recorded baseline the file differs in two lines only: that sentence and the WAF gate path. Project-maintained file, not regenerated, not written by this run"
+    }
+  ]
+}
