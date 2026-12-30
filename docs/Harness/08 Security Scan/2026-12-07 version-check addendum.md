@@ -6,7 +6,7 @@ description: Declares the GitHub releases request, git subprocess and developer-
 tags:
   [security-scan, addendum, version check, network, subprocess, implementation-harness, dev, design]
 generated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
-updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Security Scan Addendum: version check
@@ -32,6 +32,16 @@ flowchart LR
     classDef remote fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef gate fill:#fce7f3,stroke:#be185d,color:#831843
 ```
+
+::: details Text version
+
+- The dev and design skills run `scripts/version-check.mjs`.
+- The script runs `git rev-parse --show-toplevel` with a 1 s timeout and no shell.
+- The script sends one GET to `api.github.com` `releases/latest`: no token, no project data, a 2 s timeout, redirects refused.
+- The script prints a message with semver values only.
+- The developer picks whether to update now. On yes, the chosen channel's update command runs, then the `patch apply` route.
+
+:::
 
 ## Superseded statements
 

@@ -16,7 +16,7 @@ tags:
     google-tag-manager,
   ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Operational Excellence
@@ -102,3 +102,16 @@ flowchart LR
     classDef fail fill:#FFE4E6,stroke:#E11D48,color:#881337
     classDef ext fill:#F1F5F9,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```
+
+::: details Text version
+
+1. A pull request runs `ci-web.yml` build-and-test.
+2. The change merges to `main`.
+3. The `deploy-web.yml` build job (environment `web`) runs the build, the gates, Web Portal assembly and the upload.
+4. The `deploy-web.yml` deploy job (environment `github-pages`) publishes the GitHub Pages site.
+
+When a bad change is found on the site, revert it on `main` (NFR-OE5). The revert runs the build job again.
+
+The GTM console publishes Tag Manager container versions outside the pipeline. They run on the site after consent. A bad Tag Manager container change is undone by publishing the previous Tag Manager container version in the GTM console.
+
+:::

@@ -12,7 +12,7 @@ export default function ContextTopology() {
   const landscape = docsPageUrl('Harness/00 The Story/02 Context Landscape');
   return (
     <>
-      <main className="container section ct-page">
+      <main id="main" tabIndex={-1} className="container section ct-page">
         <div className="section-heading">
           <span className="ct-eyebrow">COOKBOOK · BEFORE YOU LAUNCH</span>
           <h1>Design the context topology first.</h1>

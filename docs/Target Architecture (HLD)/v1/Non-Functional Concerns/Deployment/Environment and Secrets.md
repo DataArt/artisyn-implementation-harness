@@ -6,7 +6,7 @@ description: Configuration and secrets per GitHub environment, and how secrets s
 tags:
   [nfr, environment and secrets, deployment, gitleaks, secret scanning, github environments, region]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Environment and Secrets
@@ -49,6 +49,15 @@ flowchart LR
     classDef target fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 3,color:#334155
     style ENVS fill:#F8FAFC,stroke:#CBD5E1,color:#1E293B
 ```
+
+::: details Text version
+
+- Gitleaks in CI scans the Repository (NFR-11).
+- The Repository has three GitHub environments: `web` (build variables), `github-pages` (branch policy) and `release` (required reviewers and branch policy).
+- The `web` environment leads to `github-pages`.
+- Secret scanning with push protection (NFR-ES1) is a target. It is disabled today.
+
+:::
 
 ## Requirements
 

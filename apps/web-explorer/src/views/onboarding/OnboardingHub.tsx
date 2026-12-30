@@ -10,7 +10,7 @@ import './onboarding.css';
 export default function OnboardingHub() {
   return (
     <>
-      <main className="container section ob-page">
+      <main id="main" tabIndex={-1} className="container section ob-page">
         <div className="section-heading">
           <span className="ob-eyebrow">ONBOARDING</span>
           <h1>Bring a team onto the harness, one step at a time.</h1>

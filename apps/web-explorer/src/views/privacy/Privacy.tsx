@@ -109,7 +109,7 @@ function NoAnalytics() {
 
 export default function Privacy() {
   return (
-    <main className="container section pv-page">
+    <main id="main" tabIndex={-1} className="container section pv-page">
       <div className="section-heading">
         <span className="eyebrow">PRIVACY</span>
         <h1>Privacy</h1>

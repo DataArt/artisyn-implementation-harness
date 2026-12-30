@@ -6,14 +6,14 @@
    uses the passing shades the migration case uses. */
 .ct-eyebrow {
   font-size: 11px;
-  color: #a99ff7;
+  color: var(--accent-ink);
   letter-spacing: 0.14em;
   font-weight: 790;
 }
 
 .ct-page .button-primary {
-  background: #6a59e8;
-  color: #ffffff;
+  background: var(--accent-strong);
+  color: var(--accentText);
 }
 
 .ct-page h1 {
@@ -200,7 +200,7 @@
 }
 
 .ct-tab:focus-visible {
-  outline: 2px solid #a99ff7;
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 

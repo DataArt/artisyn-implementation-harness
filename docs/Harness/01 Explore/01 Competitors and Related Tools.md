@@ -5,7 +5,7 @@ title: Competitors and Related Tools
 description: Position Artisyn against comparable methodologies, spec tools, and AI engineering skill libraries
 tags: [competitors, related tools, positioning, adoption tiers]
 generated: { by: process:okf-migration, at: 2026-09-17T16:48:52Z }
-updated: { by: process:okf-migration, at: 2026-11-03T09:43:19Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 aside: false
 ---
 
@@ -50,6 +50,20 @@ flowchart TD
     classDef skills fill:#047857,stroke:#064e3b,color:#fff
     classDef runtime fill:#8E44AD,stroke:#6C3483,color:#fff
 ```
+
+::: details Text version
+
+The Artisyn comparison landscape splits into five groups:
+
+- Delivery methodologies: BMAD, Compound Engineering, Superpowers.
+- Specifications and standards: Spec Kit, OpenSpec, Agent OS.
+- Composable engineering skills: Matt Pocock's skills.
+- Integrated development workflow: Kiro.
+- Plugin-based agent runtime: DeepSeek Harness.
+
+The first two groups share one colour as methods. Kiro and DeepSeek Harness share another colour as runtimes.
+
+:::
 
 ## Comparison
 

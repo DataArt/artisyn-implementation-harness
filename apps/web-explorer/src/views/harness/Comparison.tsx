@@ -13,7 +13,7 @@ export default function Comparison({ slug }: { slug: AlternativeSlug }) {
   const others = ALTERNATIVES.filter((a) => a.slug !== slug);
   return (
     <>
-      <main className="container section al-page">
+      <main id="main" tabIndex={-1} className="container section al-page">
         <nav aria-label="Breadcrumb" className="al-crumbs">
           <Link href={ROUTE_PATHS.harness}>Harness</Link>
           <span aria-hidden="true">/</span>

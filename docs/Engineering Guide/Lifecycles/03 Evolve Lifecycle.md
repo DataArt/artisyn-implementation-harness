@@ -5,7 +5,7 @@ title: Evolve Lifecycle
 description: How the Evolve lifecycle captures friction and requests and turns them into validated harness improvements
 tags: [evolve lifecycle, reflect, triage, validate, adopt, harness improvement]
 generated: { by: process:okf-migration, at: 2026-09-14T23:13:59Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # Evolve Lifecycle
@@ -59,6 +59,25 @@ flowchart TD
     classDef artifact fill:#047857,stroke:#064e3b,color:#fff
     classDef gate fill:#92400e,stroke:#78350f,color:#fff
 ```
+
+::: details Text version
+
+- Observed friction or successful practice → Reflect: capture evidence → saved reflection. Capture ends here.
+- When triage is requested, the saved reflection goes to Triage: assess evidence, scope and owner. A concrete improvement request also goes to Triage.
+- Triage chooses an action:
+  - Update / create / merge / retire → within Triage, prepare proposed changes and acceptance criteria.
+  - Defer → record missing evidence and the reconsideration condition. When reconsideration is requested with new evidence, it returns to Triage.
+  - Archive → record the no-action reason.
+- Prepared changes → inactive draft candidate: report, content and validation plan.
+- When validation is requested, the candidate goes to Validate: structure, references and conflicts; intended use, non-trigger and regression checks.
+- The validation verdict:
+  - Fail: revise → back to preparing changes.
+  - Blocked → record the blocker and next action. When the required evidence becomes available, it returns to Validate.
+  - Pass → when adoption is requested, decide whether the candidate is accepted.
+- Changes requested → back to preparing changes.
+- Accepted or already authorized → Adopt: integrate locally; verify content, callers and discovery → active local improvement, with verified adoption recorded.
+
+:::
 
 Solid arrows show the full improvement flow. Dashed arrows require a later request
 or a change in circumstances; reflection capture and local adoption do not trigger

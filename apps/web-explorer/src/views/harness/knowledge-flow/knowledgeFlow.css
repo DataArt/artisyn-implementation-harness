@@ -207,7 +207,8 @@
 .docs-explorer .tour-top {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  /* 4px + the segment button's 10px above its bar keeps the bar where the 14px gap put it */
+  gap: 4px;
 }
 .docs-explorer .tour-kicker {
   font-size: 9px;
@@ -219,19 +220,36 @@
   color: var(--subtle);
   margin-left: 6px;
 }
+/*
+ * Each segment is a 24x24 target (NFR-A10) that draws its 4px bar with ::before. The 2.5px
+ * insets give the 5px gap between bars; the negative margin keeps the outer bars flush.
+ * Segments that do not fit in one row wrap to a second.
+ */
 .docs-explorer .tour-segments {
   display: flex;
-  gap: 5px;
+  flex-wrap: wrap;
+  margin: 0 -2.5px;
 }
 .docs-explorer .tour-segments button {
-  height: 4px;
-  flex: 1;
+  position: relative;
+  flex: 1 0 24px;
+  min-width: 24px;
+  height: 24px;
   padding: 0;
-  background: var(--line);
+  background: none;
   border: 0;
+}
+.docs-explorer .tour-segments button::before {
+  content: '';
+  position: absolute;
+  left: 2.5px;
+  right: 2.5px;
+  top: 10px;
+  height: 4px;
+  background: var(--line);
   border-radius: 3px;
 }
-.docs-explorer .tour-segments button.done {
+.docs-explorer .tour-segments button.done::before {
   background: var(--accent);
 }
 .docs-explorer .tour-message {
@@ -282,9 +300,13 @@
   cursor: not-allowed;
 }
 .docs-explorer .tour-actions .next {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--accentText);
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
+}
+.docs-explorer .tour-actions .next:hover:not(:disabled) {
+  background: var(--accent-strong-hover);
+  border-color: var(--accent-strong-hover);
 }
 
 .docs-explorer .canvas-shell {
@@ -535,6 +557,59 @@
 .docs-explorer .artifact-node.is-focused {
   opacity: 1;
 }
+/*
+ * The card's title button: its one focus stop. Its ::after stretches over the whole card, so
+ * a click anywhere on the card selects it; the chips sit above that overlay. --kf-target (scene
+ * px, set by KnowledgeFlow.tsx) keeps it at least 24x24 CSS px at every viewport, because fit()
+ * never scales below MIN_FIT_SCALE (NFR-A10).
+ */
+.docs-explorer .node-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kf-target);
+  min-height: var(--kf-target);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.docs-explorer .node-title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.docs-explorer .node-title:focus-visible {
+  outline: none;
+}
+.docs-explorer .node-title:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+/* The diamond's clip-path would cut a ring round the card, so the gate rings its title. */
+.docs-explorer .kind-gate .node-title:focus-visible {
+  /* --accent-ink: --accent is under 3:1 on the gate gradient's dark end (NFR-A6). */
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.docs-explorer .kind-gate .node-title:focus-visible::after {
+  outline: none;
+}
+/* Negative margins keep the single-line label's old share of the layout (1.25em). */
+.docs-explorer .flow-label.node-title {
+  margin-block: calc((1.25em - var(--kf-target)) / 2);
+}
+/* At 46px, --kf-target matches the old title's line plus its 10px/12px margins. */
+.docs-explorer .group-title.node-title {
+  width: 100%;
+  margin: 0;
+}
 .docs-explorer .flow-label {
   font-size: 17px;
   font-weight: 750;
@@ -559,13 +634,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 4px;
 }
+/* --kf-target tall: at least 24 CSS px at every fitted scale (see .node-title; NFR-A10). */
 .docs-explorer .doc-chip {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
+  margin: 0;
   padding: 8px 9px;
-  min-height: 34px;
+  min-height: var(--kf-target);
+  cursor: pointer;
   background: var(--de-doc);
   border: 1px solid var(--de-doc-border);
   border-radius: 8px;
@@ -581,8 +661,12 @@
 }
 .docs-explorer .doc-chip:hover,
 .docs-explorer .doc-chip.selected-chip {
-  background: #2a6090;
+  background: #235282;
   border-color: var(--de-doc-text);
+}
+/* A smaller offset keeps the ring inside the 4px gap between stacked chips. */
+.docs-explorer .doc-chip:focus-visible {
+  outline-offset: 1px;
 }
 .docs-explorer .artifact-node.kind-command:has(.handoff-references),
 .docs-explorer .artifact-node.kind-system:has(.handoff-references) {
@@ -599,7 +683,7 @@
 }
 .docs-explorer .handoff-references .doc-chip {
   font-size: 12px;
-  min-height: 34px;
+  min-height: var(--kf-target);
   padding: 7px 2px;
 }
 
@@ -792,6 +876,17 @@
   border-top: 1px solid var(--line);
 }
 
+/*
+ * Placement of the diagram's text version (DiagramTextVersion), under the canvas. Closed it is
+ * one 32px row; open, its body scrolls (scrollLabel) inside the fixed-height stage, so the
+ * canvas keeps its min-height.
+ */
+.docs-explorer .diagram-text {
+  flex: none;
+  margin: -8px 20px 14px;
+  font-size: 12px;
+}
+
 @media (max-width: 1300px) {
   .docs-explorer .left-rail {
     width: 205px;
@@ -833,7 +928,8 @@
     display: none;
   }
   .docs-explorer .tour-strip,
-  .docs-explorer .canvas-shell {
+  .docs-explorer .canvas-shell,
+  .docs-explorer .diagram-text {
     margin-left: 10px;
     margin-right: 10px;
   }

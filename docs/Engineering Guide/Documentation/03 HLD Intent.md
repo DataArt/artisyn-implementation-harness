@@ -5,7 +5,7 @@ title: HLD Intent
 description: Required C4 container abstraction and the five semantic coverage keys an HLD container doc must satisfy
 tags: [HLD intent, C4 container, coverage keys, system sizing, certainty principle]
 generated: { by: process:okf-migration, at: 2026-09-14T23:13:59Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # HLD Intent
@@ -32,6 +32,15 @@ flowchart LR
     class S,K context
     class C required
 ```
+
+::: details Text version
+
+- Zoom into the system at C4 level 1, System context, to reach C4 level 2, Containers (the HLD).
+- Zoom into one container to reach C4 level 3, Components (the LLD).
+- C4 level 4, Code, is optional supporting detail below level 3.
+- Level 2 is marked required. Levels 1 and 4 are marked context.
+
+:::
 
 The illustration explains abstraction, not a project architecture to copy. Generated
 HLD must include an actual container view: named boundaries, responsibilities,

@@ -14,7 +14,7 @@ const DEFINITION = CONCEPTS.find((c) => c.path === ROUTE_PATHS.harnessVsAgent)!.
 export default function HarnessVsAgent() {
   return (
     <>
-      <main className="container section mc-page as-page">
+      <main id="main" tabIndex={-1} className="container section mc-page as-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">CONCEPT</span>
           <h1>AI Harness vs AI Agent vs Agent Framework</h1>

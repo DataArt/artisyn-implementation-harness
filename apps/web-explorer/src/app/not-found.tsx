@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <main className="container section">
+      <main id="main" tabIndex={-1} className="container section">
         <div className="section-heading">
           <span className="eyebrow">404</span>
           <h1>Page not found</h1>

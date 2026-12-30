@@ -2,7 +2,16 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { ArrowRight, BookOpen, Braces, CircleCheck, Code2, FileText } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Braces,
+  CircleCheck,
+  Code2,
+  FileText,
+  Pause,
+  Play,
+} from 'lucide-react';
 
 /**
  * First-viewport terminal card. Same chrome as the TerminalScenarios widget
@@ -12,8 +21,10 @@ import { ArrowRight, BookOpen, Braces, CircleCheck, Code2, FileText } from 'luci
  * The lifecycle strip under the transcript lights up the stages the current
  * flow touches, so the card reads as "one command, then the lifecycle".
  *
- * No controls on purpose: this is the hero, not the walkthrough. The full
- * interactive version with real phase names lives in TerminalScenarios.
+ * The only control is Pause/Play (WCAG 2.2.2): this is the hero, not the
+ * walkthrough. The full interactive version with real phase names lives in
+ * TerminalScenarios. With reduced motion the run is shown complete and does
+ * not loop, so there is nothing to pause and the control is not rendered.
  */
 
 type Stage = 'design' | 'implement' | 'validate' | 'document';
@@ -89,12 +100,15 @@ export default function HeroPreview() {
   const flow = FLOWS[flowIndex];
   const done = shown >= flow.lines.length;
   const reducedMotion = usePrefersReducedMotion();
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (reducedMotion) {
       setShown(flow.lines.length);
       return;
     }
+    // Paused: schedule nothing. Play starts the current step's delay again.
+    if (paused) return;
     const delay = done ? FLOW_HOLD_MS : shown === 0 ? COMMAND_DELAY_MS : LINE_DELAY_MS;
     const id = setTimeout(() => {
       if (done) {
@@ -105,21 +119,42 @@ export default function HeroPreview() {
       }
     }, delay);
     return () => clearTimeout(id);
-  }, [shown, done, flow, reducedMotion]);
+  }, [shown, done, flow, reducedMotion, paused]);
 
   const visible = flow.lines.slice(0, shown);
   const flowsTouched = flow.stages.length > 0;
 
   return (
-    <div className="hero-preview" aria-label="Simulated harness run">
+    <div
+      className={'hero-preview' + (paused ? ' is-paused' : '')}
+      role="group"
+      aria-label="Simulated harness run"
+    >
       <div className="demo-topline">
         <div className="demo-traffic" aria-hidden="true">
           <span />
           <span />
           <span />
         </div>
-        <span className="mono text-soft">implementation-harness / {flow.label}</span>
+        <span className="mono text-soft hero-preview-flow">
+          implementation-harness / {flow.label}
+        </span>
         <span className="demo-mode-tag">SIMULATED RUN</span>
+        {!reducedMotion && (
+          <button
+            type="button"
+            className="hero-pause-btn"
+            aria-label={paused ? 'Play animation' : 'Pause animation'}
+            onClick={() => setPaused((p) => !p)}
+          >
+            {paused ? (
+              <Play size={12} aria-hidden="true" />
+            ) : (
+              <Pause size={12} aria-hidden="true" />
+            )}
+            {paused ? 'Play' : 'Pause'}
+          </button>
+        )}
       </div>
       <div className="code-rows mono" aria-live="polite">
         <p key={`${flow.id}-cmd`} className="terminal-line-in">

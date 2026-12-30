@@ -5,7 +5,7 @@ title: The Challenges — Diagnoses and Answers
 description: Diagnoses the onboarding-equivalent challenges AI-assisted development faces without context
 tags: [challenges, story, onboarding]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:dev-document, at: 2026-12-08T01:22:35Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # The Challenges — Diagnoses and Answers
@@ -54,6 +54,14 @@ flowchart LR
     class DIFF diff
 ```
 
+::: details Text version
+
+- Product Intent (ticket, requirement) becomes the HLD (why and how to build it) through `/design`.
+- The HLD becomes the LLD (what was actually built) through `/dev`.
+- `/where-we-are` compares the HLD and the LLD and makes the drift visible.
+
+:::
+
 | Phase           | What ships                                                           |
 | --------------- | -------------------------------------------------------------------- |
 | `/design`       | Approved solution published to HLD — decisions, tradeoffs, rules     |
@@ -93,6 +101,15 @@ flowchart TD
     class B under
     class MID missing
 ```
+
+::: details Text version
+
+- Technical Design Compliance checks that docs exist, sections are present and they are signed off. Team A and Team B both pass.
+- Team A (Auth and Users) is over-specified: schema fields, payload shapes, token expiry.
+- Team B (Dashboard and Orders) is under-specified: "implement it", "make it secure", "best practices".
+- Neither team covers The Missing Middle: why this architecture, which tradeoffs were accepted, and what good looks like here.
+
+:::
 
 | Area               | Team A wrote                            | Team B wrote              | AI produces                                                       |
 | ------------------ | --------------------------------------- | ------------------------- | ----------------------------------------------------------------- |
@@ -145,6 +162,17 @@ flowchart TD
     class AI ai
 ```
 
+::: details Text version
+
+- The Architecture Review Board sets one TDC template: a Word doc or Confluence page, submitted, approved and updated through a manual change process.
+- Three projects follow it, each with its own layout:
+  - Project Alpha: `wiki/` with `decisions.docx`, `src/modules/auth/`, Jira and Confluence.
+  - Project Beta: `README.md` at the root, `services/authentication/`, Notion and Linear.
+  - Project Gamma: `docs/` with `architecture.md`, `app/auth-service/`, SharePoint and DevOps.
+- All three projects feed the same AI or new engineer. It meets a different structure every time, is under-instructed, makes guesses, and the inconsistency compounds.
+
+:::
+
 | Project A                              | Project B                            | Project C                               |
 | -------------------------------------- | ------------------------------------ | --------------------------------------- |
 | `wiki/` — Word docs, Jira + Confluence | `README.md` at root, Notion + Linear | `docs/` — Markdown, SharePoint + DevOps |
@@ -173,6 +201,18 @@ flowchart TD
     class A,B,C,D,E block
     class QA qa
 ```
+
+::: details Text version
+
+The launch questions Q1–Q11 and Q11b (project identity, stack, containers, conventions, NFRs, tracker) generate five blocks:
+
+- Block A, Skills: `/dev`, `/design`, `/war`, `/where-we-are`, `/evolve`.
+- Block B, Agents: `@web`, `@bff`, `@db`, `@infra`, `@architect`.
+- Block C, Root Context: `CLAUDE.md` and `settings.json`, always loaded at session start.
+- Block D, Engineering Guide: conventions, lifecycles, doc principles.
+- Block E, HLD Scaffold: system overview, container stubs, NFR concern docs and `index.md`.
+
+:::
 
 Every project starts from the same skeleton — consistent structure, consistent conventions, consistent place for every type of artifact. The AI always knows where things are. Not replacing company governance — complementing it one layer down.
 
@@ -207,6 +247,14 @@ flowchart LR
     class LOST,lost lost
 ```
 
+::: details Text version
+
+- Project A delivers. Its Learnings (what worked, what broke, which shortcuts cost 3 weeks) are captured.
+- The Learnings are meant to reach Project B (dashed line). The line that shows what actually reaches Project B ends in a cross: nothing arrives, and Project B starts from scratch.
+- The Learnings land instead in a post-mortem doc nobody reads, a Confluence page nobody finds, or a senior engineer who left.
+
+:::
+
 The cost is invisible because the next project never knows what it missed.
 
 **How to address this — the harness (Project Context):** hard-won patterns are captured, validated, and adopted back into the project's harness through a dedicated lifecycle, not left in a post-mortem nobody reads.
@@ -235,6 +283,18 @@ flowchart LR
     class NEXT outcome
     class FRICTION input
 ```
+
+::: details Text version
+
+1. Real project friction: something was hard, something broke, a pattern emerged.
+2. `/evolve reflect` captures the lesson.
+3. `/evolve triage` clusters and drafts.
+4. `/evolve validate` checks structure and behaviour.
+5. `/evolve adopt` integrates the change locally.
+6. The outcome reaches this project, and any other it is shared with through `patch harvest` / `patch apply`.
+7. That project generates new friction, and the loop starts again at step 1.
+
+:::
 
 The harness is a living platform. Every project improves it locally through Evolve; cross-project sharing is a separate, bootstrap-level `patch harvest` / `patch apply` step. Every lesson compounds.
 
@@ -273,6 +333,15 @@ flowchart LR
     classDef session fill:#27AE60,stroke:#1E8449,color:#fff
     class S1,S2,S3 session
 ```
+
+::: details Text version
+
+- Session 1 loads context from the docs, makes decisions and updates the docs.
+- Session 2 reloads context from the docs and picks up exactly where Session 1 left off.
+- Session 3 reloads context from the docs and stays consistent with Sessions 1 and 2.
+- Between each pair of sessions, the docs stay current.
+
+:::
 
 The difference: sessions are no longer isolated events. They are a continuous thread — because the docs are the memory.
 

@@ -21,7 +21,7 @@ import './cloud.css';
 export default function CloudAgents() {
   return (
     <>
-      <main className="container section mc-page as-page ff-page">
+      <main id="main" tabIndex={-1} className="container section mc-page as-page ff-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">COOKBOOK · FROM THE GROUND TO CLOUD AGENTS</span>
           <h1>Add complexity when the work asks for it.</h1>

@@ -129,7 +129,7 @@ function Step({ num, icon, title, blocks }: StepProps) {
       </div>
       <div className="gs-step-info">
         <span className="gs-step-icon">{icon}</span>
-        <h3>{title}</h3>
+        <h2>{title}</h2>
       </div>
       <div className="gs-step-cards">
         {blocks.map((block) => (
@@ -164,7 +164,7 @@ export function GetStartedView({
     );
 
   return (
-    <main className="container gs-page">
+    <main id="main" tabIndex={-1} className="container gs-page">
       <div className="section-heading">
         <span className="eyebrow">GET STARTED</span>
         <h1>Install the AI agent harness</h1>

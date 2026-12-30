@@ -16,7 +16,7 @@ tags:
     site-consent,
   ]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:37Z }
-updated: { by: process:dev-document, at: 2026-12-29T15:40:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # System Overview
@@ -77,6 +77,19 @@ flowchart LR
 
     style CI_BOX fill:#F8FAFC,stroke:#CBD5E1,color:#1E293B
 ```
+
+::: details Text version
+
+- Developer runs `git push` to the GitHub Repo, `main` branch.
+- Deploy web in GitHub Actions runs on every push to `main` and deploys when the site is affected.
+- The push triggers two builds: `web-explorer:build` (`next build`, post-export step and gates) and `web-docs:build`.
+- Both builds feed `web-portal:build`, which assembles and asserts the site.
+- The build job then runs `upload-pages-artifact` with `apps/web-portal/dist`.
+- The deploy job runs `configure-pages`, then `deploy-pages`.
+- `deploy-pages` publishes to GitHub Pages: `/<repo>/` serves Web Explorer and `/<repo>/docs/` serves Web Docs.
+- The Browser reaches GitHub Pages over HTTPS.
+
+:::
 
 **Runtime data flow between containers.** In the browser, Web Explorer's WebMCP tools fetch Web Docs's agent index (`/<repo>/docs/agent-index.json`) by URL, same-origin, on their first call. Web Portal asserts that file's entry contract at build time. See [Web Explorer → Agent interface](Containers/Web%20Explorer.md#agent-interface). The Web Docs footer links Web Explorer's `/privacy/` page, and its **Cookie settings** falls back to it. After the visitor accepts, the browser loads Google Tag Manager and GA4 sends the visit to Google ([Analytics](Containers/Analytics.md)).
 

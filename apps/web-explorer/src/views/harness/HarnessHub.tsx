@@ -15,7 +15,7 @@ import './harness.css';
 export default function HarnessHub() {
   return (
     <>
-      <main className="container section mc-page al-page">
+      <main id="main" tabIndex={-1} className="container section mc-page al-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">HARNESS</span>
           <h1>The Implementation Harness, feature by feature.</h1>

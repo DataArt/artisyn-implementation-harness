@@ -10,7 +10,7 @@ import './blog.css';
 export default function BlogHub() {
   return (
     <>
-      <main className="container section mc-page">
+      <main id="main" tabIndex={-1} className="container section mc-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">BLOG</span>
           <h1>Blog</h1>

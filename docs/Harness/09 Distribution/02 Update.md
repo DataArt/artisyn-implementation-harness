@@ -25,7 +25,7 @@ tags:
     nfr concern docs,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-25T22:13:28Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Update
@@ -56,6 +56,16 @@ flowchart LR
     class PKG,PA,RG consumer
     class ST,PF state
 ```
+
+::: details Text version
+
+- The channel update command (printed by doctor) replaces the installed package, which stays read-only.
+- The installed package runs `patch apply`.
+- `patch apply` reads the base bytes from the `.harness/state/` `objects/` baselines.
+- `patch apply` writes the permanent project files and the new baselines.
+- `patch apply` runs `reindex-graph` when OG files changed.
+
+:::
 
 ## Update by channel
 
@@ -101,6 +111,18 @@ flowchart LR
     classDef remote fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef gate fill:#fef3c7,stroke:#b45309,color:#78350f
 ```
+
+::: details Text version
+
+- The dev or design skill start runs `scripts/version-check.mjs`.
+- The script reads `.harness/state/VERSION` (committed) and `.harness/state/launch/package.json` (channel and package name).
+- Only when VERSION is valid, the script sends one GET to `api.github.com` `releases/latest`, with a 2 s timeout.
+- The script output decides the next step:
+  - None: continue.
+  - Harness update available: ask once, with Update now · I'll run it myself · Skip.
+  - Harness version unknown: ask once, with Stop, I'll run patch apply first · Skip.
+
+:::
 
 The two scripts are byte-identical, so each skill works wherever it is installed. The skill runs:
 
@@ -209,6 +231,17 @@ flowchart LR
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
 
+::: details Text version
+
+1. Prerequisite: the 4.2 OKF migration is done.
+2. `patch apply` runs the installed 4.4 build once.
+3. `patch apply` writes the 4.5.0 bundle.
+4. `migrate-edges` verifies, records and removes the legacy files. It reads the legacy SQLite and `graph.mmd`, which are then untracked and deleted (dashed).
+5. Commit `edges.tsv`, `edges-migration.json` and `.ogignore`.
+6. `reindex-graph` builds the JSON cache.
+
+:::
+
 ### Prerequisite
 
 Projects moving from before 4.2 apply prerequisite `e2e05348` and the three [4.2 patches](#updating-to-4-2-0-og-schema-v1) in order. Then run the actual OKF migration with matching 4.2 tooling. Use the [one-time manual ZIP update](#update-by-channel) when it applies.
@@ -290,6 +323,16 @@ flowchart LR
     classDef primary fill:#4A90D9,stroke:#2C5F8A,color:#fff
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
+
+::: details Text version
+
+- The package interfaces (12 concerns, never installed) feed the `patch apply` NFR concern docs step.
+- The step carries targets in from the flat NFR docs: `Requirements.md` and top-level pillar files (dashed).
+- The team confirms or edits the defaults.
+- The result is written to `Non-Functional Concerns/` under the active version, as one `.md` per concern inside its group folder, plus `index.md`.
+- The step retires the flat NFR docs once nothing is lost (dashed).
+
+:::
 
 The twelve NFR interfaces ship in the package at `canonical/docs/Target Architecture (HLD)/Non-Functional Concerns/<Group>/<Concern>.md`. Launch D.4 and `patch apply` read them from the package and never copy them into the project.
 

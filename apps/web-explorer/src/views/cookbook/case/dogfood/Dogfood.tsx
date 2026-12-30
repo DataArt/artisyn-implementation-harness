@@ -104,7 +104,7 @@ const formatDate = (iso: string) =>
 export default function Dogfood() {
   return (
     <>
-      <main className="container df-page">
+      <main id="main" tabIndex={-1} className="container df-page">
         <section className="df-intro">
           <p className="eyebrow">DOGFOOD</p>
           <h1>We run the harness on the harness.</h1>

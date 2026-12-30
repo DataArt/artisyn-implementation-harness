@@ -14,7 +14,7 @@ tags:
     implementation-harness launch,
   ]
 generated: { by: process:okf-migration, at: 2026-08-18T00:00:46Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Adoption Path
@@ -34,6 +34,17 @@ flowchart LR
 
     classDef phase fill:#4A90E2,stroke:#2E5C8A,color:#fff
 ```
+
+::: details Text version
+
+1. Pre-Sales: estimation, HLD sketch, client alignment.
+2. Discovery: bootstrap, HLD draft, context shaping.
+3. Development: `/design` and `/dev`, live delivery.
+4. Operate: `/where-we-are` and `/war`, visibility and audit.
+5. Improve: `/evolve reflect` → `/evolve adopt`, patterns compound.
+6. The next project starts again at Pre-Sales.
+
+:::
 
 ---
 

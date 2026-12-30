@@ -5,7 +5,7 @@ title: Documents Flow
 description: Show how documentation moves from ticket-scoped working files to its permanent home
 tags: [documents flow, Stories, permanent docs, graduation pipeline, index.md navigation, archive]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:dev-document, at: 2026-12-08T01:22:35Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Documents Flow
@@ -55,6 +55,24 @@ flowchart LR
     classDef eg       fill:#065F46,stroke:#064e3b,color:#fff
     classDef readme   fill:#4B5563,stroke:#374151,color:#fff
 ```
+
+::: details Text version
+
+- A Ticket opens `Stories/` + the ticket folder, the working directory for ticket context only. It holds:
+  - `design/`: 00 Frame, 01 Research, 02 Evaluate, `Report.md`. It leads to `solution/`.
+  - `solution/`: Architecture, Design, Stack, Efforts.
+  - `impl/`: `intent.md`, `1-plan.md`, `2-report.md`.
+- Permanent `docs/` holds the project context, which accumulates over time.
+- `solution/` publishes into the permanent docs:
+  - `/design publish` (Product) → `docs/Harness/`, the product-level docs.
+  - `/design publish` (Project) → Target Architecture (HLD), the aspirational design intent.
+- `impl/` publishes through `/dev document`:
+  - Architecture deviations → Target Architecture (HLD).
+  - Component detail → System Architecture (LLD), the current implementation detail.
+  - Operational steps → Engineering Guide.
+  - Env vars and targets → `apps/*/README.md`, the local dev quickstart.
+
+:::
 
 > _Context sources: Research and Evaluate phases read existing docs as context before producing options — Product designs read `docs/Harness/`, Project designs read `Target Architecture (HLD)/`. The track is resolved once in Frame (`patterns/context-resolution.md`) and recorded in `Report.md`'s `## Context` section. This read direction is not shown above to keep the pipeline readable._
 

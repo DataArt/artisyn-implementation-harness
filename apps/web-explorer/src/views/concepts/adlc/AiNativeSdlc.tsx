@@ -16,7 +16,7 @@ import './sdlc.css';
 export default function AiNativeSdlc() {
   return (
     <>
-      <main className="container section mc-page as-page sl-page">
+      <main id="main" tabIndex={-1} className="container section mc-page as-page sl-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">CONCEPT · AI-NATIVE SDLC</span>
           <h1>One lifecycle, many names, no standard yet.</h1>

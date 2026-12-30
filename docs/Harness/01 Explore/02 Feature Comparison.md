@@ -5,7 +5,7 @@ title: Feature Comparison
 description: Consolidated feature matrix comparing Artisyn against nine competitor tools across SDLC stages
 tags: [feature comparison, competitor matrix, SDLC stages, evidence ratings]
 generated: { by: process:okf-migration, at: 2026-09-17T16:48:52Z }
-updated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 aside: false
 ---
 
@@ -219,6 +219,17 @@ flowchart LR
     classDef evidence fill:#2C3E50,stroke:#1A2526,color:#fff
     classDef evolve fill:#7C3AED,stroke:#5B21B6,color:#fff
 ```
+
+::: details Text version
+
+1. Select project context: HLD, LLD, conventions, history.
+2. Plan and implement against approved intent and constraints.
+3. Verify and reconcile: reviews, deviations, documents.
+4. Preserve evidence: reports, history, statistics. The evidence feeds back into step 1.
+5. The evidence also feeds Reflect → triage, which yields evidence and inactive candidates.
+6. Validate → adopt turns them into accepted process improvements, which feed back into step 1.
+
+:::
 
 | Proposed strength          | Assessment                                                                                                        | What would strengthen the claim                                                                         |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |

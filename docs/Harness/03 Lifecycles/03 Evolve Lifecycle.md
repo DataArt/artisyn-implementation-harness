@@ -5,7 +5,7 @@ title: Evolve Lifecycle
 description: Describe how the evolve lifecycle improves harness skills, agents, and conventions from observed friction
 tags: [evolve lifecycle, reflect, triage, draft, validate, adopt]
 generated: { by: process:okf-migration, at: 2026-09-14T23:13:59Z }
-updated: { by: process:okf-migration, at: 2026-11-02T20:49:30Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Evolve Lifecycle
@@ -59,6 +59,28 @@ flowchart TD
     classDef artifact fill:#047857,stroke:#064e3b,color:#fff
     classDef gate fill:#92400e,stroke:#78350f,color:#fff
 ```
+
+::: details Text version
+
+Solid arrows are the direct flow. Dashed arrows wait for a later request or new evidence.
+
+1. Observed friction or successful practice → Reflect captures evidence → a saved reflection. Capture ends here.
+2. When triage is requested (dashed), Triage assesses evidence, scope and owner. A concrete improvement request also enters Triage directly.
+3. Triage chooses an action:
+   - Update, create, merge or retire: go to step 4.
+   - Defer: record the missing evidence and the reconsideration condition. A reconsideration request with new evidence returns to Triage (dashed).
+   - Archive: record the no-action reason.
+4. Within Triage, prepare the proposed changes and acceptance criteria. This yields an inactive draft candidate: report, content and validation plan.
+5. When validation is requested (dashed), Validate checks structure, references and conflicts, plus intended use, non-trigger and regression checks.
+6. The validation verdict:
+   - Fail: revise the draft (back to step 4).
+   - Blocked: record the blocker and next action. When the required evidence becomes available, Validate runs again (dashed).
+   - Pass: when adoption is requested (dashed), ask whether the candidate is accepted.
+7. Candidate accepted?
+   - Changes requested: back to step 4.
+   - Accepted or already authorized: Adopt integrates locally and verifies content, callers and discovery. The result is an active local improvement with its adoption recorded.
+
+:::
 
 Solid arrows show the full improvement flow. Dashed arrows require a later request
 or a change in circumstances; reflection capture and local adoption do not trigger

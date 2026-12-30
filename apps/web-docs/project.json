@@ -13,7 +13,8 @@
       "{workspaceRoot}/.agents/skills/dev/scripts/plain-english.json",
       "{workspaceRoot}/.claude/skills/dev/scripts/plain-english.json",
       "{workspaceRoot}/skills/implementation-harness/canonical/skills/dev/scripts/plain-english.json",
-      "{workspaceRoot}/scripts/ci/graph-json*.mjs"
+      "{workspaceRoot}/scripts/ci/graph-json*.mjs",
+      "{workspaceRoot}/scripts/ci/check-diagram-text*.mjs"
     ]
   },
   "targets": {
@@ -28,7 +29,7 @@
       "executor": "nx:run-commands",
       "inputs": ["default", "^default"],
       "options": {
-        "command": "node --test scripts/ci/graph-json.test.mjs apps/web-docs/.vitepress/utils/analytics.test.ts"
+        "command": "node --test scripts/ci/graph-json.test.mjs scripts/ci/check-diagram-text.test.mjs apps/web-docs/.vitepress/utils/analytics.test.ts && node scripts/ci/check-diagram-text.mjs"
       }
     },
     "lint": {

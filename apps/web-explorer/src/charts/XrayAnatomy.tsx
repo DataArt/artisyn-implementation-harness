@@ -130,7 +130,7 @@ export function XrayAnatomy() {
           textAnchor="middle"
           fontSize={14}
           fontWeight={700}
-          fill="#1d4ed8"
+          fill={ui.textAccent}
         >
           Diff
         </text>
@@ -191,7 +191,7 @@ export function XrayAnatomy() {
                 y={y + 45}
                 textAnchor="end"
                 fontSize={11}
-                fill={sel === i ? '#1d4ed8' : ui.textFaint}
+                fill={sel === i ? ui.textAccent : ui.textFaint}
               >
                 {sel === i ? 'hide' : 'what it looks for →'}
               </text>

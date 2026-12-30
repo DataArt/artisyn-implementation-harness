@@ -15,7 +15,7 @@ tags:
     operational graph,
   ]
 generated: { by: process:okf-migration, at: 2026-11-18T13:12:59Z }
-updated: { by: process:dev-document, at: 2026-12-08T01:30:03Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Knowledge Base Format
@@ -50,6 +50,21 @@ flowchart LR
     style IN fill:#FFFBEB,stroke:#B45309,color:#78350F
     style OUT fill:#FEF2F2,stroke:#B91C1C,color:#7F1D1D
 ```
+
+::: details Text version
+
+- Five OKF bundles sit under `docs/`, each at `okf_version` 0.2:
+  - `Target Architecture (HLD)/`
+  - `System Architecture (LLD)/`
+  - `Engineering Guide/`
+  - `Stories/`
+  - The Product folder (this repo: `docs/Harness/`)
+- Outside every bundle:
+  - `docs/index.md`: the VitePress home. It is not an OG node and stays untouched.
+  - `docs/README.md`: `type: Reference`.
+  - `docs/.og/`: the OG tool, `edges.tsv` and the cache.
+
+:::
 
 | Bundle            | Root                                                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------ |

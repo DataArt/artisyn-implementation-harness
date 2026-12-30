@@ -23,7 +23,7 @@ export default function OnboardingStep({ slug }: { slug: OnboardingSlug }) {
   const Guide = GUIDES[slug];
   return (
     <>
-      <main className="container section ob-page">
+      <main id="main" tabIndex={-1} className="container section ob-page">
         <nav aria-label="Breadcrumb" className="ob-crumbs">
           <Link href={ROUTE_PATHS.onboarding}>Onboarding</Link>
           <span aria-hidden="true">/</span>

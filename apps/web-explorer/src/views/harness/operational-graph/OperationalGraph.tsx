@@ -31,7 +31,7 @@ const parts = [
 export default function OperationalGraph() {
   return (
     <>
-      <main className="container og-page">
+      <main id="main" tabIndex={-1} className="container og-page">
         <section>
           <p className="eyebrow">OPERATIONAL GRAPH</p>
           <h1>Every doc a node, every link an edge.</h1>
@@ -46,7 +46,7 @@ export default function OperationalGraph() {
         <section className="og-parts" aria-label="What the graph is made of">
           {parts.map((p) => (
             <article className="og-part" key={p.title}>
-              <h3>{p.title}</h3>
+              <h2>{p.title}</h2>
               <code>{p.path}</code>
               <p>{p.text}</p>
             </article>

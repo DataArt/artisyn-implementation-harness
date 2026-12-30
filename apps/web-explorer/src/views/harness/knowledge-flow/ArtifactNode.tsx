@@ -21,6 +21,13 @@ export function PillarLabelNode({ label, x, y }: { label: string; x: number; y: 
   );
 }
 
+/**
+ * One artifact on the canvas. The card itself is a plain container, not a control: its title
+ * is the one button that selects the artifact, and each child document is a sibling chip
+ * button (GH-69 AC-5: no control nested in another, and each name starts with its visible
+ * text). The title button's `::after` stretches over the whole card (knowledgeFlow.css), so a
+ * click anywhere on the card still selects it, while the chips sit above that overlay.
+ */
 export function ArtifactBlock({
   node,
   artifact,
@@ -42,78 +49,62 @@ export function ArtifactBlock({
 }) {
   const state = artifact.kind === 'state';
   const hasChildren = Boolean(artifact.children?.length);
+  const hasSubtitle = artifact.kind === 'system' || artifact.kind === 'command';
+  const subtitleId = `kf-subtitle-${node.id}`;
+
+  const chips = artifact.children?.map((id) => (
+    <button
+      key={id}
+      type="button"
+      className={`doc-chip ${selectedArtifact === id || focusedChips.has(id) ? 'selected-chip' : ''}`}
+      onClick={() => onSelect(id)}
+    >
+      {CHILD_LABELS[id] ?? id}
+    </button>
+  ));
 
   return (
-    <button
-      type="button"
+    <div
       className={`artifact-node kind-${artifact.kind} ${state ? 'is-group' : ''} ${selected ? 'is-selected' : ''} ${focused ? 'is-focused' : ''} ${muted ? 'is-muted' : ''}`}
       style={{ left: node.x, top: node.y, width: node.w, height: node.h }}
-      onClick={() => onSelect(node.id)}
-      aria-label={`Inspect ${artifact.title}`}
     >
       {artifact.kind === 'gate' ? (
-        <div className="diamond-content">
+        <button
+          type="button"
+          className="node-title diamond-content"
+          onClick={() => onSelect(node.id)}
+        >
           <strong>{artifact.title}</strong>
-        </div>
+        </button>
       ) : state ? (
         <>
-          <div className="group-title">{artifact.title}</div>
-          <div className="group-documents">
-            {artifact.children?.map((id) => (
-              <span
-                key={id}
-                role="button"
-                tabIndex={0}
-                className={`doc-chip ${selectedArtifact === id || focusedChips.has(id) ? 'selected-chip' : ''}`}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onSelect(id);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') {
-                    event.stopPropagation();
-                    onSelect(id);
-                  }
-                }}
-                title={`Inspect ${id}`}
-              >
-                {CHILD_LABELS[id] ?? id}
-              </span>
-            ))}
-          </div>
+          <button
+            type="button"
+            className="node-title group-title"
+            onClick={() => onSelect(node.id)}
+          >
+            {artifact.title}
+          </button>
+          <div className="group-documents">{chips}</div>
         </>
       ) : (
         <>
-          <div className="flow-label">{artifact.title}</div>
-          {(artifact.kind === 'system' || artifact.kind === 'command') && (
-            <div className="node-subtitle">{artifact.subtitle}</div>
-          )}
-          {hasChildren && (
-            <div className="handoff-references">
-              {artifact.children?.map((id) => (
-                <span
-                  key={id}
-                  role="button"
-                  tabIndex={0}
-                  className={`doc-chip ${selectedArtifact === id || focusedChips.has(id) ? 'selected-chip' : ''}`}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onSelect(id);
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter') {
-                      event.stopPropagation();
-                      onSelect(id);
-                    }
-                  }}
-                >
-                  {CHILD_LABELS[id] ?? id}
-                </span>
-              ))}
+          <button
+            type="button"
+            className="node-title flow-label"
+            onClick={() => onSelect(node.id)}
+            aria-describedby={hasSubtitle ? subtitleId : undefined}
+          >
+            {artifact.title}
+          </button>
+          {hasSubtitle && (
+            <div id={subtitleId} className="node-subtitle">
+              {artifact.subtitle}
             </div>
           )}
+          {hasChildren && <div className="handoff-references">{chips}</div>}
         </>
       )}
-    </button>
+    </div>
   );
 }

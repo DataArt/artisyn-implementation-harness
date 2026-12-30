@@ -6,7 +6,7 @@ description: 'CI and release targets: analysis and dependency gates, action pinn
 tags:
   [nfr, pipeline security, deployment, codeql, npm audit, slsa, attestations, scorecard, release]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:dev-test, at: 2026-12-08T01:06:04Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Pipeline Security
@@ -45,6 +45,18 @@ flowchart LR
     classDef pkg fill:#FCE7F3,stroke:#DB2777,color:#831843
     classDef target fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 3,color:#334155
 ```
+
+::: details Text version
+
+1. A pull request runs `ci-web.yml` / `ci-harness.yml`: audit, lint, test and build.
+2. The change merges to `main`.
+3. The `deploy-harness.yml` build attests provenance (NFR-15).
+4. The `release` environment needs a required reviewer (NFR-14).
+5. After approval, the pipeline publishes the tag, the GitHub Release and GitHub Packages.
+
+CodeQL on pull requests (NFR-PS1) is a target, not in place.
+
+:::
 
 ## Requirements
 

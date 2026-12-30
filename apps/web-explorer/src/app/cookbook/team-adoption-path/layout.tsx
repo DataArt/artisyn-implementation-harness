@@ -11,7 +11,12 @@ import '../../../views/cookbook/team-adoption-path/team-adoption-path.css';
 export default function TeamAdoptionPathLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <main className="container" style={{ paddingTop: 32, paddingBottom: 96 }}>
+      <main
+        id="main"
+        tabIndex={-1}
+        className="container"
+        style={{ paddingTop: 32, paddingBottom: 96 }}
+      >
         <TeamAdoptionPathNavProvider>{children}</TeamAdoptionPathNavProvider>
       </main>
       <Footer />

@@ -23,7 +23,7 @@ tags:
     deployed version,
   ]
 generated: { by: process:okf-migration, at: 2026-11-16T21:31:28Z }
-updated: { by: process:dev-document, at: 2026-12-07T19:58:17Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # Harness Release Runbook
@@ -67,6 +67,30 @@ flowchart TB
     style PR fill:#FFFBEB,stroke:#D97706
     style MERGE fill:#F0FDF4,stroke:#15803D
 ```
+
+::: details Text version
+
+One-time setup:
+
+- Step 1: Ruleset on `main`: web deployment, 5 required checks, source GitHub Actions.
+- Step 2: Environment `release` with required reviewers.
+- Step 3: Push the bridge tag `v4.0.2`.
+
+Every harness PR:
+
+- Step 4: Run `yarn harness:version` and commit `chore(harness-release): v`.
+  - `version-gate` then runs `version-harness.mjs --check`.
+
+On merge to `main` (squash merge):
+
+- Step 5: The `build` job runs automatically: tarball, ZIP + sha256, attestation, artifact `harness-release`.
+- Step 6: A reviewer approves the release deployment. The `release` job then tags via the API.
+  - After the tag, the `publish-github-packages` job publishes to GitHub Packages.
+  - After the tag, the `publish-github` job creates the GitHub Release.
+  - The `publish-npmjs` job is a stub and publishes nothing.
+- Step 8: After both publish jobs, smoke every channel.
+
+:::
 
 ## 1. Ruleset on `main`
 

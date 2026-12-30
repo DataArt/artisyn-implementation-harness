@@ -17,7 +17,7 @@ tags:
     migrate-edges,
   ]
 generated: { by: process:okf-migration, at: 2026-11-02T14:35:32Z }
-updated: { by: process:dev-document, at: 2026-12-03T01:53:25Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # Storage and Build Model
@@ -38,6 +38,14 @@ flowchart LR
     classDef primary fill:#4A90D9,stroke:#2C5F8A,color:#fff
     classDef store fill:#F0F7EE,stroke:#5A8A5A,color:#2D4A2D
 ```
+
+::: details Text version
+
+- Four stored inputs feed the read-only graph calculation: scoped Markdown with existing document IDs, the project-owned `edges.tsv`, `og.config.json` (scope config) and `docs/.ogignore` (excluded paths).
+- Existing authoring flows validate and write `edges.tsv` atomically.
+- The read-only graph calculation produces `graph-cache.json` (ignored) and feeds the site build adapter.
+
+:::
 
 | Input or output                                      | Tracked    | Holds                                                                                               |
 | ---------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------- |
@@ -218,6 +226,15 @@ flowchart TD
     style BUILD fill:#F0FDF4,stroke:#14532d,color:#14532D
     style AGENT fill:#F5F3FF,stroke:#6C3483,color:#3B0764
 ```
+
+::: details Text version
+
+- Site builds in this repository: `web-docs:build` and `web-explorer:build` call the shared JSON adapter, which invokes the graph calculation module.
+- Agent or developer, on demand: bootstrap, lifecycle writes and reads invoke the graph calculation module.
+- The graph calculation module (`cli.mjs` and satellites) makes authoring writes to `docs/.og/edges.tsv` and rebuilds the ignored JSON cache.
+- The shared JSON adapter writes the site JSON projections.
+
+:::
 
 An agent or developer calls the CLI for bootstrap, for lifecycle writes at Document/Publish time, and for reads. The site builds call it through the adapter and never write the inputs. The same scan that reads `title` from frontmatter also reads `description` and `tags`.
 

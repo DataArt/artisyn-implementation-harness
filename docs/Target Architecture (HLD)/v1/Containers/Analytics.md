@@ -5,7 +5,7 @@ title: Analytics Container
 description: Design intent for the Analytics container — consent-gated Google Tag Manager and GA4, loaded in the visitor's browser only after Accept, with no infra of its own
 tags: [analytics, google-tag-manager, ga4, consent, consent-banner, privacy, site-consent, hld]
 generated: { by: process:dev-document, at: 2026-12-29T15:10:00Z }
-updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
+updated: { by: process:dev-document, at: 2026-12-30T19:18:06Z }
 ---
 
 # Analytics Container
@@ -51,11 +51,24 @@ flowchart LR
     style GOOGLE fill:#FFFBEB,stroke:#D97706,color:#1E293B
 ```
 
+::: details Text version
+
+- The Visitor opens a Web Explorer page (`ConsentManager`) or a Web Docs page (theme `onMounted`) in the visitor's browser, on the site origin.
+- Both pages import `libs/site-consent` (banner, stored choice, loader) after hydration, only when the build has the ID.
+- `libs/site-consent` reads and writes one choice for both apps in `localStorage`, key `artisyn-harness.analytics-consent`.
+- Only after Accept, `libs/site-consent` loads `gtm.js` (the Tag Manager container) from `www.googletagmanager.com`.
+- The GA4 tag sends data to GA4 collection at `*.google-analytics.com` and `*.google.com`.
+- The Web Docs footer Privacy link opens `/privacy/`, a Web Explorer route.
+- The GTM publisher / GA4 admin publishes Tag Manager container versions in Google, outside git.
+
+:::
+
 ## Responsibilities
 
 - Ask each visitor once for the whole site. Both apps share the site origin, so one stored choice covers Web Explorer and Web Docs. A choice expires after 12 months, then the banner asks again.
 - Load Tag Manager only after Accept. Before the answer, after Decline and on a page view whose URL has a `giscus` parameter, no request goes to Google.
 - Let the visitor change or withdraw consent. **Cookie settings** in both footers reopens the banner. **Withdraw consent** on `/privacy/` stores the refusal, deletes the GA cookies and reloads the page.
+- Keep the banner usable on short viewports. At 480 px tall or less, it switches to a compact layout of at most 40vh. The whole notice stays in the flow, and the banner is the only scroller. Accept and Decline stay reachable with Tab (NFR-A3).
 - Measure page views and engagement in GA4. This is product analytics, not real-user performance monitoring: GA4 does not collect Core Web Vitals by default.
 - Run no server, database or compute of this platform's own.
 
@@ -107,20 +120,38 @@ sequenceDiagram
     L->>P: reload the page, so no GTM code keeps running
 ```
 
+::: details Text version
+
+1. The Page (Web Explorer or Web Docs) imports `libs/site-consent` and calls `initConsent`, only when the build has the ID.
+2. `libs/site-consent` reads the stored choice from `localStorage`.
+3. With no valid choice, `libs/site-consent` shows the banner to the Visitor.
+   - Accept: it stores "granted" and hides the banner. If the storage write fails, the banner stays and nothing loads.
+   - After Accept, with no giscus parameter in the URL: it pushes the tag restriction, consent defaults and `gtm.start`. Then it requests `gtm.js` from Google with the Tag Manager container ID, and the GA4 tag sends the page view.
+   - After Accept, with a giscus parameter in the URL: nothing loads on this page view.
+   - Decline: it stores "denied", deletes `_ga` and `_ga_*` on the base path and hides the banner.
+4. With stored "granted" and no giscus parameter, it pushes the tag restriction, consent defaults and `gtm.start`, then requests `gtm.js`. With a giscus parameter, nothing loads on this page view.
+5. With stored "denied", nothing loads.
+6. The Visitor withdraws consent on `/privacy/`, or declines after a load.
+7. `libs/site-consent` stores "denied" and deletes `_ga` and `_ga_*` on the base path.
+8. `libs/site-consent` reloads the page, so no GTM code keeps running.
+
+:::
+
 A withdrawal in one tab reloads every other open tab where Tag Manager runs.
 
 ## Boundary contracts
 
-| Kind      | Contract                                                                                                                                                                                              |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Input     | Build variable `NEXT_PUBLIC_GTM_ID`, read by both apps. Unset means no banner, no footer controls and no Google hosts in either page policy                                                           |
-| Input     | The visitor's choice in `localStorage` key `artisyn-harness.analytics-consent`, a record `{ v: 1, choice, at }`. A missing, malformed, expired or future-dated record means "ask", never "load"       |
-| Output    | `gtm.js?id=<ID>` from `https://www.googletagmanager.com`, then GA4 collection to `*.google-analytics.com` and `*.google.com`                                                                          |
-| Output    | `window.artisynConsent` with `open()`, `withdraw()` and `choice()`, for the footer controls and the privacy page                                                                                      |
-| Output    | `GTM_CSP_SOURCES` (`@artisyn-harness/site-consent/csp`), the Google host list both page policies add when the ID is set (NFR-16, NFR-10)                                                              |
-| Guarantee | Zero requests to Google before Accept, after Decline and on a page view whose URL has `giscus` (NFR-S6)                                                                                               |
-| Guarantee | Before `gtm.js`, the `dataLayer` holds `gtm.blocklist` (`customScripts`, `customPixels`, `nonGooglePixels`, `nonGoogleScripts`, `nonGoogleIframes`), then consent defaults that deny every Ads signal |
-| Guarantee | Withdrawal deletes `_ga` and `_ga_*` on `/artisyn-implementation-harness/` only, as host-only and parent-domain cookies. Other DataArt sites on `dataart.github.io` keep their cookies                |
+| Kind      | Contract                                                                                                                                                                                                                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input     | Build variable `NEXT_PUBLIC_GTM_ID`, read by both apps. Unset means no banner, no footer controls and no Google hosts in either page policy                                                                                                                   |
+| Input     | The visitor's choice in `localStorage` key `artisyn-harness.analytics-consent`, a record `{ v: 1, choice, at }`. A missing, malformed, expired or future-dated record means "ask", never "load"                                                               |
+| Output    | `gtm.js?id=<ID>` from `https://www.googletagmanager.com`, then GA4 collection to `*.google-analytics.com` and `*.google.com`                                                                                                                                  |
+| Output    | `window.artisynConsent` with `open()`, `withdraw()` and `choice()`, for the footer controls and the privacy page                                                                                                                                              |
+| Output    | `GTM_CSP_SOURCES` (`@artisyn-harness/site-consent/csp`), the Google host list both page policies add when the ID is set (NFR-16, NFR-10)                                                                                                                      |
+| Output    | `--artisyn-consent-height` on `<html>`: the banner's height in px while it shows, removed when it hides. It is a runtime measurement, not a design token. Web Explorer's modal backdrops read it with a `0px` fallback, so a dialog stays clear of the banner |
+| Guarantee | Zero requests to Google before Accept, after Decline and on a page view whose URL has `giscus` (NFR-S6)                                                                                                                                                       |
+| Guarantee | Before `gtm.js`, the `dataLayer` holds `gtm.blocklist` (`customScripts`, `customPixels`, `nonGooglePixels`, `nonGoogleScripts`, `nonGoogleIframes`), then consent defaults that deny every Ads signal                                                         |
+| Guarantee | Withdrawal deletes `_ga` and `_ga_*` on `/artisyn-implementation-harness/` only, as host-only and parent-domain cookies. Other DataArt sites on `dataart.github.io` keep their cookies                                                                        |
 
 ## Tag Manager container rules
 

@@ -19,7 +19,7 @@ tags:
     privacy,
   ]
 generated: { by: process:dev-implement, at: 2026-12-08T00:39:46Z }
-updated: { by: process:docs-writer, at: 2026-12-29T18:00:00Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:12Z }
 ---
 
 # Security
@@ -66,6 +66,17 @@ flowchart LR
     classDef pkg fill:#FCE7F3,stroke:#DB2777,color:#831843
     style PAGES fill:#F8FAFC,stroke:#CBD5E1,color:#1E293B
 ```
+
+::: details Text version
+
+- The Browser reaches Web Explorer pages and Web Docs pages on GitHub Pages (static) over HTTPS (NFR-S2).
+- Web Explorer pages carry a hashed meta CSP (NFR-16).
+- Web Docs pages carry a meta CSP and set `markdown.html` to false (NFR-7, NFR-10).
+- Web Docs pages embed the giscus iframe (NFR-6, NFR-10).
+- Web Explorer and Web Docs pages load Google Tag Manager and GA4 only after Accept (NFR-S6).
+- An npm consumer reads from GitHub Packages with a `read:packages` token (NFR-13).
+
+:::
 
 ## Requirements
 

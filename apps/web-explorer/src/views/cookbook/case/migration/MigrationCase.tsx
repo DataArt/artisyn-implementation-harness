@@ -241,7 +241,7 @@ export default function MigrationCase() {
   const story = `${repoUrl}/tree/main/${STORY_FOLDER.split('/').map(encodeURIComponent).join('/')}`;
   return (
     <>
-      <main className="container section mc-page">
+      <main id="main" tabIndex={-1} className="container section mc-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">MIGRATION CASE · VITE → NEXT.JS</span>
           <h1>A full framework migration in one working day, with every decision on record.</h1>

@@ -15,7 +15,7 @@ const DEFINITION = CONCEPTS.find((c) => c.path === ROUTE_PATHS.softwareFactory)!
 export default function AiSoftwareFactory() {
   return (
     <>
-      <main className="container section mc-page as-page">
+      <main id="main" tabIndex={-1} className="container section mc-page as-page">
         <header className="mc-hero">
           <span className="mc-eyebrow">CONCEPT</span>
           <h1>What is an AI Software Factory?</h1>

@@ -5,7 +5,7 @@ title: The Mental Model Shift
 description: Explains the mindset shift from code-as-artifact to context-as-artifact that adopting the harness requires
 tags: [mental-model, story, context-as-artifact]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:59Z }
-updated: { by: process:okf-migration, at: 2026-11-03T09:43:19Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:26:13Z }
 ---
 
 # The Mental Model Shift
@@ -85,6 +85,14 @@ flowchart LR
     class WS bridge
     class ENG after
 ```
+
+::: details Text version
+
+- Developer mindset (before): code is the artifact, and knowledge lives in my head.
+- Workshops and Learning Path (the bridge): a guided, hands-on walk through a real `/design` → `/dev` cycle on a low-stakes ticket.
+- Engineer mindset (after): context is the artifact, and code is derived from it.
+
+:::
 
 ---
 

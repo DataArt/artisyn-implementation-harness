@@ -5,7 +5,7 @@ title: Dev Lifecycle — Context → Ceremony → Plan → Implement → Test �
 description: The Dev lifecycle's seven stages, invariants, patterns, and approval model for delivering a ticket
 tags: [dev lifecycle, plan, implement, test, document, completion, review findings ledger]
 generated: { by: process:okf-migration, at: 2026-08-17T23:37:22Z }
-updated: { by: artisyn-harness/4.9, at: 2026-12-30T14:26:47Z }
+updated: { by: process:dev-implement, at: 2026-12-30T16:24:22Z }
 ---
 
 # Dev Lifecycle — Context → Ceremony → Plan → Implement → Test → Document → Completion
@@ -73,6 +73,26 @@ flowchart TD
     classDef gate fill:#AD6200,stroke:#774400,color:#fff
     classDef sat fill:#674099,stroke:#452769,color:#fff
 ```
+
+::: details Text version
+
+1. `/dev TICKET` starts Context: request, approved design, tracker evidence → `0-intent.md` and the `2-report.md` skeleton.
+2. Ceremony: branch; authorized tracker setup.
+3. Plan: intent first → solution, ACs and steps → `1-plan.md` (immutable).
+4. Implement: step by step; independent steps in parallel. Each step: execute → verify → step checkpoint → report. Repeat while more steps remain.
+5. Test: make it run → review → prove ACs.
+6. Document: deviation audit → doc impact list → `@docs-writer` → close ledgers.
+7. Completion: archive → tracker / TD ask → commit + PR text → done.
+8. Ticket complete.
+
+Optional `@architect` checks:
+
+- Plan audit, for non-trivial plans only. Reiterate returns to Plan.
+- Go / reiterate after a non-trivial step, max 3 rounds. Reiterate returns to that step.
+- HLD + NFR audit at Test, for cross-container or infra work.
+- HLD + NFR deviation audit and doc consistency at Document, before the doc list and after writing, max 3.
+
+:::
 
 ## Stages
 

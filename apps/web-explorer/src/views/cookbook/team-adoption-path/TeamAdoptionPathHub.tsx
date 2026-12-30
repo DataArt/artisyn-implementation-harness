@@ -6,6 +6,10 @@ import dynamic from 'next/dynamic';
 import type { HubFeedback, HubNode } from '../../../charts/InsideLoopMap';
 import { Modal } from '../../../components/Modal';
 import { EngineeringLoop } from '../../../components/EngineeringLoop';
+import {
+  DiagramTextVersion,
+  type DiagramTextSection,
+} from '../../../components/DiagramTextVersion';
 import { useNavigation } from './TeamAdoptionPathNav';
 import { asset } from '../../../site';
 import type { TeamAdoptionPathSlug } from '../../../routes';
@@ -75,6 +79,47 @@ const feedback: HubFeedback[] = [
   { from: 'improvement', to: 'harness', label: 'a promoted skill changes the agent' },
 ];
 
+/**
+ * The map as text (NFR-A2), built from the same `nodes` and `feedback` the map draws. It is
+ * rendered here, outside the `ssr: false` map import, so it is in the exported HTML (RF-001).
+ */
+const labelOf = (id: string) => nodes.find((node) => node.id === id)?.label ?? id;
+const textConnections = [
+  ...nodes.flatMap((node) =>
+    (node.dependsOn ?? []).map((from) => ({
+      key: `${from}-${node.id}`,
+      text: `${labelOf(from)} → ${node.label}`,
+    }))
+  ),
+  ...feedback.map((f) => ({
+    key: `${f.from}-${f.to}-feedback`,
+    text: `${labelOf(f.from)} → ${labelOf(f.to)} (feedback loop)${f.label ? `: ${f.label}` : ''}`,
+  })),
+];
+const textSections: DiagramTextSection[] = [
+  {
+    id: 'tap-text-topics',
+    label: 'Topics',
+    items: nodes.map((node) => ({
+      key: node.id,
+      content: (
+        <>
+          <strong>{node.label}</strong>
+          {node.sub ? `: ${node.sub}` : ''}
+        </>
+      ),
+    })),
+  },
+  {
+    id: 'tap-text-connections',
+    label: 'Connections (each topic opens the way to the next)',
+    items: textConnections.map((connection) => ({
+      key: connection.key,
+      content: connection.text,
+    })),
+  },
+];
+
 export default function TeamAdoptionPathHub() {
   const { goToId, visited } = useNavigation();
   const [showAnalogy, setShowAnalogy] = useState(false);
@@ -84,6 +129,7 @@ export default function TeamAdoptionPathHub() {
       lead="Ten real dependencies, not a checklist — each one opened the door to the next. Click into whichever one you want to open first."
     >
       <InsideLoopMap nodes={nodes} feedback={feedback} onSelect={goToId} visitedIds={visited} />
+      <DiagramTextVersion sections={textSections} />
       <Callout>
         The more you explore, the more opportunities and new doors appear —{' '}
         <b>the mental shift is the key to the first door</b>. Every step since has opened onto the

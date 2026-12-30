@@ -59,8 +59,8 @@
 }
 
 .mc-page .button-primary {
-  background: #6a59e8;
-  color: #ffffff;
+  background: var(--accent-strong);
+  color: var(--accentText);
 }
 
 .mc-page .is-agent {

@@ -84,7 +84,7 @@ function Row({
             y={y + 42}
             textAnchor="middle"
             fontSize={11}
-            fill={s.human ? '#1d4ed8' : ui.textMuted}
+            fill={s.human ? '#f0bfa4' : ui.textMuted}
           >
             {s.sub}
           </text>

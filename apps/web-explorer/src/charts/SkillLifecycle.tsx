@@ -143,7 +143,7 @@ export function SkillLifecycle() {
         y={28}
         fontSize={13.5}
         fontWeight={700}
-        fill="#1d4ed8"
+        fill={ui.textAccent}
         fontFamily="'JetBrains Mono', monospace"
       >
         evolve
