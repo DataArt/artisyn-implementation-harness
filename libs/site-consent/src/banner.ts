@@ -3,11 +3,14 @@ import { BANNER_CSS } from './banner.css.ts';
 export type Banner = { show(): void; hide(): void; focus?(): void };
 
 const STYLE_ID = 'artisyn-consent-style';
+/** Set on `<html>` while the banner is open: its height in px. Removed when it closes. */
+export const HEIGHT_PROPERTY = '--artisyn-consent-height';
 
 /**
  * The consent banner: a labelled region, not a dialog, so it never traps focus. Accept and
  * Decline look the same. It is appended at the end of `body`, after the page in tab order,
- * and while open it reserves its height as scroll padding, so focused content scrolls clear.
+ * and while open it reserves its height as scroll padding, so focused content scrolls clear,
+ * and publishes it as `--artisyn-consent-height` on `<html>`.
  * Closing it while it holds focus returns focus to where it was opened from, or to `<main>`.
  */
 export function renderBanner(
@@ -57,6 +60,10 @@ export function renderBanner(
     const height = root.hidden ? '' : `${root.offsetHeight}px`;
     doc.documentElement.style.scrollPaddingBottom = height;
     doc.body.style.paddingBottom = height;
+    // A runtime measurement, not a design token: app layers that sit above the page (a
+    // modal backdrop) read it with a 0px fallback to end above the banner.
+    if (height) doc.documentElement.style.setProperty(HEIGHT_PROPERTY, height);
+    else doc.documentElement.style.removeProperty(HEIGHT_PROPERTY);
   };
   // Font swaps and text wrapping change the height without a resize event.
   const observer = win && 'ResizeObserver' in win ? new win.ResizeObserver(reserve) : null;

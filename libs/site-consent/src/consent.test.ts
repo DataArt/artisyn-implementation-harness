@@ -11,6 +11,7 @@ import {
 } from './loader.ts';
 import { clearGaCookies, gaCookieNames } from './cookies.ts';
 import { createConsent, type ConsentDeps } from './index.ts';
+import { HEIGHT_PROPERTY, renderBanner } from './banner.ts';
 
 const NOW = Date.UTC(2026, 11, 29);
 
@@ -327,4 +328,108 @@ test('consent: storage that cannot be written fails closed on accept', () => {
   consent.accept();
   assert.deepEqual(h.calls, ['show', 'show']);
   assert.equal(consent.choice(), null);
+});
+
+// ---------- banner ----------
+
+/** An inline style with the custom-property calls `reserve()` uses. */
+function fakeStyle() {
+  const props = new Map<string, string>();
+  return {
+    props,
+    scrollPaddingBottom: '',
+    paddingBottom: '',
+    setProperty(name: string, value: string) {
+      props.set(name, value);
+    },
+    removeProperty(name: string) {
+      props.delete(name);
+      return '';
+    },
+  };
+}
+
+type FakeEl = {
+  tag: string;
+  id?: string;
+  hidden: boolean;
+  isConnected: boolean;
+  offsetHeight: number;
+  children: unknown[];
+  style: ReturnType<typeof fakeStyle>;
+  append(...nodes: unknown[]): void;
+  appendChild(node: unknown): unknown;
+  setAttribute(): void;
+  addEventListener(): void;
+  contains(): boolean;
+};
+
+/** Just enough of `document` for renderBanner, with no window (no observer, no listeners). */
+function fakeBannerDocument(bannerHeight: number) {
+  const el = (tag: string): FakeEl => ({
+    tag,
+    hidden: false,
+    isConnected: false,
+    offsetHeight: tag === 'section' ? bannerHeight : 0,
+    children: [],
+    style: fakeStyle(),
+    append(...nodes: unknown[]) {
+      for (const node of nodes) {
+        this.children.push(node);
+        if (typeof node === 'object' && node) (node as FakeEl).isConnected = this.isConnected;
+      }
+    },
+    appendChild(node: unknown) {
+      this.append(node);
+      return node;
+    },
+    setAttribute() {},
+    addEventListener() {},
+    contains: () => false,
+  });
+  const documentElement = el('html');
+  const body = el('body');
+  body.isConnected = true;
+  return {
+    documentElement,
+    body,
+    head: el('head'),
+    defaultView: null,
+    activeElement: null,
+    createElement: el,
+    getElementById: () => null,
+    querySelector: () => null,
+    addEventListener() {},
+    removeEventListener() {},
+  };
+}
+
+test('banner: while shown, <html> carries its height as --artisyn-consent-height', () => {
+  const doc = fakeBannerDocument(96);
+  const banner = renderBanner(doc as unknown as Document, {
+    privacyUrl: '/privacy/',
+    onAccept() {},
+    onDecline() {},
+  });
+  assert.equal(doc.documentElement.style.props.has(HEIGHT_PROPERTY), false);
+  banner.show();
+  assert.equal(HEIGHT_PROPERTY, '--artisyn-consent-height');
+  assert.equal(doc.documentElement.style.props.get(HEIGHT_PROPERTY), '96px');
+  // The same writer sets the existing scroll and body padding.
+  assert.equal(doc.documentElement.style.scrollPaddingBottom, '96px');
+  assert.equal(doc.body.style.paddingBottom, '96px');
+});
+
+test('banner: hiding removes --artisyn-consent-height with the padding', () => {
+  const doc = fakeBannerDocument(96);
+  const banner = renderBanner(doc as unknown as Document, {
+    privacyUrl: '/privacy/',
+    onAccept() {},
+    onDecline() {},
+  });
+  banner.show();
+  banner.hide();
+  assert.equal(doc.documentElement.style.props.has(HEIGHT_PROPERTY), false);
+  assert.equal(doc.documentElement.style.scrollPaddingBottom, '');
+  assert.equal(doc.body.style.paddingBottom, '');
 });
