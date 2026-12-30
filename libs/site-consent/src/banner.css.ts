@@ -44,19 +44,19 @@ export const BANNER_CSS = `
   outline: 3px solid var(--consent-focus, #2dd4bf);
   outline-offset: 2px;
 }
-/* Short viewports (400% zoom gives 320x256): at most 40% of the height. The text keeps two
-   lines and scrolls inside; the banner scrolls too if it still overflows. */
+/* Short viewports (400% zoom gives 320x256): at most 40% of the height. The whole notice stays
+   in the flow, never clipped. If it overflows, the banner is the only scroller; it holds the
+   focusable buttons, so keyboard users can reach and scroll it (axe scrollable-region-focusable). */
 @media (max-height: 480px) {
   .artisyn-consent {
     max-height: 40vh;
     overflow-y: auto;
-    gap: 6px 16px;
-    padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
-      max(12px, env(safe-area-inset-left));
-    font-size: 14px;
-    line-height: 1.4;
+    gap: 4px 12px;
+    padding: 6px max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+    font-size: 13px;
+    line-height: 1.35;
   }
-  .artisyn-consent p { max-height: 2.8em; overflow-y: auto; }
   .artisyn-consent__actions { gap: 8px; }
   .artisyn-consent button { min-height: 32px; padding: 4px 12px; }
 }
