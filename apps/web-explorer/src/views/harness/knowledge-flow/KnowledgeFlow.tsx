@@ -40,6 +40,10 @@ import {
   steps,
 } from './flow';
 import { docsUrl } from '../../../env';
+import {
+  DiagramTextVersion,
+  type DiagramTextSection,
+} from '../../../components/DiagramTextVersion';
 import './knowledgeFlow.css';
 
 /**
@@ -103,6 +107,34 @@ const textConnections = baseEdges.map((edge) => ({
   id: edge.id,
   text: `${artifacts[edge.source].title} → ${artifacts[edge.target].title}: ${edge.label}`,
 }));
+const textSections: DiagramTextSection[] = [
+  {
+    id: 'kf-text-nodes',
+    label: 'Artifacts, by column',
+    items: textColumns.map((column) => ({
+      key: column.id,
+      content: (
+        <>
+          {column.label}
+          <ul>
+            {column.nodes.map((node) => (
+              <li key={node.id}>
+                <strong>{node.title}</strong>
+                {node.text}
+              </li>
+            ))}
+          </ul>
+        </>
+      ),
+    })),
+  },
+  {
+    id: 'kf-text-connections',
+    label: 'Connections, in walkthrough order',
+    ordered: true,
+    items: textConnections.map((connection) => ({ key: connection.id, content: connection.text })),
+  },
+];
 
 export default function KnowledgeFlow() {
   const [scenario, setScenario] = useState(scenarios[0].id);
@@ -485,43 +517,11 @@ export default function KnowledgeFlow() {
           </div>
 
           {/* The diagram as text (NFR-A2): every artifact and connection, not just this scenario's. */}
-          <details className="diagram-text">
-            <summary>Text version</summary>
-            {/* Scrolls inside the fixed-height stage, so it takes keyboard focus (WCAG 2.1.1). */}
-            <div
-              className="diagram-text__body"
-              role="region"
-              aria-label="Knowledge Flow diagram as text"
-              tabIndex={0}
-            >
-              <p id="kf-text-nodes" className="diagram-text__label">
-                Artifacts, by column
-              </p>
-              <ul aria-labelledby="kf-text-nodes">
-                {textColumns.map((column) => (
-                  <li key={column.id}>
-                    {column.label}
-                    <ul>
-                      {column.nodes.map((node) => (
-                        <li key={node.id}>
-                          <strong>{node.title}</strong>
-                          {node.text}
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-              <p id="kf-text-connections" className="diagram-text__label">
-                Connections, in walkthrough order
-              </p>
-              <ol aria-labelledby="kf-text-connections">
-                {textConnections.map((connection) => (
-                  <li key={connection.id}>{connection.text}</li>
-                ))}
-              </ol>
-            </div>
-          </details>
+          {/* Scrolls inside the fixed-height stage, so it takes keyboard focus (WCAG 2.1.1). */}
+          <DiagramTextVersion
+            sections={textSections}
+            scrollLabel="Knowledge Flow diagram as text"
+          />
         </main>
 
         {panelOpen && (

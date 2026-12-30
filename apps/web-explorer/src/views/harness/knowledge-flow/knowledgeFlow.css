@@ -593,7 +593,8 @@
 }
 /* The diamond's clip-path would cut a ring round the card, so the gate rings its title. */
 .docs-explorer .kind-gate .node-title:focus-visible {
-  outline: 2px solid var(--accent);
+  /* --accent-ink: --accent is under 3:1 on the gate gradient's dark end (NFR-A6). */
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
   border-radius: 50%;
 }
@@ -876,53 +877,14 @@
 }
 
 /*
- * Text version of the diagram (NFR-A2), under the canvas. Closed it is one 32px row; open,
- * its body scrolls inside the fixed-height stage, so the canvas keeps its min-height.
+ * Placement of the diagram's text version (DiagramTextVersion), under the canvas. Closed it is
+ * one 32px row; open, its body scrolls (scrollLabel) inside the fixed-height stage, so the
+ * canvas keeps its min-height.
  */
 .docs-explorer .diagram-text {
   flex: none;
   margin: -8px 20px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--muted);
   font-size: 12px;
-  line-height: 1.5;
-}
-.docs-explorer .diagram-text summary {
-  min-height: 32px;
-  padding: 7px 14px;
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-}
-.docs-explorer .diagram-text summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 10px;
-}
-.docs-explorer .diagram-text__body {
-  max-height: clamp(120px, 25vh, 320px);
-  overflow-y: auto;
-  padding: 2px 14px 12px;
-  border-top: 1px solid var(--line);
-}
-.docs-explorer .diagram-text__body:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-.docs-explorer .diagram-text__label {
-  margin: 10px 0 4px;
-  color: var(--ink);
-  font-weight: 700;
-}
-.docs-explorer .diagram-text ul,
-.docs-explorer .diagram-text ol {
-  margin: 0;
-  padding-left: 20px;
-}
-.docs-explorer .diagram-text strong {
-  color: var(--ink);
 }
 
 @media (max-width: 1300px) {

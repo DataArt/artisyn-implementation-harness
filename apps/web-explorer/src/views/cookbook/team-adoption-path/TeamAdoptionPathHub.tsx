@@ -6,6 +6,10 @@ import dynamic from 'next/dynamic';
 import type { HubFeedback, HubNode } from '../../../charts/InsideLoopMap';
 import { Modal } from '../../../components/Modal';
 import { EngineeringLoop } from '../../../components/EngineeringLoop';
+import {
+  DiagramTextVersion,
+  type DiagramTextSection,
+} from '../../../components/DiagramTextVersion';
 import { useNavigation } from './TeamAdoptionPathNav';
 import { asset } from '../../../site';
 import type { TeamAdoptionPathSlug } from '../../../routes';
@@ -92,33 +96,29 @@ const textConnections = [
     text: `${labelOf(f.from)} → ${labelOf(f.to)} (feedback loop)${f.label ? `: ${f.label}` : ''}`,
   })),
 ];
-
-function MapTextVersion() {
-  return (
-    <details className="diagram-text">
-      <summary>Text version</summary>
-      <p id="tap-text-topics" className="diagram-text__label">
-        Topics
-      </p>
-      <ul aria-labelledby="tap-text-topics">
-        {nodes.map((node) => (
-          <li key={node.id}>
-            <strong>{node.label}</strong>
-            {node.sub ? `: ${node.sub}` : ''}
-          </li>
-        ))}
-      </ul>
-      <p id="tap-text-connections" className="diagram-text__label">
-        Connections (each topic opens the way to the next)
-      </p>
-      <ul aria-labelledby="tap-text-connections">
-        {textConnections.map((connection) => (
-          <li key={connection.key}>{connection.text}</li>
-        ))}
-      </ul>
-    </details>
-  );
-}
+const textSections: DiagramTextSection[] = [
+  {
+    id: 'tap-text-topics',
+    label: 'Topics',
+    items: nodes.map((node) => ({
+      key: node.id,
+      content: (
+        <>
+          <strong>{node.label}</strong>
+          {node.sub ? `: ${node.sub}` : ''}
+        </>
+      ),
+    })),
+  },
+  {
+    id: 'tap-text-connections',
+    label: 'Connections (each topic opens the way to the next)',
+    items: textConnections.map((connection) => ({
+      key: connection.key,
+      content: connection.text,
+    })),
+  },
+];
 
 export default function TeamAdoptionPathHub() {
   const { goToId, visited } = useNavigation();
@@ -129,7 +129,7 @@ export default function TeamAdoptionPathHub() {
       lead="Ten real dependencies, not a checklist — each one opened the door to the next. Click into whichever one you want to open first."
     >
       <InsideLoopMap nodes={nodes} feedback={feedback} onSelect={goToId} visitedIds={visited} />
-      <MapTextVersion />
+      <DiagramTextVersion sections={textSections} />
       <Callout>
         The more you explore, the more opportunities and new doors appear —{' '}
         <b>the mental shift is the key to the first door</b>. Every step since has opened onto the

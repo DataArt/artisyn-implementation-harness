@@ -1,0 +1,57 @@
+/*
+ * Text version of a diagram (NFR-A2), DiagramTextVersion. Closed it is one summary row; the
+ * page sets its placement (margin) and font size. With --scroll the body scrolls inside a
+ * fixed-height container, so the page around it keeps its height.
+ */
+.diagram-text {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.diagram-text summary {
+  min-height: 32px;
+  padding: 7px 14px;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.diagram-text summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.diagram-text__body {
+  padding: 2px 14px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.diagram-text__body--scroll {
+  max-height: clamp(120px, 25vh, 320px);
+  overflow-y: auto;
+}
+
+.diagram-text__body--scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.diagram-text__label {
+  margin: 10px 0 4px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.diagram-text ul,
+.diagram-text ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.diagram-text strong {
+  color: var(--ink);
+}
