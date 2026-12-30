@@ -364,6 +364,101 @@ test.describe('consent with NEXT_PUBLIC_GTM_ID set', () => {
     }
     expect(checked).toBeGreaterThan(10);
   });
+
+  test('GH-69 AC-8: at 320x256 the banner takes at most 40% of the viewport height, and its buttons are reachable by keyboard', async ({
+    page,
+  }) => {
+    const viewport = { width: 320, height: 256 };
+    await page.setViewportSize(viewport);
+    await stubGtm(page);
+    await visit(page, '/privacy/');
+    const banner = consentBanner(page);
+    await expect(banner).toBeVisible();
+
+    const box = await banner.boundingBox();
+    if (!box) throw new Error('the banner has no bounding box');
+    expect(box.height, 'banner height').toBeLessThanOrEqual(viewport.height * 0.4);
+
+    // The banner is last in the document, so Shift+Tab from the page start reaches Decline,
+    // then Accept.
+    for (const name of ['Decline', 'Accept'] as const) {
+      const button = bannerButton(page, name);
+      let reached = false;
+      for (let i = 0; i < 10 && !reached; i++) {
+        await page.keyboard.press('Shift+Tab');
+        reached = await button.evaluate((el) => el === document.activeElement);
+      }
+      expect(reached, `Shift+Tab reaches ${name}`).toBe(true);
+      await page.waitForTimeout(300);
+      const b = await button.boundingBox();
+      if (!b) throw new Error(`${name} has no bounding box`);
+      expect(b.y, `${name} top is in the viewport`).toBeGreaterThanOrEqual(0);
+      expect(b.y + b.height, `${name} bottom is in the viewport`).toBeLessThanOrEqual(
+        viewport.height
+      );
+    }
+  });
+
+  test('GH-69 AC-9: with the banner shown, the bottom of an open modal and its last focusable element are clear of the banner', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 800, height: 500 });
+    await stubGtm(page);
+    await visit(page, '/cookbook/team-adoption-path/');
+    const banner = consentBanner(page);
+    await expect(banner).toBeVisible();
+
+    const trigger = page.getByRole('button', { name: 'exploration map' });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const modal = page.locator('.modal');
+    await expect(modal).toBeVisible();
+    // The modal's height follows the image, so measure once it has loaded.
+    await expect
+      .poll(() =>
+        modal
+          .locator('img')
+          .evaluate((img: HTMLImageElement) => img.complete && img.naturalHeight > 0)
+      )
+      .toBe(true);
+
+    const rects = await modal.evaluate((el) => {
+      const focusable = el.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      const last = focusable[focusable.length - 1];
+      if (!last) return null;
+      el.scrollTop = el.scrollHeight;
+      last.focus();
+      const plain = (r: DOMRect) => ({
+        top: r.top,
+        bottom: r.bottom,
+        left: r.left,
+        right: r.right,
+      });
+      const bannerEl = document.querySelector('.artisyn-consent');
+      return {
+        focusedIsLast: document.activeElement === last,
+        focused: plain(last.getBoundingClientRect()),
+        modal: plain(el.getBoundingClientRect()),
+        banner: bannerEl ? plain(bannerEl.getBoundingClientRect()) : null,
+      };
+    });
+    if (!rects) throw new Error('the modal has no focusable element');
+    if (!rects.banner) throw new Error('the banner is not in the document');
+    expect(rects.focusedIsLast, 'the last focusable element in the modal has focus').toBe(true);
+    const intersects = (
+      a: { top: number; bottom: number; left: number; right: number },
+      b: { top: number; bottom: number; left: number; right: number }
+    ) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    expect(
+      intersects(rects.focused, rects.banner),
+      'the focused element does not intersect the banner'
+    ).toBe(false);
+    expect(rects.modal.bottom, 'the modal box ends above the banner').toBeLessThanOrEqual(
+      rects.banner.top + 1
+    );
+  });
 });
 
 test.describe('consent without NEXT_PUBLIC_GTM_ID', () => {

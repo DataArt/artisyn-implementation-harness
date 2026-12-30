@@ -58,13 +58,9 @@ Keep `NEXT_PUBLIC_GTM_ID` out of `.env`, `.env.local` and `.env.production*`. Nx
 
 CI reads the same values from the `web` environment; see [09 CI-CD](<../../docs/Engineering Guide/09 CI-CD.md>) for the promote command.
 
-## Update the WCAG baseline
+## WCAG check
 
-After fixing an accessibility violation, shrink `e2e/wcag-baseline.json` and commit it:
-
-```bash
-cd apps/web-explorer && WCAG_BASELINE=update yarn playwright test agent-accessibility
-```
+The WCAG check now requires zero serious or critical violations.
 
 ## Graph data
 

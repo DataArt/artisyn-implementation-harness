@@ -27,6 +27,12 @@ function lhr(overrides = {}) {
     'webmcp-schema-validity': audit(1),
     'cumulative-layout-shift': audit(1, 'numeric'),
     'llms-txt': audit(null, 'notApplicable'),
+    'color-contrast': audit(1),
+    'skip-link': audit(1),
+    'heading-order': audit(1),
+    'aria-hidden-body': audit(null, 'notApplicable'),
+    'focus-traps': audit(null, 'manual'),
+    'structured-data': audit(null, 'informative'),
     ...overrides.audits,
   };
   return {
@@ -44,6 +50,17 @@ function lhr(overrides = {}) {
           'webmcp-schema-validity',
           'cumulative-layout-shift',
           'llms-txt',
+        ].map((id) => ({ id })),
+      },
+      accessibility: {
+        score: overrides.accessibility ?? 1,
+        auditRefs: [
+          'color-contrast',
+          'skip-link',
+          'heading-order',
+          'aria-hidden-body',
+          'focus-traps',
+          'structured-data',
         ].map((id) => ({ id })),
       },
     },
@@ -98,6 +115,36 @@ test('lighthouse evaluate: a noindex page may fail is-crawlable only', async () 
     ),
     []
   );
+});
+
+// GH-69 AC-2: the accessibility category fails on each failed audit, under the same pass rule as
+// SEO and agentic browsing (score 0, display mode not manual, notApplicable or informative).
+test('lighthouse evaluate: a failed accessibility audit fails, naming the audit', async () => {
+  const { evaluate } = await load();
+  const violations = evaluate(
+    lhr({
+      accessibility: 0.9,
+      audits: { 'color-contrast': audit(0), 'skip-link': audit(0) },
+    }),
+    indexable
+  );
+  assert.ok(violations.includes('accessibility audit failed: color-contrast'), violations.join());
+  assert.ok(violations.includes('accessibility audit failed: skip-link'), violations.join());
+});
+
+test('lighthouse evaluate: manual, notApplicable and informative accessibility audits do not fail', async () => {
+  const { evaluate } = await load();
+  const exempt = {
+    'aria-hidden-body': audit(0, 'notApplicable'),
+    'focus-traps': audit(0, 'manual'),
+    'structured-data': audit(0, 'informative'),
+  };
+  // One real failure beside the exempt ones: only it is reported, on both kinds of page.
+  for (const route of [indexable, noindex]) {
+    assert.deepEqual(evaluate(lhr({ audits: { ...exempt, 'heading-order': audit(0) } }), route), [
+      'accessibility audit failed: heading-order',
+    ]);
+  }
 });
 
 test('lighthouse evaluate: performance is asserted only with a minimum', async () => {

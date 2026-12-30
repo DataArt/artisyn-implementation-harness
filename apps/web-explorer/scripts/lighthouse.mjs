@@ -1,7 +1,7 @@
-// web-explorer:lighthouse — runs Lighthouse (performance, SEO, agentic browsing) on every route
-// of the exported site, served locally the way GitHub Pages serves it, with WebMCP enabled.
-// Fails on SEO or agent-readiness regressions; performance is machine-dependent, so it is only
-// asserted when --min-performance is given.
+// web-explorer:lighthouse — runs Lighthouse (performance, SEO, accessibility, agentic browsing) on
+// every route of the exported site, served locally the way GitHub Pages serves it, with WebMCP
+// enabled. Fails on SEO, accessibility (NFR-A17) or agent-readiness regressions; performance is
+// machine-dependent, so it is only asserted when --min-performance is given.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +33,8 @@ export function evaluate(lhr, route, { minPerformance } = {}) {
   if (route.index && lhr.categories.seo.score !== 1)
     violations.push(`SEO score ${Math.round(lhr.categories.seo.score * 100)}`);
   for (const id of seoFailures) violations.push(`SEO audit failed: ${id}`);
+  for (const id of failedAudits(lhr, 'accessibility'))
+    violations.push(`accessibility audit failed: ${id}`);
   for (const id of failedAudits(lhr, 'agentic-browsing'))
     violations.push(`agentic-browsing audit failed: ${id}`);
   if (registeredTools(lhr) === 0) violations.push('webmcp-registered-tools lists no tools');
@@ -104,7 +106,7 @@ async function main() {
         port: chrome.port,
         output: 'json',
         logLevel: 'error',
-        onlyCategories: ['performance', 'seo', 'agentic-browsing'],
+        onlyCategories: ['performance', 'seo', 'accessibility', 'agentic-browsing'],
       });
       const file = `${route.path.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}.json`;
       fs.writeFileSync(path.join(reportDir, file), JSON.stringify(lhr));
@@ -112,6 +114,7 @@ async function main() {
         route: route.path,
         performance: Math.round(lhr.categories.performance.score * 100),
         seo: Math.round(lhr.categories.seo.score * 100),
+        accessibility: Math.round(lhr.categories.accessibility.score * 100),
         lcp: lhr.audits['largest-contentful-paint'].displayValue,
         cls: lhr.audits['cumulative-layout-shift'].displayValue,
         tbt: lhr.audits['total-blocking-time'].displayValue,
